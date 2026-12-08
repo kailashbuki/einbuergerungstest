@@ -340,13 +340,20 @@ describe('Dashboard with seeded progress', () => {
     expect(within(focus).getByText('Nemesis')).toBeInTheDocument();
   });
 
-  it('renders the federal and state questions as separate grids, 300 and 10', () => {
+  it('states mastered out of total for the federal and the Bundesland questions separately', () => {
+    // Seeded: 40 federal mastered. Two state questions are dropped so the state
+    // count (8) cannot coincide with any slice of the federal one.
+    const withoutTwo = { ...progress };
+    for (const q of stateQuestions(STATE).slice(0, 2)) delete withoutTwo[q.id];
+    useAppStore.setState({ progress: withoutTwo });
     renderDashboard();
-    const federal = screen.getByRole('list', { name: 'Federal questions' });
-    const state = screen.getByRole('list', { name: 'Baden-Württemberg' });
-    expect(within(federal).getAllByRole('listitem')).toHaveLength(300);
-    expect(within(state).getAllByRole('listitem')).toHaveLength(10);
-    expect(screen.getByRole('link', { name: 'Worlds' })).toHaveAttribute('href', '/worlds');
+    const mastery = screen.getByRole('region', { name: 'Your 310 questions' });
+    expect(within(mastery).getByText('Federal questions')).toBeInTheDocument();
+    expect(within(mastery).getByText('40 of 300 mastered')).toBeInTheDocument();
+    expect(within(mastery).getByText('Baden-Württemberg questions')).toBeInTheDocument();
+    expect(within(mastery).getByText('8 of 10 mastered')).toBeInTheDocument();
+    expect(within(mastery).getByText('Right twice in a row, without hints')).toBeInTheDocument();
+    expect(within(mastery).getByRole('link', { name: 'Worlds' })).toHaveAttribute('href', '/worlds');
   });
 
   it('labels the mock taken in another Bundesland and keeps it out of the trend', () => {
@@ -384,7 +391,7 @@ describe('Dashboard with seeded progress', () => {
       .filter((label) => label.startsWith('Chart: '));
     const all = [...written, ...labelled];
 
-    // readiness, focus, two mastery groups, streak, mock trend.
+    // readiness, focus, two mastery bars, streak, mock trend.
     expect(all.length).toBeGreaterThanOrEqual(6);
     expect(all.some((text) => text.includes('Pass mark'))).toBe(true);
     expect(all.some((text) => text.includes('Mastered:'))).toBe(true);

@@ -4,7 +4,7 @@ export { FocusList } from './FocusList';
 export type { FocusListProps, FocusRow } from './FocusList';
 
 export { MasteryOverview } from './MasteryOverview';
-export type { MasteryCell, MasteryGroup, MasteryOverviewProps } from './MasteryOverview';
+export type { MasteryGroup, MasteryOverviewProps } from './MasteryOverview';
 
 export { ReadinessCard } from './ReadinessCard';
 export type { ReadinessCardProps } from './ReadinessCard';

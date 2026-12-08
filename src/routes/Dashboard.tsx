@@ -4,7 +4,7 @@
 //
 //   1. Readiness: predicted score, sessions to ready, last mock, one action.
 //   2. Where your points are: the areas worth the most exam points.
-//   3. Mastery: all 310 questions at a glance.
+//   3. Mastery: federal and Bundesland questions, mastered out of total.
 //   4. Streak.
 //   5. Mock exams.
 //
@@ -24,7 +24,7 @@ import { FocusList, MasteryOverview, ReadinessCard, StreakStrip, type FocusRow, 
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
 import { activeDeck, federalQuestions, stateQuestions } from '@/lib/deck';
-import { masteryOf } from '@/lib/mastery';
+import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { focusAreas, levelProgress, nextAction, type FocusArea, type NextAction } from '@/lib/nextStep';
 import { estimatedSessionsToReady, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
@@ -411,10 +411,13 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   const masteryGroups = useMemo<readonly MasteryGroup[]>(() => {
     if (state === null) return [];
-    const toCell = (q: Question) => ({ id: q.id, number: q.number, bucket: masteryOf(progress[q.id]) });
     return [
-      { key: 'federal', label: t('dash.mastery.federal'), cells: federalQuestions().map(toCell) },
-      { key: 'state', label: stateName, cells: stateQuestions(state).map(toCell), outlined: true },
+      { key: 'federal', label: t('dash.mastery.federal'), counts: masteryCounts(federalQuestions(), progress) },
+      {
+        key: 'state',
+        label: t('dash.mastery.stateGroup', { state: stateName }),
+        counts: masteryCounts(stateQuestions(state), progress),
+      },
     ];
   }, [state, progress, stateName, t]);
 
@@ -504,7 +507,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         title={t('dash.mastery.title', { total: formatNumber(deck.length) })}
         aside={<QuietLink to="/worlds">{t('nav.worlds')}</QuietLink>}
       >
-        <MasteryOverview groups={masteryGroups} note={t('dash.mastery.stateNote', { state: stateName })} />
+        <MasteryOverview groups={masteryGroups} />
       </Card>
 
       <StreakStrip practiceDays={practiceDays} today={now} />

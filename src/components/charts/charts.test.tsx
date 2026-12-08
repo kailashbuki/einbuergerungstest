@@ -2,16 +2,16 @@
 // StreakStrip (`dayKey`); this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { FocusList, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
-import type { FocusRow, MasteryCell, MasteryGroup } from './index';
+import type { FocusRow, MasteryGroup } from './index';
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
 import { PASS_MARK, readinessScore, type Readiness } from '@/lib/readiness';
-import type { MasteryBucket, MockResult, PracticeDays } from '@/types';
+import type { MockResult, PracticeDays } from '@/types';
 
 function renderChart(ui: ReactElement) {
   return render(
@@ -158,64 +158,54 @@ describe('FocusList', () => {
 /* ───────────────────────────── MasteryOverview ───────────────────────────── */
 
 describe('MasteryOverview', () => {
-  function cells(count: number, bucket: MasteryBucket, offset = 0): readonly MasteryCell[] {
-    return Array.from({ length: count }, (_, i) => ({
-      id: `F${String(offset + i + 1).padStart(3, '0')}`,
-      number: offset + i + 1,
-      bucket,
-    }));
-  }
-
   const groups: readonly MasteryGroup[] = [
-    { key: 'federal', label: 'Federal questions', cells: [...cells(4, 'mastered'), ...cells(2, 'new', 4)] },
-    { key: 'state', label: 'Baden-Württemberg', cells: cells(10, 'learning', 300), outlined: true },
+    { key: 'federal', label: 'Federal questions', counts: { mastered: 90, familiar: 60, learning: 63, new: 87 } },
+    { key: 'state', label: 'Berlin questions', counts: { mastered: 3, familiar: 2, learning: 2, new: 3 } },
   ];
 
-  it('renders each group as its own labelled grid, sharing one column count', () => {
+  it('heads each group with how many of its questions are mastered', () => {
     renderChart(<MasteryOverview groups={groups} />);
-    const federal = screen.getByRole('list', { name: 'Federal questions' });
-    const state = screen.getByRole('list', { name: 'Baden-Württemberg' });
-    expect(within(federal).getAllByRole('listitem')).toHaveLength(6);
-    expect(within(state).getAllByRole('listitem')).toHaveLength(10);
-    // Equal cells for equal questions: the state group is not drawn bigger.
-    expect(federal.style.gridTemplateColumns).toBe(state.style.gridTemplateColumns);
+    expect(screen.getByText('Federal questions')).toBeInTheDocument();
+    expect(screen.getByText('90 of 300 mastered')).toBeInTheDocument();
+    expect(screen.getByText('Berlin questions')).toBeInTheDocument();
+    expect(screen.getByText('3 of 10 mastered')).toBeInTheDocument();
   });
 
-  it('outlines only the group that asks for it', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    const [stateCell] = within(screen.getByRole('list', { name: 'Baden-Württemberg' })).getAllByRole('listitem');
-    const [federalCell] = within(screen.getByRole('list', { name: 'Federal questions' })).getAllByRole('listitem');
-    expect(stateCell?.className).toMatch(/ring-1/);
-    expect(federalCell?.className).not.toMatch(/ring-1/);
-  });
-
-  it('labels every cell with its question number and bucket', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    expect(screen.getByLabelText('Question 1, Mastered')).toBeInTheDocument();
-    expect(screen.getByLabelText('Question 5, New')).toBeInTheDocument();
-    expect(screen.getByLabelText('Question 301, Learning')).toBeInTheDocument();
-  });
-
-  it('shows the exact count per bucket across all groups, so colour is never load-bearing', () => {
+  it('defines every level in words, with its count across all groups', () => {
     const { container } = renderChart(<MasteryOverview groups={groups} />);
-    const values = [...container.querySelectorAll('dl dd')].map((el) => el.textContent);
-    // Order: mastered, familiar, learning, new.
-    expect(values).toEqual(['4', '0', '10', '2']);
+    const rows = [...container.querySelectorAll('dl > div')].map((el) => el.textContent);
+    expect(rows).toEqual([
+      'Mastered 93Right twice in a row, without hints',
+      'Familiar 62Right the last time',
+      'Learning 65Wrong the last time',
+      'New 90Not answered yet',
+    ]);
+  });
+
+  it('sizes each bar segment by its share of that group, strongest first', () => {
+    const { container } = renderChart(<MasteryOverview groups={groups} />);
+    const [federalBar] = container.querySelectorAll('[aria-hidden="true"].flex');
+    const segments = [...federalBar!.querySelectorAll<HTMLElement>('[data-bucket]')];
+    expect(segments.map((el) => el.dataset['bucket'])).toEqual(['mastered', 'familiar', 'learning', 'new']);
+    const pct = (el: HTMLElement) => parseFloat(el.style.inlineSize);
+    expect(pct(segments[0]!)).toBeCloseTo(30, 6);
+    expect(pct(segments[3]!)).toBeCloseTo(29, 6);
+  });
+
+  it('draws no segment for an empty level', () => {
+    const { container } = renderChart(
+      <MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 0, new: 10 } }]} />,
+    );
+    expect([...container.querySelectorAll('[data-bucket]')].map((el) => el.getAttribute('data-bucket'))).toEqual(['new']);
   });
 
   it('exposes a text alternative per group', () => {
     renderChart(<MasteryOverview groups={groups} />);
     const descriptions = chartDescriptions();
     expect(descriptions).toHaveLength(2);
-    expect(descriptions[0]).toContain('Mastered: 4');
-    expect(descriptions[0]).toContain('New: 2');
-    expect(descriptions[1]).toContain('Learning: 10');
-  });
-
-  it('keeps cells inert: no link inside the grid', () => {
-    renderChart(<MasteryOverview groups={groups} note="note" />);
-    expect(within(screen.getByRole('list', { name: 'Federal questions' })).queryByRole('link')).toBeNull();
-    expect(screen.getByText('note')).toBeInTheDocument();
+    expect(descriptions[0]).toContain('Federal questions');
+    expect(descriptions[0]).toContain('Mastered: 90');
+    expect(descriptions[1]).toContain('New: 3');
   });
 });
 
