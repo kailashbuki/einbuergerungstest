@@ -89,6 +89,22 @@ function seed(count: number, due: number): void {
   });
 }
 
+/** Every third question mastered, every third seen once and wrong, the rest unseen. */
+function seedMixed(): void {
+  const deck = activeDeck('BW');
+  useAppStore.setState({
+    progress: Object.fromEntries(
+      deck.flatMap((q, i) =>
+        i % 3 === 0
+          ? [[q.id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2, dueAt: Date.now() + 86_400_000 })]]
+          : i % 3 === 1
+            ? [[q.id, entry({ seen: 1, wrong: 1, dueAt: Date.now() + 86_400_000 })]]
+            : [],
+      ),
+    ),
+  });
+}
+
 async function onboarded(): Promise<void> {
   await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
 }
@@ -210,16 +226,45 @@ describe('Drill launcher — sets', () => {
 });
 
 describe('Drill launcher — by topic', () => {
-  it('shows every topic with its number of questions, how many were seen and mastered', async () => {
+  it('shows every topic with its number of questions, how many were seen and how many mastered', async () => {
     await onboarded();
-    seed(30, 0);
+    seedMixed();
     renderDrill();
     const deck = activeDeck('BW');
     for (const row of categoryStrength(deck, useAppStore.getState().progress)) {
       const el = screen.getByTestId(`scope-category-${row.category}`);
       expect(within(el).getByText(`${row.total} questions`)).toBeInTheDocument();
-      expect(within(el).getByText(new RegExp(`seen ${row.total - row.counts.new} of ${row.total} · ${row.counts.mastered} mastered`))).toBeInTheDocument();
+      const seen = row.total - row.counts.new;
+      expect(el.textContent).toContain(`${seen} seen`);
+      expect(el.textContent).toContain(`${row.counts.mastered} mastered`);
     }
+  });
+
+  it('draws mastered as part of seen: two segments that add up to the seen share', async () => {
+    await onboarded();
+    seedMixed();
+    renderDrill();
+    const deck = activeDeck('BW');
+    const rows = categoryStrength(deck, useAppStore.getState().progress);
+    // At least one topic must have seen > mastered > 0, or this proves nothing.
+    const telling = rows.filter((r) => r.counts.mastered > 0 && r.total - r.counts.new > r.counts.mastered);
+    expect(telling.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      const bar = within(screen.getByTestId(`scope-category-${row.category}`)).getByTestId('topic-coverage');
+      const width = (part: string) => parseFloat(bar.querySelector<HTMLElement>(`[data-part="${part}"]`)!.style.inlineSize);
+      const seen = row.total - row.counts.new;
+      expect(width('mastered')).toBeCloseTo((row.counts.mastered / row.total) * 100, 6);
+      expect(width('mastered') + width('seen')).toBeCloseTo((seen / row.total) * 100, 6);
+    }
+  });
+
+  it('makes the numbers bold, so they read apart from their labels', async () => {
+    await onboarded();
+    seedMixed();
+    renderDrill();
+    const row = screen.getByTestId('scope-category-history-geography');
+    const bold = [...row.querySelectorAll('strong')].map((el) => el.textContent);
+    expect(bold).toHaveLength(2);
   });
 
   it('URL-encodes the category param on each topic row and round-trips cleanly', async () => {

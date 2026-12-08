@@ -125,6 +125,32 @@ function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) {
   );
 }
 
+/** Fills of the topic coverage bar, shared with the swatches in the text below it. */
+const COVERAGE = { mastered: 'bg-mastered', seen: 'bg-accent/30 dark:bg-accent/45' } as const;
+
+/** Stand-in for the number, so a translation can put it anywhere in the sentence. */
+const MARK = '\u0000';
+
+/**
+ * "32 seen" with the number bold and a swatch matching its bar segment. The
+ * number is spliced into the translated template at `{count}`, so locales that
+ * put it last ("Просмотрено: 32") keep their own word order. Text stays in the
+ * ink colour; only the swatch wears the data colour.
+ */
+function CoverageFigure({ swatch, template, value }: { readonly swatch: string; readonly template: string; readonly value: string }) {
+  const [before = '', after = ''] = template.split(MARK);
+  return (
+    <span className="inline-flex items-center gap-1">
+      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-sm ${swatch}`} />
+      <span>
+        {before}
+        <strong className="font-semibold tabular-nums text-fg">{value}</strong>
+        {after}
+      </span>
+    </span>
+  );
+}
+
 export default function Drill() {
   const { t, formatNumber, formatPercent } = useT();
   const hydrated = useHydrated();
@@ -296,16 +322,32 @@ export default function Drill() {
                         {t('drill.count', { count: formatNumber(cat.total) })}
                       </span>
                     </span>
-                    <span aria-hidden="true" className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-accent/10">
-                      <span className="block h-full rounded-full bg-accent" style={{ inlineSize: `${cat.strength * 100}%` }} />
+                    {/* Mastered is a subset of seen, so one track carries both:
+                        solid for mastered, lighter for seen-not-yet-mastered. */}
+                    <span
+                      aria-hidden="true"
+                      data-testid="topic-coverage"
+                      className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-surface"
+                    >
+                      <span
+                        data-part="mastered"
+                        className={COVERAGE.mastered}
+                        style={{ inlineSize: `${(cat.counts.mastered / cat.total) * 100}%` }}
+                      />
+                      <span
+                        data-part="seen"
+                        className={COVERAGE.seen}
+                        style={{ inlineSize: `${((seenHere - cat.counts.mastered) / cat.total) * 100}%` }}
+                      />
                     </span>
-                    <span className="mt-1 block text-xs text-fg-muted">
-                      {t('drill.topic.detail', {
-                        percent: formatPercent(cat.strength),
-                        seen: formatNumber(seenHere),
-                        total: formatNumber(cat.total),
-                        mastered: formatNumber(cat.counts.mastered),
-                      })}
+                    <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-fg-muted">
+                      <CoverageFigure swatch={COVERAGE.seen} template={t('drill.topic.seen', { count: MARK })} value={formatNumber(seenHere)} />
+                      <CoverageFigure
+                        swatch={COVERAGE.mastered}
+                        template={t('drill.topic.mastered', { count: MARK })}
+                        value={formatNumber(cat.counts.mastered)}
+                      />
+                      <span className="ms-auto tabular-nums">{t('drill.topic.strength', { percent: formatPercent(cat.strength) })}</span>
                     </span>
                   </span>
                   <Chevron />
