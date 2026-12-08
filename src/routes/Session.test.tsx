@@ -371,3 +371,34 @@ describe('the runner survives a remount', () => {
     expect(useSessionStore.getState().active).toBe(true);
   });
 });
+
+describe('the "new questions" drill', () => {
+  it('only ever serves questions that have never been answered', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    // Everything answered except five questions.
+    const unseen = new Set(deck.slice(100, 105).map((q) => q.id));
+    useAppStore.setState({
+      progress: Object.fromEntries(
+        deck
+          .filter((q) => !unseen.has(q.id))
+          .map((q) => [q.id, { seen: 1, correct: 1, wrong: 0, consecutiveCorrect: 1, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 }]),
+      ),
+    });
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={['/drill/run?scope=new&size=10']}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBeGreaterThan(0));
+    const served = useSessionStore.getState().slots.map((slot) => slot.questionId);
+    expect(served).toHaveLength(5);
+    for (const id of served) expect(unseen.has(id)).toBe(true);
+  });
+});

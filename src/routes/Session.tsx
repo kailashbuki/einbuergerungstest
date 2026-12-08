@@ -54,7 +54,7 @@ import type { Level, OptionKey, Question, QuestionId, SessionResult } from '@/ty
 
 /* ──────────────────────────── drill parameters ──────────────────────────── */
 
-const DRILL_SCOPES = ['due', 'nemesis', 'flagged', 'category', 'all', 'ids'] as const;
+const DRILL_SCOPES = ['due', 'new', 'nemesis', 'flagged', 'category', 'all', 'ids'] as const;
 type DrillScope = (typeof DRILL_SCOPES)[number];
 
 /**
@@ -164,6 +164,10 @@ function buildDrillQueue({
     // An unknown or missing category must not yield an empty screen.
     const filtered = category === null ? deck : deck.filter((q) => q.category === category);
     pool = filtered.length > 0 ? filtered : deck;
+  } else if (scope === 'new') {
+    // Never answered. All equally weak to `buildDrill`, so the day-seeded
+    // shuffle below picks a different handful each day, stable across reloads.
+    pool = deck.filter((q) => (progress[q.id]?.seen ?? 0) === 0);
   } else if (scope === 'due') {
     // Same definition as the launcher's count and the dashboard's next action.
     pool = dueForReview(deck, progress, now);
