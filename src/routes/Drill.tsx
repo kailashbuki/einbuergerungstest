@@ -22,27 +22,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { useActiveState, useHydrated, useProgress } from '@/store';
 import { activeDeck } from '@/lib/deck';
-import { buildNemesis, isDue } from '@/lib/scheduler';
+import { buildNemesis, dueForReview } from '@/lib/scheduler';
 import { categoryStrength } from '@/lib/mastery';
 import type { ProgressMap } from '@/lib/progressModel';
 import type { Question } from '@/types';
-
-/**
- * "Due for review" deliberately excludes never-seen questions, even though
- * `isDue` itself treats an absent/seen:0 row as due (that reading is correct
- * for composing a first-time learn queue). A brand-new user has answered
- * nothing, so this screen must show them 0 due rather than the whole 310-deck —
- * spaced repetition has nothing to review until something has been reviewed
- * once already.
- */
-function countDueForReview(deck: readonly Question[], progress: ProgressMap, now: number): number {
-  let count = 0;
-  for (const q of deck) {
-    const p = progress[q.id];
-    if (p !== undefined && p.seen > 0 && isDue(p, now)) count += 1;
-  }
-  return count;
-}
 
 function countFlagged(deck: readonly Question[], progress: ProgressMap): number {
   let count = 0;
@@ -166,7 +149,7 @@ export default function Drill() {
   const now = Date.now();
   const deck = activeDeck(state);
 
-  const dueCount = countDueForReview(deck, progress, now);
+  const dueCount = dueForReview(deck, progress, now).length;
   const nemesisQuestions = buildNemesis(deck, progress, deck.length);
   const flaggedCount = countFlagged(deck, progress);
   const categories = categoryStrength(deck, progress);

@@ -1,18 +1,17 @@
 // jsdom has no IndexedDB, and `@/lib/db` is imported transitively by
-// StreakCalendar (`dayKey`); this installs an in-memory implementation on
+// StreakStrip (`dayKey`); this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
 import { render, screen, within } from '@testing-library/react';
-import { fireEvent } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { CategoryBars, MasteryHeatmap, ReadinessMeter, StatTile, StreakCalendar, bestStreak, currentStreak } from './index';
-import type { CategoryBarRow, MasteryHeatmapCell, MasteryHeatmapGroup } from './index';
+import { FocusList, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
+import type { FocusRow, MasteryCell, MasteryGroup } from './index';
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
-import { PASS_MARK, readinessScore } from '@/lib/readiness';
-import type { MasteryBucket, PracticeDays } from '@/types';
+import { PASS_MARK, readinessScore, type Readiness } from '@/lib/readiness';
+import type { MasteryBucket, MockResult, PracticeDays } from '@/types';
 
 function renderChart(ui: ReactElement) {
   return render(
@@ -35,58 +34,131 @@ function chartDescriptions(): readonly string[] {
     );
 }
 
-describe('StatTile', () => {
-  it('pairs the label with the value so a screen reader reads them together', () => {
-    renderChart(
-      <dl>
-        <StatTile label="Answered" value="128" detail="128 of 310" />
-      </dl>,
-    );
-    const term = screen.getByText('Answered');
-    expect(term.tagName).toBe('DT');
-    expect(screen.getByText('128').closest('dd')).not.toBeNull();
-    expect(screen.getByText('128 of 310')).toBeInTheDocument();
+/* ───────────────────────────── ReadinessCard ───────────────────────────── */
+
+describe('ReadinessCard', () => {
+  const borderline: Readiness = { ...readinessScore('BW', {}), score: 19.4, band: 'borderline' };
+  const mock = (correct: number): MockResult => ({
+    id: 'm',
+    state: 'BW',
+    startedAt: 0,
+    finishedAt: 1,
+    durationMs: 1,
+    answers: [],
+    correct,
+    total: 33,
+    passed: correct >= PASS_MARK,
   });
-});
 
-describe('ReadinessMeter', () => {
-  const readiness = readinessScore('BW', {});
-
-  it('shows an encouraging empty state with no score when there is no data', () => {
-    const { container } = renderChart(
-      <ReadinessMeter readiness={readiness} stateName="Baden-Württemberg" hasData={false} emptyAction={<button type="button">Start</button>} />,
+  function renderCard(over: Partial<Parameters<typeof ReadinessCard>[0]> = {}) {
+    return renderChart(
+      <ReadinessCard
+        readiness={borderline}
+        sessionsToReady={4}
+        lastMock={mock(25)}
+        deckSize={310}
+        action={<a href="/x">Go</a>}
+        {...over}
+      />,
     );
-    expect(screen.getByText('Answer a few questions to see your predicted score.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
-    // The engine returns 8.25/33 for a blank slate; presenting that as a
-    // prediction would be a lie, so no figure and no meter may appear.
-    expect(screen.queryByRole('progressbar')).toBeNull();
-    expect(screen.queryByText('Predicted score')).toBeNull();
-    expect(container.textContent).not.toMatch(/8\.25|NaN/);
+  }
+
+  it('shows the score to one decimal, never rounded up across the pass mark', () => {
+    renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
+    expect(screen.getByText('16.6')).toBeInTheDocument();
+    expect(screen.queryByText('17')).toBeNull();
+    expect(screen.getByText('Not ready yet')).toBeInTheDocument();
   });
 
   it('carries the pass mark as a visible reference, not a colour change', () => {
-    const seeded = readinessScore('BW', {});
-    renderChart(<ReadinessMeter readiness={seeded} stateName="Baden-Württemberg" hasData />);
-    // The label appears both under the reference line and inside the text
-    // alternative, so both channels are present.
+    renderCard();
     expect(screen.getAllByText(new RegExp(`Pass mark: ${PASS_MARK}`)).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('exposes a text alternative carrying the same conclusion as the meter', () => {
-    renderChart(<ReadinessMeter readiness={readiness} stateName="Baden-Württemberg" hasData />);
+  it('puts the last mock next to the prediction and says why they differ', () => {
+    renderCard();
+    expect(screen.getByText('Last mock exam')).toBeInTheDocument();
+    expect(screen.getByText('25 of 33')).toBeInTheDocument();
+    expect(screen.getByText('Passed')).toBeInTheDocument();
+    expect(screen.getByText(/covers all 310 questions.*one random draw of 33/)).toBeInTheDocument();
+  });
+
+  it('says so plainly when no mock has been taken', () => {
+    renderCard({ lastMock: undefined });
+    expect(screen.getByText('Not taken yet')).toBeInTheDocument();
+  });
+
+  it('states the sessions to go, or that the user is ready', () => {
+    renderCard();
+    expect(screen.getByText('about 4 sessions')).toBeInTheDocument();
+  });
+
+  it('does not claim "ready" when the estimate is missing below the ready bands', () => {
+    renderCard({ sessionsToReady: null });
+    expect(screen.queryByText('You are ready now.')).toBeNull();
+    expect(screen.getByText('Not enough data yet')).toBeInTheDocument();
+  });
+
+  it('renders the action it is given', () => {
+    renderCard();
+    expect(screen.getByRole('link', { name: 'Go' })).toBeInTheDocument();
+  });
+
+  it('exposes a progressbar and a text alternative carrying the same conclusion', () => {
+    renderCard();
     const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuemax', String(readiness.outOf));
-    expect(bar).toHaveAttribute('aria-valuenow', String(readiness.score));
+    expect(bar).toHaveAttribute('aria-valuemax', '33');
+    expect(bar).toHaveAttribute('aria-valuenow', '19.4');
     const [description] = chartDescriptions();
-    expect(description).toBeDefined();
-    expect(description).toContain(`of ${readiness.outOf}`);
+    expect(description).toContain('19.4 of 33');
     expect(description).toContain(`Pass mark: ${PASS_MARK}`);
+    expect(description).toContain('Borderline');
   });
 });
 
-describe('MasteryHeatmap', () => {
-  function cells(count: number, bucket: MasteryBucket, offset = 0): readonly MasteryHeatmapCell[] {
+/* ───────────────────────────── FocusList ───────────────────────────── */
+
+describe('FocusList', () => {
+  const rows: readonly FocusRow[] = [
+    { key: 'a', label: 'General', detail: '171 questions · 48% strong', gain: 7.06, to: '/drill/run?scope=category&category=general' },
+    { key: 'b', label: 'Your flagged questions', detail: '2 questions you marked', gain: 0.25, to: '/drill/run?scope=flagged', tag: 'Flagged' },
+  ];
+
+  it('labels every row with its points to gain, to one decimal', () => {
+    renderChart(<FocusList rows={rows} emptyText="empty" />);
+    expect(screen.getByText('+7.1')).toBeInTheDocument();
+    expect(screen.getByText('+0.3')).toBeInTheDocument();
+  });
+
+  it('makes each whole row a link straight into its drill, named with the gain', () => {
+    renderChart(<FocusList rows={rows} emptyText="empty" />);
+    const link = screen.getByRole('link', { name: 'General: about 7.1 more exam points if mastered' });
+    expect(link).toHaveAttribute('href', '/drill/run?scope=category&category=general');
+  });
+
+  it('spells out the tag instead of relying on colour', () => {
+    renderChart(<FocusList rows={rows} emptyText="empty" />);
+    expect(screen.getByText('Flagged')).toBeInTheDocument();
+  });
+
+  it('shows the empty text instead of a list when there is nothing to gain', () => {
+    renderChart(<FocusList rows={[]} emptyText="All done." />);
+    expect(screen.getByText('All done.')).toBeInTheDocument();
+    expect(screen.queryByRole('list')).toBeNull();
+  });
+
+  it('exposes a text alternative listing every row', () => {
+    renderChart(<FocusList rows={rows} emptyText="empty" />);
+    const [description] = chartDescriptions();
+    expect(description).toContain('General: +7.1');
+    expect(description).toContain('Your flagged questions: +0.3');
+  });
+});
+
+/* ───────────────────────────── MasteryOverview ───────────────────────────── */
+
+describe('MasteryOverview', () => {
+  function cells(count: number, bucket: MasteryBucket, offset = 0): readonly MasteryCell[] {
     return Array.from({ length: count }, (_, i) => ({
       id: `F${String(offset + i + 1).padStart(3, '0')}`,
       number: offset + i + 1,
@@ -94,88 +166,60 @@ describe('MasteryHeatmap', () => {
     }));
   }
 
-  const groups: readonly MasteryHeatmapGroup[] = [
-    {
-      key: 'federal',
-      label: 'Federal',
-      columns: 20,
-      cells: [...cells(4, 'mastered'), ...cells(2, 'new', 4)],
-      action: { to: '/worlds', label: 'Worlds' },
-    },
-    { key: 'state', label: 'Baden-Württemberg', columns: 5, cells: cells(10, 'learning', 300) },
+  const groups: readonly MasteryGroup[] = [
+    { key: 'federal', label: 'Federal questions', cells: [...cells(4, 'mastered'), ...cells(2, 'new', 4)] },
+    { key: 'state', label: 'Baden-Württemberg', cells: cells(10, 'learning', 300), outlined: true },
   ];
 
-  it('renders each group as its own grid', () => {
-    renderChart(<MasteryHeatmap groups={groups} />);
-    expect(within(screen.getByRole('list', { name: 'Federal' })).getAllByRole('listitem')).toHaveLength(6);
-    expect(within(screen.getByRole('list', { name: 'Baden-Württemberg' })).getAllByRole('listitem')).toHaveLength(10);
+  it('renders each group as its own labelled grid, sharing one column count', () => {
+    renderChart(<MasteryOverview groups={groups} />);
+    const federal = screen.getByRole('list', { name: 'Federal questions' });
+    const state = screen.getByRole('list', { name: 'Baden-Württemberg' });
+    expect(within(federal).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(state).getAllByRole('listitem')).toHaveLength(10);
+    // Equal cells for equal questions: the state group is not drawn bigger.
+    expect(federal.style.gridTemplateColumns).toBe(state.style.gridTemplateColumns);
+  });
+
+  it('outlines only the group that asks for it', () => {
+    renderChart(<MasteryOverview groups={groups} />);
+    const [stateCell] = within(screen.getByRole('list', { name: 'Baden-Württemberg' })).getAllByRole('listitem');
+    const [federalCell] = within(screen.getByRole('list', { name: 'Federal questions' })).getAllByRole('listitem');
+    expect(stateCell?.className).toMatch(/ring-1/);
+    expect(federalCell?.className).not.toMatch(/ring-1/);
   });
 
   it('labels every cell with its question number and bucket', () => {
-    renderChart(<MasteryHeatmap groups={groups} />);
+    renderChart(<MasteryOverview groups={groups} />);
     expect(screen.getByLabelText('Question 1, Mastered')).toBeInTheDocument();
     expect(screen.getByLabelText('Question 5, New')).toBeInTheDocument();
     expect(screen.getByLabelText('Question 301, Learning')).toBeInTheDocument();
   });
 
-  it('makes the group header the navigation target, since a cell cannot be 44px', () => {
-    renderChart(<MasteryHeatmap groups={groups} />);
-    expect(screen.getByRole('link', { name: 'Worlds' })).toHaveAttribute('href', '/worlds');
-    // Cells are inert by design — no link inside the grid itself.
-    expect(within(screen.getByRole('list', { name: 'Federal' })).queryByRole('link')).toBeNull();
+  it('shows the exact count per bucket across all groups, so colour is never load-bearing', () => {
+    const { container } = renderChart(<MasteryOverview groups={groups} />);
+    const values = [...container.querySelectorAll('dl dd')].map((el) => el.textContent);
+    // Order: mastered, familiar, learning, new.
+    expect(values).toEqual(['4', '0', '10', '2']);
   });
 
-  it('exposes a text alternative and a visible count per bucket, so colour is never load-bearing', () => {
-    renderChart(<MasteryHeatmap groups={groups} />);
+  it('exposes a text alternative per group', () => {
+    renderChart(<MasteryOverview groups={groups} />);
     const descriptions = chartDescriptions();
     expect(descriptions).toHaveLength(2);
-    expect(descriptions[0]).toContain('Federal');
     expect(descriptions[0]).toContain('Mastered: 4');
     expect(descriptions[0]).toContain('New: 2');
     expect(descriptions[1]).toContain('Learning: 10');
   });
-});
 
-describe('CategoryBars', () => {
-  const rows: readonly CategoryBarRow[] = [
-    { category: 'elections', label: 'Elections', strength: 0.1, total: 18, drillTo: '/drill?scope=category&category=elections' },
-    { category: 'constitution', label: 'Constitution', strength: 0.25, total: 14, drillTo: '/drill?scope=category&category=constitution' },
-    { category: 'general', label: 'General', strength: 0.4, total: 229, drillTo: '/drill?scope=category&category=general' },
-    { category: 'federal-system', label: 'Federal System', strength: 0.5, total: 11, drillTo: '/drill?scope=category&category=federal-system' },
-    { category: 'law-governance', label: 'Law & Governance', strength: 0.6, total: 33, drillTo: '/drill?scope=category&category=law-governance' },
-    { category: 'rights-freedoms', label: 'Rights & Freedoms', strength: 0.9, total: 2, drillTo: '/drill?scope=category&category=rights-freedoms' },
-  ];
-
-  it('shows a real empty state rather than an axis with nothing on it', () => {
-    renderChart(<CategoryBars rows={[]} />);
-    expect(screen.getByText('No topic data yet.')).toBeInTheDocument();
-  });
-
-  it('direct-labels each bar and links into a category drill', () => {
-    renderChart(<CategoryBars rows={rows} />);
-    expect(screen.getByText('Elections')).toBeInTheDocument();
-    expect(screen.getByText('10%')).toBeInTheDocument();
-    const links = screen.getAllByRole('link', { name: 'Drill this' });
-    expect(links[0]).toHaveAttribute('href', '/drill?scope=category&category=elections');
-  });
-
-  it('collapses to five rows and discloses the rest', () => {
-    renderChart(<CategoryBars rows={rows} />);
-    expect(screen.queryByText('Rights & Freedoms')).toBeNull();
-    const more = screen.getByRole('button', { name: 'More' });
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    fireEvent.click(more);
-    expect(screen.getByText('Rights & Freedoms')).toBeInTheDocument();
-  });
-
-  it('exposes a text alternative listing every row, including the collapsed ones', () => {
-    renderChart(<CategoryBars rows={rows} />);
-    const [description] = chartDescriptions();
-    expect(description).toBeDefined();
-    expect(description).toContain('Elections: 10%');
-    expect(description).toContain('Rights & Freedoms: 90%');
+  it('keeps cells inert: no link inside the grid', () => {
+    renderChart(<MasteryOverview groups={groups} note="note" />);
+    expect(within(screen.getByRole('list', { name: 'Federal questions' })).queryByRole('link')).toBeNull();
+    expect(screen.getByText('note')).toBeInTheDocument();
   });
 });
+
+/* ───────────────────────────── streak ───────────────────────────── */
 
 describe('streak maths', () => {
   const day = 86_400_000;
@@ -208,36 +252,46 @@ describe('streak maths', () => {
   });
 });
 
-describe('StreakCalendar', () => {
+describe('StreakStrip', () => {
   const day = 86_400_000;
   const today = new Date(2026, 8, 24, 12, 0, 0).getTime();
   const practiceDays: PracticeDays = {
     [dayKey(today)]: true,
     [dayKey(today - day)]: true,
     [dayKey(today - 2 * day)]: true,
+    // Outside the visible week, but part of the best run.
+    [dayKey(today - 20 * day)]: true,
+    [dayKey(today - 21 * day)]: true,
+    [dayKey(today - 22 * day)]: true,
+    [dayKey(today - 23 * day)]: true,
   };
 
-  it('states the streak in words as well as in the grid', () => {
-    renderChart(<StreakCalendar practiceDays={practiceDays} today={today} />);
+  it('states the streak, the best run and today in words', () => {
+    renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
     expect(screen.getByText('3 days')).toBeInTheDocument();
-    expect(screen.getByText('Best: 3 days')).toBeInTheDocument();
+    expect(screen.getByText('Best: 4 days')).toBeInTheDocument();
     expect(screen.getByText('Practised today')).toBeInTheDocument();
   });
 
   it('says so when today has not been practised yet', () => {
-    renderChart(<StreakCalendar practiceDays={{}} today={today} />);
+    renderChart(<StreakStrip practiceDays={{}} today={today} />);
     expect(screen.getByText('Not practised today')).toBeInTheDocument();
     expect(screen.getByText('0 days')).toBeInTheDocument();
   });
 
-  it('exposes one text alternative for the whole grid instead of 42 cells', () => {
-    renderChart(<StreakCalendar practiceDays={practiceDays} today={today} weeks={6} />);
-    const grid = screen.getByRole('img');
-    const label = grid.getAttribute('aria-label') ?? '';
+  it('shows exactly the last seven days, oldest first, with today last', () => {
+    renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
+    const marks = [...screen.getByRole('img').querySelectorAll('[data-practised]')].map((el) =>
+      el.getAttribute('data-practised'),
+    );
+    expect(marks).toEqual(['false', 'false', 'false', 'false', 'true', 'true', 'true']);
+  });
+
+  it('exposes one text alternative for the whole strip', () => {
+    renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
+    const label = screen.getByRole('img').getAttribute('aria-label') ?? '';
     expect(label).toContain('Chart: ');
     expect(label).toContain('3 days');
     expect(label).toContain('Practised today');
-    // Weeks are rows, weekdays are columns: 6 × 7 cells plus 7 weekday headings.
-    expect(grid.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(6 * 7 + 7);
   });
 });

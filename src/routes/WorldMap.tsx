@@ -6,26 +6,13 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import type { AnswerRecord, SessionResult } from '@/types';
-import { allLevels, nextLevel, worldsOf } from '@/lib/curriculum';
-import { isLevelCleared } from '@/lib/mastery';
+import { worldsOf } from '@/lib/curriculum';
+import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
 import { WorldCard } from '@/components/WorldCard';
 
 /** The most recent finished session's answers for `levelId`, or `undefined`. */
-function lastPassAnswersForLevel(
-  sessions: readonly SessionResult[],
-  levelId: string,
-): readonly AnswerRecord[] | undefined {
-  let latest: SessionResult | undefined;
-  for (const session of sessions) {
-    if (session.levelId !== levelId) continue;
-    if (latest === undefined || session.finishedAt > latest.finishedAt) latest = session;
-  }
-  return latest?.answers;
-}
-
 function WorldMapSkeleton() {
   return (
     <div className="space-y-3" aria-hidden="true">
@@ -69,27 +56,14 @@ export default function WorldMap() {
   }
 
   const worlds = worldsOf(state);
-  const levels = allLevels(state);
-
-  let clearedCount = 0;
-  let lastClearedIndex = -1;
-  levels.forEach((level, index) => {
-    const passAnswers = lastPassAnswersForLevel(sessions, level.id);
-    if (isLevelCleared(level.questionIds, progress, passAnswers)) {
-      clearedCount += 1;
-      lastClearedIndex = index;
-    }
-  });
-
-  const lastCleared = lastClearedIndex === -1 ? undefined : levels[lastClearedIndex];
-  const recommendedLevelId =
-    lastCleared === undefined ? levels[0]?.id ?? null : nextLevel(state, lastCleared.id)?.id ?? null;
+  const { clearedCount, totalLevels, recommended } = levelProgress(state, progress, sessions);
+  const recommendedLevelId = recommended?.id ?? null;
 
   return (
     <div className="p-4">
       <header>
         <h1 className="text-2xl font-semibold text-fg">{t('worlds.title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('worlds.subtitle', { cleared: clearedCount, total: levels.length })}</p>
+        <p className="mt-1 text-fg-muted">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</p>
       </header>
 
       <ul className="mt-4 space-y-3">

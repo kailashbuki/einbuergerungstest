@@ -37,7 +37,7 @@ import {
   DEFAULT_DRILL_SIZE,
   buildDrill,
   buildNemesis,
-  dueQuestions,
+  dueForReview,
   seededRng,
 } from '@/lib/scheduler';
 import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
@@ -165,11 +165,8 @@ function buildDrillQueue({
     const filtered = category === null ? deck : deck.filter((q) => q.category === category);
     pool = filtered.length > 0 ? filtered : deck;
   } else if (scope === 'due') {
-    // `dueQuestions` counts an unseen question as due, which is correct when
-    // composing a first-learn queue but wrong for "due for review": a brand-new
-    // user must get "nothing due", not all 310. The launcher's count applies the
-    // same `seen > 0` narrowing, and the two have to agree.
-    pool = dueQuestions(deck, progress, now).filter((q) => (progress[q.id]?.seen ?? 0) > 0);
+    // Same definition as the launcher's count and the dashboard's next action.
+    pool = dueForReview(deck, progress, now);
   } else {
     pool = deck;
   }

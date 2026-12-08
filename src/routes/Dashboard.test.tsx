@@ -1,15 +1,26 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Dashboard from './Dashboard';
 import { I18nProvider } from '@/i18n/useT';
-import { closeDb, dayKey, deleteDb } from '@/lib/db';
+import {
+  addXp,
+  appendMock,
+  closeDb,
+  dayKey,
+  deleteDb,
+  loadProgressDoc,
+  markPracticeDay,
+  putQuestionProgressBulk,
+  saveSettings,
+} from '@/lib/db';
 import { federalQuestions, stateQuestions } from '@/lib/deck';
-import { PASS_MARK, readinessScore } from '@/lib/readiness';
-import { NEMESIS_WRONG_THRESHOLD } from '@/lib/scheduler';
+import { allLevels } from '@/lib/curriculum';
+import { estimatedSessionsToReady, PASS_MARK, READY_SCORE, readinessScore } from '@/lib/readiness';
+import { DEFAULT_DRILL_SIZE, NEMESIS_WRONG_THRESHOLD } from '@/lib/scheduler';
 import { useAppStore } from '@/store';
 import type { ProgressMap } from '@/lib/progressModel';
 import type { MockResult, QuestionProgress, StateCode } from '@/types';
@@ -156,14 +167,19 @@ async function selectState(): Promise<void> {
   await useAppStore.getState().patchSettings({ state: STATE, onboarded: true });
 }
 
-function renderDashboard() {
+function renderDashboard(now: number = NOW) {
   return render(
     <I18nProvider initialLocale="en">
       <MemoryRouter>
-        <Dashboard />
+        <Dashboard now={now} />
       </MemoryRouter>
     </I18nProvider>,
   );
+}
+
+/** Every progress row pushed into the future, so nothing is due for review. */
+function notDue(progress: ProgressMap): ProgressMap {
+  return Object.fromEntries(Object.entries(progress).map(([id, p]) => [id, { ...p, dueAt: NOW + DAY }]));
 }
 
 describe('Dashboard before hydration', () => {
@@ -188,25 +204,25 @@ describe('Dashboard with zero progress', () => {
     await selectState();
   });
 
-  it('shows real empty states instead of NaN or a fake 0 / 33', () => {
+  it('shows one welcome instead of a wall of zeros or a fake 8.25 / 33', () => {
     const { container } = renderDashboard();
 
-    expect(screen.getByText('Answer a few questions to see your predicted score.')).toBeInTheDocument();
+    expect(screen.getByText('Let’s get you to 17 of 33.')).toBeInTheDocument();
     // `readinessScore` returns 8.25/33 at zero progress; that must not surface.
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(container.textContent).not.toMatch(/NaN|Infinity|8\.25/);
-
-    expect(screen.getByText('Nothing here yet. That is a good thing.')).toBeInTheDocument();
-    expect(screen.getByText('No flagged questions yet. Tap the star on any question to save it here.')).toBeInTheDocument();
-    expect(screen.getByText('No mock exams yet.')).toBeInTheDocument();
-    expect(screen.getByText('Not enough data yet')).toBeInTheDocument();
-    expect(screen.getByText('0 days')).toBeInTheDocument();
+    // None of the data sections render for a user with no data.
+    expect(screen.queryByText('Where your points are')).toBeNull();
+    expect(screen.queryByText('Mock exam history')).toBeNull();
   });
 
-  it('gives every empty state a next action', () => {
+  it('gives exactly one next action: the first level', () => {
     renderDashboard();
-    expect(screen.getAllByRole('link', { name: 'Start level' }).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('link', { name: 'Start exam' })).toHaveAttribute('href', '/mock');
+    const first = allLevels(STATE)[0]!;
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', `/level/${first.id}`);
+    expect(links[0]).toHaveTextContent(`Start level ${first.label}`);
   });
 });
 
@@ -219,7 +235,12 @@ describe('Dashboard with seeded progress', () => {
       progress,
       xp: 420,
       practiceDays: { [dayKey(NOW)]: true, [dayKey(NOW - DAY)]: true },
-      mocks: [mock('m1', 14, NOW - 3 * DAY), mock('m2', 26, NOW - DAY), mock('m3', 20, NOW - 2 * DAY, 'BY')],
+      mocks: [
+        mock('m1', 14, NOW - 5 * DAY),
+        mock('m2', 26, NOW - 2 * DAY),
+        mock('m3', 20, NOW - DAY, 'BY'),
+        mock('m4', 18, NOW - 4 * DAY),
+      ],
     });
   });
 
@@ -230,56 +251,128 @@ describe('Dashboard with seeded progress', () => {
     const bar = screen.getByRole('progressbar');
     expect(bar).toHaveAttribute('aria-valuenow', String(expected.score));
     expect(bar).toHaveAttribute('aria-valuemax', String(expected.outOf));
-
     const scoreText = new Intl.NumberFormat(EN, { maximumFractionDigits: 1 }).format(expected.score);
-    expect(screen.getAllByText(scoreText).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(`${scoreText} of ${expected.outOf}`)).toBeInTheDocument();
-    // The band name is spelled out, so colour is never the only channel.
+    expect(screen.getByText(scoreText)).toBeInTheDocument();
     expect(screen.getAllByText(new RegExp(`Pass mark: ${expected.passMark}`)).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders the federal and state groups separately, with 10 state questions', () => {
+  it('estimates the remaining work from the engine, not from a guess', () => {
+    const sessions = estimatedSessionsToReady(STATE, progress);
     renderDashboard();
-    const federal = screen.getByRole('list', { name: 'Federal' });
+    expect(sessions).not.toBeNull();
+    expect(screen.getByText(`about ${sessions} sessions`)).toBeInTheDocument();
+  });
+
+  it('shows the latest mock from this Bundesland next to the prediction, not a later one from elsewhere', () => {
+    renderDashboard();
+    const card = screen.getByRole('region', { name: 'Predicted score' });
+    // m3 (Bayern) is newer, but m2 is the latest comparable attempt.
+    expect(within(card).getByText('26 of 33')).toBeInTheDocument();
+    expect(within(card).queryByText('20 of 33')).toBeNull();
+  });
+
+  it('offers one drill of due reviews first, with the backlog stated', () => {
+    // Every seeded row has dueAt 0, so all 60 answered questions are due.
+    renderDashboard();
+    const action = screen.getByRole('link', { name: /Review due questions/ });
+    expect(action).toHaveAttribute('href', '/drill/run?scope=due');
+    expect(action).toHaveTextContent(`${DEFAULT_DRILL_SIZE} now · ${60 - DEFAULT_DRILL_SIZE} more waiting after this`);
+  });
+
+  it('continues with the recommended level when nothing is due', () => {
+    useAppStore.setState({ progress: notDue(progress) });
+    renderDashboard();
+    const action = screen.getByRole('link', { name: /^Continue: level/ });
+    expect(action.getAttribute('href')).toMatch(/^\/level\//);
+    expect(screen.queryByRole('link', { name: /Review due questions/ })).toBeNull();
+  });
+
+  it('suggests a mock exam once the prediction reaches the ready score and nothing is due', () => {
+    const all = Object.fromEntries(
+      [...federalQuestions(), ...stateQuestions(STATE)].map((q) => [
+        q.id,
+        progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY }),
+      ]),
+    );
+    expect(readinessScore(STATE, all).score).toBeGreaterThanOrEqual(READY_SCORE);
+    useAppStore.setState({ progress: all });
+    renderDashboard();
+    expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
+  });
+
+  it('ranks focus areas by points and links each straight into its drill', () => {
+    renderDashboard();
+    const focus = screen.getByRole('region', { name: 'Where your points are' });
+    // Rows are identified by their accessible name, not their href, so a row
+    // pointing at the wrong place fails here instead of being filtered out.
+    const rows = within(focus).getAllByRole('link', { name: /more exam points if mastered$/ });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.length).toBeLessThanOrEqual(4);
+    // Straight into the session, never via the launcher.
+    for (const row of rows) expect(row.getAttribute('href')).toMatch(/^\/drill\/run\?scope=(category|nemesis|flagged)/);
+    // The user's own flagged set is always given a slot.
+    expect(within(focus).getByRole('link', { name: /^Your flagged questions/ })).toHaveAttribute('href', '/drill/run?scope=flagged');
+    // The gains are listed in descending order.
+    const gains = rows.map((a) => Number(/about ([\d.]+) more/.exec(a.getAttribute('aria-label') ?? '')?.[1]));
+    expect([...gains].sort((a, b) => b - a)).toEqual(gains);
+  });
+
+  it('links the nemesis set straight into its drill when that is where the points are', () => {
+    // Everything mastered except 20 questions missed over and over, spread
+    // across topics: the nemesis row now holds more points than any one topic.
+    const all = [...federalQuestions(), ...stateQuestions(STATE)];
+    const missed = new Set(all.filter((_, i) => i % 15 === 0).slice(0, 20).map((q) => q.id));
+    useAppStore.setState({
+      progress: Object.fromEntries(
+        all.map((q) => [
+          q.id,
+          missed.has(q.id)
+            ? progressEntry({ seen: 6, correct: 1, wrong: NEMESIS_WRONG_THRESHOLD + 2, lastSeen: NOW, dueAt: NOW + DAY })
+            : progressEntry({ seen: 3, correct: 3, consecutiveCorrect: 3, lastSeen: NOW, dueAt: NOW + DAY }),
+        ]),
+      ),
+    });
+    renderDashboard();
+    const focus = screen.getByRole('region', { name: 'Where your points are' });
+    const [top] = within(focus).getAllByRole('link', { name: /more exam points if mastered$/ });
+    expect(top).toHaveAccessibleName(/^Questions you keep missing/);
+    expect(top).toHaveAttribute('href', '/drill/run?scope=nemesis');
+    expect(within(focus).getByText('Nemesis')).toBeInTheDocument();
+  });
+
+  it('renders the federal and state questions as separate grids, 300 and 10', () => {
+    renderDashboard();
+    const federal = screen.getByRole('list', { name: 'Federal questions' });
     const state = screen.getByRole('list', { name: 'Baden-Württemberg' });
     expect(within(federal).getAllByRole('listitem')).toHaveLength(300);
     expect(within(state).getAllByRole('listitem')).toHaveLength(10);
-    // The group is the tap target, not the ~14px cell.
     expect(screen.getByRole('link', { name: 'Worlds' })).toHaveAttribute('href', '/worlds');
-    expect(screen.getByRole('link', { name: 'Start level' })).toHaveAttribute('href', '/level/heimat-bw');
-  });
-
-  it('links each section into the drill scope it describes', () => {
-    renderDashboard();
-    expect(screen.getByRole('link', { name: /Drill these 3/ })).toHaveAttribute('href', '/drill?scope=nemesis');
-    expect(screen.getByRole('link', { name: 'Start drill' })).toHaveAttribute('href', '/drill?scope=flagged');
-    expect(screen.getByText('2 flagged')).toBeInTheDocument();
-    const categoryLinks = screen.getAllByRole('link', { name: 'Drill this' });
-    expect(categoryLinks.length).toBeGreaterThan(0);
-    expect(categoryLinks[0]?.getAttribute('href')).toMatch(/^\/drill\?scope=category&category=/);
   });
 
   it('labels the mock taken in another Bundesland and keeps it out of the trend', () => {
     const { container } = renderDashboard();
 
-    // The SVG really rendered (ResponsiveContainer measured the stubbed box):
-    // one series, one dot per own attempt, and the pass mark as a line.
     expect(container.querySelectorAll('.recharts-line-curve')).toHaveLength(1);
-    expect(container.querySelectorAll('.recharts-dot')).toHaveLength(2);
+    expect(container.querySelectorAll('.recharts-dot')).toHaveLength(3);
     expect(container.querySelectorAll('.recharts-reference-line')).toHaveLength(1);
 
-    // Two own attempts → a trend; the Bayern attempt is listed but not plotted.
-    expect(screen.getByText('3 attempts')).toBeInTheDocument();
-    expect(screen.getByText('Bayern')).toBeInTheDocument();
     const description = screen
       .queryAllByText(/^Chart: /)
       .map((el) => el.textContent ?? '')
-      // The readiness meter also says "of 33"; the trend is the one without a pass mark.
       .find((text) => text.includes('of 33') && !text.includes('Pass mark'));
-    expect(description).toBeDefined();
     expect(description).toContain('14 of 33');
     expect(description).toContain('26 of 33');
     expect(description).not.toContain('20 of 33');
+    expect(screen.getByText('Bayern')).toBeInTheDocument();
+  });
+
+  it('lists the three most recent attempts and discloses the rest', () => {
+    renderDashboard();
+    const history = screen.getByRole('region', { name: 'Mock exam history' });
+    const reviewLinks = () => within(history).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/review/'));
+    expect(reviewLinks().map((a) => a.getAttribute('href'))).toEqual(['/review/m3', '/review/m2', '/review/m4']);
+    fireEvent.click(within(history).getByRole('button', { name: 'All 4 attempts' }));
+    expect(reviewLinks()).toHaveLength(4);
   });
 
   it('gives every chart a text alternative rather than a bare svg', () => {
@@ -291,20 +384,45 @@ describe('Dashboard with seeded progress', () => {
       .filter((label) => label.startsWith('Chart: '));
     const all = [...written, ...labelled];
 
-    // readiness meter, two heatmap groups, category bars, streak grid, mock trend.
+    // readiness, focus, two mastery groups, streak, mock trend.
     expect(all.length).toBeGreaterThanOrEqual(6);
     expect(all.some((text) => text.includes('Pass mark'))).toBe(true);
     expect(all.some((text) => text.includes('Mastered:'))).toBe(true);
     expect(all.some((text) => text.includes('Practised today'))).toBe(true);
-
-    // And every svg on the page sits next to one of those, never alone.
     expect(container.querySelectorAll('svg[aria-hidden="true"]').length).toBeGreaterThan(0);
   });
 
-  it('estimates the remaining work from the engine, not from a guess', () => {
+  it('no longer shows XP or the old stat tiles', () => {
     renderDashboard();
-    expect(screen.getByText('Estimated time to ready')).toBeInTheDocument();
-    expect(screen.getByText(/about \d+ sessions|You are ready now\./)).toBeInTheDocument();
+    expect(screen.queryByText('XP')).toBeNull();
+    expect(screen.queryByText('420')).toBeNull();
+  });
+});
+
+describe('Dashboard and existing users’ stored data', () => {
+  it('renders a record already in IndexedDB and leaves it exactly as it was', async () => {
+    // Write the record the way the app itself does, then load it the way a
+    // returning user's app would — this is the path every existing user takes.
+    await saveSettings({ state: STATE, onboarded: true }, NOW);
+    await putQuestionProgressBulk(seededProgress(), NOW);
+    await appendMock(mock('stored', 25, NOW - DAY), NOW);
+    await markPracticeDay(dayKey(NOW), NOW);
+    await addXp(1240, NOW);
+    useAppStore.setState({ hydrated: false });
+    await useAppStore.getState().reloadFromDb();
+
+    const before = await loadProgressDoc();
+    expect(Object.keys(before.progress)).toHaveLength(60);
+
+    renderDashboard();
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      String(readinessScore(STATE, before.progress).score),
+    );
+    fireEvent.click(screen.getByRole('link', { name: /Review due questions/ }));
+
+    const after = await loadProgressDoc();
+    expect(after).toEqual(before);
   });
 });
 

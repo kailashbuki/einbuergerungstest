@@ -9,6 +9,9 @@ import {
   READY_SCORE,
   bandFor,
   estimatedSessionsToReady,
+  pointsPerQuestion,
+  pointsToGain,
+  questionGain,
   questionProbability,
   readinessScore,
 } from './readiness';
@@ -198,5 +201,34 @@ describe('estimatedSessionsToReady', () => {
     );
     expect(readinessScore('BW', progress).score).toBeGreaterThanOrEqual(READY_SCORE);
     expect(estimatedSessionsToReady('BW', progress)).toBeNull();
+  });
+});
+
+describe('points to gain', () => {
+  it('weights a federal question at 30/300 and a state question at 3/10', () => {
+    const [federal] = federalQuestions();
+    const [state] = stateQuestions('BW');
+    expect(federal).toBeDefined();
+    expect(state).toBeDefined();
+    expect(pointsPerQuestion(federal!)).toBeCloseTo(0.1, 10);
+    expect(pointsPerQuestion(state!)).toBeCloseTo(0.3, 10);
+  });
+
+  it('adds up, over the whole cold deck, to exactly the gap between 8.25 and a fully mastered score', () => {
+    const deck = activeDeck('BW');
+    const fromCold = pointsToGain(deck, {});
+    const target = readinessScore('BW', mapFor(deck.map((q) => q.id), mastered())).score;
+    expect(fromCold).toBeCloseTo(target - readinessScore('BW', {}).score, 1);
+  });
+
+  it('is zero, never negative, for a question already past the mastered target', () => {
+    const [q] = federalQuestions();
+    const strong = prog({ seen: 12, correct: 12, consecutiveCorrect: 12, lastSeen: T0, dueAt: T0 + 1000 });
+    expect(questionGain(q!, { [q!.id]: strong })).toBe(0);
+  });
+
+  it('counts a question once even if it is passed twice', () => {
+    const [q] = federalQuestions();
+    expect(pointsToGain([q!, q!], {})).toBeCloseTo(questionGain(q!, {}), 10);
   });
 });

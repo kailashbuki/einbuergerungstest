@@ -1,0 +1,142 @@
+// Practice streak: the run in words, the best run, and the last seven days.
+//
+// FORM. Two states per day (practised or not) is status, not a scale, so this
+// is a row of seven day marks — not a calendar. The previous six-week grid spent
+// ~400px saying "3 days". The row is laid out by writing direction, so under
+// `dir="rtl"` today sits at the inline end on the left, as an RTL reader expects
+// of "most recent last".
+//
+// COLOUR. Practised = accent fill, not practised = outlined. Fill vs outline
+// survives greyscale and CVD, and every mark shows its weekday initial.
+//
+// A11Y. One `role="img"` with a summary label instead of seven announced marks;
+// the same three facts are visible as text.
+
+import { useT } from '@/i18n/useT';
+import { dayKey } from '@/lib/db';
+import type { PracticeDays } from '@/types';
+
+
+/** A `YYYY-MM-DD` key as a whole number of days, so streaks are DST-proof. */
+function dayNumberOfKey(key: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  if (match === null) return null;
+  const [, year, month, day] = match;
+  if (year === undefined || month === undefined || day === undefined) return null;
+  return Date.UTC(Number(year), Number(month) - 1, Number(day)) / 86_400_000;
+}
+
+/** Local midnight `n` days before `from`. */
+function shiftDays(from: number, n: number): Date {
+  const d = new Date(from);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - n);
+  return d;
+}
+
+function countBack(practiceDays: PracticeDays, from: Date): number {
+  let streak = 0;
+  for (;;) {
+    const d = new Date(from);
+    d.setDate(d.getDate() - streak);
+    if (practiceDays[dayKey(d.getTime())] !== true) return streak;
+    streak += 1;
+  }
+}
+
+/**
+ * Consecutive days up to today — or up to yesterday when today has not been
+ * practised yet, because a streak is not broken until the day is actually over.
+ */
+export function currentStreak(practiceDays: PracticeDays, today: number): number {
+  const start = shiftDays(today, 0);
+  if (practiceDays[dayKey(start.getTime())] === true) return countBack(practiceDays, start);
+  return countBack(practiceDays, shiftDays(today, 1));
+}
+
+/** Longest run anywhere in the record, not just inside the visible window. */
+export function bestStreak(practiceDays: PracticeDays): number {
+  const numbers = Object.keys(practiceDays)
+    .filter((key) => practiceDays[key] === true)
+    .map(dayNumberOfKey)
+    .filter((n): n is number => n !== null)
+    .sort((a, b) => a - b);
+
+  let best = 0;
+  let run = 0;
+  let previous: number | null = null;
+  for (const n of numbers) {
+    run = previous !== null && n === previous + 1 ? run + 1 : 1;
+    if (run > best) best = run;
+    previous = n;
+  }
+  return best;
+}
+
+const VISIBLE_DAYS = 7;
+
+export interface StreakStripProps {
+  readonly practiceDays: PracticeDays;
+  /** Injectable so tests are not clock-dependent. */
+  readonly today: number;
+}
+
+export function StreakStrip({ practiceDays, today }: StreakStripProps) {
+  const { t, formatDate, formatList } = useT();
+
+  const end = shiftDays(today, 0);
+  const days: readonly Date[] = Array.from({ length: VISIBLE_DAYS }, (_, i) =>
+    shiftDays(end.getTime(), VISIBLE_DAYS - 1 - i),
+  );
+  const practisedToday = practiceDays[dayKey(end.getTime())] === true;
+  const current = currentStreak(practiceDays, today);
+  const best = bestStreak(practiceDays);
+  const todayText = t(practisedToday ? 'dash.streak.today' : 'dash.streak.notToday');
+
+  const summary = formatList([
+    t('dash.streak.days', { count: current }),
+    t('dash.streak.best', { count: best }),
+    todayText,
+  ]);
+
+  return (
+    <section aria-labelledby="dash-streak" className="rounded-2xl border border-line bg-surface-raised p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="dash-streak" className="text-base font-semibold text-fg">
+          {t('dash.streak.title')}
+        </h2>
+        <p className="shrink-0 text-xs tabular-nums text-fg-muted">{t('dash.streak.best', { count: best })}</p>
+      </div>
+      <p className="mt-1 text-sm">
+        <span className="font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
+        <span className="text-fg-muted"> · </span>
+        <span className={practisedToday ? 'text-accent' : 'text-fg-muted'}>{todayText}</span>
+      </p>
+
+      <ol
+        role="img"
+        aria-label={t('a11y.chartDescription', { description: summary })}
+        className="mt-3 grid grid-cols-7 gap-1.5"
+      >
+        {days.map((date, i) => {
+          const practised = practiceDays[dayKey(date.getTime())] === true;
+          const isToday = i === VISIBLE_DAYS - 1;
+          return (
+            <li key={dayKey(date.getTime())} aria-hidden="true" className="flex justify-center">
+              <span
+                data-practised={practised ? 'true' : 'false'}
+                className={[
+                  'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
+                  practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
+                  isToday ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface-raised' : '',
+                ].join(' ')}
+              >
+                {formatDate(date, { weekday: 'narrow' })}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

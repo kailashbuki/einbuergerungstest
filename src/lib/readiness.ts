@@ -176,6 +176,47 @@ export function readinessScore(state: StateCode, progress: ProgressMap): Readine
  * `null` when the user is already at or above `READY_SCORE`, or when there is
  * nothing left that could raise the score.
  */
+/**
+ * Exam points one question is worth in expectation: the exam draws 30 of the
+ * 300 federal questions and 3 of the 10 state ones, so a federal question is
+ * worth 0.1 points and a state question 0.3.
+ */
+export function pointsPerQuestion(q: Question): number {
+  if (q.scope === 'federal') {
+    const pool = federalQuestions().length;
+    return pool === 0 ? 0 : FEDERAL_WEIGHT / pool;
+  }
+  const pool = q.state === undefined ? 0 : stateQuestions(q.state).length;
+  return pool === 0 ? 0 : STATE_WEIGHT / pool;
+}
+
+/**
+ * Expected exam points gained by mastering this question from where it stands
+ * now. Never negative: a question already above the mastered target has
+ * nothing left to give, not a cost.
+ */
+export function questionGain(q: Question, progress: ProgressMap): number {
+  const gain = (MASTERED_TARGET_PROBABILITY - questionProbability(progress[q.id])) * pointsPerQuestion(q);
+  return gain > 0 ? gain : 0;
+}
+
+/**
+ * Expected exam points gained by mastering every question in `questions` —
+ * the dashboard's "+2.6" per focus area. Duplicate ids count once, so a
+ * question that is both flagged and in a category is not double-counted
+ * within one area.
+ */
+export function pointsToGain(questions: readonly Question[], progress: ProgressMap): number {
+  const seen = new Set<string>();
+  let total = 0;
+  for (const q of questions) {
+    if (seen.has(q.id)) continue;
+    seen.add(q.id);
+    total += questionGain(q, progress);
+  }
+  return total;
+}
+
 export function estimatedSessionsToReady(state: StateCode, progress: ProgressMap): number | null {
   const federal = federalQuestions();
   const stateQs = stateQuestions(state);
@@ -184,16 +225,9 @@ export function estimatedSessionsToReady(state: StateCode, progress: ProgressMap
   const current = readinessScore(state, progress).score;
   if (current >= READY_SCORE) return null;
 
-  const federalPerQuestion = FEDERAL_WEIGHT / federal.length;
-  const statePerQuestion = STATE_WEIGHT / stateQs.length;
-
   const gains: number[] = [];
-  for (const q of federal) {
-    const gain = (MASTERED_TARGET_PROBABILITY - questionProbability(progress[q.id])) * federalPerQuestion;
-    if (gain > 0) gains.push(gain);
-  }
-  for (const q of stateQs) {
-    const gain = (MASTERED_TARGET_PROBABILITY - questionProbability(progress[q.id])) * statePerQuestion;
+  for (const q of [...federal, ...stateQs]) {
+    const gain = questionGain(q, progress);
     if (gain > 0) gains.push(gain);
   }
   if (gains.length === 0) return null;

@@ -110,6 +110,24 @@ export function dueQuestions(
   return deck.filter((q) => isDue(progress[q.id], now));
 }
 
+/**
+ * Due for *review*: answered at least once and past its due time. `dueQuestions`
+ * counts an unseen question as due, which is right for composing a first-learn
+ * queue but wrong for "review what's due" — a brand-new user has nothing to
+ * review, not 310 questions. The drill launcher, the due drill itself and the
+ * dashboard's next action all use this one definition so their counts agree.
+ */
+export function dueForReview(
+  deck: readonly Question[],
+  progress: ProgressMap,
+  now: number,
+): readonly Question[] {
+  return deck.filter((q) => {
+    const p = progress[q.id];
+    return p !== undefined && p.seen > 0 && isDue(p, now);
+  });
+}
+
 /* ───────────────────────────── drill ranking ─────────────────────── */
 
 interface Rank {

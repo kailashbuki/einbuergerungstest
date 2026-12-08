@@ -10,6 +10,7 @@ import type { AnswerRecord, SessionResult, World } from '@/types';
 import type { ProgressMap } from '@/lib/progressModel';
 import { isLevelUnlocked } from '@/lib/curriculum';
 import { isLevelCleared, levelProgressPercent, levelStars } from '@/lib/mastery';
+import { lastAnswersForLevel } from '@/lib/nextStep';
 import { useT } from '@/i18n/useT';
 import { LevelTile, type LevelCta } from './LevelTile';
 
@@ -19,23 +20,6 @@ export interface WorldCardProps {
   readonly sessions: readonly SessionResult[];
   /** The single level the map recommends playing next, or `null` if none. */
   readonly recommendedLevelId: string | null;
-}
-
-/**
- * The most recent finished session for `levelId`, whose answers count as "one
- * supplied pass" for `levelStars`/`isLevelCleared`. `undefined` when the level
- * has never been played to completion.
- */
-function lastPassAnswersForLevel(
-  sessions: readonly SessionResult[],
-  levelId: string,
-): readonly AnswerRecord[] | undefined {
-  let latest: SessionResult | undefined;
-  for (const session of sessions) {
-    if (session.levelId !== levelId) continue;
-    if (latest === undefined || session.finishedAt > latest.finishedAt) latest = session;
-  }
-  return latest?.answers;
 }
 
 function levelCta(
@@ -69,7 +53,7 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
 
   let starsEarned = 0;
   for (const level of world.levels) {
-    starsEarned += levelStars(level.questionIds, progress, lastPassAnswersForLevel(sessions, level.id));
+    starsEarned += levelStars(level.questionIds, progress, lastAnswersForLevel(sessions, level.id));
   }
   const starsTotal = world.levels.length * 3;
 
@@ -105,7 +89,7 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
       <ul className="mt-3 space-y-2">
         {world.levels.map((level) => {
           const gate = isLevelUnlocked(level.id, percentByLevel);
-          const passAnswers = lastPassAnswersForLevel(sessions, level.id);
+          const passAnswers = lastAnswersForLevel(sessions, level.id);
           const stars = levelStars(level.questionIds, progress, passAnswers);
           const cta = levelCta(level.questionIds, progress, passAnswers);
           return (
