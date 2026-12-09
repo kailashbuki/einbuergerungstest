@@ -7,6 +7,7 @@
 //      with what would fill it, never as a card with a dead-end link.
 //   4. By topic — one row per topic: its size, and the shared question ladder
 //      (mastered / right once / missed / not tried) as a bar plus counts.
+//      Ranked by exam points to gain, so the topic worth most comes first.
 //
 // This screen only counts and links; it never builds or runs a session. The
 // runner at `/drill/run` reads everything back out of the URL:
@@ -27,7 +28,7 @@ import { useT } from '@/i18n/useT';
 import { useActiveState, useHydrated, useProgress } from '@/store';
 import { activeDeck } from '@/lib/deck';
 import { buildNemesis, DEFAULT_DRILL_SIZE, dueForReview } from '@/lib/scheduler';
-import { categoryStrength } from '@/lib/mastery';
+import { topicsByGain } from '@/lib/nextStep';
 import { LadderBar, LadderFigures } from '@/components/charts/LadderBar';
 
 /** 33 is the real exam's length. */
@@ -154,7 +155,7 @@ export default function Drill() {
   const due = dueForReview(deck, progress, now).length;
   const nemesis = buildNemesis(deck, progress, deck.length).length;
   const flagged = deck.filter((q) => progress[q.id]?.flagged === true).length;
-  const categories = categoryStrength(deck, progress);
+  const categories = topicsByGain(deck, progress);
 
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
@@ -258,7 +259,7 @@ export default function Drill() {
           <h2 id="drill-topics" className="text-base font-semibold text-fg">
             {t('drill.scope.category')}
           </h2>
-          <span className="shrink-0 text-xs text-fg-muted">{t('dash.categories.weakestFirst')}</span>
+          <span className="shrink-0 text-xs text-fg-muted">{t('drill.topics.mostToGain')}</span>
         </div>
         <ul className="mt-1 divide-y divide-line">
           {categories.map((cat) => {

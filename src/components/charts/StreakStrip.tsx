@@ -116,13 +116,13 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
       <ol
         role="img"
         aria-label={t('a11y.chartDescription', { description: summary })}
-        className="mt-3 grid grid-cols-7 gap-1.5"
+        className="mt-3 flex gap-2"
       >
         {days.map((date, i) => {
           const practised = practiceDays[dayKey(date.getTime())] === true;
           const isToday = i === VISIBLE_DAYS - 1;
           return (
-            <li key={dayKey(date.getTime())} aria-hidden="true" className="flex justify-center">
+            <li key={dayKey(date.getTime())} aria-hidden="true">
               <span
                 data-practised={practised ? 'true' : 'false'}
                 className={[

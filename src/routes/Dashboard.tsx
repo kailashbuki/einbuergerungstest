@@ -3,10 +3,12 @@
 // directly it helps with the second.
 //
 //   1. Readiness: predicted score, sessions to ready, last mock, one action.
-//   2. Where your points are: the areas worth the most exam points.
-//   3. Mastery: federal and Bundesland questions, mastered out of total.
-//   4. Streak.
-//   5. Mock exams.
+//   2. Your questions: the shared question ladder, federal and Bundesland.
+//   3. Streak.
+//   4. Mock exams.
+//
+// Which topic to work on is Drill's job: its topic list is ranked by exam
+// points to gain.
 //
 // Everything on this screen is derived, read-only state. The dashboard never
 // writes to the store or to IndexedDB; the only side effect it can cause is
@@ -20,13 +22,13 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
-import { FocusList, MasteryOverview, ReadinessCard, StreakStrip, type FocusRow, type MasteryGroup } from '@/components/charts';
+import { MasteryOverview, ReadinessCard, StreakStrip, type MasteryGroup } from '@/components/charts';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
 import { activeDeck, federalQuestions, stateQuestions } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
-import { focusAreas, levelProgress, nextAction, type FocusArea, type NextAction } from '@/lib/nextStep';
+import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
 import { estimatedSessionsToReady, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
@@ -366,7 +368,7 @@ export interface DashboardProps {
 }
 
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
-  const { t, formatNumber, formatPercent } = useT();
+  const { t, formatNumber } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -395,7 +397,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       readiness,
       action,
       sessionsToReady: estimatedSessionsToReady(state, progress),
-      focus: focusAreas(deck, progress),
     };
   }, [state, deck, progress, sessions, now]);
 
@@ -420,41 +421,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       },
     ];
   }, [state, progress, stateName, t]);
-
-  const focusRows = useMemo<readonly FocusRow[]>(
-    () =>
-      (derived?.focus ?? []).map((area: FocusArea): FocusRow => {
-        switch (area.kind) {
-          case 'category':
-            return {
-              key: `category-${area.category}`,
-              label: t(`category.${area.category}`),
-              detail: t('dash.focus.categoryDetail', { count: formatNumber(area.count), missed: formatNumber(area.missed) }),
-              gain: area.gain,
-              to: `/drill/run?scope=category&category=${encodeURIComponent(area.category)}`,
-            };
-          case 'nemesis':
-            return {
-              key: 'nemesis',
-              label: t('dash.focus.nemesis'),
-              detail: t('dash.focus.nemesisDetail', { count: area.count }),
-              gain: area.gain,
-              to: '/drill/run?scope=nemesis',
-              tag: t('dash.focus.nemesisTag'),
-            };
-          case 'flagged':
-            return {
-              key: 'flagged',
-              label: t('dash.focus.flagged'),
-              detail: t('dash.focus.flaggedDetail', { count: area.count }),
-              gain: area.gain,
-              to: '/drill/run?scope=flagged',
-              tag: t('dash.focus.flaggedTag'),
-            };
-        }
-      }),
-    [derived, t, formatPercent],
-  );
 
   const actionProps = useActionProps(derived?.action ?? { kind: 'mock' });
 
@@ -494,13 +460,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         deckSize={deck.length}
         action={<PrimaryAction {...actionProps} />}
       />
-
-      <Card id="dash-focus" title={t('dash.focus.title')} aside={<span className="shrink-0 text-xs text-fg-muted">{t('dash.focus.hint')}</span>}>
-        <FocusList rows={focusRows} emptyText={t('dash.focus.empty')} />
-        <div className="mt-1">
-          <QuietLink to="/drill">{t('dash.focus.all')}</QuietLink>
-        </div>
-      </Card>
 
       <Card
         id="dash-mastery"

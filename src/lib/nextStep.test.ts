@@ -4,10 +4,10 @@ import type { QuestionProgress, SessionResult } from '@/types';
 import { allLevels } from './curriculum';
 import { activeDeck } from './deck';
 import { categoryStrength } from './mastery';
-import { FOCUS_LIMIT, focusAreas, lastAnswersForLevel, levelProgress, MIN_FOCUS_GAIN, nextAction } from './nextStep';
+import { lastAnswersForLevel, levelProgress, nextAction, topicsByGain } from './nextStep';
 import { emptyProgress, type ProgressMap } from './progressModel';
 import { pointsToGain, READY_SCORE } from './readiness';
-import { DEFAULT_DRILL_SIZE, NEMESIS_WRONG_THRESHOLD } from './scheduler';
+import { DEFAULT_DRILL_SIZE } from './scheduler';
 
 const T0 = Date.UTC(2026, 5, 10, 18, 0, 0);
 const STATE = 'BW' as const;
@@ -125,7 +125,7 @@ describe('lastAnswersForLevel', () => {
 
 /* ───────────────────────────── focusAreas ───────────────────────────── */
 
-describe('focusAreas', () => {
+describe('topicsByGain', () => {
   it('ranks by points to gain, not by percentage', () => {
     const rows = categoryStrength(deck, {});
     const biggest = [...rows].sort((a, b) => b.total - a.total)[0]!;
@@ -137,68 +137,32 @@ describe('focusAreas', () => {
         .slice(0, Math.floor(biggest.total / 2))
         .map((q) => [q.id, MASTERED]),
     );
-
-    const areas = focusAreas(deck, progress, 100);
-    const big = areas.find((a) => a.kind === 'category' && a.category === biggest.category);
-    const small = areas.find((a) => a.kind === 'category' && a.category === smallest.category);
-    const strengthOf = (category: string): number => categoryStrength(deck, progress).find((r) => r.category === category)!.strength;
-    expect(strengthOf(biggest.category)).toBeGreaterThan(strengthOf(smallest.category));
-    expect(areas.indexOf(big!)).toBeLessThan(areas.indexOf(small!));
+    const ranked = topicsByGain(deck, progress);
+    const at = (c: CategoryId) => ranked.findIndex((r) => r.category === c);
+    expect(ranked.find((r) => r.category === biggest.category)!.strength).toBeGreaterThan(
+      ranked.find((r) => r.category === smallest.category)!.strength,
+    );
+    expect(at(biggest.category)).toBeLessThan(at(smallest.category));
   });
 
-  it('reports how many of a topic’s questions were missed last time', () => {
+  it('lists every topic once, each with the points its own questions would add, highest first', () => {
+    const ranked = topicsByGain(deck, {});
+    expect(ranked.map((r) => r.category).sort()).toEqual(categoryStrength(deck, {}).map((r) => r.category).sort());
+    for (const row of ranked) expect(row.gain).toBeCloseTo(pointsToGain(questionsOf(row.category), {}), 9);
+    for (let i = 1; i < ranked.length; i++) expect(ranked[i - 1]!.gain).toBeGreaterThanOrEqual(ranked[i]!.gain);
+  });
+
+  it('puts a fully learned topic last, with nothing to gain', () => {
     const topic = categoryStrength(deck, {})[0]!;
-    const [first, second] = questionsOf(topic.category);
-    const progress: ProgressMap = {
-      [first!.id]: { ...MASTERED, consecutiveCorrect: 0, wrong: 1 },
-      [second!.id]: MASTERED,
-    };
-    const area = focusAreas(deck, progress, 100).find((a) => a.kind === 'category' && a.category === topic.category);
-    expect(area?.kind === 'category' ? area.missed : null).toBe(1);
+    const progress: ProgressMap = Object.fromEntries(questionsOf(topic.category).map((q) => [q.id, SOLID]));
+    const ranked = topicsByGain(deck, progress);
+    expect(ranked[ranked.length - 1]!.category).toBe(topic.category);
+    expect(ranked[ranked.length - 1]!.gain).toBe(0);
   });
 
-  it('reports each area’s gain as the points its own questions would add', () => {
-    for (const area of focusAreas(deck, {}, 100)) {
-      if (area.kind !== 'category') continue;
-      expect(area.gain).toBeCloseTo(pointsToGain(questionsOf(area.category), {}), 10);
-    }
-  });
-
-  it('is sorted by gain, and stops at the limit', () => {
-    const areas = focusAreas(deck, {});
-    expect(areas).toHaveLength(FOCUS_LIMIT);
-    for (let i = 1; i < areas.length; i += 1) expect(areas[i - 1]!.gain).toBeGreaterThanOrEqual(areas[i]!.gain);
-  });
-
-  it('always gives the user’s own flagged set a slot, in place of the last row', () => {
-    const [q] = deck;
-    const areas = focusAreas(deck, { [q!.id]: prog({ flagged: true }) });
-    expect(areas).toHaveLength(FOCUS_LIMIT);
-    expect(areas[FOCUS_LIMIT - 1]).toMatchObject({ kind: 'flagged', count: 1 });
-  });
-
-  it('leaves the flagged set out once it has nothing to gain', () => {
-    const [q] = deck;
-    const areas = focusAreas(deck, { [q!.id]: { ...SOLID, flagged: true } }, 100);
-    expect(areas.some((a) => a.kind === 'flagged')).toBe(false);
-  });
-
-  it('includes the nemesis set with its size', () => {
-    const missed = prog({ seen: 5, correct: 1, wrong: NEMESIS_WRONG_THRESHOLD + 1, lastSeen: T0 });
-    const ids = deck.slice(0, 3).map((q) => q.id);
-    const areas = focusAreas(deck, Object.fromEntries(ids.map((id) => [id, missed])), 100);
-    expect(areas.find((a) => a.kind === 'nemesis')).toMatchObject({ kind: 'nemesis', count: 3 });
-  });
-
-  it('drops a topic that is already fully learned', () => {
-    const [row] = categoryStrength(deck, {});
-    const progress: ProgressMap = Object.fromEntries(questionsOf(row!.category).map((q) => [q.id, SOLID]));
-    const areas = focusAreas(deck, progress, 100);
-    expect(areas.some((a) => a.kind === 'category' && a.category === row!.category)).toBe(false);
-    expect(areas.every((a) => a.gain >= MIN_FOCUS_GAIN)).toBe(true);
-  });
-
-  it('returns nothing for a non-positive limit', () => {
-    expect(focusAreas(deck, {}, 0)).toEqual([]);
+  it('orders topics with equal gain by slug, so the list never reshuffles', () => {
+    const progress: ProgressMap = Object.fromEntries(deck.map((q) => [q.id, SOLID]));
+    const ranked = topicsByGain(deck, progress).map((r) => r.category);
+    expect(ranked).toEqual([...ranked].sort());
   });
 });

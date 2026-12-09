@@ -70,13 +70,14 @@ export function MasteryOverview({ groups }: MasteryOverviewProps) {
         })}
       </ul>
 
-      {/* Legend, value table and glossary in one. */}
-      <dl className="mt-4 space-y-2 border-t border-line pt-3">
+      {/* Legend, value table and glossary in one. Every row is the height of a
+          touch target, not just the two with links, so the rows sit evenly. */}
+      <dl className="mt-4 border-t border-line pt-1">
         {ORDER.map((step) => {
           const drill = DRILL_FOR[step];
           const count = overall[step];
           return (
-            <div key={step} data-step={step} className="flex items-center gap-2 text-xs">
+            <div key={step} data-step={step} className="flex min-h-touch items-center gap-2 text-xs">
               <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-sm ${LADDER_FILL[step]}`} />
               <dt className="w-24 shrink-0 font-medium text-fg">{t(`mastery.${step}`)}</dt>
               <dd className="min-w-0 flex-1 text-fg-muted">{t(`dash.mastery.def.${step}`)}</dd>

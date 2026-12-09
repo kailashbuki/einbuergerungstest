@@ -1,8 +1,5 @@
 // Barrel for the dashboard's visualisation components.
 
-export { FocusList } from './FocusList';
-export type { FocusListProps, FocusRow } from './FocusList';
-
 export { MasteryOverview } from './MasteryOverview';
 export type { MasteryGroup, MasteryOverviewProps } from './MasteryOverview';
 

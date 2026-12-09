@@ -6,8 +6,8 @@ import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { FocusList, LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
-import type { FocusRow, MasteryGroup } from './index';
+import { LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
+import type { MasteryGroup } from './index';
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
 import { PASS_MARK, readinessScore, type Readiness } from '@/lib/readiness';
@@ -116,45 +116,6 @@ describe('ReadinessCard', () => {
   });
 });
 
-/* ───────────────────────────── FocusList ───────────────────────────── */
-
-describe('FocusList', () => {
-  const rows: readonly FocusRow[] = [
-    { key: 'a', label: 'General', detail: '171 questions · 48% strong', gain: 7.06, to: '/drill/run?scope=category&category=general' },
-    { key: 'b', label: 'Your flagged questions', detail: '2 questions you marked', gain: 0.25, to: '/drill/run?scope=flagged', tag: 'Flagged' },
-  ];
-
-  it('labels every row with its points to gain, to one decimal', () => {
-    renderChart(<FocusList rows={rows} emptyText="empty" />);
-    expect(screen.getByText('+7.1')).toBeInTheDocument();
-    expect(screen.getByText('+0.3')).toBeInTheDocument();
-  });
-
-  it('makes each whole row a link straight into its drill, named with the gain', () => {
-    renderChart(<FocusList rows={rows} emptyText="empty" />);
-    const link = screen.getByRole('link', { name: 'General: about 7.1 more exam points if mastered' });
-    expect(link).toHaveAttribute('href', '/drill/run?scope=category&category=general');
-  });
-
-  it('spells out the tag instead of relying on colour', () => {
-    renderChart(<FocusList rows={rows} emptyText="empty" />);
-    expect(screen.getByText('Flagged')).toBeInTheDocument();
-  });
-
-  it('shows the empty text instead of a list when there is nothing to gain', () => {
-    renderChart(<FocusList rows={[]} emptyText="All done." />);
-    expect(screen.getByText('All done.')).toBeInTheDocument();
-    expect(screen.queryByRole('list')).toBeNull();
-  });
-
-  it('exposes a text alternative listing every row', () => {
-    renderChart(<FocusList rows={rows} emptyText="empty" />);
-    const [description] = chartDescriptions();
-    expect(description).toContain('General: +7.1');
-    expect(description).toContain('Your flagged questions: +0.3');
-  });
-});
-
 /* ───────────────────────────── MasteryOverview ───────────────────────────── */
 
 describe('MasteryOverview', () => {
@@ -191,6 +152,11 @@ describe('MasteryOverview', () => {
     expect(screen.getByRole('link', { name: 'Drill the 65 missed questions' })).toHaveAttribute('href', '/drill/run?scope=missed');
     expect(screen.getByRole('link', { name: 'Drill the 90 questions not tried yet' })).toHaveAttribute('href', '/drill/run?scope=new');
     expect(screen.getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('gives every legend row the same height, linked or not', () => {
+    const { container } = renderChart(<MasteryOverview groups={groups} />);
+    for (const row of container.querySelectorAll('dl > div')) expect(row.className).toContain('min-h-touch');
   });
 
   it('does not link a step with nothing in it', () => {

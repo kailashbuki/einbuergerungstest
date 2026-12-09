@@ -10,6 +10,7 @@ import { closeDb, deleteDb } from '@/lib/db';
 import { useAppStore } from '@/store';
 import { activeDeck } from '@/lib/deck';
 import { categoryStrength } from '@/lib/mastery';
+import { topicsByGain } from '@/lib/nextStep';
 import type { QuestionProgress } from '@/types';
 
 /**
@@ -250,6 +251,18 @@ describe('Drill launcher — by topic', () => {
       expect(width('learning')).toBeCloseTo((row.counts.learning / row.total) * 100, 6);
       expect(bar.querySelector('[data-step="new"]')).toBeNull();
     }
+  });
+
+  it('lists topics by exam points to gain, most first, and says so', async () => {
+    await onboarded();
+    seedMixed();
+    renderDrill();
+    const expected = topicsByGain(activeDeck('BW'), useAppStore.getState().progress).map((r) => r.category);
+    const shown = [...screen.getByTestId('scope-card-category').querySelectorAll('[data-testid^="scope-category-"]')].map((el) =>
+      el.getAttribute('data-testid')!.replace('scope-category-', ''),
+    );
+    expect(shown).toEqual(expected);
+    expect(within(screen.getByTestId('scope-card-category')).getByText('Most points to gain')).toBeInTheDocument();
   });
 
   it('makes the numbers bold, so they read apart from their labels', async () => {

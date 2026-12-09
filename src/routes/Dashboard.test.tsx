@@ -300,44 +300,10 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
   });
 
-  it('ranks focus areas by points and links each straight into its drill', () => {
+  it('has no "Where your points are" card: ranking topics is Drill\'s job', () => {
     renderDashboard();
-    const focus = screen.getByRole('region', { name: 'Where your points are' });
-    // Rows are identified by their accessible name, not their href, so a row
-    // pointing at the wrong place fails here instead of being filtered out.
-    const rows = within(focus).getAllByRole('link', { name: /more exam points if mastered$/ });
-    expect(rows.length).toBeGreaterThan(0);
-    expect(rows.length).toBeLessThanOrEqual(4);
-    // Straight into the session, never via the launcher.
-    for (const row of rows) expect(row.getAttribute('href')).toMatch(/^\/drill\/run\?scope=(category|nemesis|flagged)/);
-    // The user's own flagged set is always given a slot.
-    expect(within(focus).getByRole('link', { name: /^Your flagged questions/ })).toHaveAttribute('href', '/drill/run?scope=flagged');
-    // The gains are listed in descending order.
-    const gains = rows.map((a) => Number(/about ([\d.]+) more/.exec(a.getAttribute('aria-label') ?? '')?.[1]));
-    expect([...gains].sort((a, b) => b - a)).toEqual(gains);
-  });
-
-  it('links the nemesis set straight into its drill when that is where the points are', () => {
-    // Everything mastered except 20 questions missed over and over, spread
-    // across topics: the nemesis row now holds more points than any one topic.
-    const all = [...federalQuestions(), ...stateQuestions(STATE)];
-    const missed = new Set(all.filter((_, i) => i % 15 === 0).slice(0, 20).map((q) => q.id));
-    useAppStore.setState({
-      progress: Object.fromEntries(
-        all.map((q) => [
-          q.id,
-          missed.has(q.id)
-            ? progressEntry({ seen: 6, correct: 1, wrong: NEMESIS_WRONG_THRESHOLD + 2, lastSeen: NOW, dueAt: NOW + DAY })
-            : progressEntry({ seen: 3, correct: 3, consecutiveCorrect: 3, lastSeen: NOW, dueAt: NOW + DAY }),
-        ]),
-      ),
-    });
-    renderDashboard();
-    const focus = screen.getByRole('region', { name: 'Where your points are' });
-    const [top] = within(focus).getAllByRole('link', { name: /more exam points if mastered$/ });
-    expect(top).toHaveAccessibleName(/^Questions you keep missing/);
-    expect(top).toHaveAttribute('href', '/drill/run?scope=nemesis');
-    expect(within(focus).getByText('Nemesis')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Where your points are' })).toBeNull();
+    expect(screen.queryByText(/more exam points if mastered/)).toBeNull();
   });
 
   it('states mastered out of total for the federal and the Bundesland questions separately', () => {
@@ -393,8 +359,8 @@ describe('Dashboard with seeded progress', () => {
       .filter((label) => label.startsWith('Chart: '));
     const all = [...written, ...labelled];
 
-    // readiness, focus, two mastery bars, streak, mock trend.
-    expect(all.length).toBeGreaterThanOrEqual(6);
+    // readiness, two mastery bars, streak, mock trend.
+    expect(all.length).toBeGreaterThanOrEqual(5);
     expect(all.some((text) => text.includes('Pass mark'))).toBe(true);
     expect(all.some((text) => text.includes('Mastered:'))).toBe(true);
     expect(all.some((text) => text.includes('Practised today'))).toBe(true);

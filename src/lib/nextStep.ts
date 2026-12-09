@@ -2,12 +2,11 @@
 // action and its Focus list. Pure functions over progress; nothing here reads
 // the clock or the store, so every decision is reproducible in a test.
 
-import type { CategoryId } from '@/data/categories';
 import { allLevels } from './curriculum';
-import { categoryStrength, isLevelCleared } from './mastery';
+import { categoryStrength, isLevelCleared, type CategoryStrength } from './mastery';
 import type { ProgressMap } from './progressModel';
 import { pointsToGain, READY_SCORE } from './readiness';
-import { buildNemesis, DEFAULT_DRILL_SIZE } from './scheduler';
+import { DEFAULT_DRILL_SIZE } from './scheduler';
 import type { AnswerRecord, Level, Question, SessionResult, StateCode } from '@/types';
 
 /* ───────────────────────────── levels ───────────────────────────── */
@@ -99,71 +98,21 @@ export function nextAction({ answered, dueCount, score, recommended, firstLevel 
   return { kind: 'continue', level: recommended };
 }
 
-/* ─────────────────────────── focus areas ─────────────────────────── */
+/* ─────────────────────────── topic ranking ─────────────────────────── */
 
-/** Below this, the gain rounds to "+0.0" and the row would be noise. */
-export const MIN_FOCUS_GAIN = 0.05;
-/** Rows on the dashboard. */
-export const FOCUS_LIMIT = 4;
-
-export type FocusArea =
-  | {
-      readonly kind: 'category';
-      readonly category: CategoryId;
-      readonly count: number;
-      /** Questions in the topic whose last answer was wrong (the ladder's "missed"). */
-      readonly missed: number;
-      readonly gain: number;
-    }
-  | { readonly kind: 'nemesis'; readonly count: number; readonly gain: number }
-  | { readonly kind: 'flagged'; readonly count: number; readonly gain: number };
-
-const KIND_ORDER: Readonly<Record<FocusArea['kind'], number>> = { nemesis: 0, flagged: 1, category: 2 };
-
-function compareFocus(a: FocusArea, b: FocusArea): number {
-  if (a.gain !== b.gain) return b.gain - a.gain;
-  if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
-  if (a.count !== b.count) return b.count - a.count;
-  const ak = a.kind === 'category' ? a.category : a.kind;
-  const bk = b.kind === 'category' ? b.category : b.kind;
-  return ak < bk ? -1 : ak > bk ? 1 : 0;
-}
+export type RankedTopic = CategoryStrength & {
+  /** Expected exam points gained if every question in the topic were mastered. */
+  readonly gain: number;
+};
 
 /**
- * Where the exam points are: every topic, plus the nemesis and flagged sets,
- * ranked by expected points gained if mastered — not by percentage, so a
- * 171-question topic at 48% outranks a 9-question one at 37%.
- *
- * The flagged set is the one row the user chose themselves, so when it exists
- * and has something to gain it always gets a slot (replacing the last row)
- * rather than being ranked out of sight.
+ * Every topic, ranked by exam points to gain — not by percentage, so a
+ * 171-question topic half mastered outranks a 9-question one barely started.
+ * Equal gains (in practice: topics with nothing left to gain) go by slug, so
+ * the order is stable.
  */
-export function focusAreas(
-  deck: readonly Question[],
-  progress: ProgressMap,
-  limit: number = FOCUS_LIMIT,
-): readonly FocusArea[] {
-  if (limit <= 0) return [];
-
-  const areas: FocusArea[] = [];
-  for (const row of categoryStrength(deck, progress)) {
-    const questions = deck.filter((q) => q.category === row.category);
-    areas.push({
-      kind: 'category',
-      category: row.category,
-      count: row.total,
-      missed: row.counts.learning,
-      gain: pointsToGain(questions, progress),
-    });
-  }
-  const nemesis = buildNemesis(deck, progress, deck.length);
-  if (nemesis.length > 0) areas.push({ kind: 'nemesis', count: nemesis.length, gain: pointsToGain(nemesis, progress) });
-  const flagged = deck.filter((q) => progress[q.id]?.flagged === true);
-  if (flagged.length > 0) areas.push({ kind: 'flagged', count: flagged.length, gain: pointsToGain(flagged, progress) });
-
-  const ranked = areas.filter((a) => a.gain >= MIN_FOCUS_GAIN).sort(compareFocus);
-  const top = ranked.slice(0, limit);
-  const flaggedArea = ranked.find((a) => a.kind === 'flagged');
-  if (flaggedArea !== undefined && !top.includes(flaggedArea)) top[top.length - 1] = flaggedArea;
-  return top;
+export function topicsByGain(deck: readonly Question[], progress: ProgressMap): readonly RankedTopic[] {
+  return categoryStrength(deck, progress)
+    .map((row) => ({ ...row, gain: pointsToGain(deck.filter((q) => q.category === row.category), progress) }))
+    .sort((a, b) => b.gain - a.gain || (a.category < b.category ? -1 : 1));
 }
