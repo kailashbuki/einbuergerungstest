@@ -25,6 +25,31 @@ export interface LevelTileProps {
   readonly previousLabel: string | null;
 }
 
+/**
+ * "8 mastered · 4 right once": the two right steps of the ladder, by name, so
+ * "right" never leaves open which of the two it means. Empty steps are left
+ * out; with neither, "0 of 12 right".
+ */
+export function rightParts(
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  counts: MasteryCounts,
+  total: number,
+): string[] {
+  const parts = [
+    counts.mastered > 0 ? t('ladder.mastered', { count: counts.mastered }) : null,
+    counts.familiar > 0 ? t('ladder.right', { count: counts.familiar }) : null,
+  ].filter((part): part is string => part !== null);
+  return parts.length > 0 ? parts : [t('worlds.level.right', { count: 0, total })];
+}
+
+export function rightBreakdown(
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  counts: MasteryCounts,
+  total: number,
+): string {
+  return rightParts(t, counts, total).join(' · ');
+}
+
 /** How many questions must be right (mastered or right once) to clear a level of `total`. */
 export function rightToClear(total: number): number {
   // The epsilon keeps 0.7 × 10 at 7, not 7.000000000000001 → 8.
@@ -101,14 +126,21 @@ export function LevelTile({ level, gate, counts, cleared, recommended, previousL
             <LadderBar counts={counts} tick={CLEAR_THRESHOLD} size="sm" />
           </span>
           <span className="mt-1 block text-xs tabular-nums text-fg-muted" data-testid="level-right">
-            {t('worlds.level.right', { count: right, total })}
-            {' · '}
-            {locked && (
-              <>
-                <LockIcon />{' '}
-              </>
-            )}
-            {status}
+            {/* Each part stays whole; a line only breaks between parts. */}
+            {rightParts(t, counts, total).map((part) => (
+              <span key={part}>
+                <span className="whitespace-nowrap">{part}</span>
+                {' · '}
+              </span>
+            ))}
+            <span className="whitespace-nowrap">
+              {locked && (
+                <>
+                  <LockIcon />{' '}
+                </>
+              )}
+              {status}
+            </span>
           </span>
         </span>
 

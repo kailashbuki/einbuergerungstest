@@ -199,11 +199,31 @@ describe('Level tile — honest "cleared"', () => {
 
   it('says Cleared when enough are right now', () => {
     tile(total, true);
-    expect(screen.getByTestId('level-right')).toHaveTextContent(`${total} of ${total} right · Cleared`);
+    expect(screen.getByTestId('level-right')).toHaveTextContent(`${total} right once · Cleared`);
+  });
+
+  it('names both right steps, mastered first, and leaves out an empty one', () => {
+    render(
+      <MemoryRouter>
+        <I18nProvider initialLocale="en">
+          <ul>
+            <LevelTile
+              level={level}
+              gate={{ levelId: level.id, unlocked: true, reason: 'first-in-world', requiredPercent: 70, previousLevelId: null, previousPercent: 0 }}
+              counts={{ mastered: 8, familiar: 1, learning: total - 9, new: 0 }}
+              cleared
+              recommended={false}
+              previousLabel={null}
+            />
+          </ul>
+        </I18nProvider>
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('level-right')).toHaveTextContent('8 mastered · 1 right once · Cleared');
   });
 
   it('says Passed and how many to review when a past run cleared it but fewer are right now', () => {
     tile(3, true);
-    expect(screen.getByTestId('level-right')).toHaveTextContent(`3 of ${total} right · Passed · ${total - 3} to review`);
+    expect(screen.getByTestId('level-right')).toHaveTextContent(`3 right once · Passed · ${total - 3} to review`);
   });
 });

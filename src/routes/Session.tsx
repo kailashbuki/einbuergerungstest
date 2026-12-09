@@ -22,6 +22,7 @@ import { FeynmanCard } from '@/components/FeynmanCard';
 import { QuestionCard, useQuestionTranslations } from '@/components/QuestionCard';
 import { Button } from '@/components/ui/Button';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
+import { rightBreakdown } from '@/components/LevelTile';
 import { useT } from '@/i18n/useT';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
@@ -701,10 +702,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
         <section className="space-y-1 rounded-2xl border border-line bg-surface-raised p-3">
           <LadderBar counts={levelCounts} tick={CLEAR_THRESHOLD} size="sm" />
           <p className="pt-1 text-sm tabular-nums text-fg" data-testid="summary-right">
-            {t('worlds.level.right', {
-              count: levelCounts.mastered + levelCounts.familiar,
-              total: level.questionIds.length,
-            })}
+            {rightBreakdown(t, levelCounts, level.questionIds.length)}
           </p>
           <p className="text-sm text-fg-muted">
             {cleared

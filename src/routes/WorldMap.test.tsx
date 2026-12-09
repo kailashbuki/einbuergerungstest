@@ -133,7 +133,7 @@ describe('WorldMap', () => {
     if (link === null) throw new Error('unreachable');
     const total = WORLD_1_LEVEL_1.questionIds.length;
     const need = Math.ceil(0.7 * total - 1e-9);
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 of ${total} right · need ${need} to clear`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 right once · need ${need} to clear`);
     expect(within(link).getByTestId('ladder-tick').style.insetInlineStart).toBe('70%');
     expect(link.textContent).not.toMatch(/\d+% complete/);
   });
@@ -144,7 +144,7 @@ describe('WorldMap', () => {
     renderWorldMap();
     const link = screen.getByText(WORLD_1_LEVEL_1.name).closest('a');
     if (link === null) throw new Error('unreachable');
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`9 of ${WORLD_1_LEVEL_1.questionIds.length} right · Cleared`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent('9 right once · Cleared');
   });
 
   it('gives each world the same ladder figures as Drill, with no percentage', async () => {
