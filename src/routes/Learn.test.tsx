@@ -1,0 +1,196 @@
+// The Learn screen: review first when something is due, then the world path,
+// then the collapsed weak-spot sets. It replaced a separate Drill tab.
+import 'fake-indexeddb/auto';
+
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { createMemoryRouter, MemoryRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import WorldMap from './WorldMap';
+import { I18nProvider } from '@/i18n/useT';
+import { closeDb, deleteDb } from '@/lib/db';
+import { activeDeck } from '@/lib/deck';
+import { worldsOf } from '@/lib/curriculum';
+import { useAppStore } from '@/store';
+import { LevelTile } from '@/components/LevelTile';
+import type { QuestionProgress } from '@/types';
+
+async function freshStore(): Promise<void> {
+  await closeDb();
+  await deleteDb();
+  useAppStore.setState({ hydrated: false, progress: {}, sessions: [], mocks: [], practiceDays: {}, badges: {}, xp: 0 });
+  await useAppStore.getState().hydrate();
+  await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+}
+
+function entry(over: Partial<QuestionProgress>): QuestionProgress {
+  return {
+    seen: 0, correct: 0, wrong: 0, consecutiveCorrect: 0, hintsUsed: 0, lastSeen: 0,
+    ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 0, ...over,
+  };
+}
+
+/** `count` questions answered right once; the first `due` of them are due now. */
+function seed(count: number, due: number): void {
+  const later = Date.now() + 86_400_000;
+  useAppStore.setState({
+    progress: Object.fromEntries(
+      activeDeck('BW')
+        .slice(0, count)
+        .map((q, i) => [q.id, entry({ seen: 1, correct: 1, consecutiveCorrect: 1, dueAt: i < due ? 0 : later })]),
+    ),
+  });
+}
+
+function renderLearn(path = '/worlds') {
+  const router = createMemoryRouter(
+    [
+      { path: '/worlds', element: <WorldMap /> },
+      { path: '/drill', element: <Navigate to={{ pathname: '/worlds', hash: '#practice' }} replace /> },
+      { path: '/drill/run', element: <div>runner</div> },
+    ],
+    { initialEntries: [path] },
+  );
+  render(
+    <I18nProvider initialLocale="en">
+      <RouterProvider router={router} />
+    </I18nProvider>,
+  );
+  return router;
+}
+
+const practiceLinks = (): HTMLElement[] =>
+  screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/drill/run'));
+
+beforeEach(freshStore);
+
+describe('Learn — review first', () => {
+  it('shows no review card when nothing is due', () => {
+    seed(5, 0);
+    renderLearn();
+    expect(screen.queryByTestId('review-card')).toBeNull();
+  });
+
+  it('leads with review when something is due, starting one drill, not the whole backlog', () => {
+    seed(40, 25);
+    renderLearn();
+    const card = screen.getByTestId('review-card');
+    expect(within(card).getByText('25')).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'Review 10 now' })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
+    // Above the path, not below it.
+    const firstWorld = screen.getAllByTestId('practise-world')[0]!;
+    expect(card.compareDocumentPosition(firstWorld) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('never promises more than are due', () => {
+    seed(40, 3);
+    renderLearn();
+    expect(screen.getByRole('link', { name: 'Review 3 now' })).toBeInTheDocument();
+  });
+});
+
+describe('Learn — practise a world', () => {
+  it('gives every world a drill over its own questions', () => {
+    renderLearn();
+    const links = screen.getAllByTestId('practise-world');
+    const worlds = worldsOf('BW');
+    expect(links).toHaveLength(worlds.length);
+    links.forEach((link, i) => {
+      expect(link).toHaveAttribute('href', `/drill/run?scope=world&world=${encodeURIComponent(worlds[i]!.id)}&size=10`);
+    });
+  });
+
+  it('has no topic list: the upstream categories did not match the worlds', () => {
+    renderLearn();
+    expect(screen.queryByText('By topic')).toBeNull();
+    expect(practiceLinks().some((a) => a.getAttribute('href')?.includes('scope=category'))).toBe(false);
+  });
+});
+
+describe('Learn — weak spots', () => {
+  it('is collapsed by default, and open when arriving from the old /drill URL', () => {
+    renderLearn();
+    expect(screen.getByTestId('weak-spots')).not.toHaveAttribute('open');
+  });
+
+  it('opens when arriving from the old /drill URL', () => {
+    const router = renderLearn('/drill');
+    expect(router.state.location.pathname).toBe('/worlds');
+    expect(screen.getByTestId('weak-spots')).toHaveAttribute('open');
+  });
+
+  it('counts the missed, nemesis and flagged sets and links each to its drill', async () => {
+    const deck = activeDeck('BW');
+    useAppStore.setState({
+      progress: {
+        [deck[0]!.id]: entry({ seen: 1, wrong: 1 }),
+        [deck[1]!.id]: entry({ seen: 1, wrong: 1 }),
+        [deck[2]!.id]: entry({ seen: 1, correct: 1, consecutiveCorrect: 1 }),
+      },
+    });
+    await useAppStore.getState().toggleFlag(deck[5]!.id);
+    renderLearn();
+    const missed = screen.getByTestId('set-missed');
+    expect(within(missed).getByText('2')).toBeInTheDocument();
+    expect(within(missed).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
+    expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=flagged&size=10');
+    // 2 missed + 0 nemesis + 1 flagged.
+    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('3')).toBeInTheDocument();
+  });
+
+  it('keeps an empty set visible with what would fill it, but not as a link', () => {
+    renderLearn();
+    const flagged = screen.getByTestId('set-flagged');
+    expect(within(flagged).getByText('Tap the star on any question to add it')).toBeInTheDocument();
+    expect(within(flagged).queryByRole('link')).toBeNull();
+    expect(within(screen.getByTestId('set-nemesis')).queryByRole('link')).toBeNull();
+    expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
+  });
+
+  it('applies the chosen size to every practice link on the screen', () => {
+    seed(40, 25);
+    renderLearn();
+    fireEvent.click(screen.getByRole('radio', { name: '20' }));
+    expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
+    const links = practiceLinks();
+    expect(links.length).toBeGreaterThan(5);
+    for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
+  });
+
+  it('offers the real exam length as a size', () => {
+    renderLearn();
+    expect(screen.getByRole('radio', { name: '33' })).toBeInTheDocument();
+  });
+});
+
+describe('Level tile — honest "cleared"', () => {
+  const level = worldsOf('BW')[0]!.levels[0]!;
+  const total = level.questionIds.length;
+  const tile = (right: number, cleared: boolean) =>
+    render(
+      <MemoryRouter>
+        <I18nProvider initialLocale="en">
+          <ul>
+            <LevelTile
+              level={level}
+              gate={{ levelId: level.id, unlocked: true, reason: 'first-in-world', requiredPercent: 70, previousLevelId: null, previousPercent: 0 }}
+              stars={1}
+              cta="level.replay"
+              counts={{ mastered: 0, familiar: right, learning: total - right, new: 0 }}
+              cleared={cleared}
+              recommended={false}
+            />
+          </ul>
+        </I18nProvider>
+      </MemoryRouter>,
+    );
+
+  it('says Cleared when enough are right now', () => {
+    tile(total, true);
+    expect(screen.getByTestId('level-right')).toHaveTextContent(`${total} of ${total} right · Cleared`);
+  });
+
+  it('says Passed and how many to review when a past run cleared it but fewer are right now', () => {
+    tile(3, true);
+    expect(screen.getByTestId('level-right')).toHaveTextContent(`3 of ${total} right · Passed · ${total - 3} to review`);
+  });
+});

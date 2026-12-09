@@ -433,3 +433,42 @@ describe('the "missed" drill', () => {
     expect(new Set(served)).toEqual(missed);
   });
 });
+
+describe('the "world" drill', () => {
+  function renderDrill(search: string): void {
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={[`/drill/run?${search}`]}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+  }
+
+  it('serves only questions from that world', async () => {
+    const { worldsOf } = await import('@/lib/curriculum');
+    const world = worldsOf('BW')[1]!;
+    const inWorld = new Set(world.levels.flatMap((level) => level.questionIds));
+    renderDrill(`scope=world&world=${encodeURIComponent(world.id)}&size=20`);
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBe(20));
+    for (const slot of useSessionStore.getState().slots) expect(inWorld.has(slot.questionId)).toBe(true);
+  });
+
+  it('falls back to the whole deck for an unknown world rather than an empty drill', async () => {
+    renderDrill('scope=world&world=no-such-world&size=10');
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBe(10));
+  });
+
+  it('keeps old topic links working: a category drill serves only that topic', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    const topic = deck[0]!.category;
+    renderDrill(`scope=category&category=${topic}&size=10`);
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBeGreaterThan(0));
+    for (const slot of useSessionStore.getState().slots) expect(questionById(slot.questionId)?.category).toBe(topic);
+  });
+});

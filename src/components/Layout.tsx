@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
-import { DashboardIcon, DrillIcon, MockExamIcon, SettingsIcon, WorldsIcon } from './ui/Icons';
+import { DashboardIcon, MockExamIcon, SettingsIcon, WorldsIcon } from './ui/Icons';
 
 interface NavItem {
   readonly to: string;
@@ -12,7 +12,6 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', labelKey: 'nav.dashboard', icon: DashboardIcon },
   { to: '/worlds', labelKey: 'nav.worlds', icon: WorldsIcon },
-  { to: '/drill', labelKey: 'nav.drill', icon: DrillIcon },
   { to: '/mock', labelKey: 'nav.mock', icon: MockExamIcon },
 ];
 

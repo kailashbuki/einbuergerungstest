@@ -41,14 +41,6 @@ export function WorldsIcon(props: IconProps) {
   );
 }
 
-export function DrillIcon(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2" />
-    </svg>
-  );
-}
-
 export function MockExamIcon(props: IconProps) {
   return (
     <svg {...base(props)}>

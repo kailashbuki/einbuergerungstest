@@ -6,6 +6,8 @@
 // so all gating lives on the individual `LevelTile`s, not here.
 
 import { useState, type SyntheticEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { Chevron } from '@/components/practice';
 import type { AnswerRecord, SessionResult, World } from '@/types';
 import type { ProgressMap } from '@/lib/progressModel';
 import { isLevelUnlocked } from '@/lib/curriculum';
@@ -21,6 +23,8 @@ export interface WorldCardProps {
   readonly sessions: readonly SessionResult[];
   /** The single level the map recommends playing next, or `null` if none. */
   readonly recommendedLevelId: string | null;
+  /** Runs a drill over this world's own questions. */
+  readonly practiceHref: string;
 }
 
 function levelCta(
@@ -33,7 +37,7 @@ function levelCta(
   return isLevelCleared(questionIds, progress, passAnswers) ? 'level.replay' : 'level.continue';
 }
 
-export function WorldCard({ world, progress, sessions, recommendedLevelId }: WorldCardProps) {
+export function WorldCard({ world, progress, sessions, recommendedLevelId, practiceHref }: WorldCardProps) {
   const { t } = useT();
   const [open, setOpen] = useState(true);
 
@@ -115,6 +119,15 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
           );
         })}
       </ul>
+
+      <Link
+        to={practiceHref}
+        data-testid="practise-world"
+        className="mt-2 flex min-h-touch items-center justify-end gap-1 text-sm font-medium text-accent"
+      >
+        {t('learn.practiseWorld')}
+        <Chevron />
+      </Link>
     </details>
   );
 }

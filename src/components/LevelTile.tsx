@@ -120,7 +120,14 @@ export function LevelTile({ level, gate, stars, cta, counts, cleared, recommende
           <span className="mt-1 block text-xs tabular-nums text-fg-muted" data-testid="level-right">
             {t('worlds.level.right', { count: right, total })}
             {' · '}
-            {cleared ? t('worlds.star.cleared') : t('worlds.level.toClear', { count: rightToClear(total) })}
+            {!cleared
+              ? t('worlds.level.toClear', { count: rightToClear(total) })
+              : right >= rightToClear(total)
+                ? t('worlds.star.cleared')
+                : // Cleared by a past run, but fewer are right now: say so rather
+                  // than show "Cleared" over a mostly red bar. `isLevelCleared`
+                  // itself is unchanged, since unlocking depends on it.
+                  t('worlds.level.passed', { count: total - right })}
           </span>
 
           {locked && (

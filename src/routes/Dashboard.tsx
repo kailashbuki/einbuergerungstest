@@ -7,8 +7,7 @@
 //   3. Streak.
 //   4. Mock exams.
 //
-// Which topic to work on is Drill's job: its topic list is ranked by exam
-// points to gain.
+// Practising one world or a weak-spot set is Learn's job, not this screen's.
 //
 // Everything on this screen is derived, read-only state. The dashboard never
 // writes to the store or to IndexedDB; the only side effect it can cause is

@@ -3,11 +3,11 @@
 // the clock or the store, so every decision is reproducible in a test.
 
 import { allLevels } from './curriculum';
-import { categoryStrength, isLevelCleared, type CategoryStrength } from './mastery';
+import { isLevelCleared } from './mastery';
 import type { ProgressMap } from './progressModel';
-import { pointsToGain, READY_SCORE } from './readiness';
+import { READY_SCORE } from './readiness';
 import { DEFAULT_DRILL_SIZE } from './scheduler';
-import type { AnswerRecord, Level, Question, SessionResult, StateCode } from '@/types';
+import type { AnswerRecord, Level, SessionResult, StateCode } from '@/types';
 
 /* ───────────────────────────── levels ───────────────────────────── */
 
@@ -96,23 +96,4 @@ export function nextAction({ answered, dueCount, score, recommended, firstLevel 
   }
   if (score >= READY_SCORE || recommended === undefined) return { kind: 'mock' };
   return { kind: 'continue', level: recommended };
-}
-
-/* ─────────────────────────── topic ranking ─────────────────────────── */
-
-export type RankedTopic = CategoryStrength & {
-  /** Expected exam points gained if every question in the topic were mastered. */
-  readonly gain: number;
-};
-
-/**
- * Every topic, ranked by exam points to gain — not by percentage, so a
- * 171-question topic half mastered outranks a 9-question one barely started.
- * Equal gains (in practice: topics with nothing left to gain) go by slug, so
- * the order is stable.
- */
-export function topicsByGain(deck: readonly Question[], progress: ProgressMap): readonly RankedTopic[] {
-  return categoryStrength(deck, progress)
-    .map((row) => ({ ...row, gain: pointsToGain(deck.filter((q) => q.category === row.category), progress) }))
-    .sort((a, b) => b.gain - a.gain || (a.category < b.category ? -1 : 1));
 }

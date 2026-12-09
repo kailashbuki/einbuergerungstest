@@ -57,10 +57,10 @@ describe('useT interpolation', () => {
       createElement(
         I18nContext.Provider,
         { value: contextValue({}) },
-        createElement(Probe, { onValue: ({ t }) => (captured = t('drill.count', { count: 1234 })) }),
+        createElement(Probe, { onValue: ({ t }) => (captured = t('ladder.mastered', { count: 1234 })) }),
       ),
     );
-    expect(captured).toBe(EN_MESSAGES['drill.count']?.replace('{count}', '1,234'));
+    expect(captured).toBe(EN_MESSAGES['ladder.mastered']?.replace('{count}', '1,234'));
     expect(captured).toContain('1,234');
   });
 });

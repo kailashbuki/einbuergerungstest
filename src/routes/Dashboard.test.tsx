@@ -300,7 +300,7 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
   });
 
-  it('has no "Where your points are" card: ranking topics is Drill\'s job', () => {
+  it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
     renderDashboard();
     expect(screen.queryByRole('region', { name: 'Where your points are' })).toBeNull();
     expect(screen.queryByText(/more exam points if mastered/)).toBeNull();
@@ -321,7 +321,7 @@ describe('Dashboard with seeded progress', () => {
     // No separate "seen" line: the filled part of each bar is what was seen.
     expect(within(mastery).queryByText(/seen/)).not.toBeInTheDocument();
     expect(within(mastery).getByText('Right twice in a row, without hints')).toBeInTheDocument();
-    expect(within(mastery).getByRole('link', { name: 'Worlds' })).toHaveAttribute('href', '/worlds');
+    expect(within(mastery).getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/worlds');
   });
 
   it('labels the mock taken in another Bundesland and keeps it out of the trend', () => {

@@ -24,7 +24,8 @@ import { Button } from '@/components/ui/Button';
 import { useT } from '@/i18n/useT';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
-import { allLevels, isLevelUnlocked, levelById, nextLevel, worldOfLevel } from '@/lib/curriculum';
+import { allLevels, isLevelUnlocked, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
+import type { StateCode } from '@/data/states';
 import {
   CLEAR_THRESHOLD,
   isLevelCleared,
@@ -54,7 +55,7 @@ import type { Level, OptionKey, Question, QuestionId, SessionResult } from '@/ty
 
 /* ──────────────────────────── drill parameters ──────────────────────────── */
 
-const DRILL_SCOPES = ['due', 'new', 'missed', 'nemesis', 'flagged', 'category', 'all', 'ids'] as const;
+const DRILL_SCOPES = ['due', 'new', 'missed', 'nemesis', 'flagged', 'world', 'category', 'all', 'ids'] as const;
 type DrillScope = (typeof DRILL_SCOPES)[number];
 
 /**
@@ -117,8 +118,17 @@ interface DrillQueueInput {
   readonly now: number;
   readonly scope: DrillScope;
   readonly category: CategoryId | null;
+  /** The world's questions for `scope=world`, or `null` for an unknown world. */
+  readonly worldIds: readonly QuestionId[] | null;
   readonly size: number;
   readonly ids: readonly QuestionId[];
+}
+
+/** Every question of a world, once (boss levels reuse earlier questions). */
+function worldQuestionIds(state: StateCode, worldId: string | null): readonly QuestionId[] | null {
+  if (worldId === null) return null;
+  const world = worldById(state, worldId);
+  return world === undefined ? null : [...new Set(world.levels.flatMap((level) => level.questionIds))];
 }
 
 /**
@@ -136,6 +146,7 @@ function buildDrillQueue({
   now,
   scope,
   category,
+  worldIds,
   size,
   ids,
 }: DrillQueueInput): readonly Question[] {
@@ -163,6 +174,12 @@ function buildDrillQueue({
   } else if (scope === 'category') {
     // An unknown or missing category must not yield an empty screen.
     const filtered = category === null ? deck : deck.filter((q) => q.category === category);
+    pool = filtered.length > 0 ? filtered : deck;
+  } else if (scope === 'world') {
+    // A world's own questions, as grouped by the curriculum. A stale or unknown
+    // world id degrades to the whole deck, like an unknown category.
+    const inWorld = new Set(worldIds ?? []);
+    const filtered = deck.filter((q) => inWorld.has(q.id));
     pool = filtered.length > 0 ? filtered : deck;
   } else if (scope === 'new') {
     // Never answered. All equally weak to `buildDrill`, so the day-seeded
@@ -226,6 +243,7 @@ export default function Session(): ReactNode {
 
   const scope = parseScope(search.get('scope'));
   const category = parseCategory(search.get('category'));
+  const worldParam = search.get('world');
   const size = parseSize(search.get('size'));
   const idsParam = search.get('ids');
   const [replay, setReplay] = useState(0);
@@ -233,7 +251,7 @@ export default function Session(): ReactNode {
   // One string that changes exactly when a *different* session is being asked
   // for. It deliberately excludes `progress`: the queue must not reshuffle
   // itself under the user as they answer.
-  const sessionKey = [mode, levelId ?? '', scope, category ?? '', String(size), idsParam ?? '', String(replay)].join(
+  const sessionKey = [mode, levelId ?? '', scope, category ?? '', worldParam ?? '', String(size), idsParam ?? '', String(replay)].join(
     '|',
   );
 
@@ -273,6 +291,7 @@ export default function Session(): ReactNode {
         now,
         scope,
         category,
+        worldIds: worldQuestionIds(activeState, worldParam),
         size,
         ids: parseIds(idsParam),
       }).map((q) => q.id);
@@ -397,7 +416,7 @@ export default function Session(): ReactNode {
   /* ─────────────────────────── quit / pause ─────────────────────────────── */
 
   const [confirmQuit, setConfirmQuit] = useState(false);
-  const fallbackHref = mode === 'learn' ? '/worlds' : '/drill';
+  const fallbackHref = '/worlds';
 
   const doQuit = useCallback(() => {
     const state = useSessionStore.getState();
@@ -463,7 +482,7 @@ export default function Session(): ReactNode {
       <Shell title={title}>
         <p className="text-fg-muted">{t('drill.empty')}</p>
         <Link to={fallbackHref} className="text-accent underline">
-          {mode === 'learn' ? t('done.backToWorlds') : t('drill.title')}
+          {t('done.backToWorlds')}
         </Link>
       </Shell>
     );
