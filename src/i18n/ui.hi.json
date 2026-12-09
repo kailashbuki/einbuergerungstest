@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "सवाल, जवाब और व्याख्या के अनुवाद। यह इंटरफ़ेस भाषा से अलग है।",
   "set.translationLanguage.off": "बंद (सिर्फ़ जर्मन)",
   "set.alwaysShowTranslation": "अनुवाद हमेशा दिखाएं",
-  "set.alwaysShowTranslation.desc": "जवाब देने तक छिपाने के बजाय अनुवाद तुरंत दिखाएं।",
+  "set.alwaysShowTranslation.desc": "“अनुवाद दिखाएं” दबाने का इंतज़ार किए बिना सवाल और उसके जवाबों का अनुवाद तुरंत दिखाएं।",
   "set.mockTranslations": "मॉक एग्जाम में अनुवाद की अनुमति दें",
   "set.mockTranslations.desc": "असली परीक्षा सिर्फ़ जर्मन में होती है। इसे चालू करने से आपका अनुमानित स्कोर कम सटीक हो जाता है।",
   "set.section.practice": "अभ्यास",

@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "ترجمة نص السؤال والإجابات والتفسيرات. مستقلة عن لغة الواجهة.",
   "set.translationLanguage.off": "إيقاف (الألمانية فقط)",
   "set.alwaysShowTranslation": "إظهار الترجمة دائماً",
-  "set.alwaysShowTranslation.desc": "إظهار الترجمة فوراً بدل إخفائها حتى تجيب.",
+  "set.alwaysShowTranslation.desc": "إظهار ترجمة السؤال وإجاباته فوراً، بدل انتظار الضغط على «إظهار الترجمة».",
   "set.mockTranslations": "السماح بالترجمة في الامتحانات التجريبية",
   "set.mockTranslations.desc": "الامتحان الحقيقي بالألمانية فقط. تفعيل هذا الخيار يجعل نتيجتك المتوقعة أقل دقة.",
   "set.section.practice": "التدريب",

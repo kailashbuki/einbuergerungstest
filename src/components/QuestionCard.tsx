@@ -291,8 +291,10 @@ export function QuestionCard({
   };
 
   const optionText = (key: OptionKey): string => question.options[key];
+  // One switch for question and answers: showing the answers in translation
+  // by default would hand over the meaning the user is trying to learn.
   const optionTranslation = (key: OptionKey): string | null => {
-    if (panel || translation === undefined) return null;
+    if (!translationOpen || panel || translation === undefined) return null;
     const value = translation.options[key];
     return value.trim().length > 0 ? value : null;
   };

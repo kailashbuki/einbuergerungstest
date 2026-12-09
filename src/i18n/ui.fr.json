@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "Traductions du texte des questions, réponses et explications. Indépendant de la langue de l'interface.",
   "set.translationLanguage.off": "Désactivé (allemand uniquement)",
   "set.alwaysShowTranslation": "Toujours afficher la traduction",
-  "set.alwaysShowTranslation.desc": "Affiche la traduction immédiatement au lieu de la cacher jusqu'à ta réponse.",
+  "set.alwaysShowTranslation.desc": "Affiche tout de suite la question et ses réponses traduites, au lieu d’attendre que tu touches « Afficher la traduction ».",
   "set.mockTranslations": "Autoriser les traductions en examen blanc",
   "set.mockTranslations.desc": "L'examen réel est uniquement en allemand. Activer ceci rend ton score prévu moins fiable.",
   "set.section.practice": "Entraînement",

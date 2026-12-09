@@ -150,6 +150,41 @@ describe('localization: UI direction is independent of translation direction', (
     expect(german.getAttribute('lang')).toBe('de');
   });
 
+  it('keeps question and answer translations behind one button', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ translation: 'ar', alwaysShowTranslation: false, recallFirst: false });
+    const user = userEvent.setup();
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+
+    // Answers in translation would give away the meaning the user is learning,
+    // so nothing is translated until they ask.
+    const show = await screen.findByRole('button', { name: 'Show translation' });
+    expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(0);
+
+    await user.click(show);
+    const options = OPTION_KEYS.map((key) => screen.getByText(prose.options[key]).closest('button'));
+    for (const option of options) {
+      expect(option?.querySelector('[data-translation-locale="ar"]')).not.toBeNull();
+    }
+    expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(1 + OPTION_KEYS.length);
+
+    await user.click(screen.getByRole('button', { name: 'Hide translation' }));
+    expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(0);
+  });
+
+  it('shows question and answer translations straight away with "always show"', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ translation: 'ar', alwaysShowTranslation: true, recallFirst: false });
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+
+    await waitFor(() =>
+      expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(1 + OPTION_KEYS.length),
+    );
+    expect(screen.queryByRole('button', { name: 'Show translation' })).not.toBeInTheDocument();
+  });
+
   it('renders no translation block at all when translation is off', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;

@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "Übersetzung von Fragetext, Antworten und Erklärungen. Unabhängig von der App-Sprache.",
   "set.translationLanguage.off": "Aus (nur Deutsch)",
   "set.alwaysShowTranslation": "Übersetzung immer anzeigen",
-  "set.alwaysShowTranslation.desc": "Zeigt die Übersetzung sofort an, statt sie bis zur Antwort zu verbergen.",
+  "set.alwaysShowTranslation.desc": "Zeigt Frage und Antworten sofort übersetzt an, statt erst nach Tippen auf „Übersetzung anzeigen“.",
   "set.mockTranslations": "Übersetzungen in Prüfungssimulation erlauben",
   "set.mockTranslations.desc": "Die echte Prüfung ist nur auf Deutsch. Wenn du das aktivierst, ist deine voraussichtliche Punktzahl weniger genau.",
   "set.section.practice": "Übung",

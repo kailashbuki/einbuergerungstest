@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "Translations of question text, answers and explanations. Independent of the interface language.",
   "set.translationLanguage.off": "Off (German only)",
   "set.alwaysShowTranslation": "Always show translation",
-  "set.alwaysShowTranslation.desc": "Show the translation immediately instead of hiding it until you answer.",
+  "set.alwaysShowTranslation.desc": "Show the question and its answers translated right away, instead of after tapping “Show translation”.",
   "set.mockTranslations": "Allow translations in mock exams",
   "set.mockTranslations.desc": "The real exam is German only. Turning this on makes your predicted score less predictive.",
   "set.section.practice": "Practice",

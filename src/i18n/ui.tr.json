@@ -224,7 +224,7 @@
   "set.translationLanguage.desc": "Soru metninin, cevapların ve açıklamaların çevirisi. Arayüz dilinden bağımsızdır.",
   "set.translationLanguage.off": "Kapalı (sadece Almanca)",
   "set.alwaysShowTranslation": "Çeviriyi her zaman göster",
-  "set.alwaysShowTranslation.desc": "Cevap verene kadar gizlemek yerine çeviriyi hemen göster.",
+  "set.alwaysShowTranslation.desc": "Soruyu ve cevaplarını, “Çeviriyi göster”e dokunmanı beklemeden hemen çevrilmiş olarak göster.",
   "set.mockTranslations": "Deneme sınavlarında çeviriye izin ver",
   "set.mockTranslations.desc": "Gerçek sınav sadece Almanca. Bunu açmak tahmini puanının doğruluğunu azaltır.",
   "set.section.practice": "Alıştırma",
