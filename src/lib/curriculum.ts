@@ -259,10 +259,15 @@ function percentOf(progressPercentByLevel: Readonly<Record<string, number>>, lev
  *
  * @param progressPercentByLevel completion per level id, 0–100. Missing entries
  *   count as 0, so the caller can pass a sparse map.
+ * @param clearedLevelIds the levels `isLevelCleared` counts as cleared. When
+ *   given, it alone decides: a level opens exactly when the previous one reads
+ *   as cleared on screen, including by a past passing run, and a rounded 69.5%
+ *   does not open it early. The percent is then only reported.
  */
 export function isLevelUnlocked(
   levelId: string,
   progressPercentByLevel: Readonly<Record<string, number>>,
+  clearedLevelIds?: ReadonlySet<string>,
 ): LevelGate {
   const base = { levelId, requiredPercent: UNLOCK_THRESHOLD_PERCENT } as const;
 
@@ -281,7 +286,10 @@ export function isLevelUnlocked(
   }
 
   const previousPercent = percentOf(progressPercentByLevel, previousLevelId);
-  const unlocked = previousPercent >= UNLOCK_THRESHOLD_PERCENT;
+  const unlocked =
+    clearedLevelIds !== undefined
+      ? clearedLevelIds.has(previousLevelId)
+      : previousPercent >= UNLOCK_THRESHOLD_PERCENT;
   return {
     ...base,
     unlocked,

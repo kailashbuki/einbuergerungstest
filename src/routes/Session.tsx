@@ -42,7 +42,8 @@ import {
   dueForReview,
   seededRng,
 } from '@/lib/scheduler';
-import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
+import { useActiveState, useAppStore, useHydrated, useProgress, useSessions } from '@/store';
+import { clearedLevelIds } from '@/lib/nextStep';
 import {
   canRequeue,
   correctCount,
@@ -211,6 +212,7 @@ export default function Session(): ReactNode {
   const hydrated = useHydrated();
   const activeState = useActiveState();
   const progress = useProgress();
+  const sessions = useSessions();
 
   const mode = levelId !== undefined ? 'learn' : 'drill';
 
@@ -235,8 +237,8 @@ export default function Session(): ReactNode {
     for (const candidate of allLevels(activeState)) {
       percentByLevel[candidate.id] = levelProgressPercent(candidate.questionIds, progress);
     }
-    return isLevelUnlocked(levelId, percentByLevel);
-  }, [levelId, activeState, progress]);
+    return isLevelUnlocked(levelId, percentByLevel, clearedLevelIds(activeState, progress, sessions));
+  }, [levelId, activeState, progress, sessions]);
 
   const blockedByGate = gate !== null && !gate.unlocked && !enteredAnyway;
 

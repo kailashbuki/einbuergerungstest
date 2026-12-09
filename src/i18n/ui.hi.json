@@ -91,7 +91,7 @@
   "worlds.level.toClear": "पूरा करने के लिए {count} चाहिए",
   "worlds.boss": "बॉस लेवल",
   "worlds.alwaysOpen": "हमेशा खुला",
-  "worlds.recommended": "अगला सुझाव",
+  "worlds.recommended": "अगला",
   "worlds.star.cleared": "पूरा हुआ",
   "level.review": "सवाल दोबारा देखें",
   "level.title": "लेवल {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "सब कुछ रीसेट करें",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "सिर्फ़ जर्मन",
-  "drill.scope.due": "दोहराने का समय",
   "drill.scope.nemesis": "सबसे मुश्किल सवाल",
   "drill.scope.flagged": "फ़्लैग किए गए",
-  "drill.due.desc": "सवाल जिन्हें आप भूलने वाले हैं",
-  "drill.due.start": "अभी {count} दोहराएँ",
   "drill.size.label": "हर अभ्यास में सवाल",
   "drill.set.nemesis.desc": "3 या ज़्यादा बार गलत",
   "drill.set.nemesis.none": "अभी कोई नहीं: कोई सवाल 3 बार गलत नहीं",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "पिछली बार जवाब देने पर गलत",
   "drill.set.missed.none": "कोई नहीं: पिछली बार कुछ गलत नहीं",
   "worlds.level.passed": "पास · दोहराने के लिए {count}",
-  "worlds.level.locked": "पहले {level} पूरा करें"
+  "worlds.level.locked": "पहले {level} पूरा करें",
+  "dash.mastery.drillMissedSome": "{count} गलत सवालों में से {now} का अभ्यास करें",
+  "dash.mastery.drillNewSome": "अभी तक न आज़माए गए {count} सवालों में से {now} का अभ्यास करें"
 }

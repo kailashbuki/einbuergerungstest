@@ -91,7 +91,7 @@
   "worlds.level.toClear": "{count} pour réussir",
   "worlds.boss": "Niveau boss",
   "worlds.alwaysOpen": "Toujours ouvert",
-  "worlds.recommended": "Recommandé ensuite",
+  "worlds.recommended": "Suivant",
   "worlds.star.cleared": "Réussi",
   "level.review": "Revoir les questions",
   "level.title": "Niveau {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "Tout réinitialiser",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "Allemand uniquement",
-  "drill.scope.due": "À revoir",
   "drill.scope.nemesis": "Questions coriaces",
   "drill.scope.flagged": "Marquées",
-  "drill.due.desc": "Les questions que tu es sur le point d’oublier",
-  "drill.due.start": "Réviser {count} maintenant",
   "drill.size.label": "Questions par entraînement",
   "drill.set.nemesis.desc": "Ratées 3 fois ou plus",
   "drill.set.nemesis.none": "Aucune pour l’instant : rien raté 3 fois",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "Fausses la dernière fois que tu as répondu",
   "drill.set.missed.none": "Aucune : rien de faux la dernière fois",
   "worlds.level.passed": "Réussi · {count} à revoir",
-  "worlds.level.locked": "réussis d’abord {level}"
+  "worlds.level.locked": "réussis d’abord {level}",
+  "dash.mastery.drillMissedSome": "T’entraîner sur {now} des {count} questions ratées",
+  "dash.mastery.drillNewSome": "T’entraîner sur {now} des {count} questions pas encore essayées"
 }

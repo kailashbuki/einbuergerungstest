@@ -286,6 +286,15 @@ describe('soft gating', () => {
     expect(isLevelUnlocked(secondLevelId, {}).unlocked).toBe(false);
   });
 
+  it('lets the cleared set alone decide when one is given', () => {
+    // Cleared by a past passing run although only 40% are right now: open.
+    const byPass = isLevelUnlocked(secondLevelId, { [firstLevelId]: 40 }, new Set([firstLevelId]));
+    expect(byPass.unlocked).toBe(true);
+    expect(byPass.previousPercent).toBe(40);
+    // 70% after rounding but not cleared: stays locked, matching "need N to clear".
+    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: 70 }, new Set()).unlocked).toBe(false);
+  });
+
   it('gates a boss level on the last normal level of its world', () => {
     const world = FEDERAL_WORLDS[0];
     const lastNormal = normalLevels(world as World).at(-1);

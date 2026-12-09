@@ -91,7 +91,7 @@
   "worlds.level.toClear": "need {count} to clear",
   "worlds.boss": "Boss level",
   "worlds.alwaysOpen": "Always open",
-  "worlds.recommended": "Recommended next",
+  "worlds.recommended": "Next",
   "worlds.star.cleared": "Cleared",
   "level.review": "Review questions",
   "level.title": "Level {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "Reset everything",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "German only",
-  "drill.scope.due": "Due for review",
   "drill.scope.nemesis": "Nemesis",
   "drill.scope.flagged": "Flagged",
-  "drill.due.desc": "Questions you’re about to forget",
-  "drill.due.start": "Review {count} now",
   "drill.size.label": "Questions per drill",
   "drill.set.nemesis.desc": "Missed 3 or more times",
   "drill.set.nemesis.none": "None yet: nothing missed 3 times",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "Wrong the last time you answered",
   "drill.set.missed.none": "None: nothing wrong last time",
   "worlds.level.passed": "Passed · {count} to review",
-  "worlds.level.locked": "clear {level} first"
+  "worlds.level.locked": "clear {level} first",
+  "dash.mastery.drillMissedSome": "Drill {now} of the {count} missed questions",
+  "dash.mastery.drillNewSome": "Drill {now} of the {count} questions not tried yet"
 }

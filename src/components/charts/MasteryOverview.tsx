@@ -9,6 +9,8 @@
 // separate "seen" figure: the filled part of the bar is what has been seen.
 
 import { Link } from 'react-router-dom';
+import { drillHref } from '@/components/practice';
+import { DEFAULT_DRILL_SIZE } from '@/lib/scheduler';
 import { useT } from '@/i18n/useT';
 import type { MasteryCounts } from '@/lib/mastery';
 import { LADDER_FILL, LadderBar, ladderTotal, type LadderStep } from './LadderBar';
@@ -28,9 +30,11 @@ export interface MasteryOverviewProps {
 const ORDER: readonly LadderStep[] = ['mastered', 'familiar', 'learning', 'new'];
 
 /** The steps a drill can work on directly, and the drill that does it. */
-const DRILL_FOR: Partial<Record<LadderStep, { readonly scope: string; readonly label: string }>> = {
-  learning: { scope: 'missed', label: 'dash.mastery.drillMissed' },
-  new: { scope: 'new', label: 'dash.mastery.drillNew' },
+const DRILL_FOR: Partial<
+  Record<LadderStep, { readonly scope: string; readonly label: string; readonly labelSome: string }>
+> = {
+  learning: { scope: 'missed', label: 'dash.mastery.drillMissed', labelSome: 'dash.mastery.drillMissedSome' },
+  new: { scope: 'new', label: 'dash.mastery.drillNew', labelSome: 'dash.mastery.drillNewSome' },
 };
 
 export function MasteryOverview({ groups }: MasteryOverviewProps) {
@@ -85,8 +89,14 @@ export function MasteryOverview({ groups }: MasteryOverviewProps) {
               <dd className="shrink-0 text-end font-semibold tabular-nums text-fg">
                 {drill !== undefined && count > 0 ? (
                   <Link
-                    to={`/drill/run?scope=${drill.scope}`}
-                    aria-label={t(drill.label, { count: formatNumber(count) })}
+                    to={drillHref(drill.scope, DEFAULT_DRILL_SIZE)}
+                    // One drill is DEFAULT_DRILL_SIZE questions; say so rather
+                    // than promise all of them.
+                    aria-label={
+                      count > DEFAULT_DRILL_SIZE
+                        ? t(drill.labelSome, { now: formatNumber(DEFAULT_DRILL_SIZE), count: formatNumber(count) })
+                        : t(drill.label, { count: formatNumber(count) })
+                    }
                     className="relative inline-flex items-center gap-0.5 text-accent after:absolute after:-inset-x-3 after:-inset-y-2.5 after:content-['']"
                   >
                     {formatNumber(count)}

@@ -22,6 +22,7 @@ import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
 import { MasteryOverview, ReadinessCard, StreakStrip, type MasteryGroup } from '@/components/charts';
+import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
 import { activeDeck, federalQuestions, stateQuestions } from '@/lib/deck';
@@ -39,13 +40,6 @@ const MOCK_PREVIEW = 3;
 const MOCK_CHART_HEIGHT = 120;
 /** A single attempt is a stat, not a chart — one point is not a trend. */
 const MIN_POINTS_FOR_TREND = 2;
-/** Rough pace for the time estimates on the action button. */
-const SECONDS_PER_QUESTION = 30;
-
-function minutesFor(questions: number): number {
-  return Math.max(1, Math.round((questions * SECONDS_PER_QUESTION) / 60));
-}
-
 /* ───────────────────────────── small pieces ───────────────────────────── */
 
 function Card({
@@ -81,32 +75,6 @@ function QuietLink({ to, children }: { readonly to: string; readonly children: R
   );
 }
 
-/** The one primary action: full-width, two lines, arrow at the inline end. */
-function PrimaryAction({ to, label, detail }: { readonly to: string; readonly label: string; readonly detail: string }) {
-  return (
-    <Link
-      to={to}
-      className="flex min-h-touch items-center justify-between gap-3 rounded-xl bg-accent px-4 py-3 text-accent-fg"
-    >
-      <span className="min-w-0">
-        <span className="block text-base font-semibold">{label}</span>
-        <span className="block text-xs opacity-90">{detail}</span>
-      </span>
-      <svg
-        viewBox="0 0 20 20"
-        aria-hidden="true"
-        focusable="false"
-        className="h-5 w-5 shrink-0 rtl:-scale-x-100"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path d="M4 10h11m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </Link>
-  );
-}
-
 function useActionProps(action: NextAction): { to: string; label: string; detail: string } {
   const { t } = useT();
   switch (action.kind) {
@@ -120,14 +88,8 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
         }),
       };
     case 'review':
-      return {
-        to: '/drill/run?scope=due',
-        label: t('dash.next.review'),
-        detail:
-          action.waiting > 0
-            ? t('dash.next.reviewWaiting', { count: action.now, waiting: action.waiting })
-            : t('dash.next.reviewDetail', { count: action.now, minutes: minutesFor(action.now) }),
-      };
+      // Shared with Learn, so the same action reads and links the same there.
+      return reviewActionProps(t, action.now + action.waiting);
     case 'continue':
       return {
         to: `/level/${action.level.id}`,

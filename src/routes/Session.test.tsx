@@ -475,3 +475,33 @@ describe('the "world" drill', () => {
     for (const slot of useSessionStore.getState().slots) expect(questionById(slot.questionId)?.category).toBe(topic);
   });
 });
+
+describe('the unlock gate', () => {
+  it('lets a level in without the lock nudge when the previous one was cleared by a past run', async () => {
+    const [first, second] = allLevels('BW');
+    useAppStore.setState({
+      sessions: [
+        {
+          id: 'past',
+          mode: 'learn',
+          levelId: first!.id,
+          state: 'BW',
+          startedAt: 1,
+          finishedAt: 2,
+          answers: first!.questionIds.map((questionId) => ({ questionId, chosen: 'a', correct: true, hintsUsed: 0, ms: 1 })),
+          correct: first!.questionIds.length,
+          total: first!.questionIds.length,
+        },
+      ],
+    });
+    renderLevel(second!.id);
+    await screen.findByText(questionsOf(second!)[0]!.question);
+    expect(screen.queryByRole('button', { name: 'Enter anyway' })).toBeNull();
+  });
+
+  it('still nudges when the previous level is not cleared', async () => {
+    const [, second] = allLevels('BW');
+    renderLevel(second!.id);
+    expect(await screen.findByRole('button', { name: 'Enter anyway' })).toBeInTheDocument();
+  });
+});

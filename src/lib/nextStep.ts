@@ -41,6 +41,19 @@ export interface LevelProgress {
  * after the furthest cleared" alone would then recommend nothing at all, and
  * the dashboard would send a user at 12/33 to a mock exam.
  */
+/** Every level `isLevelCleared` counts as cleared, past passing runs included. */
+export function clearedLevelIds(
+  state: StateCode,
+  progress: ProgressMap,
+  sessions: readonly SessionResult[],
+): ReadonlySet<string> {
+  return new Set(
+    allLevels(state)
+      .filter((level) => isLevelCleared(level.questionIds, progress, lastAnswersForLevel(sessions, level.id)))
+      .map((level) => level.id),
+  );
+}
+
 export function levelProgress(
   state: StateCode,
   progress: ProgressMap,

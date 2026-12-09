@@ -91,7 +91,7 @@
   "worlds.level.toClear": "تحتاج {count} لاجتيازه",
   "worlds.boss": "مستوى الزعيم",
   "worlds.alwaysOpen": "مفتوح دائماً",
-  "worlds.recommended": "التالي الموصى به",
+  "worlds.recommended": "التالي",
   "worlds.star.cleared": "مكتمل",
   "level.review": "مراجعة الأسئلة",
   "level.title": "المستوى {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "إعادة ضبط كل شيء",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "الألمانية فقط",
-  "drill.scope.due": "مستحقة للمراجعة",
   "drill.scope.nemesis": "الأسئلة العنيدة",
   "drill.scope.flagged": "المعلَّمة",
-  "drill.due.desc": "أسئلة أوشكت على نسيانها",
-  "drill.due.start": "راجع الآن: {count}",
   "drill.size.label": "عدد الأسئلة في كل تدريب",
   "drill.set.nemesis.desc": "أخطأت فيها 3 مرات أو أكثر",
   "drill.set.nemesis.none": "لا شيء بعد: لم تخطئ في أي سؤال 3 مرات",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "كانت خاطئة آخر مرة أجبت فيها",
   "drill.set.missed.none": "لا شيء: لم تخطئ في شيء آخر مرة",
   "worlds.level.passed": "ناجح · {count} للمراجعة",
-  "worlds.level.locked": "اجتز {level} أولًا"
+  "worlds.level.locked": "اجتز {level} أولًا",
+  "dash.mastery.drillMissedSome": "تدرّب على {now} من {count} سؤالًا أخطأت فيها",
+  "dash.mastery.drillNewSome": "تدرّب على {now} من {count} سؤالًا لم تجرّبها بعد"
 }

@@ -147,10 +147,10 @@ describe('MasteryOverview', () => {
     ]);
   });
 
-  it('links the missed and not-tried counts to the drills that work on exactly those', () => {
+  it('links the missed and not-tried counts to one drill of each, and says it is one drill, not all', () => {
     renderChart(<MasteryOverview groups={groups} />);
-    expect(screen.getByRole('link', { name: 'Drill the 65 missed questions' })).toHaveAttribute('href', '/drill/run?scope=missed');
-    expect(screen.getByRole('link', { name: 'Drill the 90 questions not tried yet' })).toHaveAttribute('href', '/drill/run?scope=new');
+    expect(screen.getByRole('link', { name: 'Drill 10 of the 65 missed questions' })).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
+    expect(screen.getByRole('link', { name: 'Drill 10 of the 90 questions not tried yet' })).toHaveAttribute('href', '/drill/run?scope=new&size=10');
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
@@ -165,6 +165,11 @@ describe('MasteryOverview', () => {
     const links = container.querySelectorAll('dl a');
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a.className).toMatch(/after:-inset-y-2\.5/);
+  });
+
+  it('names the whole set when it fits in one drill', () => {
+    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 4, new: 0 } }]} />);
+    expect(screen.getByRole('link', { name: 'Drill the 4 missed questions' })).toBeInTheDocument();
   });
 
   it('does not link a step with nothing in it', () => {

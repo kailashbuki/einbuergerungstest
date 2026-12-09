@@ -91,7 +91,7 @@
   "worlds.level.toClear": "geçmek için {count} gerekli",
   "worlds.boss": "Patron seviyesi",
   "worlds.alwaysOpen": "Her zaman açık",
-  "worlds.recommended": "Sıradaki öneri",
+  "worlds.recommended": "Sıradaki",
   "worlds.star.cleared": "Tamamlandı",
   "level.review": "Soruları incele",
   "level.title": "Seviye {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "Her şeyi sıfırla",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "Sadece Almanca",
-  "drill.scope.due": "Tekrar zamanı gelenler",
   "drill.scope.nemesis": "Kabus sorular",
   "drill.scope.flagged": "İşaretlenenler",
-  "drill.due.desc": "Unutmak üzere olduğun sorular",
-  "drill.due.start": "Şimdi {count} soruyu tekrarla",
   "drill.size.label": "Alıştırma başına soru",
   "drill.set.nemesis.desc": "3 veya daha fazla kez yanlış",
   "drill.set.nemesis.none": "Henüz yok: 3 kez yanlış yapılan soru yok",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "Son cevapladığında yanlıştı",
   "drill.set.missed.none": "Yok: geçen sefer yanlış yok",
   "worlds.level.passed": "Geçildi · {count} tekrar edilecek",
-  "worlds.level.locked": "önce {level} seviyesini geç"
+  "worlds.level.locked": "önce {level} seviyesini geç",
+  "dash.mastery.drillMissedSome": "{count} yanlış sorudan {now} tanesini çalış",
+  "dash.mastery.drillNewSome": "Henüz denenmemiş {count} sorudan {now} tanesini çalış"
 }

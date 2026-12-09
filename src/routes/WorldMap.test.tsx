@@ -167,6 +167,40 @@ describe('WorldMap', () => {
     expect(within(summary!).getByText('right once')).toBeInTheDocument();
   });
 
+  it('unlocks the next level when the previous one reads as cleared by a past run, so the two rows agree', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    // Only 3 right now, but the last run of level 1.1 passed with 10 of 12.
+    await answerCorrect(WORLD_1_LEVEL_1.questionIds, 3);
+    useAppStore.setState({
+      sessions: [
+        {
+          id: 's1',
+          mode: 'learn',
+          levelId: WORLD_1_LEVEL_1.id,
+          state: 'BW',
+          startedAt: 1,
+          finishedAt: 2,
+          answers: WORLD_1_LEVEL_1.questionIds.map((questionId, i) => ({ questionId, chosen: 'a', correct: i < 10, hintsUsed: 0, ms: 1 })),
+          correct: 10,
+          total: 12,
+        },
+      ],
+    });
+    renderWorldMap();
+    const first = screen.getByText(WORLD_1_LEVEL_1.name).closest('a')!;
+    expect(within(first).getByTestId('level-right')).toHaveTextContent('Passed · 9 to review');
+    const second = screen.getByText(WORLD_1_LEVEL_2.name).closest('a')!;
+    expect(within(second).getByTestId('level-right')).toHaveTextContent('need 9 to clear');
+  });
+
+  it('opens only the world holding the next level; the others stay folded with their ladder showing', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    renderWorldMap();
+    const worlds = [...document.querySelectorAll('details')].filter((d) => d.id !== 'practice');
+    expect(worlds.filter((d) => d.open)).toHaveLength(1);
+    expect(within(worlds.find((d) => d.open)!).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
+  });
+
   it('marks the level that nextLevel returns as recommended', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     // Fully clear the very first level so there is an unambiguous "next" level.
@@ -180,11 +214,11 @@ describe('WorldMap', () => {
     const recommendedTile = screen.getByText(WORLD_1_LEVEL_2.name).closest('li');
     expect(recommendedTile).not.toBeNull();
     if (recommendedTile === null) throw new Error('unreachable');
-    expect(within(recommendedTile).getByText('Recommended next')).toBeInTheDocument();
+    expect(within(recommendedTile).getByText('Next')).toBeInTheDocument();
 
     const clearedTile = screen.getByText(WORLD_1_LEVEL_1.name).closest('li');
     expect(clearedTile).not.toBeNull();
     if (clearedTile === null) throw new Error('unreachable');
-    expect(within(clearedTile).queryByText('Recommended next')).not.toBeInTheDocument();
+    expect(within(clearedTile).queryByText('Next')).not.toBeInTheDocument();
   });
 });

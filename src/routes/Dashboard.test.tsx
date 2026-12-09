@@ -275,7 +275,7 @@ describe('Dashboard with seeded progress', () => {
     // Every seeded row has dueAt 0, so all 60 answered questions are due.
     renderDashboard();
     const action = screen.getByRole('link', { name: /Review due questions/ });
-    expect(action).toHaveAttribute('href', '/drill/run?scope=due');
+    expect(action).toHaveAttribute('href', '/drill/run?scope=due&size=10');
     expect(action).toHaveTextContent(`${DEFAULT_DRILL_SIZE} now · ${60 - DEFAULT_DRILL_SIZE} more waiting after this`);
   });
 

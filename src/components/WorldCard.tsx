@@ -40,7 +40,11 @@ export function WorldCard({
   practiceHref,
 }: WorldCardProps) {
   const { t } = useT();
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(
+    // Open only the world holding the next level, so it is not many screens
+    // down; every other world still shows its ladder while folded.
+    () => world.levels.some((level) => level.id === recommendedLevelId),
+  );
 
   const handleToggle = (event: SyntheticEvent<HTMLDetailsElement>): void => {
     setOpen(event.currentTarget.open);
@@ -68,6 +72,9 @@ export function WorldCard({
     ),
   );
   const clearedCount = cleared.filter(Boolean).length;
+  // Gating looks only at the previous level in the same world, so this world's
+  // own cleared levels are all `isLevelUnlocked` needs.
+  const clearedIds = new Set(world.levels.filter((_, i) => cleared[i]).map((level) => level.id));
 
   return (
     <details
@@ -117,7 +124,7 @@ export function WorldCard({
 
       <ul className="divide-y divide-line border-t border-line">
         {world.levels.map((level, index) => {
-          const gate = isLevelUnlocked(level.id, percentByLevel);
+          const gate = isLevelUnlocked(level.id, percentByLevel, clearedIds);
           const previous = world.levels.find(
             (l) => l.id === gate.previousLevelId,
           );

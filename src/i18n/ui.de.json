@@ -91,7 +91,7 @@
   "worlds.level.toClear": "{count} nötig zum Schaffen",
   "worlds.boss": "Boss-Level",
   "worlds.alwaysOpen": "Immer offen",
-  "worlds.recommended": "Als Nächstes empfohlen",
+  "worlds.recommended": "Als Nächstes",
   "worlds.star.cleared": "Geschafft",
   "level.review": "Fragen ansehen",
   "level.title": "Level {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "Alles zurücksetzen",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "Nur Deutsch",
-  "drill.scope.due": "Zur Wiederholung fällig",
   "drill.scope.nemesis": "Problemfragen",
   "drill.scope.flagged": "Markiert",
-  "drill.due.desc": "Fragen, die du bald vergisst",
-  "drill.due.start": "Jetzt {count} wiederholen",
   "drill.size.label": "Fragen pro Übung",
   "drill.set.nemesis.desc": "3-mal oder öfter falsch",
   "drill.set.nemesis.none": "Noch keine: nichts 3-mal falsch",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "Beim letzten Mal falsch beantwortet",
   "drill.set.missed.none": "Keine: zuletzt nichts falsch",
   "worlds.level.passed": "Bestanden · {count} zu wiederholen",
-  "worlds.level.locked": "erst {level} schaffen"
+  "worlds.level.locked": "erst {level} schaffen",
+  "dash.mastery.drillMissedSome": "{now} der {count} falsch beantworteten Fragen üben",
+  "dash.mastery.drillNewSome": "{now} der {count} noch nicht versuchten Fragen üben"
 }

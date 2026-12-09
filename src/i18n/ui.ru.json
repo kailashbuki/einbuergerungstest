@@ -91,7 +91,7 @@
   "worlds.level.toClear": "нужно {count}, чтобы пройти",
   "worlds.boss": "Босс-уровень",
   "worlds.alwaysOpen": "Всегда открыт",
-  "worlds.recommended": "Рекомендуем далее",
+  "worlds.recommended": "Дальше",
   "worlds.star.cleared": "Пройдено",
   "level.review": "Повторить вопросы",
   "level.title": "Уровень {name}",
@@ -355,11 +355,8 @@
   "state.reset.all": "Сбросить всё",
   "set.section.state": "Bundesland",
   "set.translationLanguage.off.hint": "Только немецкий",
-  "drill.scope.due": "Пора повторить",
   "drill.scope.nemesis": "Заклятые вопросы",
   "drill.scope.flagged": "Отмеченные",
-  "drill.due.desc": "Вопросы, которые ты скоро забудешь",
-  "drill.due.start": "Повторить сейчас: {count}",
   "drill.size.label": "Вопросов за тренировку",
   "drill.set.nemesis.desc": "Ошибок 3 и больше",
   "drill.set.nemesis.none": "Пока нет: ни одной ошибки 3 раза",
@@ -406,5 +403,7 @@
   "drill.set.missed.desc": "Неверно в последний раз",
   "drill.set.missed.none": "Нет: в прошлый раз ошибок не было",
   "worlds.level.passed": "Пройдено · повторить: {count}",
-  "worlds.level.locked": "сначала пройди {level}"
+  "worlds.level.locked": "сначала пройди {level}",
+  "dash.mastery.drillMissedSome": "Тренировать {now} из {count} вопросов с ошибками",
+  "dash.mastery.drillNewSome": "Тренировать {now} из {count} ещё не пройденных вопросов"
 }

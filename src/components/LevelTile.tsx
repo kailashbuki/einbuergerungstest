@@ -89,7 +89,11 @@ export function LevelTile({ level, gate, counts, cleared, recommended, previousL
           <span className="flex items-center gap-1.5">
             <span className="sr-only">{t('level.title', { name: level.label })}: </span>
             <span className={`truncate text-sm font-medium ${locked ? 'text-fg-muted' : 'text-fg'}`}>{level.name}</span>
-            {recommended && <span className="sr-only">{t('worlds.recommended')}</span>}
+            {recommended && (
+              <span className="shrink-0 rounded-full bg-accent px-1.5 py-px text-[11px] font-semibold text-accent-fg">
+                {t('worlds.recommended')}
+              </span>
+            )}
           </span>
 
           {/* The tick marks where the level clears; the line below says so in numbers. */}

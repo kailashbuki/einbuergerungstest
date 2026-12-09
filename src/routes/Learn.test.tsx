@@ -70,12 +70,13 @@ describe('Learn — review first', () => {
     expect(screen.queryByTestId('review-card')).toBeNull();
   });
 
-  it('leads with review when something is due, starting one drill, not the whole backlog', () => {
+  it('leads with the same review action as the dashboard: one drill, the backlog stated', () => {
     seed(40, 25);
     renderLearn();
     const card = screen.getByTestId('review-card');
-    expect(within(card).getByText('25')).toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Review 10 now' })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
+    const action = within(card).getByRole('link', { name: /Review due questions/ });
+    expect(action).toHaveAttribute('href', '/drill/run?scope=due&size=10');
+    expect(action).toHaveTextContent('10 now · 15 more waiting after this');
     // Above the path, not below it.
     const firstWorld = screen.getAllByTestId('practise-world')[0]!;
     expect(card.compareDocumentPosition(firstWorld) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -84,7 +85,7 @@ describe('Learn — review first', () => {
   it('never promises more than are due', () => {
     seed(40, 3);
     renderLearn();
-    expect(screen.getByRole('link', { name: 'Review 3 now' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveTextContent('3 now');
   });
 });
 
@@ -146,14 +147,27 @@ describe('Learn — weak spots', () => {
     expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
   });
 
-  it('applies the chosen size to every practice link on the screen', () => {
+  it('applies the chosen size to every practice link, but not to the review, which matches the dashboard', () => {
     seed(40, 25);
     renderLearn();
     fireEvent.click(screen.getByRole('radio', { name: '20' }));
     expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
-    const links = practiceLinks();
+    const links = practiceLinks().filter((a) => !a.getAttribute('href')?.includes('scope=due'));
     expect(links.length).toBeGreaterThan(5);
     for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
+    expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
+  });
+
+  it('counts each weak spot once, even when it is missed, a nemesis and flagged at once', async () => {
+    const deck = activeDeck('BW');
+    useAppStore.setState({
+      progress: { [deck[0]!.id]: entry({ seen: 5, wrong: 5, flagged: true }) },
+    });
+    renderLearn();
+    expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('1')).toBeInTheDocument();
   });
 
   it('offers the real exam length as a size', () => {

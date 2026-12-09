@@ -1,5 +1,5 @@
-// Practice building blocks for the Learn screen: the "due for review" card, the
-// question-per-drill size picker and the practice-set rows. They used to make up
+// Practice building blocks for the Learn screen: the question-per-drill size
+// picker and the practice-set rows. They used to make up
 // the Drill tab; Learn now composes them around the world path, so there is one
 // place to study from instead of two tabs that each had their own "start here".
 //
@@ -124,34 +124,5 @@ export function SizePicker({ size, onChange }: { readonly size: number; readonly
         ))}
       </div>
     </div>
-  );
-}
-
-/**
- * The review card: shown only when something is due, because then it is the
- * most useful thing to do (the same order as the dashboard's next action).
- * It starts one drill's worth, and says exactly how many that is.
- */
-export function ReviewCard({ due, size }: { readonly due: number; readonly size: number }) {
-  const { t, formatNumber } = useT();
-  if (due === 0) return null;
-  return (
-    <section aria-labelledby="learn-due" data-testid="review-card" className="rounded-2xl border border-accent bg-accent/5 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 id="learn-due" className="text-base font-semibold text-fg">
-            {t('drill.scope.due')}
-          </h2>
-          <p className="mt-0.5 text-xs text-fg-muted">{t('drill.due.desc')}</p>
-        </div>
-        <p className="shrink-0 text-2xl font-semibold leading-none tabular-nums text-fg">{formatNumber(due)}</p>
-      </div>
-      <Link
-        to={drillHref('due', size)}
-        className="mt-3 flex min-h-touch items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg"
-      >
-        {t('drill.due.start', { count: formatNumber(Math.min(due, size)) })}
-      </Link>
-    </section>
   );
 }

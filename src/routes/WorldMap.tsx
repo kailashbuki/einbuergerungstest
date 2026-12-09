@@ -22,11 +22,12 @@ import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
 import { masteryOf } from '@/lib/mastery';
 import { buildNemesis, DEFAULT_DRILL_SIZE, dueForReview } from '@/lib/scheduler';
-import { ReviewCard, SET_ICONS, SetRow, SizePicker, drillHref } from '@/components/practice';
+import { SET_ICONS, SetRow, SizePicker, drillHref } from '@/components/practice';
 import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
 import { WorldCard } from '@/components/WorldCard';
+import { ReviewAction } from '@/components/PrimaryAction';
 
 /** The most recent finished session's answers for `levelId`, or `undefined`. */
 function WorldMapSkeleton() {
@@ -81,10 +82,14 @@ export default function WorldMap() {
 
   const deck = activeDeck(state);
   const due = dueForReview(deck, progress, Date.now()).length;
-  const missed = deck.filter((q) => masteryOf(progress[q.id]) === 'learning').length;
-  const nemesis = buildNemesis(deck, progress, deck.length).length;
-  const flagged = deck.filter((q) => progress[q.id]?.flagged === true).length;
-  const weakSpots = missed + nemesis + flagged;
+  const missedIds = deck.filter((q) => masteryOf(progress[q.id]) === 'learning').map((q) => q.id);
+  const nemesisIds = buildNemesis(deck, progress, deck.length).map((q) => q.id);
+  const flaggedIds = deck.filter((q) => progress[q.id]?.flagged === true).map((q) => q.id);
+  const missed = missedIds.length;
+  const nemesis = nemesisIds.length;
+  const flagged = flaggedIds.length;
+  // Each question once: one can be missed, a nemesis and flagged at the same time.
+  const weakSpots = new Set([...missedIds, ...nemesisIds, ...flaggedIds]).size;
 
   return (
     <div className="space-y-4 p-4">
@@ -93,7 +98,8 @@ export default function WorldMap() {
         <p className="mt-1 text-fg-muted">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</p>
       </header>
 
-      <ReviewCard due={due} size={size} />
+      {/* The same action, label and drill size as the dashboard's. */}
+      <ReviewAction due={due} />
 
       <ul className="space-y-3">
         {worlds.map((world) => (
