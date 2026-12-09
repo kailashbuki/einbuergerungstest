@@ -30,9 +30,10 @@ import {
   CLEAR_THRESHOLD,
   isLevelCleared,
   levelProgressPercent,
-  levelStars,
+  masteryCountsOf,
   masteryOf,
 } from '@/lib/mastery';
+import { LadderBar } from '@/components/charts/LadderBar';
 import type { ProgressMap } from '@/lib/progressModel';
 import {
   DEFAULT_DRILL_SIZE,
@@ -265,7 +266,6 @@ export default function Session(): ReactNode {
 
   const startedKeyRef = useRef<string | null>(null);
   const committedRef = useRef(false);
-  const starsBeforeRef = useRef<0 | 1 | 2 | 3>(0);
 
   useEffect(() => {
     if (!hydrated || activeState === null) return;
@@ -283,7 +283,6 @@ export default function Session(): ReactNode {
     let questionIds: readonly QuestionId[];
     if (level !== undefined) {
       questionIds = level.questionIds.filter((id) => questionById(id) !== undefined);
-      starsBeforeRef.current = levelStars(level.questionIds, app.progress);
     } else {
       questionIds = buildDrillQueue({
         deck: activeDeck(activeState),
@@ -295,7 +294,6 @@ export default function Session(): ReactNode {
         size,
         ids: parseIds(idsParam),
       }).map((q) => q.id);
-      starsBeforeRef.current = 0;
     }
 
     start({
@@ -492,7 +490,6 @@ export default function Session(): ReactNode {
     return (
       <Summary
         level={level}
-        starsBefore={starsBeforeRef.current}
         onAgain={() => {
           committedRef.current = false;
           setReversalDone([]);
@@ -631,16 +628,15 @@ function Shell({ title, children }: { readonly title: string; readonly children:
 
 interface SummaryProps {
   readonly level: Level | undefined;
-  readonly starsBefore: 0 | 1 | 2 | 3;
   readonly onAgain: () => void;
 }
 
 /**
  * The end of a session: what happened, what it earned, and exactly one obvious
- * next step. Recomputed from live progress plus this run's answers, so the stars
+ * next step. Recomputed from live progress plus this run's answers, so the ladder
  * and the "cleared" verdict match what the world map will show a second later.
  */
-function Summary({ level, starsBefore, onAgain }: SummaryProps): ReactNode {
+function Summary({ level, onAgain }: SummaryProps): ReactNode {
   const { t, formatPercent } = useT();
   const progress = useProgress();
   const activeState = useActiveState();
@@ -653,7 +649,7 @@ function Summary({ level, starsBefore, onAgain }: SummaryProps): ReactNode {
   const xp = xpFor(answers);
   const missed = [...new Set(answers.filter((a) => !a.correct).map((a) => a.questionId))];
 
-  const stars = level !== undefined ? levelStars(level.questionIds, progress, answers) : 0;
+  const levelCounts = level !== undefined ? masteryCountsOf(level.questionIds, progress) : null;
   const cleared =
     level !== undefined
       ? isLevelCleared(level.questionIds, progress, answers)
@@ -679,21 +675,19 @@ function Summary({ level, starsBefore, onAgain }: SummaryProps): ReactNode {
         <p className="rounded-2xl border border-correct bg-correct/10 p-3 text-fg">{t('done.perfect')}</p>
       ) : null}
 
-      {level !== undefined ? (
+      {level !== undefined && levelCounts !== null ? (
         <section className="space-y-1 rounded-2xl border border-line bg-surface-raised p-3">
-          <p className="text-sm text-fg" aria-label={t('a11y.starsLabel', { count: stars })}>
-            {t('done.starsEarned', { count: stars })}
+          <LadderBar counts={levelCounts} tick={CLEAR_THRESHOLD} size="sm" />
+          <p className="pt-1 text-sm tabular-nums text-fg" data-testid="summary-right">
+            {t('worlds.level.right', {
+              count: levelCounts.mastered + levelCounts.familiar,
+              total: level.questionIds.length,
+            })}
           </p>
-          {stars > starsBefore ? <p className="text-sm text-accent">{t('done.newStars')}</p> : null}
           <p className="text-sm text-fg-muted">
             {cleared
               ? t('done.cleared')
               : t('done.notCleared', { percent: Math.round(CLEAR_THRESHOLD * 100) })}
-          </p>
-          <p className="text-xs text-fg-muted">
-            {t('worlds.progress', {
-              percent: levelProgressPercent(level.questionIds, progress),
-            })}
           </p>
         </section>
       ) : (

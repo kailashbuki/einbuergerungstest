@@ -141,41 +141,6 @@ function passStats(
   return { ratio: correct / questionIds.length, perfect: covered && correct === inLevel.size };
 }
 
-/** Every question in the level is `mastered` (2 in a row, zero hints ever). */
-function isLevelMastered(questionIds: readonly QuestionId[], progress: ProgressMap): boolean {
-  if (questionIds.length === 0) return false;
-  return questionIds.every((id) => masteryOf(progress[id]) === 'mastered');
-}
-
-/**
- * Stars for a level:
- *
- * - ★   cleared: ≥70% of the level's questions currently correct (or a supplied
- *       pass scored ≥70%).
- * - ★★  a clean pass: one supplied pass covered every question in the level and
- *       every one of them was correct. Because it is evaluated against a pass
- *       record rather than live progress, replaying a level later can still earn
- *       it — and a later mistake cannot take it away.
- * - ★★★ mastered: every question has ≥2 consecutive correct answers and zero
- *       hints used. This is strictly stronger evidence than a clean pass, so it
- *       is awarded even when no pass record is supplied (the caller may not have
- *       kept one — e.g. the level was learned through Drill).
- *
- * An empty level scores 0.
- */
-export function levelStars(
-  questionIds: readonly QuestionId[],
-  progress: ProgressMap,
-  lastPassAnswers?: readonly AnswerRecord[],
-): 0 | 1 | 2 | 3 {
-  if (questionIds.length === 0) return 0;
-  if (isLevelMastered(questionIds, progress)) return 3;
-  const pass = passStats(questionIds, lastPassAnswers);
-  if (pass !== null && pass.perfect) return 2;
-  if (isLevelCleared(questionIds, progress, lastPassAnswers)) return 1;
-  return 0;
-}
-
 /* ─────────────────────────── category strength ───────────────────── */
 
 /**

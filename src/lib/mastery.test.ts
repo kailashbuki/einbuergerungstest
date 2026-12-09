@@ -7,7 +7,6 @@ import {
   categoryStrength,
   isLevelCleared,
   levelProgressPercent,
-  levelStars,
   masteryCounts,
   masteryOf,
 } from './mastery';
@@ -138,57 +137,6 @@ describe('levelProgressPercent / isLevelCleared', () => {
     const pass = LEVEL.slice(0, 8).map((id) => answer(id, true));
     expect(isLevelCleared(LEVEL, {}, pass)).toBe(true);
     expect(isLevelCleared(LEVEL, {}, LEVEL.slice(0, 6).map((id) => answer(id, true)))).toBe(false);
-  });
-});
-
-describe('levelStars', () => {
-  it('is 0 for an empty or untouched level', () => {
-    expect(levelStars([], {})).toBe(0);
-    expect(levelStars(LEVEL, {})).toBe(0);
-    expect(levelStars(LEVEL, firstN(6, streak(1)))).toBe(0);
-  });
-
-  it('is 1 at the 70% clear bar', () => {
-    expect(levelStars(LEVEL, firstN(7, streak(1)))).toBe(1);
-  });
-
-  it('is 2 for a clean single pass over the whole level', () => {
-    const pass = LEVEL.map((id) => answer(id, true));
-    expect(levelStars(LEVEL, firstN(10, streak(1, 1)), pass)).toBe(2);
-  });
-
-  it('is not 2 when the pass missed a question or skipped one', () => {
-    const oneWrong = LEVEL.map((id, i) => answer(id, i !== 3));
-    expect(levelStars(LEVEL, firstN(10, streak(1, 1)), oneWrong)).toBe(1);
-
-    const partial = LEVEL.slice(0, 9).map((id) => answer(id, true));
-    expect(levelStars(LEVEL, firstN(10, streak(1, 1)), partial)).toBe(1);
-  });
-
-  it('is not 2 when a question was retried inside the same pass', () => {
-    const retried = [
-      ...LEVEL.map((id) => answer(id, true)),
-      answer(levelId(2), false), // second attempt at the same question, wrong
-    ];
-    expect(levelStars(LEVEL, firstN(10, streak(1, 1)), retried)).toBe(1);
-  });
-
-  it('is 3 only when every question is mastered with zero hints', () => {
-    expect(levelStars(LEVEL, firstN(10, streak(2)))).toBe(3);
-    expect(levelStars(LEVEL, firstN(10, streak(5)))).toBe(3);
-
-    const oneHinted: ProgressMap = { ...firstN(10, streak(3)), [levelId(4)]: streak(3, 1) };
-    expect(levelStars(LEVEL, oneHinted)).toBe(1);
-    expect(levelStars(LEVEL, oneHinted, LEVEL.map((id) => answer(id, true)))).toBe(2);
-  });
-
-  it('is 3 without a pass record — mastery is stronger evidence than a clean pass', () => {
-    expect(levelStars(LEVEL, firstN(10, streak(2)), undefined)).toBe(3);
-  });
-
-  it('is 3 only when the whole level is mastered, not most of it', () => {
-    const nine: ProgressMap = { ...firstN(9, streak(2)) };
-    expect(levelStars(LEVEL, nine)).toBe(1);
   });
 });
 

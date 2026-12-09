@@ -1,5 +1,6 @@
-// One world's card on the world map: header (name, star total), the world's
-// question ladder, and its levels.
+// One world's card on the Learn screen, in the same style as the practice sets:
+// header (name, levels cleared), the world's question ladder, its levels as a
+// divided list, and a last row that drills the whole world.
 //
 // A world is never locked as a whole by curriculum design — `isLevelUnlocked`
 // always opens the first level of every world (`reason: 'first-in-world'`) —
@@ -8,14 +9,14 @@
 import { useState, type SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Chevron } from '@/components/practice';
-import type { AnswerRecord, SessionResult, World } from '@/types';
+import type { SessionResult, World } from '@/types';
 import type { ProgressMap } from '@/lib/progressModel';
 import { isLevelUnlocked } from '@/lib/curriculum';
-import { isLevelCleared, levelProgressPercent, levelStars, masteryCountsOf } from '@/lib/mastery';
+import { isLevelCleared, levelProgressPercent, masteryCountsOf } from '@/lib/mastery';
 import { LadderBar, LadderFigures } from '@/components/charts/LadderBar';
 import { lastAnswersForLevel } from '@/lib/nextStep';
 import { useT } from '@/i18n/useT';
-import { LevelTile, type LevelCta } from './LevelTile';
+import { LevelTile } from './LevelTile';
 
 export interface WorldCardProps {
   readonly world: World;
@@ -25,16 +26,6 @@ export interface WorldCardProps {
   readonly recommendedLevelId: string | null;
   /** Runs a drill over this world's own questions. */
   readonly practiceHref: string;
-}
-
-function levelCta(
-  questionIds: readonly string[],
-  progress: ProgressMap,
-  passAnswers: readonly AnswerRecord[] | undefined,
-): LevelCta {
-  const started = questionIds.some((id) => (progress[id]?.seen ?? 0) > 0);
-  if (!started) return 'level.start';
-  return isLevelCleared(questionIds, progress, passAnswers) ? 'level.replay' : 'level.continue';
 }
 
 export function WorldCard({ world, progress, sessions, recommendedLevelId, practiceHref }: WorldCardProps) {
@@ -56,25 +47,24 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
     percentByLevel[level.id] = levelProgressPercent(level.questionIds, progress);
   }
 
-  let starsEarned = 0;
-  for (const level of world.levels) {
-    starsEarned += levelStars(level.questionIds, progress, lastAnswersForLevel(sessions, level.id));
-  }
-  const starsTotal = world.levels.length * 3;
+  const cleared = world.levels.map((level) =>
+    isLevelCleared(level.questionIds, progress, lastAnswersForLevel(sessions, level.id)),
+  );
+  const clearedCount = cleared.filter(Boolean).length;
 
   return (
     <details
       open={open}
       onToggle={handleToggle}
       className={[
-        'rounded-2xl border p-3',
+        'group rounded-2xl border px-4 pb-1 pt-3',
         world.heimat ? 'border-accent bg-accent/5' : 'border-line bg-surface-raised',
       ].join(' ')}
     >
       <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-2">
-            <span className="truncate text-base font-semibold text-fg">{world.name}</span>
+            <h2 className="truncate text-base font-semibold text-fg">{world.name}</h2>
             {world.heimat && (
               <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-fg">
                 {t('worlds.alwaysOpen')}
@@ -82,11 +72,11 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
             )}
           </span>
         </span>
-        {/* No dedicated i18n key exists for "N of M stars" at world scope
-            (`worlds.stars` is fixed to a denominator of 3, per-level); reusing
-            the generic `common.of` here rather than inventing a key. */}
-        <span className="flex-none text-xs font-medium text-fg-muted">
-          {t('common.of', { current: starsEarned, total: starsTotal })}
+        <span className="flex flex-none items-center gap-1 text-xs tabular-nums text-fg-muted">
+          {t('worlds.subtitle', { cleared: clearedCount, total: world.levels.length })}
+          <span className="transition-transform group-open:rotate-90 rtl:group-open:-rotate-90">
+            <Chevron />
+          </span>
         </span>
       </summary>
 
@@ -98,36 +88,33 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
         </div>
       </div>
 
-      <ul className="mt-3 space-y-2">
-        {world.levels.map((level) => {
+      <ul className="mt-2 divide-y divide-line border-t border-line">
+        {world.levels.map((level, index) => {
           const gate = isLevelUnlocked(level.id, percentByLevel);
-          const passAnswers = lastAnswersForLevel(sessions, level.id);
-          const stars = levelStars(level.questionIds, progress, passAnswers);
-          const cta = levelCta(level.questionIds, progress, passAnswers);
-          const levelCounts = masteryCountsOf(level.questionIds, progress);
+          const previous = world.levels.find((l) => l.id === gate.previousLevelId);
           return (
             <LevelTile
               key={level.id}
               level={level}
               gate={gate}
-              stars={stars}
-              cta={cta}
-              counts={levelCounts}
-              cleared={isLevelCleared(level.questionIds, progress, passAnswers)}
+              counts={masteryCountsOf(level.questionIds, progress)}
+              cleared={cleared[index]!}
               recommended={level.id === recommendedLevelId}
+              previousLabel={previous?.label ?? null}
             />
           );
         })}
+        <li>
+          <Link
+            to={practiceHref}
+            data-testid="practise-world"
+            className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-sm font-medium text-accent"
+          >
+            {t('learn.practiseWorld')}
+            <Chevron />
+          </Link>
+        </li>
       </ul>
-
-      <Link
-        to={practiceHref}
-        data-testid="practise-world"
-        className="mt-2 flex min-h-touch items-center justify-end gap-1 text-sm font-medium text-accent"
-      >
-        {t('learn.practiseWorld')}
-        <Chevron />
-      </Link>
     </details>
   );
 }

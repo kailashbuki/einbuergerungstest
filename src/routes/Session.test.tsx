@@ -316,6 +316,9 @@ describe('finishing the queue', () => {
     }
 
     await screen.findByText('Session complete');
+    // The level's ladder in counts, the same line as on Learn; no stars.
+    expect(screen.getByTestId('summary-right')).toHaveTextContent(`${questions.length} of ${level.questionIds.length} right`);
+    expect(screen.queryByText(/stars? earned/)).toBeNull();
     await waitFor(() => {
       expect(useAppStore.getState().sessions).toHaveLength(1);
     });

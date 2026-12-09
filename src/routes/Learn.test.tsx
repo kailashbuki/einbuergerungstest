@@ -173,11 +173,10 @@ describe('Level tile — honest "cleared"', () => {
             <LevelTile
               level={level}
               gate={{ levelId: level.id, unlocked: true, reason: 'first-in-world', requiredPercent: 70, previousLevelId: null, previousPercent: 0 }}
-              stars={1}
-              cta="level.replay"
               counts={{ mastered: 0, familiar: right, learning: total - right, new: 0 }}
               cleared={cleared}
               recommended={false}
+              previousLabel={null}
             />
           </ul>
         </I18nProvider>
