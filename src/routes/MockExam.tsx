@@ -30,6 +30,7 @@ import { activeTranslationLocale } from '@/i18n/dir';
 import { loadQuestionTranslations, LOCALE_INFO } from '@/i18n/index';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { Button } from '@/components/ui/Button';
+import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { ExamTimer } from '@/components/ExamTimer';
 import { useActiveState, useAppStore, useHydrated, useMocks, useSettings } from '@/store';
 import {
@@ -381,6 +382,16 @@ export default function MockExam() {
           )}
         </div>
       </div>
+
+      {/* The exam is saved as it goes and resumes on return, so leaving loses
+          nothing, but the clock is wall time and keeps running: say so. */}
+      <LeaveConfirm
+        shouldBlock={() => !submittingRef.current}
+        title={t('mock.leave.title')}
+        message={t('mock.leave.body')}
+        leaveLabel={t('session.leave')}
+        stayLabel={t('mock.leave.stay')}
+      />
 
       {confirmOpen && (
         <div className="fixed inset-0 z-10 flex items-end justify-center bg-fg/40 p-4" role="presentation">

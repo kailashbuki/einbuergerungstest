@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { DashboardIcon, MockExamIcon, SettingsIcon, WorldsIcon } from './ui/Icons';
 
@@ -31,7 +31,14 @@ export function Layout() {
       </a>
 
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
-        <span className="text-lg font-semibold text-fg">{t('app.name')}</span>
+        {/* Always home. Mid-session or mid-exam, the screen's own leave guard asks first. */}
+        <Link
+          to="/"
+          data-testid="home-link"
+          className="-mx-2 inline-flex min-h-touch items-center rounded-lg px-2 text-lg font-semibold text-fg"
+        >
+          {t('app.name')}
+        </Link>
         {/* One-tap settings access from every screen, as a real link (not a button posing as one). */}
         <NavLink
           to="/settings"

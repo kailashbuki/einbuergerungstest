@@ -405,5 +405,11 @@
   "worlds.level.passed": "Пройдено · повторить: {count}",
   "worlds.level.locked": "сначала пройди {level}",
   "dash.mastery.drillMissedSome": "Тренировать {now} из {count} вопросов с ошибками",
-  "dash.mastery.drillNewSome": "Тренировать {now} из {count} ещё не пройденных вопросов"
+  "dash.mastery.drillNewSome": "Тренировать {now} из {count} ещё не пройденных вопросов",
+  "session.leave.title": "Выйти из занятия?",
+  "session.leave.saved": "Твои ответы сохранены.",
+  "session.leave": "Выйти",
+  "mock.leave.title": "Выйти из пробного экзамена?",
+  "mock.leave.body": "Ответы сохранятся, и можно вернуться, чтобы закончить, но время продолжает идти.",
+  "mock.leave.stay": "Вернуться к экзамену"
 }

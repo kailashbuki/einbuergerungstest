@@ -405,5 +405,11 @@
   "worlds.level.passed": "Geçildi · {count} tekrar edilecek",
   "worlds.level.locked": "önce {level} seviyesini geç",
   "dash.mastery.drillMissedSome": "{count} yanlış sorudan {now} tanesini çalış",
-  "dash.mastery.drillNewSome": "Henüz denenmemiş {count} sorudan {now} tanesini çalış"
+  "dash.mastery.drillNewSome": "Henüz denenmemiş {count} sorudan {now} tanesini çalış",
+  "session.leave.title": "Bu oturumdan çıkılsın mı?",
+  "session.leave.saved": "Şimdiye kadarki cevapların kaydedildi.",
+  "session.leave": "Çık",
+  "mock.leave.title": "Deneme sınavından çıkılsın mı?",
+  "mock.leave.body": "Cevapların saklanır ve bitirmek için geri dönebilirsin, ama süre işlemeye devam eder.",
+  "mock.leave.stay": "Sınava dön"
 }

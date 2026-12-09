@@ -21,6 +21,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { FeynmanCard } from '@/components/FeynmanCard';
 import { QuestionCard, useQuestionTranslations } from '@/components/QuestionCard';
 import { Button } from '@/components/ui/Button';
+import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { useT } from '@/i18n/useT';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
@@ -332,9 +333,11 @@ export default function Session(): ReactNode {
 
   /* ───────────────────────── commit on completion ───────────────────────── */
 
-  useEffect(() => {
-    if (!active || !finished || committedRef.current) return;
-    if (activeState === null) return;
+  // Records what was answered as one session. Used when the queue finishes and
+  // when the user leaves part-way, so leaving keeps the same record "End
+  // session" does. Guarded, so it records at most once per run.
+  const commitSession = useCallback(() => {
+    if (committedRef.current || activeState === null) return;
     const state = useSessionStore.getState();
     const answers = sessionAnswers(state);
     // Nothing answered means there is nothing to record — an empty
@@ -359,7 +362,11 @@ export default function Session(): ReactNode {
       await app.finishSession(result);
       await app.gainXp(xpFor(answers));
     })();
-  }, [active, finished, activeState]);
+  }, [activeState]);
+
+  useEffect(() => {
+    if (active && finished) commitSession();
+  }, [active, finished, commitSession]);
 
   /* ──────────────────────────── interaction ─────────────────────────────── */
 
@@ -418,10 +425,14 @@ export default function Session(): ReactNode {
   const [confirmQuit, setConfirmQuit] = useState(false);
   const fallbackHref = '/worlds';
 
+  // Set when the runner itself navigates away, so the leave guard lets it pass.
+  const leavingRef = useRef(false);
+
   const doQuit = useCallback(() => {
     const state = useSessionStore.getState();
     setConfirmQuit(false);
     if (sessionAnswers(state).length === 0) {
+      leavingRef.current = true;
       navigate(fallbackHref);
       return;
     }
@@ -549,6 +560,15 @@ export default function Session(): ReactNode {
           <div className="h-full bg-accent transition-[width]" style={{ width: `${percent}%` }} />
         </div>
       </header>
+
+      <LeaveConfirm
+        shouldBlock={() => !leavingRef.current && !useSessionStore.getState().finished}
+        title={t('session.leave.title')}
+        message={t('session.leave.saved')}
+        leaveLabel={t('session.leave')}
+        stayLabel={t('session.quit.keepGoing')}
+        onLeave={commitSession}
+      />
 
       {confirmQuit ? (
         <section

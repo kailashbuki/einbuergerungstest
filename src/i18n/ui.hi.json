@@ -405,5 +405,11 @@
   "worlds.level.passed": "पास · दोहराने के लिए {count}",
   "worlds.level.locked": "पहले {level} पूरा करें",
   "dash.mastery.drillMissedSome": "{count} गलत सवालों में से {now} का अभ्यास करें",
-  "dash.mastery.drillNewSome": "अभी तक न आज़माए गए {count} सवालों में से {now} का अभ्यास करें"
+  "dash.mastery.drillNewSome": "अभी तक न आज़माए गए {count} सवालों में से {now} का अभ्यास करें",
+  "session.leave.title": "क्या आप यह सत्र छोड़ना चाहते हैं?",
+  "session.leave.saved": "आपके अब तक के जवाब सेव हैं।",
+  "session.leave": "छोड़ें",
+  "mock.leave.title": "क्या आप मॉक परीक्षा छोड़ना चाहते हैं?",
+  "mock.leave.body": "आपके जवाब सुरक्षित रहेंगे और आप इसे पूरा करने के लिए लौट सकते हैं, लेकिन समय चलता रहेगा।",
+  "mock.leave.stay": "परीक्षा पर लौटें"
 }

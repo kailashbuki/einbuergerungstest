@@ -405,5 +405,11 @@
   "worlds.level.passed": "Réussi · {count} à revoir",
   "worlds.level.locked": "réussis d’abord {level}",
   "dash.mastery.drillMissedSome": "T’entraîner sur {now} des {count} questions ratées",
-  "dash.mastery.drillNewSome": "T’entraîner sur {now} des {count} questions pas encore essayées"
+  "dash.mastery.drillNewSome": "T’entraîner sur {now} des {count} questions pas encore essayées",
+  "session.leave.title": "Quitter cette session ?",
+  "session.leave.saved": "Tes réponses jusqu’ici sont enregistrées.",
+  "session.leave": "Quitter",
+  "mock.leave.title": "Quitter l’examen blanc ?",
+  "mock.leave.body": "Tes réponses sont conservées et tu peux revenir le terminer, mais le chrono continue de tourner.",
+  "mock.leave.stay": "Retour à l’examen"
 }

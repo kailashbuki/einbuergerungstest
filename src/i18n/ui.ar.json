@@ -405,5 +405,11 @@
   "worlds.level.passed": "ناجح · {count} للمراجعة",
   "worlds.level.locked": "اجتز {level} أولًا",
   "dash.mastery.drillMissedSome": "تدرّب على {now} من {count} سؤالًا أخطأت فيها",
-  "dash.mastery.drillNewSome": "تدرّب على {now} من {count} سؤالًا لم تجرّبها بعد"
+  "dash.mastery.drillNewSome": "تدرّب على {now} من {count} سؤالًا لم تجرّبها بعد",
+  "session.leave.title": "هل تريد مغادرة هذه الجلسة؟",
+  "session.leave.saved": "إجاباتك حتى الآن محفوظة.",
+  "session.leave": "مغادرة",
+  "mock.leave.title": "هل تريد مغادرة الاختبار التجريبي؟",
+  "mock.leave.body": "إجاباتك محفوظة ويمكنك العودة لإكماله، لكن الوقت يستمر في الجريان.",
+  "mock.leave.stay": "العودة إلى الاختبار"
 }

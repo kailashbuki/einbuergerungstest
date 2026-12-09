@@ -405,5 +405,11 @@
   "worlds.level.passed": "Bestanden · {count} zu wiederholen",
   "worlds.level.locked": "erst {level} schaffen",
   "dash.mastery.drillMissedSome": "{now} der {count} falsch beantworteten Fragen üben",
-  "dash.mastery.drillNewSome": "{now} der {count} noch nicht versuchten Fragen üben"
+  "dash.mastery.drillNewSome": "{now} der {count} noch nicht versuchten Fragen üben",
+  "session.leave.title": "Diese Runde verlassen?",
+  "session.leave.saved": "Deine bisherigen Antworten sind gespeichert.",
+  "session.leave": "Verlassen",
+  "mock.leave.title": "Probetest verlassen?",
+  "mock.leave.body": "Deine Antworten bleiben erhalten und du kannst später weitermachen, aber die Zeit läuft weiter.",
+  "mock.leave.stay": "Zurück zum Test"
 }

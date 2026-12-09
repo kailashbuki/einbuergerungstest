@@ -405,5 +405,11 @@
   "worlds.level.passed": "Passed · {count} to review",
   "worlds.level.locked": "clear {level} first",
   "dash.mastery.drillMissedSome": "Drill {now} of the {count} missed questions",
-  "dash.mastery.drillNewSome": "Drill {now} of the {count} questions not tried yet"
+  "dash.mastery.drillNewSome": "Drill {now} of the {count} questions not tried yet",
+  "session.leave.title": "Leave this session?",
+  "session.leave.saved": "Your answers so far are saved.",
+  "session.leave": "Leave",
+  "mock.leave.title": "Leave the mock exam?",
+  "mock.leave.body": "Your answers are kept and you can come back to finish it, but the clock keeps running.",
+  "mock.leave.stay": "Back to the exam"
 }
