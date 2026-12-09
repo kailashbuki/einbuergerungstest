@@ -6,17 +6,21 @@
 // always opens the first level of every world (`reason: 'first-in-world'`) —
 // so all gating lives on the individual `LevelTile`s, not here.
 
-import { useState, type SyntheticEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { Chevron } from '@/components/practice';
-import type { SessionResult, World } from '@/types';
-import type { ProgressMap } from '@/lib/progressModel';
-import { isLevelUnlocked } from '@/lib/curriculum';
-import { isLevelCleared, levelProgressPercent, masteryCountsOf } from '@/lib/mastery';
-import { LadderBar, LadderFigures } from '@/components/charts/LadderBar';
-import { lastAnswersForLevel } from '@/lib/nextStep';
-import { useT } from '@/i18n/useT';
-import { LevelTile } from './LevelTile';
+import { useState, type SyntheticEvent } from "react";
+import { Link } from "react-router-dom";
+import { Chevron } from "@/components/practice";
+import type { SessionResult, World } from "@/types";
+import type { ProgressMap } from "@/lib/progressModel";
+import { isLevelUnlocked } from "@/lib/curriculum";
+import {
+  isLevelCleared,
+  levelProgressPercent,
+  masteryCountsOf,
+} from "@/lib/mastery";
+import { LadderBar, LadderFigures } from "@/components/charts/LadderBar";
+import { lastAnswersForLevel } from "@/lib/nextStep";
+import { useT } from "@/i18n/useT";
+import { LevelTile } from "./LevelTile";
 
 export interface WorldCardProps {
   readonly world: World;
@@ -28,7 +32,13 @@ export interface WorldCardProps {
   readonly practiceHref: string;
 }
 
-export function WorldCard({ world, progress, sessions, recommendedLevelId, practiceHref }: WorldCardProps) {
+export function WorldCard({
+  world,
+  progress,
+  sessions,
+  recommendedLevelId,
+  practiceHref,
+}: WorldCardProps) {
   const { t } = useT();
   const [open, setOpen] = useState(true);
 
@@ -44,11 +54,18 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
   // this world's own levels is all `isLevelUnlocked` ever needs.
   const percentByLevel: Record<string, number> = {};
   for (const level of world.levels) {
-    percentByLevel[level.id] = levelProgressPercent(level.questionIds, progress);
+    percentByLevel[level.id] = levelProgressPercent(
+      level.questionIds,
+      progress,
+    );
   }
 
   const cleared = world.levels.map((level) =>
-    isLevelCleared(level.questionIds, progress, lastAnswersForLevel(sessions, level.id)),
+    isLevelCleared(
+      level.questionIds,
+      progress,
+      lastAnswersForLevel(sessions, level.id),
+    ),
   );
   const clearedCount = cleared.filter(Boolean).length;
 
@@ -57,41 +74,53 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
       open={open}
       onToggle={handleToggle}
       className={[
-        'group rounded-2xl border px-4 pb-1 pt-3',
-        world.heimat ? 'border-accent bg-accent/5' : 'border-line bg-surface-raised',
-      ].join(' ')}
+        "group rounded-2xl border px-4 pb-1 pt-3",
+        world.heimat
+          ? "border-accent bg-accent/5"
+          : "border-line bg-surface-raised",
+      ].join(" ")}
     >
-      <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0">
-          <span className="flex flex-wrap items-center gap-2">
-            <h2 className="truncate text-base font-semibold text-fg">{world.name}</h2>
-            {world.heimat && (
-              <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-fg">
-                {t('worlds.alwaysOpen')}
-              </span>
-            )}
+      {/* The summary carries the world's ladder, so a collapsed world still
+          shows where it stands, not just its name. */}
+      <summary className="block cursor-pointer list-none pb-2.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex min-h-touch items-center justify-between gap-3">
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-center gap-2">
+              <h2 className="truncate text-base font-semibold text-fg">
+                {world.name}
+              </h2>
+              {world.heimat && (
+                <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-fg">
+                  {t("worlds.alwaysOpen")}
+                </span>
+              )}
+            </span>
+          </span>
+          <span className="flex flex-none items-center gap-1 text-xs tabular-nums text-fg-muted">
+            {t("worlds.subtitle", {
+              cleared: clearedCount,
+              total: world.levels.length,
+            })}
+            <span className="transition-transform group-open:rotate-90 rtl:group-open:-rotate-90">
+              <Chevron />
+            </span>
           </span>
         </span>
-        <span className="flex flex-none items-center gap-1 text-xs tabular-nums text-fg-muted">
-          {t('worlds.subtitle', { cleared: clearedCount, total: world.levels.length })}
-          <span className="transition-transform group-open:rotate-90 rtl:group-open:-rotate-90">
-            <Chevron />
+        {/* The same ladder as the dashboard, with counts, never a percent. */}
+        <span className="mt-1 block" data-testid="world-ladder">
+          <LadderBar counts={counts} />
+          <span className="mt-1.5 block">
+            <LadderFigures counts={counts} />
           </span>
         </span>
       </summary>
 
-      {/* The same ladder as Drill and the dashboard, with counts, never a percent. */}
-      <div className="mt-1" data-testid="world-ladder">
-        <LadderBar counts={counts} />
-        <div className="mt-1.5">
-          <LadderFigures counts={counts} />
-        </div>
-      </div>
-
-      <ul className="mt-2 divide-y divide-line border-t border-line">
+      <ul className="divide-y divide-line border-t border-line">
         {world.levels.map((level, index) => {
           const gate = isLevelUnlocked(level.id, percentByLevel);
-          const previous = world.levels.find((l) => l.id === gate.previousLevelId);
+          const previous = world.levels.find(
+            (l) => l.id === gate.previousLevelId,
+          );
           return (
             <LevelTile
               key={level.id}
@@ -110,7 +139,7 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId, pract
             data-testid="practise-world"
             className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-sm font-medium text-accent"
           >
-            {t('learn.practiseWorld')}
+            {t("learn.practiseWorld")}
             <Chevron />
           </Link>
         </li>

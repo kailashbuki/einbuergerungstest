@@ -2,7 +2,7 @@
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
 
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useAppStore } from '@/store';
@@ -153,6 +153,18 @@ describe('WorldMap', () => {
     renderWorldMap();
     const [first] = screen.getAllByTestId('world-ladder');
     expect(within(first!).getByTestId('ladder-figures').textContent).toMatch(/^0 mastered3 right once0 missed\d+ not tried$/);
+  });
+
+  it('keeps each world\'s ladder in its summary, so a collapsed world still shows its progress', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
+    renderWorldMap();
+    const [ladder] = screen.getAllByTestId('world-ladder');
+    const summary = ladder!.closest('summary');
+    expect(summary).not.toBeNull();
+    fireEvent.click(summary!);
+    expect(summary!.closest('details')).not.toHaveAttribute('open');
+    expect(within(summary!).getByText('right once')).toBeInTheDocument();
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {
