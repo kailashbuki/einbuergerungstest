@@ -407,5 +407,6 @@
   "mock.leave.body": "Deine Antworten bleiben erhalten und du kannst später weitermachen, aber die Zeit läuft weiter.",
   "mock.leave.stay": "Zurück zum Test",
   "worlds.levelCount": "{count} Fragen",
-  "learn.practiseWorldNew": "Nur neue Fragen"
+  "learn.practiseWorldNew": "Nur neue Fragen",
+  "learn.seen": "{count} von {total} Fragen gesehen"
 }

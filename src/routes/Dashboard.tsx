@@ -47,11 +47,13 @@ const MIN_POINTS_FOR_TREND = 2;
 function Card({
   id,
   title,
+  subtitle,
   aside,
   children,
 }: {
   readonly id: string;
   readonly title: string;
+  readonly subtitle?: string;
   readonly aside?: ReactNode;
   readonly children: ReactNode;
 }) {
@@ -63,6 +65,7 @@ function Card({
         </h2>
         {aside}
       </div>
+      {subtitle !== undefined && <p className="text-sm text-fg-muted">{subtitle}</p>}
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -429,6 +432,11 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <Card
         id="dash-mastery"
         title={t('dash.mastery.title', { total: formatNumber(deck.length) })}
+        // Seen = answered at least once: everything but the "not tried" step.
+        subtitle={t('learn.seen', {
+          count: formatNumber(deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length),
+          total: formatNumber(deck.length),
+        })}
         aside={<QuietLink to="/worlds">{t('nav.worlds')}</QuietLink>}
       >
         <MasteryOverview groups={masteryGroups} />

@@ -407,5 +407,6 @@
   "mock.leave.body": "आपके जवाब सुरक्षित रहेंगे और आप इसे पूरा करने के लिए लौट सकते हैं, लेकिन समय चलता रहेगा।",
   "mock.leave.stay": "परीक्षा पर लौटें",
   "worlds.levelCount": "{count} सवाल",
-  "learn.practiseWorldNew": "सिर्फ़ नए सवाल"
+  "learn.practiseWorldNew": "सिर्फ़ नए सवाल",
+  "learn.seen": "{total} में से {count} सवाल देखे"
 }

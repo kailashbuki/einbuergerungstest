@@ -321,8 +321,8 @@ describe('Dashboard with seeded progress', () => {
     expect(within(mastery).getByText('40 of 300 mastered')).toBeInTheDocument();
     expect(within(mastery).getByText('Baden-Württemberg questions')).toBeInTheDocument();
     expect(within(mastery).getByText('8 of 10 mastered')).toBeInTheDocument();
-    // No separate "seen" line: the filled part of each bar is what was seen.
-    expect(within(mastery).queryByText(/seen/)).not.toBeInTheDocument();
+    // Seen = answered at least once: 50 federal + 8 Bundesland.
+    expect(within(mastery).getByText('58 of 310 questions seen')).toBeInTheDocument();
     expect(within(mastery).getByText('Right twice in a row, without hints')).toBeInTheDocument();
     expect(within(mastery).getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/worlds');
   });

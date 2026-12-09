@@ -407,5 +407,6 @@
   "mock.leave.body": "Відповіді збережуться, і можна повернутися, щоб завершити, але час іде далі.",
   "mock.leave.stay": "Повернутися до іспиту",
   "worlds.levelCount": "Питань: {count}",
-  "learn.practiseWorldNew": "Лише нові питання"
+  "learn.practiseWorldNew": "Лише нові питання",
+  "learn.seen": "Переглянуто питань: {count} з {total}"
 }

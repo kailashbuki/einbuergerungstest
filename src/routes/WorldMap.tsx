@@ -95,7 +95,16 @@ export default function WorldMap() {
     <div className="space-y-4 p-4">
       <header>
         <h1 className="text-2xl font-semibold text-fg">{t('worlds.title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</p>
+        <p className="mt-1 text-fg-muted">
+          <span className="whitespace-nowrap">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</span>
+          {' · '}
+          <span className="whitespace-nowrap" data-testid="learn-seen">
+            {t('learn.seen', {
+              count: deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length,
+              total: deck.length,
+            })}
+          </span>
+        </p>
       </header>
 
       {/* The same action, label and drill size as the dashboard's. */}

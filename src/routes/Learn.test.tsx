@@ -117,6 +117,12 @@ describe('Learn — practise a world', () => {
     expect(screen.getAllByTestId('practise-world-new')).toHaveLength(worldsOf('BW').length - 1);
   });
 
+  it('says how many questions have been seen so far', () => {
+    seed(40, 0);
+    renderLearn();
+    expect(screen.getByTestId('learn-seen')).toHaveTextContent(`40 of ${activeDeck('BW').length} questions seen`);
+  });
+
   it('has no topic list: the upstream categories did not match the worlds', () => {
     renderLearn();
     expect(screen.queryByText('By topic')).toBeNull();
