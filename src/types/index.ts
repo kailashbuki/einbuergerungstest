@@ -37,6 +37,11 @@ export interface Question {
   readonly solution: OptionKey;
   readonly category: CategoryId;
   readonly explanation: string;
+  /**
+   * A question-specific nudge toward the answer, shown at hint step 1. Authored
+   * in `src/data/help/de.json`; absent only if that file has no entry.
+   */
+  readonly hint?: string;
   /** Repo-relative, e.g. `"img/f085.jpg"`. Absent when the question has no image. */
   readonly image?: string;
   /** Upstream sha256 id, for traceability back to the source dataset. */
@@ -48,6 +53,8 @@ export interface QuestionTranslation {
   readonly question: string;
   readonly options: QuestionOptions;
   readonly explanation: string;
+  /** Translated {@link Question.hint}, from `src/data/help/<locale>.json`. */
+  readonly hint?: string;
 }
 
 export type QuestionTranslations = Readonly<Record<QuestionId, QuestionTranslation>>;

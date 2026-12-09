@@ -10,6 +10,7 @@
 import type { UiLocale, TranslationLocale, QuestionTranslations } from '@/types';
 import { isUiLocale, isTranslationLocale } from './locales';
 import enMessagesJson from './ui.en.json';
+import { withHelp, type HelpTable } from '@/lib/help';
 
 export type Messages = Record<string, string>;
 
@@ -27,7 +28,7 @@ const uiLoaders: Record<UiLocale, () => Promise<Messages>> = {
   hi: () => import('./ui.hi.json').then((m) => m.default as unknown as Messages),
 };
 
-const translationLoaders: Record<TranslationLocale, () => Promise<QuestionTranslations>> = {
+const bundleLoaders: Record<TranslationLocale, () => Promise<QuestionTranslations>> = {
   en: () => import('@/data/i18n/questions.en.json').then((m) => m.default as unknown as QuestionTranslations),
   tr: () => import('@/data/i18n/questions.tr.json').then((m) => m.default as unknown as QuestionTranslations),
   ru: () => import('@/data/i18n/questions.ru.json').then((m) => m.default as unknown as QuestionTranslations),
@@ -36,6 +37,31 @@ const translationLoaders: Record<TranslationLocale, () => Promise<QuestionTransl
   uk: () => import('@/data/i18n/questions.uk.json').then((m) => m.default as unknown as QuestionTranslations),
   hi: () => import('@/data/i18n/questions.hi.json').then((m) => m.default as unknown as QuestionTranslations),
 };
+
+const helpLoaders: Record<TranslationLocale, () => Promise<HelpTable>> = {
+  en: () => import('@/data/help/en.json').then((m) => m.default as HelpTable),
+  tr: () => import('@/data/help/tr.json').then((m) => m.default as HelpTable),
+  ru: () => import('@/data/help/ru.json').then((m) => m.default as HelpTable),
+  fr: () => import('@/data/help/fr.json').then((m) => m.default as HelpTable),
+  ar: () => import('@/data/help/ar.json').then((m) => m.default as HelpTable),
+  uk: () => import('@/data/help/uk.json').then((m) => m.default as HelpTable),
+  hi: () => import('@/data/help/hi.json').then((m) => m.default as HelpTable),
+};
+
+/**
+ * A locale's question translations with its authored hints and explanations
+ * merged in. Help is an upgrade: if its chunk fails, the plain bundle still loads.
+ */
+async function translationLoader(locale: TranslationLocale): Promise<QuestionTranslations> {
+  const [bundle, help] = await Promise.all([
+    bundleLoaders[locale](),
+    helpLoaders[locale]().catch((err: unknown) => {
+      console.error(`[i18n] failed to load question help for "${locale}"`, err);
+      return {} as HelpTable;
+    }),
+  ]);
+  return withHelp(bundle, help);
+}
 
 const uiCache = new Map<UiLocale, Messages>([['en', EN_MESSAGES]]);
 const translationCache = new Map<TranslationLocale, QuestionTranslations>();
@@ -59,7 +85,7 @@ export async function loadQuestionTranslations(locale: TranslationLocale): Promi
   const cached = translationCache.get(locale);
   if (cached) return cached;
   try {
-    const translations = await translationLoaders[locale]();
+    const translations = await translationLoader(locale);
     translationCache.set(locale, translations);
     return translations;
   } catch (err) {

@@ -379,6 +379,8 @@ export function QuestionCard({
             lifetimeHints={progress?.hintsUsed ?? 0}
             disabled={answered}
             onHint={onHint}
+            translatedHint={translationOpen ? (translation?.hint ?? null) : null}
+            translationLocale={locale}
           />
         ) : null}
 

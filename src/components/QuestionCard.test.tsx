@@ -197,6 +197,38 @@ describe('localization: UI direction is independent of translation direction', (
 });
 
 describe('hint ladder', () => {
+  it('shows the question\'s own hint at step 1, and its translation only while the translation is open', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ translation: 'ar', alwaysShowTranslation: false, recallFirst: false });
+    const withHint: Question = { ...prose, hint: 'Denk an das Ende eines Krieges.' };
+    const user = userEvent.setup();
+    renderCard(<QuestionCard question={withHint} hintsUsed={1} onHint={() => undefined} onAnswer={() => undefined} />);
+
+    expect(screen.getByTestId('hint-text')).toHaveTextContent('Denk an das Ende eines Krieges.');
+    expect(screen.queryByText(/This is a .* question/)).not.toBeInTheDocument();
+
+    const show = await screen.findByRole('button', { name: 'Show translation' });
+    const hintSection = (): HTMLElement => screen.getByTestId('hint-text').parentElement as HTMLElement;
+    expect(hintSection().querySelector('[data-translation-locale]')).toBeNull();
+    await user.click(show);
+    // The shipped Arabic table may or may not have a hint for this question; the
+    // block appears exactly when it does.
+    const { loadQuestionTranslations } = await import('@/i18n');
+    const translated = (await loadQuestionTranslations('ar'))?.[prose.id]?.hint;
+    expect(hintSection().querySelector('[data-translation-locale="ar"]') !== null).toBe(translated !== undefined);
+  });
+
+  it('falls back to the topic when a question has no hint', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const { hint: _drop, ...noHint } = prose;
+    renderCard(<QuestionCard question={noHint} hintsUsed={1} onHint={() => undefined} onAnswer={() => undefined} />);
+    expect(screen.queryByTestId('hint-text')).not.toBeInTheDocument();
+    expect(screen.getByText(/This is a .* question/)).toBeInTheDocument();
+  });
+
   it('eliminates the same two options on every re-render', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;

@@ -13,6 +13,8 @@
 // produce a 309-question deck.
 
 import rawQuestions from '@/data/questions.json';
+import germanHelp from '@/data/help/de.json';
+import { helpEntry, type HelpTable } from '@/lib/help';
 import { STATE_CODES, isStateCode, type StateCode } from '@/data/states';
 import { isCategoryId } from '@/data/categories';
 import { OPTION_KEYS, type OptionKey, type Question, type QuestionId, type QuestionOptions } from '@/types';
@@ -25,6 +27,8 @@ export const STATE_DECK_SIZE = 10;
 export const ACTIVE_DECK_SIZE = FEDERAL_DECK_SIZE + STATE_DECK_SIZE;
 
 /* ───────────────────────────── parsing ───────────────────────────── */
+
+const GERMAN_HELP: HelpTable = germanHelp;
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -88,6 +92,9 @@ function parseQuestion(value: unknown, index: number): Question {
   const state: StateCode | undefined = stateRaw !== undefined && isStateCode(stateRaw) ? stateRaw : undefined;
 
   const image = readOptionalString(value, 'image', id);
+  // Authored help replaces the upstream explanation, most of which is a
+  // placeholder ("Wichtige Frage für das Leben in Deutschland").
+  const help = helpEntry(GERMAN_HELP, id);
 
   return {
     id,
@@ -97,7 +104,8 @@ function parseQuestion(value: unknown, index: number): Question {
     options: readOptions(value, id),
     solution,
     category,
-    explanation: readString(value, 'explanation', id),
+    explanation: help?.explanation ?? readString(value, 'explanation', id),
+    ...(help?.hint !== undefined ? { hint: help.hint } : {}),
     sourceId: readString(value, 'sourceId', id),
     ...(state !== undefined ? { state } : {}),
     ...(image !== undefined ? { image } : {}),

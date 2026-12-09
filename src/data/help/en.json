@@ -1,0 +1,1842 @@
+{
+  "F001": {
+    "hint": "Think of the end of a war. By this point Hitler had already been dead for a week.",
+    "explanation": "On 8 May 1945 the German armed forces (Wehrmacht) surrendered unconditionally – the Second World War in Europe was over. Hitler had already died on 30 April 1945. Adenauer did not become Federal Chancellor until 1949, and the Berlin Wall was built in 1961."
+  },
+  "F002": {
+    "hint": "The NSDAP did not want any competition. Think about what happened in 1933 to the SPD, the KPD and the other parties.",
+    "explanation": "Under National Socialism, all parties except the NSDAP were banned or forced to dissolve. Human dignity, freedom of the press and the free development of one's personality did not exist – these rights were only guaranteed by the Basic Law (Grundgesetz) of 1949."
+  },
+  "F003": {
+    "hint": "Ludwig Erhard introduced this economic system after 1948: the market is free, but the state helps people who are struggling.",
+    "explanation": "Germany has a social market economy: prices are set by supply and demand, but the state uses social benefits to balance things out. A planned economy, in which the state plans everything, existed in the GDR."
+  },
+  "F004": {
+    "hint": "The last European election was in 2024; the one before that was in 2019.",
+    "explanation": "The European Parliament is elected every 5 years, most recently in June 2024. So the next election is in 2029."
+  },
+  "F005": {
+    "hint": "He was Chancellor from 1949 to 1963 and came from Cologne, where he had previously been mayor.",
+    "explanation": "Konrad Adenauer (CDU) was the first Federal Chancellor, from 1949 to 1963. Willy Brandt, Kurt Georg Kiesinger and Helmut Schmidt only became Chancellor later."
+  },
+  "F006": {
+    "hint": "From this age you can also vote in the Bundestag election and sign contracts without your parents.",
+    "explanation": "In Germany you become an adult (legally of age) at 18. Then you can, for example, sign contracts on your own and vote in Bundestag elections. In some federal states (Bundesländer) you can already vote in local elections at 16, but you are not yet legally an adult."
+  },
+  "F007": {
+    "hint": "Germany has nine neighbouring countries. One of them lies to the south, by the Alps and Lake Constance.",
+    "explanation": "Switzerland borders Germany to the south, for example at Lake Constance (Bodensee) and near Basel. Spain and Portugal are far to the southwest, and Hungary lies beyond Austria – none of these countries shares a border with Germany."
+  },
+  "F008": {
+    "hint": "In early May 1945, German generals signed an important document in Reims and in Berlin-Karlshorst. Hitler was already dead, but the fighting had continued until then.",
+    "explanation": "The war in Europe officially ended with the unconditional surrender of the German armed forces (Wehrmacht) on 8 May 1945. Hitler's death on 30 April 1945 did not end the war – the fighting went on after that."
+  },
+  "F009": {
+    "hint": "On 30 January of this year, Reich President Hindenburg appointed Hitler as Chancellor. The Nazi dictatorship began in the same year.",
+    "explanation": "Hitler became Reich Chancellor on 30 January 1933. After that, the National Socialists quickly built up a dictatorship. In 1923 Hitler had attempted a coup (putsch) in Munich, but it failed."
+  },
+  "F010": {
+    "hint": "Your employer takes these contributions straight out of your wages – for example for your pension and health insurance.",
+    "explanation": "Anyone in regular employment automatically pays into social insurance: pension, health, long-term care and unemployment insurance. The employer deducts the contributions directly from the wages. Child benefit (Kindergeld), housing benefit (Wohngeld) and social assistance are benefits you receive, not pay."
+  },
+  "F011": {
+    "hint": "Well-known examples are ver.di and IG Metall. They negotiate wages with employers.",
+    "explanation": "Trade unions represent the interests of employees, for example in collective bargaining over pay and working hours. Companies have their own associations, the employers' associations."
+  },
+  "F012": {
+    "hint": "Hitler became Reich Chancellor in January 1933. Nazi rule ended with the end of the Second World War.",
+    "explanation": "The National Socialists were in power from 1933 to 1945. They came into government in January 1933, and their rule ended with the surrender in May 1945."
+  },
+  "F013": {
+    "hint": "In Germany, children from about age 6 have to go to a particular place for many years. Teaching at home is not allowed.",
+    "explanation": "Germany has compulsory schooling (Schulpflicht): all children must usually go to school from age 6 for at least 9 or 10 years. There is no obligation to follow a religion and no obligation to vote."
+  },
+  "F014": {
+    "hint": "The word 'integration' here means: parts are joined together into a whole. Think of countries working together.",
+    "explanation": "European integration means that European states are joining together ever more closely – today in the European Union with 27 members. It is not about immigration or emigration."
+  },
+  "F015": {
+    "hint": "This is what the National Socialists called their state from 1933 to 1945. There were no free elections and only one party.",
+    "explanation": "The 'Third Reich' was a dictatorship under Adolf Hitler. There was only one party, no free elections and no freedom of the press. Opponents were persecuted and murdered."
+  },
+  "F016": {
+    "hint": "This neighbouring country lies to the east of Germany; the border runs along the rivers Oder and Neisse.",
+    "explanation": "Poland borders Germany to the east; the border is formed by the Oder and the Neisse. Greece, Bulgaria and Romania are in southeastern Europe and do not share a border with Germany."
+  },
+  "F017": {
+    "hint": "This war began on 1 September 1939 with the German attack on Poland.",
+    "explanation": "The Second World War lasted from 1939 to 1945. It began with the invasion of Poland. The First World War lasted from 1914 to 1918."
+  },
+  "F018": {
+    "hint": "It happened on the night of 9 to 10 November, one year before the Second World War began.",
+    "explanation": "During the November pogroms of 1938, National Socialists all over the country destroyed synagogues and Jewish shops. Many Jews were abused, arrested or killed. One year later, in 1939, the Second World War began."
+  },
+  "F019": {
+    "hint": "Look at your payslip: part of the contributions is taken from your wages, and the company pays another part on top.",
+    "explanation": "Social insurance is paid for jointly by employers and employees, usually about half each. Only accident insurance is paid by the employer alone."
+  },
+  "F020": {
+    "hint": "According to the Basic Law, bringing up children is 'the natural right' and the duty of a particular group of people.",
+    "explanation": "Under the Basic Law (Grundgesetz, Article 6), bringing up children is above all the right and duty of the parents. Schools and the state support them, but they do not come first."
+  },
+  "F021": {
+    "hint": "Today this night is called the 'November pogroms'. The next morning, in many cities, there was broken glass in front of destroyed shops.",
+    "explanation": "On 9 November 1938, National Socialists and their supporters destroyed synagogues and Jewish shops and attacked Jews. The Second World War only began in 1939 with the attack on Poland."
+  },
+  "F022": {
+    "hint": "This court deals with disputes between employees and employers.",
+    "explanation": "The labour court (Arbeitsgericht) decides disputes arising from employment, for example about a dismissal. Disputes with neighbours, about service charges or after an accident go to other courts, usually the local court (Amtsgericht)."
+  },
+  "F023": {
+    "hint": "Think of the registry office (Standesamt): it will not marry anyone who is already married. Someone who lives alone with children or with a woman is not breaking any law.",
+    "explanation": "Being married to two people at the same time (polygamy) is forbidden in Germany and is even a criminal offence. Single parents, new partnerships after a divorce and same-sex couples are allowed."
+  },
+  "F024": {
+    "hint": "Hitler became Reich Chancellor in January 1933, and the Nazi regime ended with the end of the war.",
+    "explanation": "The National Socialists ruled from 1933 to 1945. Their rule began when Hitler became Reich Chancellor in 1933 and ended with the surrender in 1945. The Federal Republic was founded in 1949."
+  },
+  "F025": {
+    "hint": "Makkabi does have a Jewish character, but many people who are not Jewish also do sport in its clubs.",
+    "explanation": "Anyone can become a member of Makkabi, whatever their religion or nationality. The clubs have a Jewish character but are open to everyone."
+  },
+  "F026": {
+    "hint": "In the European election – similar to the Bundestag election – you vote for people who represent you in a parliament.",
+    "explanation": "In the European election, the citizens of the EU elect the members of the European Parliament. The members of the European Commission are not elected directly by the people."
+  },
+  "F027": {
+    "hint": "He was an officer and in 1944 placed a bomb in a briefcase at the 'Wolf's Lair' (Wolfsschanze) headquarters.",
+    "explanation": "Claus Schenk Graf von Stauffenberg carried out an assassination attempt on Hitler on 20 July 1944. Hitler survived; Stauffenberg was shot that same night. Today he is seen as an important figure of the resistance."
+  },
+  "F028": {
+    "hint": "Statutory social insurance includes health, long-term care, pension, unemployment and accident insurance. One insurance in the list is something you take out privately and voluntarily.",
+    "explanation": "Life insurance is a voluntary private insurance and is not part of statutory social insurance. Long-term care, pension and unemployment insurance are part of statutory social insurance."
+  },
+  "F029": {
+    "hint": "On 8 May of this year Germany surrendered, and in September Japan surrendered too.",
+    "explanation": "The Second World War ended in 1945: in Europe on 8 May, in Asia in September with the surrender of Japan. In 1949 the FRG and the GDR were founded, in 1961 the Wall was built, and in 1933 Hitler came to power."
+  },
+  "F030": {
+    "hint": "The Basic Law says: the care and upbringing of children are first and foremost the right and duty of a particular group.",
+    "explanation": "The parents are mainly responsible for bringing up children (Article 6 of the Basic Law). The state only makes sure the children are doing well and helps, for example through the Youth Welfare Office (Jugendamt)."
+  },
+  "F031": {
+    "hint": "The National Socialists divided people according to their supposed 'race'. Jews, Sinti and Roma were persecuted for this reason.",
+    "explanation": "The Nazi state practised state racism: people were deprived of their rights, persecuted and murdered because of their supposed 'race', above all Jews. There was no freedom of religion or opinion, and democracy was abolished."
+  },
+  "F032": {
+    "hint": "This is where you take legal action, for example if your boss fires you for no reason or does not pay your wages.",
+    "explanation": "For disputes between employees and employers, for example about dismissal or wages, the labour court (Arbeitsgericht) is responsible. The criminal court rules on crimes, and the family court on matters such as divorces."
+  },
+  "F033": {
+    "hint": "You do not get parental allowance (Elterngeld) automatically. You have to apply for it in writing at a particular office.",
+    "explanation": "For parental allowance you have to submit an application to the parental allowance office (Elterngeldstelle). It does not come automatically and not through the health insurance fund. The application can only be backdated by a few months, so it is best to apply early."
+  },
+  "F034": {
+    "hint": "In a dictatorship, the people cannot vote the government out. There was only one permitted party.",
+    "explanation": "There were no free elections under National Socialism, because all other parties were banned. Persecution of Jews, press censorship and arbitrary arrests, on the other hand, did take place."
+  },
+  "F035": {
+    "hint": "This country borders Germany to the south. Its capital is Vienna.",
+    "explanation": "In Austria, German is the official language and almost everyone speaks German. In Spain, the Czech Republic and Norway other languages are spoken."
+  },
+  "F036": {
+    "hint": "After 1933 there was only one party left, the press was censored and opponents were sent to concentration camps.",
+    "explanation": "In 1933 the National Socialists set up a dictatorship. They abolished democracy, parties and fundamental rights. It was not a monarchy or a principality with a king or prince."
+  },
+  "F037": {
+    "hint": "Trade unions such as ver.di or IG Metall fight for higher wages and better working conditions for employees.",
+    "explanation": "Trade unions are organisations that represent the interests of employees. They negotiate collective agreements with employers. Employers have their own employers' associations."
+  },
+  "F038": {
+    "hint": "This neighbouring country lies to the east; its capital is Prague.",
+    "explanation": "The Czech Republic borders Saxony and Bavaria to the east. Greece, Bulgaria and Portugal do not share a border with Germany."
+  },
+  "F039": {
+    "hint": "The Wall was built in 1961 so that people from the East could no longer flee to the West.",
+    "explanation": "From 13 August 1961 the GDR built the Wall in Berlin to stop its citizens from fleeing to West Berlin. The USA, Great Britain and the Federal Republic were on the Western side."
+  },
+  "F040": {
+    "hint": "In Germany, children have a legal right to be brought up without violence.",
+    "explanation": "In Germany, children have a right to an upbringing free of violence (Section 1631 of the Civil Code, BGB). Anyone who hits a child can be punished, for example for bodily harm. This also applies to parents."
+  },
+  "F041": {
+    "hint": "With this chant, people in Leipzig and other cities in the GDR showed that they wanted freedom – shortly before the fall of the Wall.",
+    "explanation": "'Wir sind das Volk' ('We are the people') was chanted in 1989 at the Monday demonstrations in the GDR, especially in Leipzig. The peaceful protests led to the fall of the Wall on 9 November 1989."
+  },
+  "F042": {
+    "hint": "The word 'social' is important: companies compete freely with each other, but there is also unemployment benefit, pensions and health insurance.",
+    "explanation": "In the social market economy, supply and demand determine prices, but the state ensures social balance, for example through social insurance. An economy completely without the state would be a pure free market economy; an economy planned by the state would be a planned economy."
+  },
+  "F043": {
+    "hint": "The EU flag has twelve identical symbols. Their number does not depend on how many countries are members.",
+    "explanation": "Picture 2 shows the EU flag: twelve golden stars in a circle on a blue background. The number of stars always stays the same, no matter how many members the EU has. Picture 1 is the flag of the USA, picture 3 the flag of the United Nations."
+  },
+  "F044": {
+    "hint": "It was the four victorious powers that divided Germany into four zones and Berlin into four sectors. Italy and Japan were Germany's allies in the war.",
+    "explanation": "The four occupying powers were the USA, the Soviet Union, Great Britain and France. Italy and Japan fought on Germany's side in the war; Spain, Portugal and Sweden were not occupying powers."
+  },
+  "F045": {
+    "hint": "In Germany, kindergarten is voluntary – there is no obligation like there is for school.",
+    "explanation": "Whether a child goes to kindergarten is decided by the parents or legal guardians. There is no compulsory kindergarten, but from the first birthday there is a right to a childcare place."
+  },
+  "F046": {
+    "hint": "This city is in France, in Alsace, right on the border with Germany.",
+    "explanation": "Strasbourg is a seat of the European Parliament; the big plenary sessions take place there. Other places where it works are Brussels and Luxembourg. Berlin, Paris and London are not seats."
+  },
+  "F047": {
+    "hint": "This country was an ally of Germany in the Second World War and is in Asia.",
+    "explanation": "Japan was allied with Germany in the Second World War and was not an occupying power. The occupying powers were the USA, the Soviet Union, Great Britain and France."
+  },
+  "F048": {
+    "hint": "This award has existed since 1951. The Federal President awards it, and it has the shape of a cross.",
+    "explanation": "With the Order of Merit of the Federal Republic of Germany (Bundesverdienstkreuz), the Federal President honours people for special achievements. 'Hero of the GDR' and the 'Patriotic Order of Merit' were awards of the GDR; the Federal Eagle is the heraldic animal."
+  },
+  "F049": {
+    "hint": "On 23 May of this year the Basic Law came into force – four years after the end of the war.",
+    "explanation": "The Federal Republic was founded in 1949 when the Basic Law came into force on 23 May. In October of the same year the GDR was also founded. The Second World War ended in 1945."
+  },
+  "F050": {
+    "hint": "At the registry office (Standesamt) you have to show that you are not currently married. But divorced and widowed people may marry again.",
+    "explanation": "In Germany you may only be married to one person at a time. Anyone who is divorced or widowed may marry again – this applies equally to men and women."
+  },
+  "F051": {
+    "hint": "The GDR was in the east of Germany. Which victorious power was in charge there?",
+    "explanation": "The GDR was founded in 1949 in the Soviet occupation zone. The Federal Republic was formed from the three western zones (American, British, French)."
+  },
+  "F052": {
+    "hint": "This protection usually applies 6 weeks before and 8 weeks after the birth. During this time the woman does not have to work and still receives money.",
+    "explanation": "Maternity protection (Mutterschutz) protects pregnant women and new mothers: as a rule they do not have to work 6 weeks before and 8 weeks after the birth, and they usually cannot be dismissed during this time. Parental leave (Elternzeit) is something different – mother and father can take it afterwards."
+  },
+  "F053": {
+    "hint": "This neighbouring country lies to the north, right next to Schleswig-Holstein. Its capital is Copenhagen.",
+    "explanation": "Denmark borders Schleswig-Holstein to the north. Sweden, Norway and Finland are also in the north but have no land border with Germany."
+  },
+  "F054": {
+    "hint": "The GDR was founded on 7 October – in the same year as the Federal Republic.",
+    "explanation": "The GDR was founded on 7 October 1949, a few months after the Federal Republic (May 1949). In 1953 there was the popular uprising of 17 June in the GDR."
+  },
+  "F055": {
+    "hint": "You usually get this qualification at a Gymnasium (academic secondary school) after 12 or 13 years of school.",
+    "explanation": "To study at university you normally need the Abitur (general university entrance qualification). The journeyman's examination (Gesellenprüfung) completes a vocational training in a craft, and you only get a diploma after studying."
+  },
+  "F056": {
+    "hint": "Each of the victorious powers got its own zone – France got one too, even though it was not one of the 'Big Three'.",
+    "explanation": "After 1945 Germany was divided into 4 occupation zones: an American, a Soviet, a British and a French one. Berlin was also divided into 4 sectors."
+  },
+  "F057": {
+    "hint": "Hundreds of thousands of soldiers died at Verdun in the First World War. The two former 'arch-enemies' are holding hands here.",
+    "explanation": "The 1984 picture shows Mitterrand and Kohl hand in hand at Verdun. It stands for the reconciliation of Germany and France and for the most important goal of the EU: peace and security between its countries. The picture is not about England."
+  },
+  "F058": {
+    "hint": "This city lay in the middle of the Soviet zone but was still divided among all four victorious powers.",
+    "explanation": "After 1945 Berlin was divided into four sectors (American, British, French, Soviet). The three western sectors became West Berlin."
+  },
+  "F059": {
+    "hint": "Pregnant women have special protection against dismissal – until a few months after the birth.",
+    "explanation": "A woman may not be dismissed because she is pregnant: pregnant women and new mothers have special protection against dismissal. Often coming late or doing private things during working hours, however, can be reasons for dismissal."
+  },
+  "F060": {
+    "hint": "Before the divorce, the couple no longer lives together as a married couple for a while – sometimes even in the same flat, but separately.",
+    "explanation": "The separation year (Trennungsjahr) means: the spouses live apart for at least one year. After that, the court can usually grant the divorce. It is not about how long the marriage or the court case lasts."
+  },
+  "F061": {
+    "hint": "The Soviet Union had the east, the British had the north with Hamburg. France got areas right on the French border.",
+    "explanation": "On the map, 1 (northwest) is the British zone, 2 (east) the Soviet zone, 3 (south, with Bavaria and Hesse) the American zone and 4 (southwest) the French zone. The Soviet zone later became the GDR."
+  },
+  "F062": {
+    "hint": "Anyone who sells food and especially alcohol to guests needs a special permit from the city. The residents' registration office (Einwohnermeldeamt) only deals with your home address.",
+    "explanation": "Anyone who wants to open a restaurant needs a restaurant permit (Gaststättenerlaubnis) from the competent authority, usually the trade office or public order office. Parties do not issue permits, and the residents' registration office is only responsible for registering your home."
+  },
+  "F063": {
+    "hint": "This small neighbouring country lies to the west, between Rhineland-Palatinate, Saarland, France and Belgium.",
+    "explanation": "Luxembourg borders Rhineland-Palatinate and Saarland to the west. Norway, Spain and Bulgaria do not share a border with Germany."
+  },
+  "F064": {
+    "hint": "This period is called the 'Berlin Blockade'. West Berlin lay in the middle of the Soviet zone.",
+    "explanation": "In 1948 the Soviet Union blocked all roads, railway lines and waterways to West Berlin (Berlin Blockade). So for almost a year the Western Allies flew food and coal into the city with aircraft, the 'raisin bombers' (Rosinenbomber)."
+  },
+  "F065": {
+    "hint": "Pay attention to the age: children under 14 are specially protected by law.",
+    "explanation": "At 13, Anne is still a child. Sexual acts with children under 14 are a criminal offence in Germany, so Anne and Tim may not be a couple. Same-sex couples and adult couples with a big age difference are allowed."
+  },
+  "F066": {
+    "hint": "He was a CDU politician and governed from Bonn from 1949 to 1963.",
+    "explanation": "Konrad Adenauer was the first Federal Chancellor, from 1949 to 1963. Ludwig Erhard followed him in 1963, Willy Brandt became Chancellor in 1969, and Gerhard Schröder in 1998."
+  },
+  "F067": {
+    "hint": "Great Britain left the EU in 2020. Before that, the EU had 28 members.",
+    "explanation": "Today the EU has 27 member states. Until Brexit in 2020 there were 28, because Great Britain was still part of it."
+  },
+  "F068": {
+    "hint": "The photo shows Brandt kneeling in front of the memorial to the Warsaw Ghetto Uprising. Many Poles and Jews were murdered by Germans during the war.",
+    "explanation": "With his kneeling gesture (Kniefall) in 1970 in front of the Ghetto memorial in Warsaw, Willy Brandt asked Poland and the Polish Jews for forgiveness for the crimes of the Germans. The picture became a symbol of reconciliation. The gesture had nothing to do with the Warsaw Pact, the military alliance of the Eastern Bloc states."
+  },
+  "F069": {
+    "hint": "People who volunteer (Ehrenamt) help out, for example, in the volunteer fire brigade or a sports club – without pay.",
+    "explanation": "Ehrenamtlich means: voluntary and unpaid, for example in clubs, associations or the volunteer fire brigade. Someone who earns money at a hospital is not working as a volunteer."
+  },
+  "F070": {
+    "hint": "At elections, citizens help out at the polling station and count the ballot papers in the evening.",
+    "explanation": "Anyone appointed as an election helper (Wahlhelfer) must in principle accept this honorary role. You may only refuse for an important reason, such as illness. Coaching at a club or supervising a library are voluntary activities."
+  },
+  "F071": {
+    "hint": "In 2021 Germany celebrated a big anniversary of Jewish life. The first document about it dates from the year 321 and concerns Cologne.",
+    "explanation": "The first Jewish community is documented for Cologne in the year 321, about 1,700 years ago. That is why '1700 Years of Jewish Life in Germany' was celebrated in 2021."
+  },
+  "F072": {
+    "hint": "This office looks after the well-being of children and young people and advises families.",
+    "explanation": "For problems with bringing up children, the Youth Welfare Office (Jugendamt) helps, for example with advice for parents. The public order office (Ordnungsamt) deals with public order, and the health office (Gesundheitsamt) with health protection."
+  },
+  "F073": {
+    "hint": "After the currency reform of 1948, the economy grew very fast under Ludwig Erhard. The VW Beetle became the symbol of this time.",
+    "explanation": "The 'economic miracle' (Wirtschaftswunder) was in the 1950s: the economy grew strongly, unemployment fell, and many people could afford cars and fridges for the first time. In the 1940s there was still war and then post-war hardship."
+  },
+  "F074": {
+    "hint": "The treaties were signed in Rome in 1957 by six countries, including Germany and France. They were about a common market.",
+    "explanation": "With the Treaties of Rome in 1957, six states founded the European Economic Community (EEC), a forerunner of the EU. Germany had already joined NATO in 1955, and the Oder-Neisse border was set in other treaties."
+  },
+  "F075": {
+    "hint": "Stolpersteine ('stumbling stones') are small brass plates in the pavement in front of houses. They carry the names of people who were persecuted between 1933 and 1945.",
+    "explanation": "Stolpersteine commemorate the victims of National Socialism, for example Jews, Sinti and Roma. They are placed in front of the last home the people chose for themselves. The artist Gunter Demnig started the project."
+  },
+  "F076": {
+    "hint": "This border divided East and West in Europe during the Cold War. In the East, the Soviet Union and its allies were in control.",
+    "explanation": "The 'Iron Curtain' was the heavily guarded border with which the Warsaw Pact states, led by the Soviet Union, sealed themselves off from the West. It fell in 1989. The term had nothing to do with Nazi Germany or the USA."
+  },
+  "F077": {
+    "hint": "This school is meant for adults. Lessons usually take place after work.",
+    "explanation": "At an evening grammar school (Abendgymnasium), adults can catch up on the Abitur, often alongside their job. You only study at universities and colleges after the Abitur, and the Hauptschule does not lead to the Abitur."
+  },
+  "F078": {
+    "hint": "The uprising began with protests by construction workers in East Berlin. It happened in early summer, shortly before the middle of the year.",
+    "explanation": "On 17 June 1953, many people in the GDR protested against higher work quotas and against the government. Soviet tanks crushed the uprising. In the Federal Republic, 17 June was the “Day of German Unity” until 1990. 9 November recalls the fall of the Wall in 1989, and 20 July the assassination attempt on Hitler in 1944."
+  },
+  "F079": {
+    "hint": "The key phrase is “lifelong learning”. Think of further training and courses, for example at the adult education centre (Volkshochschule).",
+    "explanation": "Because jobs and technology change quickly, what you learned at school and in training is not enough for your whole life. That is why adults have to keep learning. Stopping work earlier or learning just anything does not help."
+  },
+  "F080": {
+    "hint": "Hammer, compass and a wreath of wheat were symbols for workers, technicians and farmers – typical of a socialist state. This state existed from 1949 to 1990.",
+    "explanation": "The GDR had the same colours, black-red-gold, as the Federal Republic, but from 1959 with a hammer, compass and wreath of wheat in the middle. The flag of the Federal Republic is plain black-red-gold with no emblem. The Third Reich had the swastika flag, and Prussia a black-and-white flag."
+  },
+  "F081": {
+    "hint": "Think of the voting booth: you are alone there, and nobody sees where you put your cross. In Germany, there is also no obligation to vote.",
+    "explanation": "A free election means: you decide for yourself, without pressure, threats or bribes, and you face no disadvantages afterwards. There is no compulsory voting in Germany. Taking money for your vote is forbidden."
+  },
+  "F082": {
+    "hint": "One of the cities is in Alsace, on the border with Germany. Another is the capital of Belgium.",
+    "explanation": "The European Parliament holds its large plenary sessions in Strasbourg. Committees and other meetings take place in Brussels, and the General Secretariat is in Luxembourg. Since Brexit, London is no longer part of the EU, and Bern and Zurich are in Switzerland, which has never been an EU member."
+  },
+  "F083": {
+    "hint": "Construction began on 13 August. By then, millions of people had already fled from the GDR to the West, and John F. Kennedy had just become President of the USA.",
+    "explanation": "On 13 August 1961, the GDR began building the Wall in Berlin. It wanted to stop its citizens from fleeing to the West. 1953 was the year of the 17 June uprising, but there was no Wall yet."
+  },
+  "F084": {
+    "hint": "Three of the options are deducted directly from your wages. One tax, on the other hand, you pay when shopping – it is included in the price of goods.",
+    "explanation": "From Ms Frost’s salary, the employer deducts wage tax and contributions to pension, health and unemployment insurance. Sales tax (value added tax, VAT) is included in the price of goods and services. Businesses pay it to the tax office, not employees from their salary."
+  },
+  "F085": {
+    "hint": "The coat of arms shows an animal that also hangs on the wall in the Bundestag. Its colours are black, red and gold.",
+    "explanation": "Picture 1 shows the Federal Eagle (Bundesadler): a black eagle with red claws and a red beak on a golden-yellow background – the coat of arms of the Federal Republic. Picture 2 is a Christian symbol (the Chi-Rho), picture 3 is the Iron Cross of the Bundeswehr. Picture 4, with hammer, compass and wreath of wheat, is the coat of arms of the GDR."
+  },
+  "F086": {
+    "hint": "Gender, religion or party membership must not play a role in hiring. What matters are qualifications such as vocational training or a university degree.",
+    "explanation": "In Germany, people with a good school education, vocational training or a degree usually find well-paid work more easily. Discrimination because of gender or religion is forbidden. Party membership is not a requirement for normal jobs."
+  },
+  "F087": {
+    "hint": "In the Bundestag, there are parties that form the government and others that criticise and scrutinise it.",
+    "explanation": "The opposition is made up of all members of parliament whose parties are not in government. They criticise and scrutinise the government and make their own proposals. The governing parties are the opposite, and the largest parliamentary group usually forms the government."
+  },
+  "F088": {
+    "hint": "The treaties were signed in 1957 in the capital of Italy.",
+    "explanation": "In 1957, Germany, France, Italy, Belgium, the Netherlands and Luxembourg signed the Treaties of Rome. This created the European Economic Community (EEC) in 1958, a forerunner of today’s EU. The Paris Agreements of 1954 dealt with, among other things, the sovereignty of the Federal Republic and its joining NATO."
+  },
+  "F089": {
+    "hint": "Construction began on 13 August, in the middle of the Cold War. The Wall then stood for 28 years.",
+    "explanation": "The GDR built the Wall from 13 August 1961 to stop people fleeing to the West. It fell on 9 November 1989. Reunification was in 1990, Hitler came to power in 1933, and the Weimar Republic began in 1919."
+  },
+  "F090": {
+    "hint": "Germany’s head of state is not a king but is elected for five years. France and Italy have the same form of state.",
+    "explanation": "Germany is a republic: the head of state, the Federal President, is elected for a fixed term. In a monarchy or a principality, a king or prince inherits the office. Germany is not a dictatorship, because there are free elections and fundamental rights."
+  },
+  "F091": {
+    "hint": "This group is elected by the employees themselves and represents their interests in the company.",
+    "explanation": "The works council (Betriebsrat) is elected by the employees. It helps with problems with the employer and has a say in many decisions, for example dismissals or working hours. A tax auditor (Betriebsprüfer), on the other hand, checks a company’s taxes, and the management represents the employer."
+  },
+  "F092": {
+    "hint": "The GDR called itself democratic, although it was a dictatorship. The last word in the name is a form of state without a king.",
+    "explanation": "GDR (DDR) stands for “German Democratic Republic” (Deutsche Demokratische Republik). It was the socialist state in the east of Germany from 1949 to 1990. Despite its name, there were no free elections there."
+  },
+  "F093": {
+    "hint": "The youth welfare office (Jugendamt) is meant to protect children. If a child is in danger, it may act even against the parents’ wishes.",
+    "explanation": "If a child is abused or neglected, the youth welfare office can take it out of the family and place it, for example, with a foster family. Child benefit is paid by the family benefits office (Familienkasse), not the youth welfare office. Children do not have to attend kindergarten."
+  },
+  "F094": {
+    "hint": "Germany is a democracy: power comes from the citizens. You can vote from the age of 18.",
+    "explanation": "The members of the Bundestag are elected by the people entitled to vote, normally every four years. German citizens aged 18 and over are entitled to vote. Business, the military or the administration do not have their own vote in the election."
+  },
+  "F095": {
+    "hint": "From 1999, the euro existed only in bank accounts at first, for example for transfers. Coins and notes came only after the turn of the millennium.",
+    "explanation": "The euro has existed since 1999 as book money, for example for bank transfers. Since 1 January 2002, people in Germany have also paid with euro coins and notes. Before that, the Deutsche Mark (D-Mark) was used."
+  },
+  "F096": {
+    "hint": "Before 1990, the Federal Republic had 10 states and West Berlin. At reunification, 5 new states joined, and Berlin became a state.",
+    "explanation": "Germany has 16 federal states (Bundesländer). They include the three city-states of Berlin, Hamburg and Bremen. The five eastern German states have been part of it since reunification in 1990."
+  },
+  "F097": {
+    "hint": "At the BIZ, you find information about jobs and vocational training. It is especially intended for school students.",
+    "explanation": "The career information centre (Berufsinformationszentrum, BIZ) of the Federal Employment Agency provides information about jobs, vocational training and university studies. There you get help looking for an apprenticeship (Ausbildungsplatz). The tax office is responsible for tax returns, and the pension insurance for pensions."
+  },
+  "F098": {
+    "hint": "It was on 9 November, shortly before reunification. In the autumn of the same year, there were large peaceful demonstrations in the GDR.",
+    "explanation": "On 9 November 1989, the Berlin Wall was opened, after the peaceful protests in the GDR. A year later, on 3 October 1990, Germany was reunified. In 1987 the Wall was still standing; by 1992 and 1995 it had long been open."
+  },
+  "F099": {
+    "hint": "You cannot simply leave the next day. A certain amount of time must pass between giving notice and your last working day.",
+    "explanation": "If you quit, you must keep to the notice period. It is stated in the employment contract, the collective agreement or the law; by law, it is at least four weeks. The notice must also be in writing."
+  },
+  "F100": {
+    "hint": "One of the areas belonged to Germany only from 1871 to 1918. Today it is in France.",
+    "explanation": "Alsace-Lorraine (Elsass-Lothringen) is not a federal state but a region in France. It belonged to the German Empire from 1871 to 1918. Saxony-Anhalt, Mecklenburg-Western Pomerania and North Rhine-Westphalia are German federal states."
+  },
+  "F101": {
+    "hint": "From 1961, the Federal Republic brought in many guest workers from a country that lies partly in Europe and partly in Asia. Today, almost 3 million people with roots in this country live in Germany.",
+    "explanation": "The largest group of migrants in Germany comes from Turkey. Many came as guest workers from 1961 onwards, and later their families followed. Many people also came from Italy and Poland, but fewer overall."
+  },
+  "F102": {
+    "hint": "If no party has a majority on its own, several join together. Since 2025, for example, the CDU/CSU and SPD have been governing together in this way.",
+    "explanation": "A coalition is an alliance of parties that together have a majority in parliament and govern together. A parliamentary group (Fraktion), on the other hand, is the group of a party’s members in parliament. A ministry is a government authority."
+  },
+  "F103": {
+    "hint": "School attendance is compulsory in Germany. A child cannot simply stay at home.",
+    "explanation": "Because of compulsory schooling, a child must go to school regularly and take part in lessons. If the child is absent without a reason, the parents can be fined. You can only partly choose your subjects, and you do not receive money for going to school."
+  },
+  "F104": {
+    "hint": "This federal state is in the east and surrounds the city of Berlin. Its capital is Potsdam.",
+    "explanation": "Brandenburg used to be part of the GDR and has been a federal state of the Federal Republic since 1990. Hesse, Saarland and Bavaria were always in the West."
+  },
+  "F105": {
+    "hint": "There is a special court for disputes about work: the labour court (Arbeitsgericht). You must act there within three weeks of being dismissed.",
+    "explanation": "If you are dismissed unfairly, you can file an action for protection against dismissal (Kündigungsschutzklage) at the labour court within three weeks. The court then checks whether the dismissal is valid. The police are responsible for crimes, and a payment order procedure (Mahnverfahren) is for unpaid debts."
+  },
+  "F106": {
+    "hint": "The three powers of the state make laws, carry them out and administer justice. One of the answers is independent of the state and only reports on it.",
+    "explanation": "The three powers of the state are legislation (parliament), government and administration, and the judiciary (courts). The press is not part of the state. It is sometimes called the “fourth estate” because it keeps a check on the state, but it is free and independent."
+  },
+  "F107": {
+    "hint": "The GDR brought in workers from other socialist “brother states”, for example in Asia and Africa. Many came from a country that had fought a war against the USA.",
+    "explanation": "The GDR made agreements with socialist countries and brought in “contract workers” (Vertragsarbeiter) from there. Most came from Vietnam, Poland and Mozambique, and others came from Cuba and Angola, for example. Hardly any workers came from Western countries such as France."
+  },
+  "F108": {
+    "hint": "Article 20 of the Basic Law names three features: the people elect their representatives, the state helps people in need, and the country is made up of 16 states.",
+    "explanation": "According to Article 20 of the Basic Law (Grundgesetz), Germany is a democratic and social federal state. Democratic means that the people vote; social means that the state helps people in need. Germany is neither socialist nor communist, and it is not a monarchy."
+  },
+  "F109": {
+    "hint": "For adults, there are schools on the “second educational path” (Zweiter Bildungsweg). Many students there work during the day and study after work.",
+    "explanation": "At an evening grammar school (Abendgymnasium), working people can catch up on the Abitur alongside their jobs; lessons are usually in the evening. A Hauptschule does not lead to the Abitur. At a university, you normally already need the Abitur before you start studying."
+  },
+  "F110": {
+    "hint": "Article 5 of the Basic Law says: everyone may freely say, write and spread their thoughts.",
+    "explanation": "Freedom of expression applies in Germany (Article 5 of the Basic Law). That is why you can openly criticise the government without being punished. The right to vote, freedom of religion and taxes are other things and are not the reason for this."
+  },
+  "F111": {
+    "hint": "A criminal trial begins when the public prosecutor’s office brings charges. An opinion or a religion is not a crime.",
+    "explanation": "A criminal trial happens when someone is suspected of having committed a crime and the public prosecutor’s office charges them. Parking illegally is only an administrative offence, which leads to a fine. Having a different opinion or changing your religion is allowed in Germany."
+  },
+  "F112": {
+    "hint": "In August 1961, the GDR closed the border right through the city, and many families were separated. On 9 November 1989, this border was opened.",
+    "explanation": "From 1961 to 1989, the Berlin Wall separated the eastern part of the city from the western part. The people in East Berlin could no longer freely go to the West. West Berlin could be reached by car and train through the GDR, not only by plane."
+  },
+  "F113": {
+    "hint": "At the time, people thought these workers would only stay for a short while, like visitors. Many came from Italy, Spain, Greece and Turkey.",
+    "explanation": "From 1955, the Federal Republic brought in foreign workers because there were many vacant jobs. They were called “guest workers” (Gastarbeiter) because people believed they would go back home. But many stayed in Germany. Undeclared workers (Schwarzarbeiter), on the other hand, work illegally, without taxes or insurance."
+  },
+  "F114": {
+    "hint": "The official seat of this head of government is often called the “State Chancellery” (Staatskanzlei), for example in Bavaria or Saxony. Only in the city-states of Berlin, Hamburg and Bremen is the title different.",
+    "explanation": "In 13 federal states, the head of government is called Minister President (Ministerpräsident or Ministerpräsidentin). In Berlin, the title is Governing Mayor, in Hamburg First Mayor, and in Bremen President of the Senate. “Prime Minister” is a title from other countries, for example the United Kingdom."
+  },
+  "F115": {
+    "hint": "“Strafmündig” means: old enough to be punished. But there is a separate criminal law for young people.",
+    "explanation": "From the age of 14, young people can be punished for crimes. But until 18, juvenile criminal law applies, which focuses more on education; so they are not treated like adults. The parents do not have to share the punishment."
+  },
+  "F116": {
+    "hint": "Germany consists of 16 states with their own parliaments and governments, which together form one common state. It is similar in the USA or Austria.",
+    "explanation": "Germany is a federal state: the 16 federal states have their own parliaments and governments, and together they form the Federation (Bund). Germany is a democracy, not a dictatorship, and a republic, not a monarchy."
+  },
+  "F117": {
+    "hint": "This person works for you, and you pay them. They defend you, for example, if you are charged with a crime.",
+    "explanation": "A lawyer (Rechtsanwältin or Rechtsanwalt) advises people on legal questions and represents them in court. The public prosecutor’s office, on the other hand, prosecutes crimes. Judges and lay judges (Schöffen) decide in a trial and must not take sides."
+  },
+  "F118": {
+    "hint": "The head of state receives guests from abroad and gives speeches. Governing is done by another person, the Federal Chancellor.",
+    "explanation": "The main task of the Federal President is to represent Germany at home and abroad. He also signs laws and appoints the ministers. Governing is done by the Federal Chancellor and the Federal Government, and laws are passed by parliament."
+  },
+  "F119": {
+    "hint": "The first agreement was made in 1955 with a country in southern Europe that is famous for pizza and pasta.",
+    "explanation": "The Federal Republic made its first recruitment agreement (Anwerbeabkommen) in 1955 with Italy. Spain and Greece followed (1960), then Turkey (1961) and Portugal (1964). Although most people later came from Turkey, they were not the first."
+  },
+  "F120": {
+    "hint": "The word comes from Greek and means “assembly”. A well-known one is on Oranienburger Straße in Berlin.",
+    "explanation": "The Jewish house of prayer is called a synagogue. Muslims pray in a mosque, Christians in a church. A basilica is a special type of church."
+  },
+  "F121": {
+    "hint": "The judge is neutral and does not represent either side. At the end of the trial, the judge announces the decision.",
+    "explanation": "A judge works at a court and delivers judgments. Laws are changed by parliament. Lawyers represent citizens in court, and the juvenile court assistance service (Jugendgerichtshilfe) looks after young people."
+  },
+  "F122": {
+    "hint": "On 3 October 1990, the GDR and the Federal Republic became one state again.",
+    "explanation": "3 October is the “Day of German Unity” (Tag der Deutschen Einheit) and the national holiday. On this day in 1990, the GDR joined the Federal Republic. Germany was thus reunified."
+  },
+  "F123": {
+    "hint": "In Germany, you are an adult at 18 and may decide for yourself where and with whom you live.",
+    "explanation": "The daughter is 22 and therefore an adult. She can decide for herself whom she lives with, and the parents must respect that. Living with her is not a crime, and the parents may not force her to come back or to marry someone else."
+  },
+  "F124": {
+    "hint": "Every federal state has its own parliament, usually called the “Landtag”. Foreign policy, the army and money, on the other hand, are matters for the Federation or the EU.",
+    "explanation": "Every federal state has its own government and its own parliament, for example for schools and the police. Foreign policy, the Bundeswehr and the currency (the euro), on the other hand, belong to the Federation or the EU. That is why the states have no foreign ministers, armies or currencies."
+  },
+  "F125": {
+    "hint": "Lay judges (Schöffen) are ordinary citizens who have not studied law. They take part in criminal trials as volunteers.",
+    "explanation": "Lay judges (Schöffinnen and Schöffen) are volunteer judges. They sit in court together with professional judges and help decide on guilt and punishment. Defending people and giving legal advice is done by lawyers, and documents are issued by authorities or notaries."
+  },
+  "F126": {
+    "hint": "This animal is a large bird. In the Bundestag, it hangs on the wall as a large figure.",
+    "explanation": "Germany’s heraldic animal is the eagle, called the “Federal Eagle” (Bundesadler). It is black with red claws and a red beak on a golden-yellow background. The bear is the heraldic animal of Berlin, and the lion, for example, of Bavaria."
+  },
+  "F127": {
+    "hint": "It is an alliance of 27 states in Europe. The second word means “joining together”.",
+    "explanation": "EU stands for “European Union”. Since Brexit in 2020, it has had 27 member states, including Germany. The euro is the currency of many EU countries, but not the name of the Union."
+  },
+  "F128": {
+    "hint": "From 14, you are “religionsmündig” in Germany and may decide about your faith yourself. Before that, the parents decide about one particular school subject.",
+    "explanation": "Until their child’s 14th birthday, the parents decide whether the child takes part in religious education. From 14, the child decides. Subjects such as politics, history or languages are compulsory."
+  },
+  "F129": {
+    "hint": "The state has three branches of power: one makes the laws, one carries them out, one administers justice. Think about which of them the courts belong to.",
+    "explanation": "Judges belong to the judiciary, the judicial power. The legislature makes the laws (parliament), and the executive carries them out (government, administration, police). “Operative” is not a power of the state."
+  },
+  "F130": {
+    "hint": "The Federal Council (Bundesrat) is not made up of elected members of parliament, but of members of the 16 state governments. This is how the federal states take part in making laws.",
+    "explanation": "The Federal Council (Bundesrat) is made up of representatives of the governments of the 16 federal states, for example Minister Presidents and state ministers. Large states have more votes than small ones. The members of the Bundestag are a different body, and the federal ministers belong to the Federal Government."
+  },
+  "F131": {
+    "hint": "In Germany, you can take the theory part of the driving test not only in German but also, for example, in Turkish or English.",
+    "explanation": "In Germany, you can take the theory test in German and in many foreign languages, for example English, Turkish, Russian or Arabic. You do not have to have lived in Germany for years. So you can get a driving licence even without good German."
+  },
+  "F132": {
+    "hint": "In a society, people have many different ideas and interests. In an election, everyone should be able to find a party that represents their views.",
+    "explanation": "In a democracy, there are several parties so that the different opinions of the citizens are represented. This gives voters a real choice. It has nothing to do with the economy or banning demonstrations – demonstrations are in fact allowed."
+  },
+  "F133": {
+    "hint": "Members of the Catholic and Protestant churches pay something extra. The tax office collects it together with the wage tax.",
+    "explanation": "If you are a member of a church such as the Catholic or Protestant church, you pay church tax (Kirchensteuer). It is 8 to 9 percent of your wage or income tax, and the tax office collects it for the churches. People who are not in a church do not pay this tax – so they pay less, not more."
+  },
+  "F134": {
+    "hint": "This federal state is in the east, on the Elbe river. Its capital is Magdeburg.",
+    "explanation": "Saxony-Anhalt used to be part of the GDR and has been a federal state of the Federal Republic since 1990. Saarland, North Rhine-Westphalia and Hesse were always in the West."
+  },
+  "F135": {
+    "hint": "The power of the state is divided: one power makes laws, one carries them out, and one decides disputes according to the law.",
+    "explanation": "Judges belong to the judicial power (judiciary): they administer justice and deliver judgments. The legislative power is parliament, and the executive power is the government and administration. There is no “planning power”."
+  },
+  "F136": {
+    "hint": "On freedom of the press, the Basic Law says: “There shall be no …”. You are looking for something that exists only in dictatorships.",
+    "explanation": "Press censorship means that the state checks newspapers and media in advance and bans texts. In Germany, this is forbidden by Article 5 of the Basic Law. Regular elections, different parties and freedom of expression, on the other hand, are typical features of democracy."
+  },
+  "F137": {
+    "hint": "It is about a place where children are looked after, play and learn before they start school.",
+    "explanation": "From their third birthday until they start school, every child has a legal right to a kindergarten place. Since 2013, there has even been a right to childcare from the age of one. There is no right to a sports club, pocket money or a holiday pass."
+  },
+  "F138": {
+    "hint": "Under the rule of law, nobody is above the law – not even the government or the police.",
+    "explanation": "The rule of law (Rechtsstaat) means: everyone who lives in Germany, and the state itself, must obey the laws. Citizens can defend themselves against the state before independent courts. Laws are made not by the courts but by parliament."
+  },
+  "F139": {
+    "hint": "Tolerance means accepting that others think or believe differently. The Basic Law protects freedom of belief.",
+    "explanation": "Religious tolerance means: everyone may believe what they want, or not believe in any religion at all. The state does not prescribe any faith (Article 4 of the Basic Law). Mosques, churches and synagogues may be built."
+  },
+  "F140": {
+    "hint": "This body meets only for this election, usually every five years. It includes all members of the Bundestag and the same number of people sent by the state parliaments.",
+    "explanation": "The Federal President is elected by the Federal Convention (Bundesversammlung). It is made up of all members of the Bundestag and the same number of people sent by the state parliaments. So neither the Bundestag alone nor the Federal Council elects him."
+  },
+  "F141": {
+    "hint": "The Latin word “iudex” means judge. The legislature makes laws, and the executive carries them out.",
+    "explanation": "Judges work for the judiciary, the judicial power. The legislature is parliament, and the executive is the government and administration. The press is free and is not part of the power of the state."
+  },
+  "F142": {
+    "hint": "Legislation (the legislature) is in the hands of the elected members of parliament. At federal level, they vote in the Bundestag.",
+    "explanation": "New laws are passed by parliament – at federal level by the Bundestag, often together with the Federal Council (Bundesrat). The government can propose laws but cannot pass them on its own. Courts and the police only apply the laws."
+  },
+  "F143": {
+    "hint": "The adult education centre (Volkshochschule) offers courses for adults of all ages, for example language courses or integration courses.",
+    "explanation": "The Volkshochschule (VHS) is an institution for further education for everyone. There are, for example, language, computer and cooking courses, and often integration courses too. It is not only for young people or pensioners, and it does not offer religious education like schools do."
+  },
+  "F144": {
+    "hint": "The Basic Law says: “There shall be no state church.”",
+    "explanation": "In Germany, the state and religious communities are separate from each other. The state is neutral and does not favour any religion. Nevertheless, it works together with them in some areas, for example in religious education or church tax."
+  },
+  "F145": {
+    "hint": "In German you say, for example: “Sie hat den … gegen ihren Vermieter gewonnen” (She won the … against her landlord). It means the whole procedure in court, from the lawsuit or charge to the verdict.",
+    "explanation": "Proceedings in court are called a trial (Prozess), for example a criminal trial or a civil trial. A record (Protokoll) is only the written minutes of the hearing. “Prozedur” sounds similar, but it is a general word for a procedure and not the term for court proceedings."
+  },
+  "F146": {
+    "hint": "In the GDR, the SED ruled alone, and there were no free elections. In March 1990, people there were allowed to vote freely for the first time.",
+    "explanation": "In autumn 1989, hundreds of thousands of people protested peacefully against the SED government. As a result, the GDR changed from a dictatorship into a democracy, and the Wall was opened. In March 1990, the first free election to the People’s Chamber (Volkskammer) took place."
+  },
+  "F147": {
+    "hint": "Think of holidays like Christmas and Easter and of the many churches in German towns and cities.",
+    "explanation": "Christianity has shaped culture in Europe and Germany over many centuries. You can see this in holidays such as Christmas and Easter, in Sunday as a day off and in the many churches. Today, many people of other religions also live in Germany, for example Muslims."
+  },
+  "F148": {
+    "hint": "Frank-Walter Steinmeier has held this office since 2017. He is elected by the Federal Convention.",
+    "explanation": "The head of state is the Federal President (Frank-Walter Steinmeier since 2017). He represents Germany and signs the laws. The Federal Chancellor leads the government but is not the head of state."
+  },
+  "F149": {
+    "hint": "This authority is responsible for children, young people and families. It also offers free advice on bringing up children.",
+    "explanation": "The youth welfare office (Jugendamt) helps with problems in bringing up children, for example with advice for parents. The public health office (Gesundheitsamt) is responsible for health and hygiene, and the residents’ registration office (Einwohnermeldeamt) for registering your home. A doctor helps with illness, not with questions about raising children."
+  },
+  "F150": {
+    "hint": "Fundamental rights are at the beginning of the Basic Law. Article 5 allows you to say your opinion freely.",
+    "explanation": "Freedom of expression is a fundamental right (Article 5 of the Basic Law). Vigilante justice and “might makes right” are forbidden: only the police and courts may enforce the law. You may own weapons only with special permission; that is not a fundamental right."
+  },
+  "F151": {
+    "hint": "Judges belong to the judiciary. In a trial, they decide according to the law.",
+    "explanation": "The work of judges is to administer justice, that is, to deliver judgments. Laws are made by parliament, and governing is done by the Federal Government and the state governments. Drawing up plans is not one of a judge’s tasks."
+  },
+  "F152": {
+    "hint": "The authority you are looking for belongs to the town or municipality. It looks after public safety and order, for example illegal parking or noise.",
+    "explanation": "The public order office (Ordnungsamt) is part of the local administration and ensures public safety and order. The tax office is an authority of the federal state, and the Federal Foreign Office (Auswärtiges Amt) is the federal foreign ministry. A parish office (Pfarramt) belongs to the church, not the state."
+  },
+  "F153": {
+    "hint": "In Germany, a divorce is decided by the family court. There, you need legal help from a particular person.",
+    "explanation": "For a divorce, an application must be made to the family court, and for that you need a lawyer. The spouses decide for themselves; parents or children do not have to agree. A medical certificate is not needed."
+  },
+  "F154": {
+    "hint": "Only the Federal Constitutional Court can ban a party. It concerns parties that want to abolish the free democratic basic order.",
+    "explanation": "A party can be banned if it fights against the constitution, that is, against the free democratic basic order. Only the Federal Constitutional Court decides on this; for example, the SRP was banned in 1952 and the KPD in 1956. New ideas or criticism of the head of state, on the other hand, are allowed."
+  },
+  "F155": {
+    "hint": "The police do not make laws and are not the military. Think of a traffic check: what are the police officers checking there?",
+    "explanation": "The police make sure that laws are obeyed and protect public safety. Laws are passed by the parliaments, and the country is defended by the Bundeswehr (armed forces). The police may only tap phones in exceptional cases and only with a court's permission."
+  },
+  "F156": {
+    "hint": "The GDR was in the east of Germany. Look for the state whose capital is Erfurt.",
+    "explanation": "Thuringia, with its capital Erfurt, belonged to the GDR. The former GDR states are today Mecklenburg-Western Pomerania, Brandenburg, Saxony-Anhalt, Saxony and Thuringia, plus East Berlin. Hesse, Bavaria and Bremen belonged to the Federal Republic in the west."
+  },
+  "F157": {
+    "hint": "Denying the Holocaust is a criminal offence in Germany (incitement to hatred, Volksverhetzung). Criminal offences are punished with penalties imposed by a court.",
+    "explanation": "Anyone who publicly denies the Holocaust commits the crime of incitement to hatred (Volksverhetzung, Section 130 of the Criminal Code). The penalty is up to five years in prison or a fine. Cutting social benefits is not a punishment for crimes."
+  },
+  "F158": {
+    "hint": "The opposition is made up of the parties in the Bundestag that are not in the government. They ask the ministers critical questions.",
+    "explanation": "The opposition controls the government: it asks formal questions, criticises and can demand committees of inquiry. Who becomes a Federal Minister is proposed by the Federal Chancellor. The members of the Federal Council (Bundesrat) are chosen by the state governments."
+  },
+  "F159": {
+    "hint": "Lay judges (Schöffen) are ordinary citizens who have not studied law. In criminal trials they sit next to the professional judges.",
+    "explanation": "Lay judges (Schöffen) are honorary judges. Most of them have not studied law, but in criminal trials they decide together with the professional judges on guilt and punishment. This is how the people take part in the administration of justice."
+  },
+  "F160": {
+    "hint": "The mayor is often elected directly by the residents of a town or village. He or she runs the administration in the town hall.",
+    "explanation": "The mayor (Bürgermeister or Bürgermeisterin) is the head of a municipality and runs the municipal administration in the town hall. A school is run by a head teacher, a party by a party leader."
+  },
+  "F161": {
+    "hint": "The German constitution has been in force since 23 May 1949. At that time it was actually only meant to be a temporary foundation.",
+    "explanation": "The German constitution is called the Basic Law (Grundgesetz). It has been in force since 23 May 1949. It was not called a “constitution” because Germany was divided at the time and it was only meant to be temporary. Since 1990 it has applied to all of Germany."
+  },
+  "F162": {
+    "hint": "The GDR was in the east. Look for the state with the cities of Dresden and Leipzig.",
+    "explanation": "Saxony, with Dresden and Leipzig, belonged to the GDR. Baden-Württemberg, Bavaria and Lower Saxony were in the Federal Republic in the west."
+  },
+  "F163": {
+    "hint": "One of these people is not elected by the people but by the Federal Convention (Bundesversammlung). It only meets every five years for this one election.",
+    "explanation": "The Federal President is elected by the Federal Convention (Bundesversammlung), not directly by the people. It is made up of all members of the Bundestag and the same number of representatives from the states. The state parliament (Landtag), the Bundestag and the EU Parliament are elected directly by the citizens."
+  },
+  "F164": {
+    "hint": "In the Bundestag, the members of one party sit together and coordinate their votes. To form this group, you need at least 5% of the members.",
+    "explanation": "A parliamentary group (Fraktion) is the association of the members of one party (or of related parties such as CDU and CSU) in parliament. The opposition, on the other hand, is all the parliamentary groups that are not in the government. The Council of Elders (Ältestenrat) organises the work of the Bundestag."
+  },
+  "F165": {
+    "hint": "It is hard to change something on your own. In a democracy, citizens can join forces and put pressure on politicians together.",
+    "explanation": "In a citizens' initiative (Bürgerinitiative), people join together for a specific goal, for example to keep a bus line. They collect signatures and talk to politicians. The forestry office is responsible for the forest, the tax office for taxes – neither decides on bus lines."
+  },
+  "F166": {
+    "hint": "The fundamental rights are in Articles 1 to 19 of the Basic Law. The state cannot guarantee a job or a flat for everyone.",
+    "explanation": "Freedom of faith and conscience is a fundamental right (Article 4 of the Basic Law). A right to work or to housing is not a fundamental right in the Basic Law. But the welfare state helps if someone has no work or no home."
+  },
+  "F167": {
+    "hint": "This authority secretly spied on people in the GDR. Its staff opened letters and tapped telephones.",
+    "explanation": "“Stasi” was the short form of the Ministry of State Security (Ministerium für Staatssicherheit). It was the secret police and intelligence service of the GDR and spied on many citizens. The ruling party of the GDR was the SED."
+  },
+  "F168": {
+    "hint": "Constitutional organs are the highest federal bodies set up by the Basic Law, e.g. the Bundestag and the Federal Constitutional Court. One of the bodies in the answers does not appear in the Basic Law at all.",
+    "explanation": "The citizens' assembly (Bürgerversammlung) is not a constitutional organ. Constitutional organs include the Bundestag, the Federal Council (Bundesrat), the Federal Government, the Federal President and the Federal Constitutional Court. A citizens' assembly exists at most at local level, for example in a municipality."
+  },
+  "F169": {
+    "hint": "This body is made up of members of the 16 state governments. It has to approve many federal laws.",
+    "explanation": "Through the Federal Council (Bundesrat), the states take part in federal legislation. It is made up of representatives of the state governments. The Bundestag is the parliament of the whole people, and the Federal Convention (Bundesversammlung) only elects the Federal President."
+  },
+  "F170": {
+    "hint": "Think of the first articles of the Basic Law: Article 1 protects human dignity, Article 3 equality before the law, Article 5 freedom of expression.",
+    "explanation": "That everyone should have the same amount of money is not in the Basic Law. It guarantees equality before the law (Article 3), freedom of expression (Article 5) and human dignity (Article 1). Different incomes are allowed."
+  },
+  "F171": {
+    "hint": "Demonstrating is a fundamental right, but the police and the authorities need to know about it, for example because of traffic. This is normally done at least 48 hours in advance.",
+    "explanation": "An open-air demonstration must be registered in advance with the responsible authority, normally at least 48 hours beforehand. You do not need a permit, and you do not have to found an association. Demonstrations are a fundamental right (freedom of assembly, Article 8)."
+  },
+  "F172": {
+    "hint": "The federal government in Berlin has hardly any say over schools. That is why school holidays and curricula in Bavaria are different from those in Berlin.",
+    "explanation": "School policy is a matter for the federal states (the states' authority over culture and education, Kulturhoheit der Länder). That is why there are different school systems, curricula and holiday dates. Teachers teach, but they do not decide school policy."
+  },
+  "F173": {
+    "hint": "The GDR was in the east. Look for the state on the Baltic Sea with the cities of Rostock and Schwerin.",
+    "explanation": "Mecklenburg-Western Pomerania on the Baltic Sea belonged to the GDR. Saarland, Schleswig-Holstein and Hesse were in the Federal Republic in the west."
+  },
+  "F174": {
+    "hint": "One of the two bodies is made up of representatives of the state governments. When a state government changes, the votes there change too.",
+    "explanation": "Every state government sends representatives to the Federal Council (Bundesrat). When a state government changes, the majority in the Federal Council can change. Then it becomes harder for the Federal Government to pass laws that need the Federal Council's approval. A state election does not change the majority in the Bundestag."
+  },
+  "F175": {
+    "hint": "This right protects people who are politically persecuted in their home country. Germans do not need it in Germany.",
+    "explanation": "The right of asylum (Article 16a of the Basic Law) only applies to foreigners: people who are politically persecuted receive protection. Human dignity and freedom of expression apply to everyone in Germany. The protection of the family also applies to everyone."
+  },
+  "F176": {
+    "hint": "When you have a new home, you must register within two weeks. In many cities this office is also called the Bürgeramt (citizens' office).",
+    "explanation": "After moving, you register at the Residents' Registration Office (Einwohnermeldeamt, often called Bürgeramt) within two weeks. The registry office (Standesamt) is responsible for marriage, birth and death, the trade office for businesses."
+  },
+  "F177": {
+    "hint": "There are three branches of state power: making laws, carrying out laws, administering justice. Their names come from Latin.",
+    "explanation": "The three branches of state power are the legislative (passing laws), the executive (carrying out laws) and the judiciary (administering justice). “Directive” is not one of them; the word just means “instruction”."
+  },
+  "F178": {
+    "hint": "The CSU only exists in Bavaria and is the sister party of the CDU. The “C” stands for Christian, the “S” for the same word as in SPD.",
+    "explanation": "CSU stands for Christlich-Soziale Union (Christian Social Union). The party only runs in Bavaria and forms one parliamentary group with the CDU in the Bundestag. The CDU runs in all the other federal states."
+  },
+  "F179": {
+    "hint": "Five of today's states in the east belonged to the GDR. Bavaria, Hesse and Lower Saxony were always in the west.",
+    "explanation": "Mecklenburg-Western Pomerania, Brandenburg, Saxony, Saxony-Anhalt and Thuringia belonged to the GDR. Each of the other lists contains at least one western state such as Hesse, Bavaria or Lower Saxony."
+  },
+  "F180": {
+    "hint": "The Basic Law protects human dignity and the body against violence by the state. Only a punishment that does not harm the body is allowed.",
+    "explanation": "A fine is compatible with the Basic Law. Torture and corporal punishment violate human dignity. The death penalty has been abolished (Article 102 of the Basic Law)."
+  },
+  "F181": {
+    "hint": "This office is responsible for birth, marriage and death. The official wedding ceremony also takes place there.",
+    "explanation": "Anyone who wants to marry registers the marriage at the registry office (Standesamt). Only a marriage at the registry office is legally valid; a church wedding alone is not enough. The Residents' Registration Office is responsible for your place of residence."
+  },
+  "F182": {
+    "hint": "With the first vote you choose a person in your constituency, with the second vote a party. The second vote is the more important one.",
+    "explanation": "The second vote (Zweitstimme) decides how many seats a party gets in the Bundestag. The more second votes, the more seats. With the first vote (Erststimme) you choose a candidate in your constituency."
+  },
+  "F183": {
+    "hint": "In the picture you see an old building with a large glass dome. Above the entrance it says “Dem Deutschen Volke” (To the German People).",
+    "explanation": "The picture shows the Reichstag building in Berlin, the seat of the German Bundestag. You can recognise it by the glass dome and the inscription “Dem Deutschen Volke”. The Federal Chancellery is a modern building, and the Federal Constitutional Court is in Karlsruhe."
+  },
+  "F184": {
+    "hint": "The GDR was closely tied to the Soviet Union. The military alliance of the Eastern Bloc states was named after a Polish capital.",
+    "explanation": "The GDR belonged to the Warsaw Pact, the military alliance of the states led by the Soviet Union. The Federal Republic belonged to NATO and thus to the Western Powers."
+  },
+  "F185": {
+    "hint": "Freedom of the press is in Article 5 of the Basic Law. The core of a fundamental right may never be touched, not even by a large majority.",
+    "explanation": "Freedom of the press is a fundamental right (Article 5). The essence of a fundamental right may not be touched (Article 19, paragraph 2). That is why no majority in the Bundestag, not even a two-thirds majority, can abolish freedom of the press."
+  },
+  "F186": {
+    "hint": "For the Bundestag election you must be an adult. For some local and state elections and for the European election, a younger age is enough.",
+    "explanation": "For the Bundestag election you must be at least 18 years old and have German citizenship. From 16 you can vote in some states in local and state elections and in the European election, but not in the Bundestag election."
+  },
+  "F187": {
+    "hint": "Night-time quiet starts at a fixed time, not after sunset. It usually lasts until 6 in the morning.",
+    "explanation": "Night-time quiet (Nachtruhe) starts at 10 pm and usually lasts until 6 am. During this time you should not make noise, e.g. no loud music. A fixed time applies so that everyone knows where they stand."
+  },
+  "F188": {
+    "hint": "Since 2025, Julia Klöckner has been President of the Bundestag. Her party, the CDU, together with the CSU has the most seats in the Bundestag.",
+    "explanation": "The President of the Bundestag is usually a member of the largest parliamentary group. This is a tradition, not a law. Since 2025, Julia Klöckner (CDU) has been President of the Bundestag, because CDU/CSU is the largest parliamentary group."
+  },
+  "F189": {
+    "hint": "In the GDR, the state decided what was produced and how much. There were five-year plans for this.",
+    "explanation": "The GDR had a planned economy: the state set out in plans what is produced and what it costs. The Federal Republic has a social market economy, in which supply and demand determine prices."
+  },
+  "F190": {
+    "hint": "A government needs a majority of the votes in the Bundestag. When members of parliament change sides, the numbers change.",
+    "explanation": "When members of parliament change parliamentary groups, the government can lose its majority in the Bundestag. Members of parliament are bound only by their conscience and are allowed to switch. They remain members of parliament and do not need permission from the Federal President."
+  },
+  "F191": {
+    "hint": "The 1949 constitution was deliberately given a name other than “constitution” because Germany was divided. Its name stresses the foundation of the state.",
+    "explanation": "The constitution of the Federal Republic is called the Basic Law (Grundgesetz). It has been in force since 23 May 1949 and was at first only meant to be temporary, until Germany was reunified. Since 1990 it has applied to all of Germany."
+  },
+  "F192": {
+    "hint": "Staff at a public authority also have a boss. In Germany you have the right to complain about bad treatment.",
+    "explanation": "If someone at a public authority treats you badly, you can complain to the head of the authority (Dienstaufsichtsbeschwerde). Threats are forbidden and can be a criminal offence. You do not simply have to put up with bad treatment."
+  },
+  "F193": {
+    "hint": "The Federal Chancellor proposes the ministers. The official appointment is made by the head of state.",
+    "explanation": "The Federal President appoints the Federal Ministers on the proposal of the Federal Chancellor (Article 64 of the Basic Law). The President of the Bundestag only chairs the sessions of the Bundestag. The President of the Federal Council has no role in this."
+  },
+  "F194": {
+    "hint": "A traffic light has the colours red, yellow and green. Each colour stands for a party – there was such a government from 2021 to 2024 under Olaf Scholz.",
+    "explanation": "The traffic-light coalition (Ampelkoalition) is a government made up of the SPD (red), the FDP (yellow) and the Greens (green). Such a coalition governed at federal level from 2021 to 2024 under Federal Chancellor Olaf Scholz. CDU and SPD together are called a “grand coalition” or “black-red”."
+  },
+  "F195": {
+    "hint": "Reunification took place on 3 October 1990. Since then, the Basic Law of the Federal Republic has applied to all of Germany, not the law of the GDR.",
+    "explanation": "On 3 October 1990, the five new states joined the Federal Republic of Germany. This happened peacefully and was decided by the freely elected People's Chamber (Volkskammer) of the GDR. There was no occupation. Since then, the Basic Law has applied throughout Germany."
+  },
+  "F196": {
+    "hint": "The house rules are often posted in the stairwell. They say, for example, when the quiet hours are or who cleans the stairwell.",
+    "explanation": "The house rules (Hausordnung) contain rules for living together in the building that all residents must follow, e.g. quiet hours, waste separation or cleaning the stairwell. A list of all tenants or rules for buses and trains are not in them."
+  },
+  "F197": {
+    "hint": "Freedom of expression also allows criticism of the government, but not insults. Symbols of banned organisations may not be shown.",
+    "explanation": "Freedom of expression (Article 5) means that you may say and write your opinion, for example on the internet. You may also criticise the government. But insults are a criminal offence, and publicly showing symbols of the Nazis, Hamas or the Islamic State is forbidden."
+  },
+  "F198": {
+    "hint": "Israel was founded in 1948. A year earlier, an international organisation in New York had adopted a partition plan for Palestine.",
+    "explanation": "The basis was Resolution 181 of the UN General Assembly of 1947. It provided for the partition of Palestine into a Jewish and an Arab state. The State of Israel was founded on 14 May 1948. The Federal Republic did not yet exist at that time."
+  },
+  "F199": {
+    "hint": "Poll workers work as volunteers at the polling station. The vote is secret, but the result at the polling station is determined publicly in the evening.",
+    "explanation": "Poll workers count the votes after the polls close at 6 pm. Before that, they make sure everything runs properly at the polling station. They do not pass interim results to the media. The polling cards are sent out by the municipality."
+  },
+  "F200": {
+    "hint": "You can challenge decisions of the tax office. You have one month after receiving the notice to do so.",
+    "explanation": "Against an incorrect tax assessment, you file an objection (Einspruch) with the tax office, normally within one month. If you do nothing, the assessment becomes final and you have to pay. So throwing it away does not help."
+  },
+  "F201": {
+    "hint": "The Federal Republic had been part of European unification since the 1950s. With unity, East Germany automatically joined too.",
+    "explanation": "By joining the Federal Republic in 1990, the new federal states became part of the European Community, which today is called the European Union. The Warsaw Pact dissolved in 1991. Germany was never a member of OPEC, an organisation of oil-producing states."
+  },
+  "F202": {
+    "hint": "During the Nazi era, millions of people from all over Europe had to work in German factories without being asked. The Basic Law wants never to allow this again (Article 12).",
+    "explanation": "The Basic Law forbids forced labour (Article 12). The only exception is work in prison after a court sentence. Free choice of occupation is even a fundamental right, and working abroad is allowed. Military service is provided for in the Basic Law."
+  },
+  "F203": {
+    "hint": "The Bundestag and the Federal Council (Bundesrat) pass federal laws together. They do not administer justice like the courts, and they do not carry out laws like the administration.",
+    "explanation": "The Bundestag and the Federal Council belong to the legislative, the law-making branch. The executive (government, administration, police) carries out the laws. The judiciary consists of the courts. “Directive” is not a branch of state power."
+  },
+  "F204": {
+    "hint": "Poll workers work at the polling station. When voting ends at 6 pm, they still have an important job to do.",
+    "explanation": "Poll workers count the votes after voting ends. This happens in public; anyone may watch. The letters telling you your polling station are sent by the municipality. Poll workers do not give interim results to journalists."
+  },
+  "F205": {
+    "hint": "You can officially challenge decisions of a public authority. You usually have one month to do so.",
+    "explanation": "If a public authority sends you an incorrect bill or an incorrect decision, you file an objection (Widerspruch) with that authority, usually within one month. If you just leave the bill lying around or send it back, it remains valid. The tax office is only responsible for taxes."
+  },
+  "F206": {
+    "hint": "The GDR belonged to the Eastern Bloc led by the Soviet Union. The alliance is named after the capital of Poland.",
+    "explanation": "The GDR was a member of the Warsaw Pact, the military alliance of the Eastern Bloc states. The Federal Republic belonged to NATO. The Confederation of the Rhine (Rheinbund) was an alliance in Napoleon's time."
+  },
+  "F207": {
+    "hint": "Criticism of the state, the government and religions is allowed. But freedom of expression has limits when another person's honour is violated.",
+    "explanation": "Freedom of expression ends when you publicly spread false claims about other people (slander or defamation). This is a criminal offence because it violates the honour of others. Criticism of the state or the government and discussions about religion are allowed."
+  },
+  "F208": {
+    "hint": "The last Bundestag election was in February 2025, the one before in September 2021. Normally more than two years pass between them.",
+    "explanation": "The Bundestag is elected for 4 years (legislative term). The 2025 election took place earlier because the traffic-light coalition had broken up. In most states, the state parliaments (Landtage) are elected for 5 years."
+  },
+  "F209": {
+    "hint": "The parliament of a federal state is called the Landtag. In Berlin, Hamburg and Bremen it has a different name, but it is still the same kind of election.",
+    "explanation": "The election to the parliament of a federal state is called a state election (Landtagswahl). The Bundestag election is for the federal parliament, the local election for the municipality and district, the European election for the EU Parliament."
+  },
+  "F210": {
+    "hint": "“Stasi” is short for “Staatssicherheit” (state security). This authority existed from 1950 to 1990; its headquarters were in East Berlin.",
+    "explanation": "The Stasi (Ministry of State Security) was the secret police and intelligence service of the GDR. It spied on many people and persecuted critics. The secret police in the “Third Reich” was called the Gestapo."
+  },
+  "F211": {
+    "hint": "One of the two cities is the capital. In the other one, in the south, a large new synagogue was opened on Jakobsplatz in 2006.",
+    "explanation": "The largest Jewish communities in Germany are in Berlin and Munich. Worms and Speyer were important Jewish centres in the Middle Ages; today the communities there are small."
+  },
+  "F212": {
+    "hint": "For the Bundestag election you need German citizenship. You also have to be an adult.",
+    "explanation": "In the Bundestag election, anyone who is a German citizen and at least 18 years old may vote. Just living in Germany is not enough, not even after many years. The voting age is 18, not 21."
+  },
+  "F213": {
+    "hint": "Article 3 of the Basic Law says: all people are equal before the law. Assemblies, opinions and petitions, on the other hand, are fundamental rights.",
+    "explanation": "German law forbids the state from treating citizens unequally (Article 3 of the Basic Law). Freedom of assembly, freedom of expression and the right of petition are fundamental rights, so they are not forbidden but protected."
+  },
+  "F214": {
+    "hint": "The executive carries out laws: the government and the administration. One of the answers belongs to another branch of state power, the one that administers justice.",
+    "explanation": "The courts do not belong to the executive but to the judiciary (administration of justice). The tax office, the police and the ministries belong to the executive because they carry out laws."
+  },
+  "F215": {
+    "hint": "The GDR called itself a state of workers and farmers. Its coat of arms shows tools and a wreath of grain.",
+    "explanation": "The coat of arms of the GDR is picture 4: a hammer and a compass in a wreath of ears of grain on a red background, with a black-red-gold ribbon. The hammer stood for the workers, the compass for the intelligentsia, the ears of grain for the farmers. Picture 1 is the federal eagle of the Federal Republic, picture 2 a Christian symbol (Chi-Rho), picture 3 the emblem of the Bundeswehr."
+  },
+  "F216": {
+    "hint": "The Bundestag elections of 2017 and 2021 took place as scheduled. Count the years in between.",
+    "explanation": "Normally there is a Bundestag election every four years, because the legislative term lasts four years. An earlier election is possible if the Bundestag is dissolved, as in 2025. State parliaments are usually elected every five years."
+  },
+  "F217": {
+    "hint": "If a new device is already broken, the seller is responsible for it. You have a 2-year statutory warranty.",
+    "explanation": "You can make a complaint about the TV to the seller. If there is a defect, you have the right to a repair or a new device (statutory warranty, Gewährleistung, 2 years). Reporting it to the police is not necessary, and you may not simply swap a device in the shop without asking."
+  },
+  "F218": {
+    "hint": "Article 1 is the most important sentence in the Basic Law. It says what the state must respect and protect in every person.",
+    "explanation": "Article 1 of the Basic Law reads: “Human dignity shall be inviolable.” The right to life is in Article 2, freedom of religion in Article 4 and freedom of expression in Article 5."
+  },
+  "F219": {
+    "hint": "Germany is a federal state with several political levels – from the government in Berlin to the town hall where you live. Cantons exist in Switzerland.",
+    "explanation": "Germany is divided into the federation (Bund), the states (Länder) and the local authorities (towns, municipalities, districts). Cantons exist in Switzerland. Occupation zones only existed after 1945, and the division into East and West ended in 1990."
+  },
+  "F220": {
+    "hint": "The Bundestag elections of 2017 and 2021 took place as scheduled. Count the years in between.",
+    "explanation": "The Bundestag is elected for 4 years. In 2025 the election was held earlier because the Bundestag was dissolved. 5 years applies to most state parliaments and to the European Parliament."
+  },
+  "F221": {
+    "hint": "In June 1953, many workers in the GDR protested against higher work quotas. Soviet tanks ended the protest.",
+    "explanation": "On 17 June 1953 there were strikes and a popular uprising against the SED government throughout the GDR. The Soviet army crushed the uprising with tanks. In West Germany, 17 June was a public holiday from then until 1990."
+  },
+  "F222": {
+    "hint": "The German word Freizügigkeit comes from “frei ziehen” (to move freely) – as in “umziehen” (to move house).",
+    "explanation": "Freedom of movement (Freizügigkeit, Article 11 of the Basic Law) means that all Germans may freely choose where they live in Germany. It has nothing to do with clothing. Choice of occupation and religion are other fundamental rights (Articles 12 and 4)."
+  },
+  "F223": {
+    "hint": "Germany no longer has a king or an emperor. The last emperor abdicated in 1918.",
+    "explanation": "Germany is not a monarchy but a republic with an elected Federal President. The monarchy ended in 1918. According to the Basic Law, Germany is a democratic and social state under the rule of law."
+  },
+  "F224": {
+    "hint": "The Bundestag elects the Federal Chancellor, controls the government and makes laws. But the ministers are chosen by the Chancellor.",
+    "explanation": "The Federal Cabinet is not formed by the Bundestag: the Federal Chancellor proposes the ministers and the Federal President appoints them. But the Bundestag elects the Federal Chancellor, controls the government and can introduce and pass laws."
+  },
+  "F225": {
+    "hint": "In the Holocaust, the Nazis murdered around six million Jews. This still creates an obligation for Germany today.",
+    "explanation": "Germany's special responsibility for Israel comes from the crimes of the Nazis against the Jews, above all the Holocaust with around six million murdered. This responsibility is not explicitly written in the Basic Law. EU membership is not the reason either."
+  },
+  "F226": {
+    "hint": "The Basic Law protects the free democratic basic order. The Federal Constitutional Court can ban parties that want to abolish it.",
+    "explanation": "A party that wants a dictatorship is unconstitutional, because it wants to abolish democracy. The Federal Constitutional Court can ban it (Article 21 of the Basic Law). Such a party is exactly the opposite of law-abiding or committed to the rule of law."
+  },
+  "F227": {
+    "hint": "Germany has no king but an elected president at the top, and it is made up of 16 states. Both are part of its official name from 1949.",
+    "explanation": "The full name is Federal Republic of Germany (Bundesrepublik Deutschland). “Federal” stands for the union of the states, “Republic” for the fact that there is no monarch. The other names do not exist."
+  },
+  "F228": {
+    "hint": "Defence and foreign policy are handled by the federal government for all of Germany. That is why the states have, for example, different holidays and school systems.",
+    "explanation": "School policy is mainly the responsibility of the federal states (Kulturhoheit). That is why there are 16 different school systems. Defence and foreign policy are tasks of the federal government."
+  },
+  "F229": {
+    "hint": "Every month, contributions for pension, health, long-term care and unemployment insurance are deducted from your gross pay. Your employer also pays a share.",
+    "explanation": "Social security is financed mainly by social security contributions paid by employees and employers. These include contributions to pension, health, long-term care and unemployment insurance. Church tax only goes to the churches."
+  },
+  "F230": {
+    "hint": "Article 3 of the Basic Law says that nobody may be treated worse because of their sex, origin, religion or disability.",
+    "explanation": "Equal treatment means that nobody may be disadvantaged, for example because of a disability, their sex or their origin (Article 3 of the Basic Law and the General Equal Treatment Act). Anyone who is disadvantaged may fight back and can also take legal action. Personal reasons do not justify discrimination."
+  },
+  "F231": {
+    "hint": "Nobody can see you in the voting booth. Nobody may find out whom you voted for.",
+    "explanation": "Elections in Germany are secret. The Basic Law says: general, direct, free, equal and secret (Article 38). They do not depend on sex – women and men may vote equally, women since 1918."
+  },
+  "F232": {
+    "hint": "The answer has to do with Germany's most important law, from 1949. By the way, there are also private schools, and not every pupil finishes school with a qualification.",
+    "explanation": "The state controls the school system because the Basic Law (Grundgesetz) gives it this task: according to Article 7, the entire school system is under state supervision. It is not true that there are only state schools – private schools are allowed, but the state supervises them too. And not every pupil has to get a school-leaving qualification."
+  },
+  "F233": {
+    "hint": "Germany has the most inhabitants in the EU – clearly more than France with just under 70 million.",
+    "explanation": "About 84 million people live in Germany. That means Germany has more inhabitants than any other country in the EU. 90 million is too many; 78 and 70 million are too few."
+  },
+  "F234": {
+    "hint": "In Article 10, the Basic Law protects private mail. Nobody is allowed to simply read other people's letters.",
+    "explanation": "You have violated the secrecy of correspondence (Briefgeheimnis). It is in Article 10 of the Basic Law and protects letters, post and phone calls. Professional confidentiality (Schweigepflicht), on the other hand, applies to professions like doctors or lawyers, who must not tell anyone about their patients or clients."
+  },
+  "F235": {
+    "hint": "You are looking for an insurance that is part of the statutory social insurance system. Almost everyone in Germany must have it, and the employer pays part of it.",
+    "explanation": "Health insurance is part of social insurance and protects you when you get ill. In Germany it is compulsory; employees and employers pay the contributions together. Liability, building and car insurance are private insurances for damage to things or damage you cause to others."
+  },
+  "F236": {
+    "hint": "In a democracy every vote counts the same – whether it comes from a man or a woman, a worker or a boss. In the end, the votes are simply counted.",
+    "explanation": "The party that gets the most votes overall wins. Every vote counts equally, so it does not matter whether the votes come from men, women or workers. The people do not elect the Chancellor directly with the first vote – with the first vote you elect a member of parliament in your constituency."
+  },
+  "F237": {
+    "hint": "The three levels are: the Federation, the federal states and ... – the smallest unit is the village or town you live in.",
+    "explanation": "Administration in Germany has three levels: the Federation (Bund), the federal states (Länder) and the municipalities (Gemeinden/Kommunen). The municipality is the lowest level; it takes care of things like nurseries, rubbish collection and the registration office. A city councillor or a district administrator is not a separate level but a body or an office."
+  },
+  "F238": {
+    "hint": "The colours go back to the freedom movement of the 19th century, for example the Hambach Festival of 1832. Football fans wear them at every World Cup.",
+    "explanation": "The German flag is black-red-gold. Already in the 19th century these colours stood for unity and freedom, for example at the Hambach Festival in 1832 and in 1848. Black-white-red was the flag of the German Empire, which the National Socialists later used as well."
+  },
+  "F239": {
+    "hint": "Discrimination means: someone is put at a disadvantage because of a personal characteristic that has nothing to do with the job. Lack of work experience or language skills, on the other hand, can be genuine reasons.",
+    "explanation": "If the woman does not get the job only because she is a mother, that is discrimination. The General Equal Treatment Act (AGG) forbids putting people at a disadvantage, for example because of their sex. Lack of experience, lack of English or salary expectations that are too high, on the other hand, are normal reasons in a job application."
+  },
+  "F240": {
+    "hint": "In Germany nobody is punished for not voting. Even so, voting is something you are entitled to.",
+    "explanation": "Voting in Germany is a right, not a duty. You can decide for yourself whether you vote – there is no penalty if you do not. Forcing people to vote would go against the principle of free elections."
+  },
+  "F241": {
+    "hint": "Germany consists of 16 federal states that together form one common state. The wording is in Article 20 of the Basic Law.",
+    "explanation": "According to Article 20 of the Basic Law, Germany is a \"democratic and social federal state\". Federal state (Bundesstaat) means: 16 states (Länder) with their own rights together form one state. A central state would have no strong states. A confederation of states is only a loose union of independent states."
+  },
+  "F242": {
+    "hint": "In the photo, Helmut Schmidt receives his certificate after the Bundestag has elected him. Before the Bundestag votes, the Federal President makes a proposal.",
+    "explanation": "The Federal President proposes a person to the Bundestag as Chancellor (Article 63 of the Basic Law). After the election, he appoints the Chancellor and hands over the certificate – just as Heinemann did for Helmut Schmidt in 1974. But it is the Chancellor who leads the government, and the Chancellor also chooses the ministers."
+  },
+  "F243": {
+    "hint": "This means the Federal Chancellor who was in office in 1990, when the GDR joined the Federal Republic. He governed from 1982 to 1998.",
+    "explanation": "Helmut Kohl (CDU) was Federal Chancellor when Germany was reunified on 3 October 1990. That is why he is called the \"Chancellor of German Unity\". Konrad Adenauer was the first Federal Chancellor from 1949; Helmut Schmidt governed before Kohl and Gerhard Schröder after him."
+  },
+  "F244": {
+    "hint": "A disability says nothing about whether someone is good at working with numbers. The law forbids putting people at a disadvantage because of a disability.",
+    "explanation": "If the man does not get the job only because he uses a wheelchair, that is discrimination because of a disability. The Basic Law (Article 3) and the General Equal Treatment Act forbid this. Lack of experience or salary expectations that are too high, on the other hand, are objective reasons."
+  },
+  "F245": {
+    "hint": "\"Active\" here means: you yourself put your cross on the ballot. The opposite is the \"passive\" right to vote – then you yourself are on the ballot paper.",
+    "explanation": "The active right to vote means that you are allowed to vote. The passive right to vote means that you can be elected, so you can be a candidate yourself. There is no duty to vote in Germany."
+  },
+  "F246": {
+    "hint": "Since the government moved from Bonn, the Chancellor has worked in a large modern building near the Reichstag.",
+    "explanation": "The Federal Chancellor is usually in Berlin, because that is where the Federal Chancellery and the Bundestag are. Bonn was the capital of the Federal Republic until 1990, but the government moved to Berlin in 1999. Bellevue Palace (Schloss Bellevue) is the seat of the Federal President, not of the Chancellor."
+  },
+  "F247": {
+    "hint": "The anthem is the third verse of the \"Song of the Germans\" (Lied der Deutschen) by Hoffmann von Fallersleben. It names three values that are also important for democracy.",
+    "explanation": "The German national anthem begins with \"Einigkeit und Recht und Freiheit\" (unity and justice and freedom). It is the third verse of the \"Lied der Deutschen\", and the melody is by Joseph Haydn. \"Freude schöner Götterfunken\" is the European anthem, \"Deutschland einig Vaterland\" comes from the anthem of the GDR, and \"Völker, hört die Signale\" is from the \"Internationale\"."
+  },
+  "F248": {
+    "hint": "Look at the big wall behind the presiding officers. You also know the bird there from German euro coins and from the identity card.",
+    "explanation": "On the wall of the plenary chamber hangs the Federal Eagle (Bundesadler), the heraldic animal of the Federal Republic of Germany. Because of its round shape, many people jokingly call it the \"fat hen\". The Imperial Eagle and the Imperial Crown are symbols from earlier times, when Germany was an empire (Kaiserreich or Reich)."
+  },
+  "F249": {
+    "hint": "In Germany, skin colour must not be a reason to treat people differently from others. Article 3 of the Basic Law says that all people are equal before the law.",
+    "explanation": "Here the right to equal treatment is violated. Nobody may be put at a disadvantage because of their origin or skin colour – this is in the Basic Law (Article 3) and in the General Equal Treatment Act. Freedom of assembly, freedom of movement and freedom of opinion have nothing to do with getting into the swimming pool."
+  },
+  "F250": {
+    "hint": "Parties run election campaigns before the election. What is asked for is your personal right to cast your vote.",
+    "explanation": "If you are allowed to vote, you have the active right to vote. In a Bundestag election you have it as a German citizen from the age of 18. Election campaigns are what parties do before the election to win votes."
+  },
+  "F251": {
+    "hint": "After the Bundestag election in February 2025, a CDU politician became Chancellor. Before that, he was leader of the opposition in the Bundestag.",
+    "explanation": "The Federal Chancellor is Friedrich Merz (CDU). The Bundestag elected him in May 2025. Angela Merkel was Chancellor from 2005 to 2021, Gerhard Schröder from 1998 to 2005. Ursula von der Leyen is President of the European Commission."
+  },
+  "F252": {
+    "hint": "Long-term care insurance is compulsory for everyone and – like pension and health insurance – is partly paid by the employer.",
+    "explanation": "Long-term care insurance (Pflegeversicherung) is part of social insurance. Social insurance has five parts: health, long-term care, pension, unemployment and accident insurance. So long-term care insurance is a separate part alongside accident insurance, not a part of it. Household contents, liability and fire insurance are private insurances."
+  },
+  "F253": {
+    "hint": "The GDR was founded shortly after the Federal Republic and ended with reunification.",
+    "explanation": "The GDR existed from 1949 to 1990. It was founded on 7 October 1949 and ended on 3 October 1990 with reunification. The Wall was built in 1961; 1933 to 1945 was the time of National Socialism."
+  },
+  "F254": {
+    "hint": "A job application may only be rejected for reasons that have to do with the work. A person's appearance is not one of them.",
+    "explanation": "If the man does not get the job only because of his dark skin, that is discrimination. The Basic Law and the General Equal Treatment Act forbid this. Lack of experience, poor German or salary expectations that are too high, on the other hand, can be objective reasons."
+  },
+  "F255": {
+    "hint": "The BSW got about 4.97% of the second votes in the 2025 Bundestag election – and still did not get into the Bundestag.",
+    "explanation": "A party needs at least 5% of the second votes to get into the Bundestag. This is called the 5% hurdle. It is meant to prevent parliament from splitting into many small parties, which would make it hard to form a government."
+  },
+  "F256": {
+    "hint": "The state takes care of things that everyone needs and that you cannot simply buy in a shop – for example infrastructure and education.",
+    "explanation": "The state builds roads and schools, because infrastructure and education are among its tasks. Cars, buses, food and clothing are made and sold by private companies. Newspapers in Germany are private businesses; the state does not hand them out."
+  },
+  "F257": {
+    "hint": "Think of the result of the Bundestag election in February 2025. The Union (CDU/CSU) became the strongest force, and a party that is not in government came second.",
+    "explanation": "After the 2025 Bundestag election, the CDU/CSU and the AfD are the two largest parliamentary groups in the Bundestag. The CDU/CSU became the strongest force, the AfD the second strongest. The SPD is in third place; the Greens and Die Linke are smaller."
+  },
+  "F258": {
+    "hint": "You are looking for a day in Carnival (Karneval or Fasching), celebrated above all in Cologne, Mainz and Düsseldorf with big parades.",
+    "explanation": "On Rose Monday (Rosenmontag) many people wear colourful costumes and masks. It is the high point of Carnival, especially in the Rhineland, with big parades. At the Oktoberfest in Munich many people wear traditional dress such as the dirndl and lederhosen, but no masks."
+  },
+  "F259": {
+    "hint": "The GDR already had states until 1952; in 1990 they were founded again – for example Saxony, Thuringia and Brandenburg. Count all the eastern federal states, but without Berlin.",
+    "explanation": "In 1990 five new federal states joined: Brandenburg, Mecklenburg-Western Pomerania, Saxony, Saxony-Anhalt and Thuringia. East Berlin was united with West Berlin to form the state of Berlin; it does not count as a new state. Since then Germany has had 16 federal states."
+  },
+  "F260": {
+    "hint": "Three of the answers are real tasks of the state. Think about what every person has to pay for themselves in their free time.",
+    "explanation": "The state does not pay for holidays for its citizens – everyone pays for their own holiday. But the state does pay child benefit (Kindergeld) to parents. It also supports athletes and gives money to museums."
+  },
+  "F261": {
+    "hint": "Antisemitism means hatred of or prejudice against Jews. In Germany it is even a crime to spread certain lies about the crimes of the National Socialists.",
+    "explanation": "Denying the Holocaust is antisemitic and even a criminal offence in Germany. The National Socialists murdered about six million Jews. Visiting a Jewish festival or playing football against a Jewish team is not antisemitic. Criticism of the Israeli government's policies is also allowed, as long as it is not aimed at Jews in general."
+  },
+  "F262": {
+    "hint": "The parliament sits in the Reichstag building in Berlin, and its members are elected by the people every four years.",
+    "explanation": "The parliament for the whole of Germany is the Bundestag. Its members are elected by the people. The Federal Convention (Bundesversammlung) only meets to elect the Federal President. The Volkskammer was the parliament of the GDR, and the Federal Court of Justice (Bundesgerichtshof) is a court."
+  },
+  "F263": {
+    "hint": "Masks go with Carnival, coloured eggs with Easter. In December many families bring something from the forest into the living room.",
+    "explanation": "At Christmas many people in Germany decorate a fir tree (Christmas tree) with baubles, stars and lights. Dressing up with masks belongs to Carnival, hiding coloured eggs to Easter. Pumpkins are put outside the door at Halloween."
+  },
+  "F264": {
+    "hint": "Under the rule of law, only the state – that is, the police and the courts – may arrest people, and only for a reason given by law. Careful: you are looking for what does NOT belong.",
+    "explanation": "Under the rule of law nobody may be arrested without a reason, and a private police force may not do it at all. Only the state police may arrest people, and a judge has to review it. Demonstrating peacefully, criticising the government and being arrested after a crime, on the other hand, are part of the rule of law."
+  },
+  "F265": {
+    "hint": "The borders were finally recognised in the Two Plus Four Treaty. The two German states and the four victorious powers signed this treaty shortly before unification.",
+    "explanation": "Germany has had its present-day borders since 1990. With reunification on 3 October 1990, the territory of the GDR was added, and the borders were finally fixed in the Two Plus Four Treaty. The Federal Republic was founded in 1949, but at that time only in the West."
+  },
+  "F266": {
+    "hint": "The head of state is the Federal President. The current President used to be Foreign Minister and is an SPD politician.",
+    "explanation": "The head of state is Federal President Frank-Walter Steinmeier. He has been in office since 2017 and was Foreign Minister before that. Joachim Gauck was his predecessor (2012 to 2017). Bärbel Bas and Bodo Ramelow are other politicians, but not Federal President."
+  },
+  "F267": {
+    "hint": "\"Free\" means: nobody may put pressure on you – not about whom you vote for, and not about whether you vote at all.",
+    "explanation": "Free elections mean: everyone decides without coercion whether to vote and whom to vote for. Nobody may threaten you or tell you how to vote. You cannot freely choose where you vote – you go to the polling station shown on your polling card (or you vote by post)."
+  },
+  "F268": {
+    "hint": "The \"sovereign\" is whoever holds the highest power in the state. In a democracy, this is not a ruler and not a single state body, but all citizens together.",
+    "explanation": "Popular sovereignty means: all state authority comes from the people. This is what Article 20 of the Basic Law says. The people exercise this power through elections and votes. There has been no Prussian king since 1918."
+  },
+  "F269": {
+    "hint": "At Easter people search the garden for colourful things that the \"Easter Bunny\" has hidden.",
+    "explanation": "At Easter many people paint eggs and hide them, often for children. Fireworks are set off on New Year's Eve (Silvester), and a fir tree is decorated at Christmas. Pumpkins are put outside the door at Halloween."
+  },
+  "F270": {
+    "hint": "On 27 January 1945, the Soviet army liberated a large camp in occupied Poland.",
+    "explanation": "27 January commemorates the victims of National Socialism. On this day in 1945, Soviet soldiers liberated the Auschwitz extermination camp. The Second World War in Europe did not end until 8 May 1945; the Basic Law came on 23 May 1949 and reunification on 3 October 1990."
+  },
+  "F271": {
+    "hint": "The CDU is the party of Konrad Adenauer, Helmut Kohl, Angela Merkel and Friedrich Merz. The \"D\" does not stand for \"Deutsch\" (German).",
+    "explanation": "CDU stands for \"Christlich Demokratische Union\" (Christian Democratic Union). It was founded in 1945 and has provided many Federal Chancellors, for example Adenauer, Kohl, Merkel and Merz. In Bavaria its sister party, the CSU, stands for election instead of the CDU."
+  },
+  "F272": {
+    "hint": "Under the rule of law, the laws apply to everyone – including the government, the police and the authorities.",
+    "explanation": "Rule of law (Rechtsstaat) means: the state itself must also obey the laws. Authorities and the police may only act if a law allows it, and independent courts check them. \"Rechts\" here has nothing to do with right-wing parties, and decisions about laws are usually made by parliaments."
+  },
+  "F273": {
+    "hint": "In the Bundestag election you have two votes: with one you elect a person in your constituency, with the other a party. So the system combines two kinds of election.",
+    "explanation": "Germany has an electoral system made of majority voting and proportional representation. With the first vote you elect a candidate in your constituency (majority voting), with the second vote a party (proportional representation). The three-class franchise existed in Prussia in the past; under census suffrage, the right to vote depended on wealth."
+  },
+  "F274": {
+    "hint": "The Eastern Treaties (Ostverträge) of the 1970s were meant to improve relations with Poland and the Soviet Union. In 1970 the Federal Chancellor knelt in Warsaw before the memorial to the ghetto.",
+    "explanation": "Willy Brandt (SPD) stands for the Eastern Treaties. As Federal Chancellor, he concluded treaties with the Soviet Union, Poland and the GDR in the early 1970s – his \"New Ostpolitik\". In 1971 he received the Nobel Peace Prize for it. Gorbachev was not a German politician but the leader of the Soviet Union."
+  },
+  "F275": {
+    "hint": "Pentecost is celebrated 50 days after Easter, and Whit Monday is a day off work throughout Germany.",
+    "explanation": "Pentecost (Pfingsten) is a Christian holiday. It is 50 days after Easter, and Christians celebrate that the Holy Spirit came to the disciples of Jesus. Whit Monday is a public holiday throughout Germany, not only in Bavaria."
+  },
+  "F276": {
+    "hint": "The Bundeswehr was founded in 1955. It has soldiers, tanks, ships and aircraft and protects the country.",
+    "explanation": "The Bundeswehr is the army of the Federal Republic of Germany. It was founded in 1955 and is part of NATO. The police is something different: it ensures safety and order inside the country."
+  },
+  "F277": {
+    "hint": "The relevant sentence is in Article 20 of the Basic Law. Think about who votes in a democracy and so hands out power.",
+    "explanation": "Popular sovereignty means: state authority comes from the people (Article 20 of the Basic Law). The people elect the parliament and so decide who governs. Even the Federal Constitutional Court does not stand above the constitution; it has to protect it. Rule by a king does not fit with democracy."
+  },
+  "F278": {
+    "hint": "Since 3 October 1990, East and West Germany have been one state again. The other answers have to do with the EU or NATO.",
+    "explanation": "The accession of the GDR on 3 October 1990 is called German reunification. Since then Germany has been one state again, and 3 October is the Day of German Unity. The eastward enlargements of the EU and NATO came later and concerned other countries in Eastern Europe."
+  },
+  "F279": {
+    "hint": "A party needs a certain percentage of the second votes. You may know the term from sport: you have to jump over an obstacle.",
+    "explanation": "The minimum share of votes is called the 5% hurdle. A party needs at least 5% of the second votes to get into the Bundestag. This is so that not too many small parties sit in parliament."
+  },
+  "F280": {
+    "hint": "The SPD is Germany's oldest party; Willy Brandt, Helmut Schmidt and Olaf Scholz belonged to it. Its sister party in Austria is called the SPÖ and has almost the same name.",
+    "explanation": "SPD stands for \"Sozialdemokratische Partei Deutschlands\" (Social Democratic Party of Germany). It is Germany's oldest party; its roots go back to 1863. Well-known SPD Chancellors were Willy Brandt, Helmut Schmidt, Gerhard Schröder and Olaf Scholz."
+  },
+  "F281": {
+    "hint": "During this time, one more candle on a wreath is lit every Sunday, and children open a little door on a calendar every day.",
+    "explanation": "The four weeks before Christmas are called Advent. On each of the four Sundays of Advent one more candle is lit on the Advent wreath, and many children have an Advent calendar. All Saints' Day is on 1 November, and the harvest festival is in autumn."
+  },
+  "F282": {
+    "hint": "Criticism and discussion of politics are protected in Germany by freedom of opinion. It becomes a crime when someone publicly stirs up hatred and violence.",
+    "explanation": "A public call for the destruction of Israel is forbidden in Germany and can be punished. Criticising or discussing Israel's policies, on the other hand, is allowed – freedom of opinion protects this. Flying an Israeli flag on your own property is also allowed."
+  },
+  "F283": {
+    "hint": "The FDP is a liberal party. It stresses individual freedom and the market economy – the first word of its name fits with that.",
+    "explanation": "FDP stands for \"Freie Demokratische Partei\" (Free Democratic Party). It is a liberal party and has often been a partner in federal governments, for example with the CDU or the SPD. The other names do not exist."
+  },
+  "F284": {
+    "hint": "The Basic Law (Article 38) lists five electoral principles: general, direct, … and three more. One of them means that nobody sees whom you vote for.",
+    "explanation": "Elections in Germany are free, equal and secret – and also general and direct (Article 38 of the Basic Law). Free means without coercion, equal means every vote counts the same, secret means nobody may see whom you vote for. That is why \"open\" is wrong."
+  },
+  "F285": {
+    "hint": "This court sits in Karlsruhe and is the highest court for constitutional questions. The Basic Law is Germany's constitution.",
+    "explanation": "The Federal Constitutional Court in Karlsruhe interprets the Basic Law. For example, it checks whether a law is compatible with the Basic Law. District courts, higher regional courts and administrative courts decide ordinary disputes and criminal cases."
+  },
+  "F286": {
+    "hint": "In an election a party must have enough second votes, otherwise it gets no seats. It is about the election, not about attendance in parliament.",
+    "explanation": "The 5% hurdle is the minimum share of votes a party needs to get into parliament. With less than 5% of the second votes it normally gets no seats in the Bundestag. It has nothing to do with attendance or votes in the Bundestag or the Bundesrat."
+  },
+  "F287": {
+    "hint": "In Germany the people do not elect the Chancellor directly. That is done by the elected members of parliament.",
+    "explanation": "The Federal Chancellor is elected by the Bundestag, on a proposal from the Federal President. The people only elect the Bundestag. The Federal Convention elects the Federal President, not the Chancellor."
+  },
+  "F288": {
+    "hint": "In the Bundestag election you elect members and parties for the parliament in Berlin. Afterwards, these members elect the Chancellor.",
+    "explanation": "The Bundestag election is the election of the parliament for the whole of Germany. The parliaments of the federal states are called state parliaments (Landtage) and are elected in state elections. The Bundestag elects the Chancellor, and the Federal Convention elects the Federal President."
+  },
+  "F289": {
+    "hint": "The cabinet is the federal government, that is, the ministers and their boss. This person sets the guidelines of policy.",
+    "explanation": "The Federal Chancellor heads the Federal Cabinet. He sets the guidelines of policy and proposes the ministers. The Federal President is head of state but is not part of the government. The President of the Bundestag chairs the sessions of parliament."
+  },
+  "F290": {
+    "hint": "If people are not happy with a government, they can change something at the next election – completely peacefully.",
+    "explanation": "Regular elections make a peaceful change of government possible if the majority of voters want it. That way, power is only held for a limited time. Elections are not there to hold on to old laws, and in Germany nobody forces citizens to vote."
+  },
+  "F291": {
+    "hint": "The Chancellor is elected by the people's elected representatives in the parliament in Berlin, not directly by the citizens.",
+    "explanation": "The Bundestag elects the Federal Chancellor, on a proposal from the Federal President. The people only elect the members of the Bundestag. The Federal Convention elects the Federal President, and the federal government is only formed after the Chancellor has been elected."
+  },
+  "F292": {
+    "hint": "Before the election you get a letter with your polling station. It comes from the office where you are registered.",
+    "explanation": "Before an election you get a polling card (Wahlbenachrichtigung) from your municipality. The municipality keeps the residents' register and the electoral roll. The letter says when and where you can vote, and you can use it to apply for a postal vote."
+  },
+  "F293": {
+    "hint": "Think of the Weimar Republic: back then very many small parties sat in the Reichstag, and it was hard to find stable majorities.",
+    "explanation": "The 5% hurdle exists because many small parties make it hard to form a government. In the Weimar Republic there was no such hurdle; many parties sat in parliament and governments changed often. The hurdle is meant to make stable majorities easier."
+  },
+  "F294": {
+    "hint": "They sit in the Bundestag or in a state parliament (Landtag) and represent the people from their constituency or their party.",
+    "explanation": "Elected members of parliament are called members of parliament (Abgeordnete). Since 2025 the Bundestag has 630 members. Minister-Presidents and Chancellors are heads of government; ambassadors represent Germany abroad."
+  },
+  "F295": {
+    "hint": "The Federal President is elected by the Federal Convention, the Minister-President by the state parliament (Landtag). Think about who then elects the Chancellor.",
+    "explanation": "The people directly elect the Bundestag. The Bundestag then elects the Federal Chancellor, the Federal Convention elects the Federal President, and the state parliament (Landtag) elects the Minister-President of a state."
+  },
+  "F296": {
+    "hint": "On the ballot paper you have two votes: you may make only one cross in each column. Look carefully at where the crosses are on the four pictures.",
+    "explanation": "Ballot paper 1 is valid: it has one cross for the first vote (SPD candidate) and one cross for the second vote (CDU). You are allowed to give your two votes to different parties. Ballot paper 2 has two crosses for the second vote, and 3 and 4 have several crosses for the first vote – that is invalid."
+  },
+  "F297": {
+    "hint": "If you cannot go to the polling station on election day, you can vote by post beforehand.",
+    "explanation": "Postal voting is allowed in Bundestag and state elections: you send your ballot paper by post. Voting by phone is not possible, and everyone has to vote personally – a husband may not vote for his wife either. In the Bundestag election you can only vote from the age of 18."
+  },
+  "F298": {
+    "hint": "In 1957 Germany signed the Treaties of Rome – together with France, Italy and the Benelux countries. Later, a large European union of states grew out of this.",
+    "explanation": "Germany is a founding member of the European Union. In the 1950s the Federal Republic and five other countries founded the European Communities, which became the EU. The Federal Republic only joined NATO in 1955 and the United Nations in 1973. The GDR belonged to the Warsaw Pact."
+  },
+  "F299": {
+    "hint": "Fewer than one in ten people in work in Germany is self-employed. Most have an employment contract and get a salary every month.",
+    "explanation": "Most people in work in Germany are employees, workers or civil servants – they work for a company or a public authority. Fewer than one in ten is self-employed. Voluntary work is unpaid and done by choice; it is not paid employment."
+  },
+  "F300": {
+    "hint": "The agreement is named after a small village in Luxembourg. It only applies to the borders between the member countries, not to all the countries in the world.",
+    "explanation": "Thanks to the Schengen Agreement, Germans can travel to many countries in Europe without passport checks. But it does not apply to all countries: Ireland, for example, is not part of it. Anyone entering Germany from outside is still checked. And you cannot pay with the euro everywhere either."
+  },
+  "BW01": {
+    "hint": "The state colours are black and gold. The animals in the coat of arms come from the Staufer (Hohenstaufen), an old imperial family from Swabia.",
+    "explanation": "Picture 1 is the coat of arms of Baden-Württemberg: three black lions on a gold background, with a crown above them. The lions come from the coat of arms of the Staufer. Picture 2 is Thuringia (red-and-white lion with stars), picture 3 Saxony-Anhalt and picture 4 Hamburg (castle with a gate)."
+  },
+  "BW02": {
+    "hint": "The Odenwald and the river Neckar are in the north of Baden-Württemberg. North Frisia (Nordfriesland) is on the North Sea, Altötting is in Bavaria.",
+    "explanation": "The Neckar-Odenwald-Kreis is a district in the north of Baden-Württemberg. Nordfriesland is in Schleswig-Holstein, Altötting in Bavaria and the Mecklenburgische Seenplatte in Mecklenburg-Western Pomerania."
+  },
+  "BW03": {
+    "hint": "In all of Germany's non-city states, the head of the state government has the same title. A mayor only leads a town or municipality.",
+    "explanation": "The head of government in Baden-Württemberg is called Minister-President (Ministerpräsident). The state parliament (Landtag) elects them. A mayor leads a municipality; \"Prime Minister\" or \"First Minister\" are titles in other countries."
+  },
+  "BW04": {
+    "hint": "The Bundestag is elected every four years. The electoral term of the state parliament in Baden-Württemberg is one year longer.",
+    "explanation": "The state parliament (Landtag) of Baden-Württemberg is elected for five years. The Bundestag, on the other hand, is elected every four years. In almost all federal states the electoral term is now five years."
+  },
+  "BW05": {
+    "hint": "A federal state takes care of matters within the state, for example schools, the police and the courts. But relations with other countries are handled by the Federation.",
+    "explanation": "Baden-Württemberg has no foreign minister. Foreign policy is a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. Finance, internal security and justice, on the other hand, are also tasks of the states, which is why they have these ministers."
+  },
+  "BW06": {
+    "hint": "In local elections in Baden-Württemberg even young people can vote – the voting age is lower than in the Bundestag election.",
+    "explanation": "In local elections in Baden-Württemberg you can vote from the age of 16. In the Bundestag election the voting age is 18. At 14 you cannot vote in any official election anywhere in Germany."
+  },
+  "BW07": {
+    "hint": "You can also find the colours of the flag in the coat of arms: black lions on a gold background.",
+    "explanation": "The state flag of Baden-Württemberg is black and gold. The colours come from the coat of arms with the three black lions on gold. White and blue is the flag of Bavaria."
+  },
+  "BW08": {
+    "hint": "In every federal state there is a state office that gives neutral information about politics, democracy and elections – with books, courses and websites.",
+    "explanation": "You can get information about political topics from the State Agency for Civic Education (Landeszentrale für politische Bildung). It offers neutral information, courses and events. The public order office (Ordnungsamt) looks after safety and order in the municipality, and the consumer advice centre (Verbraucherzentrale) gives advice on shopping and contracts."
+  },
+  "BW09": {
+    "hint": "Mercedes-Benz and Porsche have their headquarters in this city on the river Neckar. It is the largest city in the state.",
+    "explanation": "Stuttgart is the state capital of Baden-Württemberg; the state parliament (Landtag) and the state government sit there. Mannheim, Karlsruhe and Heidelberg are big, well-known cities in the state, but not the capital. The Federal Constitutional Court (Bundesverfassungsgericht) sits in Karlsruhe."
+  },
+  "BW10": {
+    "hint": "Baden-Württemberg lies in the far south-west and borders France and Switzerland. Its big neighbour to the east is Bavaria.",
+    "explanation": "Number 2 is Baden-Württemberg: it lies in the south-west, on the Rhine and on Lake Constance. Number 4 is Bavaria in the south-east, number 1 Rhineland-Palatinate and number 3 Hesse."
+  },
+  "BY01": {
+    "hint": "The Bavarian coat of arms shows the same pattern as the Bavarian flag, which you see everywhere at the Oktoberfest, for example.",
+    "explanation": "Picture 2 is the coat of arms of Bavaria: white and blue diamonds (lozenges) with a crown above them. Picture 1 with the three black lions is Baden-Württemberg, picture 3 with the bear and the wall is Saxony-Anhalt, picture 4 with the bull's head and the griffin is Mecklenburg-Western Pomerania."
+  },
+  "BY02": {
+    "hint": "The district you are looking for is named after a famous Catholic place of pilgrimage in Upper Bavaria, near the border with Austria.",
+    "explanation": "Altötting is a district (Landkreis) in Upper Bavaria and a famous place of pilgrimage. Prignitz is in Brandenburg, Nordfriesland in Schleswig-Holstein and the Rhein-Sieg district (Rhein-Sieg-Kreis) in North Rhine-Westphalia."
+  },
+  "BY03": {
+    "hint": "The Bundestag is elected every 4 years. The Bavarian state parliament (Bayerischer Landtag) is elected a little less often.",
+    "explanation": "The Bavarian state parliament (Landtag) is elected for 5 years. The last election was in October 2023. The Bundestag, by contrast, has an electoral term of 4 years."
+  },
+  "BY04": {
+    "hint": "Unlike Lower Saxony or Baden-Württemberg, for example, Bavaria has not lowered the voting age for local elections.",
+    "explanation": "In Bavaria you can only vote in local elections from the age of 18, just like in Bundestag and state elections. In many other federal states 16-year-olds can already vote in local elections, but not in Bavaria."
+  },
+  "BY05": {
+    "hint": "Think of the diamonds in the Bavarian coat of arms. You also see this pattern everywhere at the Oktoberfest.",
+    "explanation": "The state colours of Bavaria are white and blue. The flag comes with two stripes or with the well-known diamond pattern. Black and gold are, for example, the colours of Baden-Württemberg."
+  },
+  "BY06": {
+    "hint": "You are looking for an office of the state of Bavaria that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Bavaria. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "BY07": {
+    "hint": "The Oktoberfest takes place in this city every year. It is the largest city in Bavaria.",
+    "explanation": "Munich is the state capital of Bavaria; the state parliament (Landtag) and the state government sit there. Nuremberg is the second-largest city in Bavaria; Regensburg and Ingolstadt are also Bavarian cities, but not the capital."
+  },
+  "BY08": {
+    "hint": "Markus Söder (CSU) has held this office since 2018. The head of government has the same title in all non-city states (Flächenländer).",
+    "explanation": "The head of government of Bavaria is called Minister-President (Ministerpräsident); since 2018 this has been Markus Söder (CSU). A mayor leads a town or municipality. There is no Prime Minister or First Minister in Germany."
+  },
+  "BY09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Bavaria has no minister for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "BY10": {
+    "hint": "Bavaria is the largest federal state. It lies in the south-east and borders Austria and the Czech Republic.",
+    "explanation": "Number 4 is Bavaria: the big state in the south-east with the Alps. Number 2 is Baden-Württemberg, number 1 Hesse and number 3 Thuringia."
+  },
+  "BE01": {
+    "hint": "In German, the heraldic animal of Berlin sounds similar to the name of the city. It stands upright on a white background.",
+    "explanation": "Picture 4 is the coat of arms of Berlin: a black bear on a white shield with a crown. Picture 1 with the castle is Hamburg, picture 2 with the key is Bremen, picture 3 with the striped lion is Hesse."
+  },
+  "BE02": {
+    "hint": "The district you are looking for is in the far north of the capital. Altona belongs to Hamburg, Prignitz to Brandenburg.",
+    "explanation": "Pankow is one of the 12 districts (Bezirke) of Berlin. Prignitz is a district in Brandenburg, the Mecklenburg Lake District (Mecklenburgische Seenplatte) a district in Mecklenburg-Western Pomerania, and Altona is a district of Hamburg."
+  },
+  "BE03": {
+    "hint": "The Bundestag is elected every 4 years. The Berlin House of Representatives (Abgeordnetenhaus) is elected a little less often.",
+    "explanation": "Berlin's state parliament is called the House of Representatives (Abgeordnetenhaus) and is elected for 5 years. The 2021 election had to be repeated in 2023 because of many mistakes. The Bundestag, by contrast, is elected for 4 years."
+  },
+  "BE04": {
+    "hint": "In the election of the district council (Bezirksverordnetenversammlung), Berlin already lets young people vote who are not yet adults.",
+    "explanation": "In Berlin you can vote in the election of the district councils (Bezirksverordnetenversammlungen) from the age of 16. For the Bundestag, by contrast, you have to be 18."
+  },
+  "BE05": {
+    "hint": "The Berlin flag shows the bear on a light-coloured middle stripe. At the top and bottom there is a stripe in a strong colour.",
+    "explanation": "The state flag of Berlin is red-white-red with the black Berlin bear in the middle. So its colours are white and red. Black-gold or green-white-red are other colours."
+  },
+  "BE06": {
+    "hint": "You are looking for an office of the state of Berlin that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Berlin. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "BE07": {
+    "hint": "A city-state is a single city that is at the same time a federal state. You are looking for the largest city in Germany.",
+    "explanation": "Berlin is a city-state: the city is also a federal state. There are three city-states: Berlin, Hamburg and Bremen. Brandenburg, Hesse and the Saarland are non-city states (Flächenländer) with many towns and municipalities."
+  },
+  "BE08": {
+    "hint": "Willy Brandt and Klaus Wowereit used to hold this office. The title is different from Hamburg and Bremen and contains a word that has to do with 'governing'.",
+    "explanation": "In Berlin the head of government is called the Governing Mayor (Regierender Bürgermeister). He or she leads the Senate, the state government. In Bremen the head of government is called President of the Senate, in the non-city states Minister-President. Lord Mayors (Oberbürgermeister) lead large cities that are not federal states of their own."
+  },
+  "BE09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Berlin has no senator for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "BE10": {
+    "hint": "Berlin lies in the east of Germany and is completely surrounded by Brandenburg.",
+    "explanation": "Number 4 is Berlin: the small spot in the east, in the middle of Brandenburg. Number 1 is Bremen, number 2 the Saarland and number 3 Hamburg."
+  },
+  "BB01": {
+    "hint": "Brandenburg is also called 'die Mark'. The well-known Brandenburg song 'Märkische Heide' says: 'Steige hoch, du roter …' ('Rise up, you red …') – that is the heraldic animal.",
+    "explanation": "Picture 1 is the coat of arms of Brandenburg: a red eagle on a white background, the 'Märkischer Adler'. Picture 2 is Rhineland-Palatinate, picture 3 the Saarland and picture 4 with the three lions Baden-Württemberg."
+  },
+  "BB02": {
+    "hint": "The district you are looking for is in the north-west of Brandenburg, roughly between Berlin and Hamburg on the river Elbe.",
+    "explanation": "Prignitz is a district (Landkreis) in Brandenburg. Amberg-Sulzbach is in Bavaria, the Rhein-Sieg district in North Rhine-Westphalia and the Vogtlandkreis in Saxony."
+  },
+  "BB03": {
+    "hint": "The Bundestag is elected every 4 years. The Brandenburg state parliament (Landtag) is elected a little less often.",
+    "explanation": "The state parliament (Landtag) of Brandenburg is elected for 5 years; the last election was in September 2024. The Bundestag, by contrast, is elected every 4 years."
+  },
+  "BB04": {
+    "hint": "In Brandenburg even young people who are still at school and not yet adults can vote.",
+    "explanation": "In Brandenburg you can vote in local elections from the age of 16, and even in the state election. In the Bundestag election you have to be 18."
+  },
+  "BB05": {
+    "hint": "The flag has two horizontal stripes in the colours of the Brandenburg coat of arms: the eagle and its light background.",
+    "explanation": "The state flag of Brandenburg is red and white, often with the red eagle in the middle. The colours come from the coat of arms: a red eagle on a white background."
+  },
+  "BB06": {
+    "hint": "You are looking for an office of the state of Brandenburg that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Brandenburg. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "BB07": {
+    "hint": "The city you are looking for is right next to Berlin. Frederick the Great's Sanssouci Palace is there.",
+    "explanation": "Potsdam is the state capital of Brandenburg; the state parliament (Landtag) and the state government sit there. Cottbus, Frankfurt (Oder) and Brandenburg an der Havel are other cities in the state. Careful: the city of Brandenburg an der Havel has the same name as the state, but it is not the capital."
+  },
+  "BB08": {
+    "hint": "Brandenburg is a non-city state (Flächenland) like Bavaria. The head of the state government there has the same title as Markus Söder in Bavaria.",
+    "explanation": "The head of government of Brandenburg is called Minister-President (Ministerpräsident), as in all non-city states. A mayor leads a town or municipality. There is no Prime Minister or First Minister in Germany."
+  },
+  "BB09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Brandenburg has no minister for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "BB10": {
+    "hint": "Brandenburg surrounds Berlin. Look for the state with a 'hole' in the middle.",
+    "explanation": "Number 4 is Brandenburg: it lies in the east and surrounds Berlin. Number 1 is Lower Saxony, number 2 Saxony-Anhalt and number 3 Mecklenburg-Western Pomerania."
+  },
+  "HB01": {
+    "hint": "Bremen Cathedral is dedicated to the apostle Peter. In the coat of arms you can see an object that Peter is often shown with.",
+    "explanation": "Picture 3 is the coat of arms of Bremen: a silver key on a red background with a crown. Picture 1 is Schleswig-Holstein, picture 2 with the three lions Baden-Württemberg and picture 4 with the diamonds Bavaria."
+  },
+  "HB02": {
+    "hint": "The district you are looking for is in the south-east of Bremen on the river Weser. Babelsberg belongs to Potsdam, Pankow to Berlin.",
+    "explanation": "Hemelingen is a district (Stadtteil) of Bremen. Pankow is a district of Berlin, Babelsberg a district of Potsdam, and Altona is a district of Hamburg."
+  },
+  "HB03": {
+    "hint": "Bremen is an exception here: the Bürgerschaft was elected in May 2023, and the next election is in 2027.",
+    "explanation": "The Bremen state parliament (Bremische Bürgerschaft) is elected for 4 years; the last election was in May 2023. Almost all other federal states now elect their state parliament for 5 years. The Bundestag is also elected for 4 years."
+  },
+  "HB04": {
+    "hint": "Bremen was the first federal state to give young people under 18 the right to vote in the state election too.",
+    "explanation": "In Bremen you can vote in the election to the Bürgerschaft from the age of 16. In 2011 Bremen became the first federal state to allow this in a state election. For the Bundestag election you have to be 18."
+  },
+  "HB05": {
+    "hint": "The Bremen flag has many narrow stripes and a chequered pattern at the edge. Because of the way it looks, it is also called the 'Speckflagge' (bacon flag).",
+    "explanation": "The Bremen flag is red and white: it has several red and white stripes, with a chequered pattern next to the flagpole. Red and white are typical colours of the Hanseatic cities. Black-gold or green-white-red do not belong to Bremen."
+  },
+  "HB06": {
+    "hint": "You are looking for an office of the state of Bremen that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Bremen. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "HB07": {
+    "hint": "A city-state is a city that is at the same time a federal state of its own. You are looking for a Hanseatic city on the river Weser.",
+    "explanation": "Bremen is a city-state; the city of Bremerhaven also belongs to the state. Erfurt is the capital of Thuringia, Munich the capital of Bavaria. Frankfurt is a big city, but not a federal state of its own."
+  },
+  "HB08": {
+    "hint": "In Bremen the state government is called the 'Senate'. The titles 'Governing Mayor' and 'First Mayor' belong to Berlin and Hamburg.",
+    "explanation": "In Bremen the head of government is called President of the Senate (Präsident des Senats) and is also the mayor. Since 2019 this has been Andreas Bovenschulte (SPD). Governing Mayor is the title in Berlin, First Mayor in Hamburg."
+  },
+  "HB09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Bremen has no senator for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "HB10": {
+    "hint": "Bremen lies in the north-west on the river Weser and is completely surrounded by Lower Saxony. It is very small.",
+    "explanation": "Number 1 is Bremen: the small spot in the north-west, in the middle of Lower Saxony. Number 3 is Hamburg on the Elbe, number 4 Berlin and number 2 the Saarland."
+  },
+  "HH01": {
+    "hint": "Hamburg calls itself the 'Gateway to the World'. To match this, the coat of arms shows a building with towers and a gate.",
+    "explanation": "Picture 2 is the coat of arms of Hamburg: a white castle with three towers and a gate on a red background. Picture 1 with the horse is Lower Saxony, picture 3 North Rhine-Westphalia and picture 4 Saxony-Anhalt."
+  },
+  "HH02": {
+    "hint": "The district you are looking for is west of the city centre on the river Elbe. The famous fish market is there.",
+    "explanation": "Altona is one of the seven districts (Bezirke) of Hamburg. Pankow is a district of Berlin, Hemelingen a district of Bremen and the Mecklenburg Lake District (Mecklenburgische Seenplatte) a district in Mecklenburg-Western Pomerania."
+  },
+  "HH03": {
+    "hint": "The Bundestag is elected every 4 years. The Hamburg Parliament (Hamburgische Bürgerschaft) is elected a little less often.",
+    "explanation": "The Hamburg Parliament (Hamburgische Bürgerschaft) is elected for 5 years; the last election was in March 2025. In Bremen, by contrast, the Bürgerschaft is elected for only 4 years."
+  },
+  "HH04": {
+    "hint": "In Hamburg even young people who are not yet adults can vote.",
+    "explanation": "In Hamburg you can vote in the election of the district assemblies (Bezirksversammlungen) from the age of 16, and also in the election to the Bürgerschaft. For the Bundestag election you have to be 18."
+  },
+  "HH05": {
+    "hint": "The flag shows the castle from the Hamburg coat of arms in a light colour on a strongly coloured background.",
+    "explanation": "The Hamburg flag shows a white castle on a red background; so the colours are white and red. Red and white are typical colours of the Hanseatic cities. Black-yellow or green-white-red do not belong to Hamburg."
+  },
+  "HH06": {
+    "hint": "You are looking for an office of the state of Hamburg that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Hamburg. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "HH07": {
+    "hint": "A city-state is a city that is at the same time a federal state. You are looking for a city with a big port on the river Elbe.",
+    "explanation": "Hamburg is a city-state: the city is also a federal state. The other city-states are Berlin and Bremen. Saxony, Bavaria and Thuringia are non-city states (Flächenländer) with many towns."
+  },
+  "HH08": {
+    "hint": "Peter Tschentscher (SPD) has held the office since 2018. His deputy has the title 'Second Mayor' (Zweite Bürgermeisterin).",
+    "explanation": "In Hamburg the head of government is called First Mayor (Erster Bürgermeister); since 2018 this has been Peter Tschentscher (SPD). He leads the Senate. Governing Mayor is the title in Berlin, Minister-President in the non-city states."
+  },
+  "HH09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Hamburg has no senator for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "HH10": {
+    "hint": "Hamburg lies on the river Elbe, between Schleswig-Holstein and Lower Saxony, not far from the North Sea.",
+    "explanation": "Number 3 is Hamburg: the spot in the north on the Elbe. Number 1 is Bremen further west on the Weser, number 4 Berlin and number 2 the Saarland."
+  },
+  "HE01": {
+    "hint": "The heraldic animal of Hesse is a predator with red and white stripes on a blue background.",
+    "explanation": "Picture 1 is the coat of arms of Hesse: a red-and-white striped lion on a blue background with a crown. Picture 2 with the bear is Berlin, picture 3 Schleswig-Holstein and picture 4 with the green crown of rue (Rautenkranz) Saxony."
+  },
+  "HE02": {
+    "hint": "The Bundestag is elected every 4 years. The Hessian state parliament (Hessischer Landtag) is elected a little less often.",
+    "explanation": "The Hessian state parliament (Landtag) is elected for 5 years; the last election was in October 2023. The Bundestag, by contrast, is elected for 4 years."
+  },
+  "HE03": {
+    "hint": "The Taunus is a range of hills north of Frankfurt. Ammerland is in Lower Saxony, Altötting in Bavaria.",
+    "explanation": "The Main-Taunus-Kreis is a district in Hesse, west of Frankfurt am Main. Prignitz is in Brandenburg, Ammerland in Lower Saxony and Altötting in Bavaria."
+  },
+  "HE04": {
+    "hint": "Hesse has the same age limit for local elections as for the Bundestag election.",
+    "explanation": "In Hesse you can vote in local elections from the age of 18. In some other federal states, for example Lower Saxony, 16-year-olds can already vote, but not in Hesse."
+  },
+  "HE05": {
+    "hint": "The colours of the flag come from the striped lion in the Hessian coat of arms.",
+    "explanation": "The state flag of Hesse is red and white: red at the top, white at the bottom. These are the colours of the striped lion in the coat of arms. The blue of the coat of arms is not in the flag."
+  },
+  "HE06": {
+    "hint": "You are looking for an office of the state of Hesse that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Hesse. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "HE07": {
+    "hint": "The city you are looking for lies on the Rhine opposite Mainz and is known for its hot springs. It is not the largest city in Hesse.",
+    "explanation": "Wiesbaden is the state capital of Hesse; the state parliament (Landtag) and the state government sit there. Frankfurt am Main is the largest city in Hesse, but not the capital. Kassel and Darmstadt are other cities in the state."
+  },
+  "HE08": {
+    "hint": "Boris Rhein (CDU) has held this office since 2022. The head of government has the same title in all non-city states (Flächenländer).",
+    "explanation": "The head of government of Hesse is called Minister-President (Ministerpräsident); since 2022 this has been Boris Rhein (CDU). A mayor leads a town or municipality. There is no Prime Minister or First Minister in Germany."
+  },
+  "HE09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Hesse has no minister for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "HE10": {
+    "hint": "Hesse lies in the middle of Germany and has no border with another country. Frankfurt am Main is in the south.",
+    "explanation": "Number 3 is Hesse: it lies in the middle, between North Rhine-Westphalia, Rhineland-Palatinate and Thuringia. Number 1 is North Rhine-Westphalia, number 2 Rhineland-Palatinate and number 4 Thuringia."
+  },
+  "MV01": {
+    "hint": "The coat of arms combines the two parts of the state: Mecklenburg shows an animal's head with a crown, Western Pomerania (Vorpommern) a red mythical creature.",
+    "explanation": "Picture 3 is the coat of arms of Mecklenburg-Western Pomerania: on the left a black bull's head with a crown for Mecklenburg, on the right a red griffin for Western Pomerania. Picture 1 is Thuringia, picture 2 with the red eagle Brandenburg and picture 4 with the horse Lower Saxony."
+  },
+  "MV02": {
+    "hint": "The district you are looking for is named after a landscape with very many lakes, for example the Müritz.",
+    "explanation": "The Mecklenburg Lake District (Mecklenburgische Seenplatte) is a district in Mecklenburg-Western Pomerania; the Müritz is there, the largest lake lying entirely within Germany. The Vogtlandkreis is in Saxony, the Rhein-Sieg district in North Rhine-Westphalia and Prignitz in Brandenburg."
+  },
+  "MV03": {
+    "hint": "The Bundestag is elected every 4 years. The state parliament (Landtag) in Schwerin is elected a little less often.",
+    "explanation": "The state parliament (Landtag) of Mecklenburg-Western Pomerania is elected for 5 years. The Bundestag, by contrast, is elected for 4 years."
+  },
+  "MV04": {
+    "hint": "In Mecklenburg-Western Pomerania, young people who are not yet adults can also vote in local elections.",
+    "explanation": "In Mecklenburg-Western Pomerania you can vote in local elections from the age of 16. For the Bundestag election, by contrast, you have to be 18."
+  },
+  "MV05": {
+    "hint": "The flag has more colours than most others because it combines the colours of two parts of the state.",
+    "explanation": "The flag of Mecklenburg-Western Pomerania has stripes in blue, white, yellow and red. It combines the old colours of Mecklenburg (blue, yellow, red) and Pomerania (blue, white). Black-red-gold is the flag of the Federal Republic of Germany."
+  },
+  "MV06": {
+    "hint": "You are looking for an office of the state of Mecklenburg-Western Pomerania that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Mecklenburg-Western Pomerania. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "MV07": {
+    "hint": "The city you are looking for lies on a large lake and has a famous fairy-tale castle where the state parliament sits today. It is not the largest city in the state.",
+    "explanation": "Schwerin is the state capital of Mecklenburg-Western Pomerania; the state parliament (Landtag) sits in Schwerin Castle. Rostock is the largest city in the state, but not the capital. Wismar and Greifswald are other cities on the Baltic Sea."
+  },
+  "MV08": {
+    "hint": "Mecklenburg-Western Pomerania is a non-city state (Flächenland) like Bavaria. The head of the state government there has the same title as Markus Söder in Bavaria.",
+    "explanation": "The head of government of Mecklenburg-Western Pomerania is called Minister-President (Ministerpräsident or Ministerpräsidentin), as in all non-city states. A mayor leads a town or municipality. There is no Prime Minister or First Minister in Germany."
+  },
+  "MV09": {
+    "hint": "A federal state has no embassies of its own in other countries. Think about which policy only the Federal Government is in charge of.",
+    "explanation": "Under the Basic Law (Grundgesetz), relations with other countries are a task of the Federation; for this there is the Federal Foreign Office (Auswärtiges Amt) in Berlin. That is why Mecklenburg-Western Pomerania has no minister for foreign affairs. The interior, justice and finance, on the other hand, are also tasks of the states."
+  },
+  "MV10": {
+    "hint": "Mecklenburg-Western Pomerania lies in the north-east on the Baltic Sea and borders Poland. The island of Rügen belongs to it.",
+    "explanation": "Number 3 is Mecklenburg-Western Pomerania: the state in the north-east on the Baltic Sea. Number 1 is Schleswig-Holstein, number 2 Saxony-Anhalt and number 4 Brandenburg (around Berlin)."
+  },
+  "NI01": {
+    "hint": "The heraldic animal of Lower Saxony is an animal you can ride. It is leaping on a red background.",
+    "explanation": "Picture 3 is the coat of arms of Lower Saxony: a leaping white horse, the 'Saxon Steed' (Sachsenross), on a red background. Picture 1 with the diamonds is Bavaria, picture 2 Schleswig-Holstein and picture 4 with the green crown of rue (Rautenkranz) Saxony."
+  },
+  "NI02": {
+    "hint": "The Bundestag is elected every 4 years. The state parliament (Landtag) in Hanover is elected a little less often.",
+    "explanation": "The Lower Saxony state parliament (Niedersächsischer Landtag) is elected for 5 years; the last election was in October 2022. The Bundestag, by contrast, is elected for 4 years."
+  },
+  "NI03": {
+    "hint": "In 1996 Lower Saxony was the first federal state to let young people under 18 vote in local elections.",
+    "explanation": "In Lower Saxony you can vote in local elections from the age of 16. Lower Saxony introduced this in 1996 as the first federal state. For the Bundestag election you have to be 18."
+  },
+  "NI04": {
+    "hint": "The district you are looking for is in the north-west, near Oldenburg and the Zwischenahner Meer lake. Nordfriesland sounds similar, but belongs to Schleswig-Holstein.",
+    "explanation": "Ammerland is a district (Landkreis) in Lower Saxony, north-west of Oldenburg. Nordfriesland is in Schleswig-Holstein, the Rhein-Sieg district in North Rhine-Westphalia and the Vogtlandkreis in Saxony."
+  },
+  "NI05": {
+    "hint": "You are looking for an office of the state of Lower Saxony that is run by the state but is neutral and not tied to any party. There is also such an office for all of Germany, based in Bonn; it gives out free books and booklets about democracy.",
+    "explanation": "Every federal state has a State Agency for Civic Education (Landeszentrale für politische Bildung), and so does Lower Saxony. It gives neutral information about politics, democracy and history, often for free. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and churches are religious communities."
+  },
+  "NI06": {
+    "hint": "In the middle of the state flag is the coat of arms with the white horse on red. You know the stripes behind it from federal buildings all over Germany.",
+    "explanation": "The flag of Lower Saxony is black-red-gold like the federal flag, with the state coat of arms (a white Saxon horse on red) in the middle. Black-yellow is the flag of Baden-Württemberg, white-blue belongs to Bavaria."
+  },
+  "NI07": {
+    "hint": "The city lies on the river Leine and is known for one of the biggest industrial trade fairs in the world and for Expo 2000. Wolfsburg, on the other hand, you mainly know as the VW city.",
+    "explanation": "Hanover (Hannover) is the state capital of Lower Saxony; the state parliament (Landtag) and the state government sit there. Wolfsburg (VW), Braunschweig and Osnabrück are big cities in Lower Saxony, but not the capital."
+  },
+  "NI08": {
+    "hint": "Lower Saxony is the large state in the north-west on the North Sea. It borders the Netherlands and lies all around the small city of Bremen.",
+    "explanation": "Lower Saxony is number 1: the large state in the north-west with the North Sea coast, where Bremen sits inside it like an island. Number 2 is Thuringia, number 3 Saxony-Anhalt and number 4 Saxony."
+  },
+  "NI09": {
+    "hint": "The head of a city has a different title from the head of a whole federal state. In Bavaria, for example, Markus Söder holds this office, and the title is the same in all 13 non-city states (Flächenländer).",
+    "explanation": "The head of government of Lower Saxony is called Minister-President (Ministerpräsident or Ministerpräsidentin). He or she is elected by the state parliament (Landtag) and leads the state government. Mayors (Bürgermeister) lead cities and municipalities; “Premierminister” is a title used in other countries, for example in Great Britain."
+  },
+  "NI10": {
+    "hint": "Think about who makes treaties with other countries for Germany and has embassies abroad: the state or the federal government (Bund)?",
+    "explanation": "Lower Saxony has no foreign minister, because foreign policy is the job of the federal government (the Federal Foreign Office, Auswärtiges Amt, in Berlin). Every federal state has a Minister of the Interior (e.g. police), a Minister of Justice (courts) and a Minister of Finance (state budget)."
+  },
+  "NW01": {
+    "hint": "The coat of arms of NRW combines three parts of the state: a white river (the Rhine) on green, a leaping horse for Westphalia and a rose for Lippe.",
+    "explanation": "Picture 2 is the coat of arms of North Rhine-Westphalia: on the left the white wavy band (the Rhine) on green, on the right the white Westphalian horse on red, below the red rose of Lippe. Picture 1 with the key is Bremen, picture 3 with the bear is Saxony-Anhalt, picture 4 with the three lions is Baden-Württemberg."
+  },
+  "NW02": {
+    "hint": "The district you are looking for lies around the city of Bonn and is named after two rivers. The other districts are far away, on the coast or in the east.",
+    "explanation": "The Rhein-Sieg district (Rhein-Sieg-Kreis) is in NRW, around Bonn, on the rivers Rhine and Sieg. Ammerland is in Lower Saxony, Nordfriesland in Schleswig-Holstein and the Vogtlandkreis in Saxony."
+  },
+  "NW03": {
+    "hint": "The Bundestag is elected every 4 years, the state parliament in NRW a little less often. The last state elections in NRW were in 2017 and 2022.",
+    "explanation": "The state parliament (Landtag) of North Rhine-Westphalia is elected for 5 years (elections in 2017, 2022, the next one in 2027). The Bundestag's term, by contrast, is 4 years."
+  },
+  "NW04": {
+    "hint": "In NRW, school students can already have their say in city and municipal elections – you don't have to be an adult for that.",
+    "explanation": "In North Rhine-Westphalia you can vote in local elections (city council, mayor) from the age of 16. For the Bundestag election, by contrast, the age is 18. 14 is too young, and 20 is not a voting age anywhere in Germany."
+  },
+  "NW05": {
+    "hint": "The flag has three stripes. Its colours come from the state coat of arms: from the field with the Rhine and from the field with the Westphalian horse.",
+    "explanation": "The flag of North Rhine-Westphalia is green-white-red – green and white for the Rhineland, white and red for Westphalia. Black-gold is not the flag of NRW; red-white is, for example, the flag of Hesse."
+  },
+  "NW06": {
+    "hint": "You are looking for an office of the state that is neutral and not tied to any party. It offers free books, brochures and seminars about democracy and politics.",
+    "explanation": "The State Agency for Civic Education (Landeszentrale für politische Bildung) NRW gives neutral information about politics, for example with free booklets, events and information on elections. The Consumer Advice Centre (Verbraucherzentrale) advises on shopping and contracts, the public order office (Ordnungsamt) looks after public order, and the churches deal with religion."
+  },
+  "NW07": {
+    "hint": "The capital is not the largest city in NRW. It lies on the Rhine and is known for the shopping street “Kö” (Königsallee).",
+    "explanation": "Düsseldorf is the state capital of NRW; the state parliament and the state government sit there. Cologne (Köln) is the largest city, Bonn used to be the capital of the Federal Republic, and Dortmund is a big city in the Ruhr area."
+  },
+  "NW08": {
+    "hint": "NRW lies in the west on the border with the Netherlands and Belgium. The state is smaller than Lower Saxony and lies south of it.",
+    "explanation": "North Rhine-Westphalia is number 3: in the west, bordering the Netherlands and Belgium, with the Rhine and the Ruhr area. Number 1 is Lower Saxony, number 2 Rhineland-Palatinate and number 4 Hesse."
+  },
+  "NW09": {
+    "hint": "This person is elected by the state parliament in Düsseldorf and leads the state government with all the state ministers. The title is the same in all 13 non-city states (Flächenländer).",
+    "explanation": "In North Rhine-Westphalia the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). Mayors lead a city or municipality. Premierminister or First Minister are titles in other countries, not in German federal states."
+  },
+  "NW10": {
+    "hint": "A federal state has its own police, its own courts and its own budget. But relations with other countries are handled by someone in Berlin.",
+    "explanation": "NRW has no foreign minister, because foreign policy is a matter for the federal government (Federal Foreign Office, Auswärtiges Amt). Every federal state does have a Minister of Finance, a Minister of the Interior and a Minister of Justice, because the states organise their budget, police and justice themselves."
+  },
+  "RP01": {
+    "hint": "The coat of arms has a golden crown and three parts: a red cross on white (Trier), a white wheel on red (Mainz) and a golden lion on black (Palatinate).",
+    "explanation": "Picture 1 is the coat of arms of Rhineland-Palatinate: the red cross of Trier, the white wheel of Mainz and the golden lion of the Palatinate under a crown. Picture 2 with the castle is Hamburg, picture 3 with the red-and-white striped lion and stars is Thuringia, picture 4 with lions and a nettle leaf is Schleswig-Holstein."
+  },
+  "RP02": {
+    "hint": "The district you are looking for is named after a range of low mountains in the north of Rhineland-Palatinate, east of Koblenz. The other districts are in Bavaria, Lower Saxony and Brandenburg.",
+    "explanation": "The Westerwaldkreis is in Rhineland-Palatinate, in the Westerwald hills. Altötting is in Bavaria, Emsland in Lower Saxony and Prignitz in Brandenburg."
+  },
+  "RP03": {
+    "hint": "The Bundestag is elected every 4 years. In Rhineland-Palatinate there were state elections in 2016 and 2021, for example.",
+    "explanation": "The state parliament (Landtag) of Rhineland-Palatinate is elected for 5 years (e.g. 2016 and 2021). The Bundestag has a shorter term of 4 years."
+  },
+  "RP04": {
+    "hint": "On the state flag of Rhineland-Palatinate, the state coat of arms with the crown is in the top left. You can also see the colours of the stripes behind it on the federal flag.",
+    "explanation": "The flag of Rhineland-Palatinate is black-red-gold with the state coat of arms in the top left. Green-white-red is the flag of NRW, black-yellow that of Baden-Württemberg, and white-red, for example, that of Thuringia."
+  },
+  "RP05": {
+    "hint": "The capital lies on the Rhine, opposite Wiesbaden. It is known for its cathedral, its carnival and the TV channel ZDF.",
+    "explanation": "Mainz is the state capital of Rhineland-Palatinate and the seat of the state parliament and state government. Koblenz, Ludwigshafen and Kaiserslautern are also big cities in the state, but not the capital."
+  },
+  "RP06": {
+    "hint": "In neighbouring states like NRW or Baden-Württemberg, young people can already vote in local elections. Rhineland-Palatinate has not lowered the voting age for them.",
+    "explanation": "In Rhineland-Palatinate you can vote in local elections from the age of 18 – just like in the Bundestag election. In some other federal states, for example NRW, you can vote in local elections from 16."
+  },
+  "RP07": {
+    "hint": "You are looking for a neutral office of the state that gives information about democracy, elections and history. It offers books, booklets and seminars, often for free.",
+    "explanation": "The State Agency for Civic Education (Landeszentrale für politische Bildung) Rhineland-Palatinate gives non-partisan information about politics. The Consumer Advice Centre helps with problems with contracts and purchases, the public order office (Ordnungsamt) keeps public order, and the churches are religious communities."
+  },
+  "RP08": {
+    "hint": "Rhineland-Palatinate lies in the south-west on the border with Luxembourg and France. The small Saarland sits right next to it like a corner.",
+    "explanation": "Rhineland-Palatinate is number 1: in the west, bordering Belgium, Luxembourg and France, north of Saarland. Number 2 is Baden-Württemberg, number 3 Hesse and number 4 Bavaria."
+  },
+  "RP09": {
+    "hint": "This person is elected by the state parliament in Mainz and appoints the state ministers. The title is the same in all German non-city states (Flächenländer).",
+    "explanation": "In Rhineland-Palatinate the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). Mayors lead cities and municipalities. Premierminister and First Minister exist in other countries, not in German federal states."
+  },
+  "RP10": {
+    "hint": "A state takes care of the police, the courts and its own money. But the federal government (Bund) in Berlin is responsible for embassies and treaties with other countries.",
+    "explanation": "Rhineland-Palatinate has no foreign minister, because foreign policy is done by the federal government (Federal Foreign Office, Auswärtiges Amt). Every state government has a Minister of the Interior, a Minister of Justice and a Minister of Finance."
+  },
+  "SL01": {
+    "hint": "The coat of arms of Saarland has no crown and is divided into four fields. One of them is a red cross on white, another a golden lion on black.",
+    "explanation": "Picture 4 is the coat of arms of Saarland: four fields with a white lion on blue, the red cross of Trier, three white eagles on a red diagonal band (Lorraine) and a golden lion on black. Picture 1 looks similar but is Rhineland-Palatinate (crown, wheel of Mainz). Picture 2 is Hesse, picture 3 Mecklenburg-Western Pomerania."
+  },
+  "SL02": {
+    "hint": "In some federal states, for example NRW, young people can already vote in local elections. Saarland has not lowered the voting age for them.",
+    "explanation": "In Saarland you can vote in local elections from the age of 18, just like in the Bundestag election. In some other federal states, for example NRW, the age limit for local elections is 16."
+  },
+  "SL03": {
+    "hint": "The Bundestag is elected every 4 years. In Saarland there were state elections in 2017 and 2022, for example.",
+    "explanation": "The state parliament (Landtag) of Saarland is elected for 5 years (e.g. 2017, 2022, the next one in 2027). The Bundestag's term is shorter, at 4 years."
+  },
+  "SL04": {
+    "hint": "The district you are looking for has the name of a town in Saarland, north-east of Saarbrücken. Altötting, on the other hand, is in Bavaria.",
+    "explanation": "Neunkirchen is a district in Saarland, named after the town of the same name. The Rhein-Sieg district is in NRW, Mecklenburgische Seenplatte in Mecklenburg-Western Pomerania and Altötting in Bavaria."
+  },
+  "SL05": {
+    "hint": "On the flag of Saarland, the state coat of arms with the four fields is in the middle. The stripes behind it have the same colours as the federal flag.",
+    "explanation": "The flag of Saarland is black-red-gold with the state coat of arms in the middle. Green-white-red is the flag of NRW, black-yellow that of Baden-Württemberg, white-blue that of Bavaria."
+  },
+  "SL06": {
+    "hint": "You are looking for a neutral office of the state that gives information about democracy, elections and history. It offers brochures and seminars and does not belong to any party.",
+    "explanation": "The State Agency for Civic Education (Landeszentrale für politische Bildung) of Saarland gives non-partisan information on political topics. The public order office (Ordnungsamt) keeps public order, the churches are religious communities, and the Consumer Advice Centre advises consumers on purchases and contracts."
+  },
+  "SL07": {
+    "hint": "The capital is the largest city in the state and lies right on the border with France. Völklingen you probably know from its old ironworks, which is now a World Heritage Site.",
+    "explanation": "Saarbrücken is the state capital of Saarland; it lies on the river Saar on the border with France. Neunkirchen, Völklingen and Homburg are other towns in Saarland, but not the capital."
+  },
+  "SL08": {
+    "hint": "Three of the marked areas are city-states: Bremen, Hamburg and Berlin. Saarland lies in the far south-west on the border with France and Luxembourg.",
+    "explanation": "Saarland is number 2: a small non-city state (Flächenland) in the south-west, bordering France and Luxembourg. Number 1 is Bremen, number 3 Hamburg and number 4 Berlin – these are the three city-states."
+  },
+  "SL09": {
+    "hint": "This person is elected by the state parliament in Saarbrücken and leads the state government. The heads of government in Bavaria or NRW have the same title.",
+    "explanation": "In Saarland the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). Mayors lead a city or municipality. Premierminister and First Minister are titles from other countries."
+  },
+  "SL10": {
+    "hint": "Even a small federal state has its own police, its own courts and its own budget. But who represents Germany towards France or other countries?",
+    "explanation": "Saarland has no foreign minister, because foreign policy is the job of the federal government (Federal Foreign Office, Auswärtiges Amt). Every federal state has a Minister of Justice, a Minister of the Interior and a Minister of Finance."
+  },
+  "SN01": {
+    "hint": "The Saxon coat of arms has no crown above the shield. It shows black and gold stripes with a green band (a “Rautenkranz”, a crown of rue) running diagonally across them.",
+    "explanation": "Picture 4 is the coat of arms of Saxony: black and gold stripes with a diagonal green crown of rue (Rautenkranz). Picture 1 with the white and blue diamonds is Bavaria, picture 2 with the bear is Berlin, picture 3 with the white horse is Lower Saxony."
+  },
+  "SN02": {
+    "hint": "The district you are looking for is named after a region in the south-west of Saxony, on the border with Bavaria and the Czech Republic. Its main town is Plauen.",
+    "explanation": "The Vogtlandkreis is in Saxony, in the Vogtland region around Plauen. Altötting is in Bavaria, Nordfriesland in Schleswig-Holstein and Uckermark in Brandenburg."
+  },
+  "SN03": {
+    "hint": "The Bundestag is elected every 4 years. In Saxony there were state elections in 2019 and 2024, for example.",
+    "explanation": "The Saxon state parliament (Sächsischer Landtag) is elected for 5 years (e.g. 2019 and 2024). The Bundestag, by contrast, has a term of 4 years."
+  },
+  "SN04": {
+    "hint": "In the neighbouring states of Thuringia and Saxony-Anhalt, young people can already vote in local elections. Saxony has not lowered the voting age for them.",
+    "explanation": "In Saxony you can vote in local elections from the age of 18, as in the Bundestag election. In some other states, for example Thuringia or Saxony-Anhalt, you can vote in local elections from 16."
+  },
+  "SN05": {
+    "hint": "The state flag of Saxony has only two stripes. You can find one of the colours in the coat of arms, in the diagonal band, the Rautenkranz.",
+    "explanation": "The flag of Saxony is white-green. Black-yellow is the flag of Baden-Württemberg, green-white-red that of NRW and blue-white-red that of Schleswig-Holstein."
+  },
+  "SN06": {
+    "hint": "You are looking for a neutral office of the Free State (Freistaat) that gives information about democracy, elections and history. It offers books and events, often for free.",
+    "explanation": "The Saxon State Agency for Civic Education (Sächsische Landeszentrale für politische Bildung) gives non-partisan information about politics. The Consumer Advice Centre advises on purchases and contracts, the public order office (Ordnungsamt) keeps public order, and the churches are religious communities."
+  },
+  "SN07": {
+    "hint": "The capital lies on the river Elbe and is known for the Frauenkirche and the Semperoper. Leipzig is a little bigger, but it is not the capital.",
+    "explanation": "Dresden is the state capital of Saxony and the seat of the state parliament and the state government (Staatsregierung). Leipzig, Chemnitz and Zwickau are big cities in Saxony, but not the capital."
+  },
+  "SN08": {
+    "hint": "Saxony lies in the far east and borders Poland and the Czech Republic. Of the marked states, it is the one that reaches furthest east.",
+    "explanation": "Saxony is number 4: in the south-east, bordering Poland and the Czech Republic. Number 1 is Lower Saxony, number 2 Thuringia and number 3 Saxony-Anhalt."
+  },
+  "SN09": {
+    "hint": "This person is elected by the state parliament in Dresden and leads the state government. Even in a “Free State” (Freistaat), the title is the same as in the other non-city states.",
+    "explanation": "In Saxony the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). “Free State” (Freistaat) is just a historical name; Saxony is a federal state like the others. Mayors lead cities, and Premierminister is a title in other countries."
+  },
+  "SN10": {
+    "hint": "A federal state organises its police, courts and its own budget itself. But relations with Poland or the Czech Republic as countries are handled by the federal government (Bund).",
+    "explanation": "Saxony has no foreign minister, because foreign policy is the job of the federal government (Federal Foreign Office, Auswärtiges Amt). Every state government has a Minister of Finance, a Minister of Justice and a Minister of the Interior."
+  },
+  "ST01": {
+    "hint": "In the coat of arms of Saxony-Anhalt you can see a black bear on a red wall at the bottom. At the top there are black and gold stripes and a black eagle.",
+    "explanation": "Picture 4 is the coat of arms of Saxony-Anhalt: at the top the Saxon stripes with the green crown of rue and a black eagle, at the bottom the bear of Anhalt on a red wall. Picture 1 is Bavaria, picture 2 with the castle is Hamburg, picture 3 with cross, wheel and lion is Rhineland-Palatinate."
+  },
+  "ST02": {
+    "hint": "The district you are looking for is named after a very fertile farming landscape around Magdeburg.",
+    "explanation": "Börde is a district in Saxony-Anhalt, named after the Magdeburger Börde with its very good farmland. Uckermark is in Brandenburg, Ammerland in Lower Saxony and Altötting in Bavaria."
+  },
+  "ST03": {
+    "hint": "The Bundestag is elected every 4 years. In Saxony-Anhalt there were state elections in 2016 and 2021, for example.",
+    "explanation": "The state parliament (Landtag) of Saxony-Anhalt is elected for 5 years (e.g. 2016 and 2021). The Bundestag's term is shorter, at 4 years."
+  },
+  "ST04": {
+    "hint": "In Saxony-Anhalt, young people can already have their say in city and municipal elections – you don't have to be an adult for that.",
+    "explanation": "In Saxony-Anhalt you can vote in local elections from the age of 16. For the Bundestag election, by contrast, the age is 18. In neighbouring Saxony the limit for local elections is also 18."
+  },
+  "ST05": {
+    "hint": "The flag has only two stripes. You can find its colours again in the stripes at the top of the state coat of arms.",
+    "explanation": "The flag of Saxony-Anhalt is yellow-black, matching the black and gold stripes in the coat of arms. White-red is the flag of Thuringia, green-white-red that of NRW, blue-white-red that of Schleswig-Holstein."
+  },
+  "ST06": {
+    "hint": "You are looking for a neutral office of the state that does not belong to any party. It offers books, booklets and seminars about democracy and elections.",
+    "explanation": "The State Agency for Civic Education (Landeszentrale für politische Bildung) Saxony-Anhalt gives non-partisan information about politics. The churches are religious communities, the public order office (Ordnungsamt) keeps public order, and the Consumer Advice Centre advises on purchases and contracts."
+  },
+  "ST07": {
+    "hint": "The capital lies on the river Elbe and has a large Gothic cathedral where Emperor Otto the Great is buried. Wittenberg you probably know from Martin Luther.",
+    "explanation": "Magdeburg is the state capital of Saxony-Anhalt and the seat of the state parliament and the state government. Halle is a city of similar size, Wittenberg is known as Luther's town, Dessau for the Bauhaus – none of them is the capital."
+  },
+  "ST08": {
+    "hint": "Saxony-Anhalt lies between Lower Saxony in the west and Brandenburg in the east. The river Elbe flows through the state, and in the south it borders Thuringia and Saxony.",
+    "explanation": "Saxony-Anhalt is number 3: in the middle between Lower Saxony (1), Brandenburg, Thuringia (2) and Saxony (4). It has no border with another country."
+  },
+  "ST09": {
+    "hint": "This person is elected by the state parliament in Magdeburg and leads the state government. This office has the same name in all 13 non-city states (Flächenländer).",
+    "explanation": "In Saxony-Anhalt the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). Premierminister and First Minister are titles in other countries. A mayor only leads a city or municipality."
+  },
+  "ST10": {
+    "hint": "Saxony-Anhalt organises its police, courts and the state's money itself. But the federal government (Bund) is responsible for treaties with other countries.",
+    "explanation": "Saxony-Anhalt has no foreign minister, because foreign policy is a matter for the federal government (Federal Foreign Office, Auswärtiges Amt). Every federal state has a Minister of Finance, a Minister of the Interior and a Minister of Justice."
+  },
+  "SH01": {
+    "hint": "The coat of arms is divided into two halves: on the left two blue lions on yellow (for Schleswig), on the right a white, jagged nettle leaf on red (for Holstein).",
+    "explanation": "Picture 3 is the coat of arms of Schleswig-Holstein: two blue lions on gold and the white Holstein nettle leaf on red. Picture 1 is Saarland, picture 2 with the bear is Berlin, picture 4 with the striped lion and stars is Thuringia."
+  },
+  "SH02": {
+    "hint": "The district you are looking for lies in the far north on the North Sea and borders Denmark. Islands such as Sylt belong to it.",
+    "explanation": "Nordfriesland is a district in Schleswig-Holstein, on the North Sea coast with the islands of Sylt, Föhr and Amrum. Mecklenburgische Seenplatte is in Mecklenburg-Western Pomerania, the Rhein-Sieg district in NRW and Ammerland in Lower Saxony."
+  },
+  "SH03": {
+    "hint": "The Bundestag is elected every 4 years. In Schleswig-Holstein there were state elections in 2017 and 2022, for example.",
+    "explanation": "The state parliament (Landtag) of Schleswig-Holstein is elected for 5 years (e.g. 2017, 2022, the next one in 2027). The Bundestag's term is 4 years."
+  },
+  "SH04": {
+    "hint": "In Schleswig-Holstein, young people can already have their say in city and municipal elections – you don't have to be an adult for that.",
+    "explanation": "In Schleswig-Holstein you can vote in local elections from the age of 16. For the Bundestag election, by contrast, the age is 18. 14 is too young, and 20 is not a voting age."
+  },
+  "SH05": {
+    "hint": "The flag has three stripes. The colours come from the coat of arms: the colour of the lions, the colour of the nettle leaf and the colour of the background behind it.",
+    "explanation": "The flag of Schleswig-Holstein is blue-white-red – blue like the lions, white like the nettle leaf, red like the Holstein background. White-blue is the flag of Bavaria, white-red that of Thuringia, green-white-red that of NRW."
+  },
+  "SH06": {
+    "hint": "You are looking for a neutral, non-partisan office of the state with booklets, seminars and information on elections. In most other federal states this kind of office is called a “Landeszentrale” (State Agency); in Schleswig-Holstein it has a different name.",
+    "explanation": "In Schleswig-Holstein the State Commissioner for Civic Education (Landesbeauftragte/Landesbeauftragter für politische Bildung) gives non-partisan information on political topics – other states have a State Agency (Landeszentrale) for this. The public order office (Ordnungsamt) keeps public order, the Consumer Advice Centre advises on purchases, and the churches are religious communities."
+  },
+  "SH07": {
+    "hint": "The capital lies on the Baltic Sea and has a large naval port. Every year in June there is a huge sailing festival there. Lübeck you probably know for its marzipan.",
+    "explanation": "Kiel is the state capital of Schleswig-Holstein and the seat of the state parliament and the state government. Lübeck, Flensburg and Husum are well-known towns in the state, but not the capital."
+  },
+  "SH08": {
+    "hint": "Schleswig-Holstein is the northernmost federal state. It lies between the North Sea and the Baltic Sea and borders Denmark.",
+    "explanation": "Schleswig-Holstein is number 1: in the far north between the North Sea and the Baltic Sea, on the border with Denmark. Number 2 is Lower Saxony, number 3 Mecklenburg-Western Pomerania and number 4 Brandenburg."
+  },
+  "SH09": {
+    "hint": "This person is elected by the state parliament in Kiel and leads the state government. The heads of government of all 13 non-city states (Flächenländer) have the same title.",
+    "explanation": "In Schleswig-Holstein the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). Mayors lead cities and municipalities. Premierminister and First Minister are titles in other countries."
+  },
+  "SH10": {
+    "hint": "Schleswig-Holstein borders Denmark. But who negotiates for Germany with Denmark as a country – the state or the federal government (Bund)?",
+    "explanation": "Schleswig-Holstein has no foreign minister, because foreign policy is done by the federal government (Federal Foreign Office, Auswärtiges Amt, in Berlin). Every state government has a Minister of the Interior, a Minister of Justice and a Minister of Finance."
+  },
+  "TH01": {
+    "hint": "In the coat of arms of Thuringia there is a red-and-white striped lion with a crown on a blue background. Around it are eight white stars.",
+    "explanation": "Picture 4 is the coat of arms of Thuringia: a red-and-white striped lion with a golden crown on blue, with eight white stars. The coat of arms of Hesse also has a lion like this, but without stars. Picture 1 is Baden-Württemberg, picture 2 Mecklenburg-Western Pomerania, picture 3 Saxony."
+  },
+  "TH02": {
+    "hint": "The district you are looking for is named after a famous castle near Eisenach. That is where Martin Luther translated the New Testament into German.",
+    "explanation": "The Wartburgkreis is in Thuringia and is named after the Wartburg castle near Eisenach. Altötting is in Bavaria, Ammerland in Lower Saxony and Nordfriesland in Schleswig-Holstein."
+  },
+  "TH03": {
+    "hint": "The Bundestag is elected every 4 years. In Thuringia there were state elections in 2019 and 2024, for example.",
+    "explanation": "The Thuringian state parliament (Thüringer Landtag) is elected for 5 years (e.g. 2019 and 2024). The Bundestag's term is shorter, at 4 years."
+  },
+  "TH04": {
+    "hint": "In Thuringia, young people can already have their say in city and municipal elections – you don't have to be an adult for that.",
+    "explanation": "In Thuringia you can vote in local elections from the age of 16. For the Bundestag election, by contrast, the age is 18. In neighbouring Saxony the limit for local elections is 18."
+  },
+  "TH05": {
+    "hint": "The flag has only two stripes. You can find the colours in the striped lion of the state coat of arms.",
+    "explanation": "The flag of Thuringia is white-red (white on top, red below). Hesse has the same colours, but the other way round (red on top). Black-gold, green-white-red (NRW) and blue-white-red (Schleswig-Holstein) do not belong to Thuringia."
+  },
+  "TH06": {
+    "hint": "You are looking for a neutral office of the Free State (Freistaat) that does not belong to any party. It offers books, booklets and seminars about democracy, elections and history.",
+    "explanation": "The State Agency for Civic Education (Landeszentrale für politische Bildung) Thuringia gives non-partisan information about politics. The public order office (Ordnungsamt) keeps public order, the churches are religious communities, and the Consumer Advice Centre advises on purchases and contracts."
+  },
+  "TH07": {
+    "hint": "The capital lies in the middle of the state and is known for its cathedral and the Krämerbrücke, a bridge with houses on it. Jena you probably know as a university town.",
+    "explanation": "Erfurt is the state capital of Thuringia and the seat of the state parliament and the state government. Jena (university, optics), Gera and Eisenach (Wartburg) are other towns in Thuringia, but not the capital."
+  },
+  "TH08": {
+    "hint": "Thuringia lies in the middle of Germany, south of Saxony-Anhalt. In the south it borders Bavaria, in the west Hesse.",
+    "explanation": "Thuringia is number 2: in the middle of Germany, it is also called the “green heart of Germany”. Number 1 is Lower Saxony, number 3 Saxony-Anhalt and number 4 Saxony."
+  },
+  "TH09": {
+    "hint": "This person is elected by the state parliament in Erfurt and leads the state government. Even in the “Free State” (Freistaat) of Thuringia, the office has the same name as in the other non-city states.",
+    "explanation": "In Thuringia the head of government is called Minister-President (Ministerpräsident or Ministerpräsidentin). “Free State” (Freistaat) is just a traditional name. First Minister and Premierminister are titles from other countries, and a mayor only leads a city."
+  },
+  "TH10": {
+    "hint": "A federal state has its own police, its own courts and its own budget. But embassies abroad and treaties with other countries belong to the federal government (Bund).",
+    "explanation": "Thuringia has no foreign minister, because foreign policy is the job of the federal government (Federal Foreign Office, Auswärtiges Amt). Every state government has a Minister of Finance, a Minister of the Interior and a Minister of Justice."
+  }
+}

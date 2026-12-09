@@ -1,0 +1,1842 @@
+{
+  "F001": {
+    "hint": "Bir savaşın sonunu düşün. Hitler o sırada bir haftadır ölüydü.",
+    "explanation": "8 Mayıs 1945'te Alman ordusu (Wehrmacht) kayıtsız şartsız teslim oldu – İkinci Dünya Savaşı Avrupa'da sona erdi. Hitler 30 Nisan 1945'te ölmüştü. Adenauer ancak 1949'da Federal Şansölye oldu, Berlin Duvarı ise 1961'de inşa edildi."
+  },
+  "F002": {
+    "hint": "NSDAP rakip istemiyordu. 1933'te SPD'ye, KPD'ye ve diğer partilere ne olduğunu düşün.",
+    "explanation": "Nasyonal Sosyalizm döneminde NSDAP dışındaki tüm partiler yasaklandı ya da kendilerini feshetmek zorunda kaldı. İnsan onuru, basın özgürlüğü ve kişiliğin serbestçe gelişmesi yoktu – bu hakları ancak 1949 tarihli Temel Yasa (Grundgesetz) güvence altına aldı."
+  },
+  "F003": {
+    "hint": "Ludwig Erhard bu ekonomi düzenini 1948'den sonra getirdi: Piyasa serbesttir, ama devlet durumu kötü olan insanlara yardım eder.",
+    "explanation": "Almanya'da sosyal piyasa ekonomisi vardır: Fiyatlar arz ve talebe göre oluşur, ama devlet sosyal yardımlarla denge sağlar. Devletin her şeyi planladığı planlı ekonomi ise Alman Demokratik Cumhuriyeti'nde (DDR) vardı."
+  },
+  "F004": {
+    "hint": "Son Avrupa seçimi 2024'te, ondan önceki 2019'da yapıldı.",
+    "explanation": "Avrupa Parlamentosu 5 yılda bir seçilir, en son Haziran 2024'te seçildi. Yani bir sonraki seçim 2029'da."
+  },
+  "F005": {
+    "hint": "1949'dan 1963'e kadar şansölyeydi ve daha önce belediye başkanlığı yaptığı Köln'lüydü.",
+    "explanation": "Konrad Adenauer (CDU), 1949'dan 1963'e kadar ilk Federal Şansölye'ydi. Willy Brandt, Kurt Georg Kiesinger ve Helmut Schmidt daha sonra şansölye oldular."
+  },
+  "F006": {
+    "hint": "Bu yaştan itibaren Bundestag seçiminde de oy verebilir ve ailen olmadan sözleşme imzalayabilirsin.",
+    "explanation": "Almanya'da 18 yaşında reşit olunur. O zaman örneğin tek başına sözleşme yapabilir ve Bundestag seçiminde oy verebilirsin. Bazı eyaletlerde 16 yaşında yerel seçimlerde oy kullanılabilir, ama bu yaşta henüz reşit sayılmazsın."
+  },
+  "F007": {
+    "hint": "Almanya'nın dokuz komşu ülkesi var. Bunlardan biri güneyde, Alpler'de ve Konstanz Gölü (Bodensee) kıyısında.",
+    "explanation": "İsviçre güneyde Almanya ile sınır komşusudur, örneğin Konstanz Gölü'nde ve Basel yakınında. İspanya ve Portekiz çok uzakta, güneybatıdadır; Macaristan ise Avusturya'nın arkasındadır – bu ülkelerin hiçbirinin Almanya ile sınırı yoktur."
+  },
+  "F008": {
+    "hint": "Mayıs 1945'in başında Alman generaller Reims'te ve Berlin-Karlshorst'ta önemli bir belge imzaladı. Hitler o sırada ölmüştü, ama o zamana kadar savaş sürdü.",
+    "explanation": "Avrupa'daki savaş resmen 8 Mayıs 1945'te Alman ordusunun (Wehrmacht) kayıtsız şartsız teslim olmasıyla sona erdi. Hitler'in 30 Nisan 1945'teki ölümü savaşı henüz bitirmedi – çatışmalar ondan sonra da devam etti."
+  },
+  "F009": {
+    "hint": "Bu yılın 30 Ocak'ında Reich Cumhurbaşkanı Hindenburg, Hitler'i şansölye olarak atadı. Nazi diktatörlüğü aynı yıl başladı.",
+    "explanation": "Hitler 30 Ocak 1933'te Reich Şansölyesi oldu. Ardından Nasyonal Sosyalistler hızla bir diktatörlük kurdu. Hitler 1923'te Münih'te bir darbe girişiminde bulunmuş, ama başarısız olmuştu."
+  },
+  "F010": {
+    "hint": "Bu primleri işverenin doğrudan maaşından keser – örneğin emeklilik ve sağlık sigortası için.",
+    "explanation": "Sürekli bir işte çalışan herkes otomatik olarak sosyal sigortaya prim öder: emeklilik, sağlık, bakım ve işsizlik sigortası. İşveren primleri doğrudan maaştan keser. Çocuk parası (Kindergeld), kira yardımı (Wohngeld) ve sosyal yardım ise ödenen değil, alınan yardımlardır."
+  },
+  "F011": {
+    "hint": "Bilinen örnekler ver.di ve IG Metall'dir. İşverenlerle ücretler konusunda pazarlık yaparlar.",
+    "explanation": "Sendikalar, çalışanların çıkarlarını temsil eder, örneğin ücret ve çalışma süresi ile ilgili toplu sözleşme görüşmelerinde. Şirketlerin kendi birlikleri vardır: işveren birlikleri."
+  },
+  "F012": {
+    "hint": "Hitler Ocak 1933'te Reich Şansölyesi oldu. Nazi yönetimi İkinci Dünya Savaşı'nın sonuyla bitti.",
+    "explanation": "Nasyonal Sosyalistler 1933'ten 1945'e kadar iktidardaydı. Ocak 1933'te hükümete geldiler ve yönetimleri Mayıs 1945'teki teslimiyetle sona erdi."
+  },
+  "F013": {
+    "hint": "Almanya'da çocuklar yaklaşık 6 yaşından itibaren uzun yıllar boyunca belirli bir yere gitmek zorundadır. Evde eğitim yasaktır.",
+    "explanation": "Almanya'da okul zorunluluğu (Schulpflicht) vardır: Tüm çocuklar genellikle 6 yaşından itibaren en az 9 veya 10 yıl okula gitmek zorundadır. Din zorunluluğu veya oy verme zorunluluğu yoktur."
+  },
+  "F014": {
+    "hint": "Burada „entegrasyon“ kelimesi şu anlama gelir: Parçalar birleşerek bir bütün olur. Birlikte çalışan ülkeleri düşün.",
+    "explanation": "Avrupa entegrasyonu, Avrupa devletlerinin giderek daha sıkı bir şekilde birleşmesi demektir – bugün 27 üyeli Avrupa Birliği içinde. Konu göç etmek ya da göç almak değildir."
+  },
+  "F015": {
+    "hint": "Nasyonal Sosyalistler 1933'ten 1945'e kadar devletlerine böyle diyordu. Serbest seçim yoktu ve tek bir parti vardı.",
+    "explanation": "„Üçüncü Reich“, Adolf Hitler yönetiminde bir diktatörlüktü. Tek bir parti vardı, serbest seçim ve basın özgürlüğü yoktu. Muhalifler takip edildi ve öldürüldü."
+  },
+  "F016": {
+    "hint": "Bu komşu ülke Almanya'nın doğusundadır, sınır Oder ve Neisse nehirleri boyunca uzanır.",
+    "explanation": "Polonya doğuda Almanya ile sınır komşusudur, sınırı Oder ve Neisse nehirleri oluşturur. Yunanistan, Bulgaristan ve Romanya Güneydoğu Avrupa'dadır ve Almanya ile sınırları yoktur."
+  },
+  "F017": {
+    "hint": "Bu savaş 1 Eylül 1939'da Almanya'nın Polonya'ya saldırmasıyla başladı.",
+    "explanation": "İkinci Dünya Savaşı 1939'dan 1945'e kadar sürdü. Polonya'nın işgaliyle başladı. Birinci Dünya Savaşı ise 1914'ten 1918'e kadar sürdü."
+  },
+  "F018": {
+    "hint": "Olay, İkinci Dünya Savaşı başlamadan bir yıl önce, 9 Kasım'ı 10 Kasım'a bağlayan gece oldu.",
+    "explanation": "1938 Kasım pogromlarında Nasyonal Sosyalistler ülkenin her yerinde sinagogları ve Yahudilere ait dükkânları tahrip etti. Birçok Yahudi kötü muameleye uğradı, tutuklandı veya öldürüldü. Bir yıl sonra, 1939'da İkinci Dünya Savaşı başladı."
+  },
+  "F019": {
+    "hint": "Maaş bordrona bak: Primlerin bir kısmı maaşından kesilir, bir kısmını da şirket üstüne öder.",
+    "explanation": "Sosyal sigortalar işverenler ve çalışanlar tarafından birlikte, genellikle yaklaşık yarı yarıya ödenir. Sadece kaza sigortasını işveren tek başına öder."
+  },
+  "F020": {
+    "hint": "Temel Yasa'ya göre çocukların eğitimi belirli bir grup insanın „doğal hakkı“ ve görevidir.",
+    "explanation": "Temel Yasa'ya (Madde 6) göre çocukların yetiştirilmesi her şeyden önce anne babanın hakkı ve görevidir. Okullar ve devlet destek olur, ama ilk sırada onlar gelmez."
+  },
+  "F021": {
+    "hint": "Bu geceye bugün „Kasım pogromları“ deniyor. Ertesi sabah birçok şehirde tahrip edilmiş dükkânların önünde cam kırıkları vardı.",
+    "explanation": "9 Kasım 1938'de Nasyonal Sosyalistler ve taraftarları sinagogları ve Yahudi dükkânlarını tahrip etti ve Yahudilere saldırdı. İkinci Dünya Savaşı ancak 1939'da Polonya'ya saldırıyla başladı."
+  },
+  "F022": {
+    "hint": "Bu mahkeme çalışanlarla işverenler arasındaki anlaşmazlıklara bakar.",
+    "explanation": "İş mahkemesi (Arbeitsgericht), iş ilişkisinden doğan anlaşmazlıklara, örneğin bir işten çıkarmaya karar verir. Komşularla, yan giderlerle ilgili ya da bir kazadan sonraki anlaşmazlıklar başka mahkemelere, çoğunlukla sulh mahkemesine (Amtsgericht) gider."
+  },
+  "F023": {
+    "hint": "Nikâh dairesini (Standesamt) düşün: Zaten evli olan birini evlendirmez. Çocuklarıyla tek başına ya da bir kadınla birlikte yaşayan biri yasayı çiğnemiş olmaz.",
+    "explanation": "Aynı anda iki kişiyle evli olmak (çok eşlilik) Almanya'da yasaktır ve hatta suçtur. Tek ebeveynli aileler, boşandıktan sonra yeni ilişkiler ve eşcinsel çiftler serbesttir."
+  },
+  "F024": {
+    "hint": "Hitler Ocak 1933'te Reich Şansölyesi oldu ve Nazi rejimi savaşın sonuyla bitti.",
+    "explanation": "Nasyonal Sosyalistler 1933'ten 1945'e kadar hüküm sürdü. Yönetimleri Hitler'in 1933'te Reich Şansölyesi olmasıyla başladı ve 1945'teki teslimiyetle bitti. Federal Almanya Cumhuriyeti 1949'da kuruldu."
+  },
+  "F025": {
+    "hint": "Makkabi Yahudi kökenli bir yapıya sahip olsa da kulüplerde Yahudi olmayan birçok insan da spor yapıyor.",
+    "explanation": "Makkabi'ye dini veya uyruğu ne olursa olsun herkes üye olabilir. Kulüpler Yahudi kökenlidir, ama herkese açıktır."
+  },
+  "F026": {
+    "hint": "Avrupa seçiminde – Bundestag seçimine benzer şekilde – seni bir parlamentoda temsil edecek kişileri seçersin.",
+    "explanation": "Avrupa seçiminde AB vatandaşları Avrupa Parlamentosu'nun milletvekillerini seçer. Avrupa Komisyonu'nun üyeleri doğrudan halk tarafından seçilmez."
+  },
+  "F027": {
+    "hint": "Bir subaydı ve 1944'te „Kurt İni“ (Wolfsschanze) karargâhına bir evrak çantası içinde bomba bıraktı.",
+    "explanation": "Claus Schenk Graf von Stauffenberg 20 Temmuz 1944'te Hitler'e suikast girişiminde bulundu. Hitler hayatta kaldı, Stauffenberg ise aynı gece kurşuna dizildi. Bugün direnişin önemli temsilcilerinden biri olarak görülür."
+  },
+  "F028": {
+    "hint": "Yasal sosyal sigorta; sağlık, bakım, emeklilik, işsizlik ve kaza sigortasını kapsar. Listedeki sigortalardan biri ise isteğe bağlı olarak özel şekilde yaptırılır.",
+    "explanation": "Hayat sigortası isteğe bağlı bir özel sigortadır ve yasal sosyal sigortaya dahil değildir. Bakım, emeklilik ve işsizlik sigortası yasal sosyal sigortanın parçasıdır."
+  },
+  "F029": {
+    "hint": "Bu yılın 8 Mayıs'ında Almanya teslim oldu, Eylül'de de Japonya teslim oldu.",
+    "explanation": "İkinci Dünya Savaşı 1945'te bitti: Avrupa'da 8 Mayıs'ta, Asya'da ise Eylül'de Japonya'nın teslim olmasıyla. 1949'da Federal Almanya ve DDR kuruldu, 1961'de Duvar inşa edildi, 1933'te Hitler iktidara geldi."
+  },
+  "F030": {
+    "hint": "Temel Yasa'da şöyle yazar: Çocukların bakımı ve eğitimi öncelikle belirli bir grubun hakkı ve görevidir.",
+    "explanation": "Çocukların yetiştirilmesinden esas olarak anne baba sorumludur (Temel Yasa Madde 6). Devlet sadece çocukların iyi olup olmadığına dikkat eder ve örneğin Gençlik Refah Ofisi (Jugendamt) aracılığıyla yardım eder."
+  },
+  "F031": {
+    "hint": "Nasyonal Sosyalistler insanları sözde „ırklarına“ göre ayırıyordu. Bu yüzden Yahudiler, Sintiler ve Romanlar zulme uğradı.",
+    "explanation": "Nazi devleti devlet eliyle ırkçılık yaptı: İnsanlar sözde „ırkları“ yüzünden haklarından mahrum edildi, zulme uğradı ve öldürüldü, en başta Yahudiler. Din ve düşünce özgürlüğü yoktu, demokrasi kaldırıldı."
+  },
+  "F032": {
+    "hint": "Örneğin patronun seni sebepsiz yere işten çıkarırsa ya da maaşını ödemezse burada dava açarsın.",
+    "explanation": "Çalışanlarla işverenler arasındaki anlaşmazlıklarda, örneğin işten çıkarma veya maaş konusunda, iş mahkemesi (Arbeitsgericht) yetkilidir. Ceza mahkemesi suçlarla ilgili, aile mahkemesi ise örneğin boşanmalarla ilgili karar verir."
+  },
+  "F033": {
+    "hint": "Ebeveynlik parasını (Elterngeld) otomatik olarak almazsın. Belirli bir yere yazılı olarak başvurman gerekir.",
+    "explanation": "Ebeveynlik parası için Ebeveynlik Parası Dairesine (Elterngeldstelle) başvuru yapmak gerekir. Otomatik olarak gelmez, sağlık sigortası üzerinden de gelmez. Başvuru geriye dönük sadece birkaç ay için yapılabilir, bu yüzden erken başvurmak iyi olur."
+  },
+  "F034": {
+    "hint": "Bir diktatörlükte halk hükümeti oy vererek değiştiremez. İzin verilen tek bir parti vardı.",
+    "explanation": "Nasyonal Sosyalizm döneminde serbest seçim yoktu, çünkü diğer bütün partiler yasaklanmıştı. Buna karşılık Yahudilere zulüm, basın sansürü ve keyfi tutuklamalar kesinlikle vardı."
+  },
+  "F035": {
+    "hint": "Bu ülke güneyde Almanya ile sınır komşusudur. Başkenti Viyana'dır.",
+    "explanation": "Avusturya'da resmi dil Almancadır, neredeyse herkes Almanca konuşur. İspanya'da, Çekya'da ve Norveç'te başka diller konuşulur."
+  },
+  "F036": {
+    "hint": "1933'ten sonra tek bir parti kaldı, basın sansürlendi ve muhalifler toplama kamplarına gönderildi.",
+    "explanation": "1933'te Nasyonal Sosyalistler bir diktatörlük kurdu. Demokrasiyi, partileri ve temel hakları kaldırdılar. Bir kral veya prensin yönettiği bir monarşi ya da prenslik değildi."
+  },
+  "F037": {
+    "hint": "ver.di veya IG Metall gibi sendikalar çalışanlar için daha yüksek ücretler ve daha iyi çalışma koşulları için mücadele eder.",
+    "explanation": "Sendikalar çalışanların çıkarlarını savunan örgütlerdir. İşverenlerle toplu iş sözleşmeleri için pazarlık yaparlar. İşverenlerin kendi işveren birlikleri vardır."
+  },
+  "F038": {
+    "hint": "Bu komşu ülke doğudadır, başkenti Prag'dır.",
+    "explanation": "Çekya doğuda Saksonya ve Bavyera ile sınır komşusudur. Yunanistan, Bulgaristan ve Portekiz'in Almanya ile ortak sınırı yoktur."
+  },
+  "F039": {
+    "hint": "Duvar, Doğu'daki insanlar artık Batı'ya kaçamasın diye 1961'de inşa edildi.",
+    "explanation": "DDR, 13 Ağustos 1961'den itibaren vatandaşlarının Batı Berlin'e kaçmasını durdurmak için Berlin'de Duvar'ı inşa etti. ABD, Büyük Britanya ve Federal Almanya Cumhuriyeti Batı tarafındaydı."
+  },
+  "F040": {
+    "hint": "Almanya'da çocukların yasa gereği şiddet olmadan yetiştirilme hakkı vardır.",
+    "explanation": "Almanya'da çocukların şiddetsiz bir eğitim hakkı vardır (Medeni Kanun BGB § 1631). Bir çocuğa vuran kişi, örneğin yaralama suçundan cezalandırılabilir. Bu anne babalar için de geçerlidir."
+  },
+  "F041": {
+    "hint": "Bu sloganla Leipzig'de ve DDR'nin diğer şehirlerinde insanlar özgürlük istediklerini gösterdi – Duvar'ın yıkılmasından kısa süre önce.",
+    "explanation": "„Wir sind das Volk“ („Halk biziz“) sloganını insanlar 1989'da DDR'deki Pazartesi gösterilerinde, özellikle Leipzig'de attılar. Barışçıl protestolar 9 Kasım 1989'da Duvar'ın yıkılmasına yol açtı."
+  },
+  "F042": {
+    "hint": "„Sosyal“ kelimesi önemli: Şirketler birbiriyle serbestçe rekabet eder, ama işsizlik parası, emeklilik ve sağlık sigortası da vardır.",
+    "explanation": "Sosyal piyasa ekonomisinde fiyatları arz ve talep belirler, ama devlet örneğin sosyal sigortalarla sosyal denge sağlar. Devletin hiç olmadığı bir ekonomi saf serbest piyasa ekonomisi, devletin planladığı bir ekonomi ise planlı ekonomi olurdu."
+  },
+  "F043": {
+    "hint": "AB bayrağında on iki aynı sembol vardır. Sayıları kaç ülkenin üye olduğuna bağlı değildir.",
+    "explanation": "Resim 2 AB bayrağını gösteriyor: mavi zemin üzerinde daire şeklinde on iki altın yıldız. Yıldızların sayısı, AB'nin kaç üyesi olursa olsun hep aynı kalır. Resim 1 ABD'nin, Resim 3 Birleşmiş Milletler'in bayrağıdır."
+  },
+  "F044": {
+    "hint": "Almanya'yı dört bölgeye, Berlin'i dört sektöre ayıran dört galip güçtü. İtalya ve Japonya savaşta Almanya'nın müttefikleriydi.",
+    "explanation": "Dört işgal gücü ABD, Sovyetler Birliği, Büyük Britanya ve Fransa'ydı. İtalya ve Japonya savaşta Almanya'nın yanında savaştı; İspanya, Portekiz ve İsveç işgal gücü değildi."
+  },
+  "F045": {
+    "hint": "Almanya'da anaokulu isteğe bağlıdır, okuldaki gibi bir zorunluluk yoktur.",
+    "explanation": "Bir çocuğun anaokuluna gidip gitmeyeceğine anne baba veya veliler karar verir. Anaokulu zorunluluğu yoktur, ama çocuğun birinci doğum gününden itibaren bir bakım yeri hakkı vardır."
+  },
+  "F046": {
+    "hint": "Bu şehir Fransa'da, Alsas bölgesinde, Almanya sınırının hemen yanındadır.",
+    "explanation": "Strasbourg, Avrupa Parlamentosu'nun merkezlerinden biridir; büyük genel kurul oturumları orada yapılır. Diğer çalışma yerleri Brüksel ve Lüksemburg'dur. Berlin, Paris ve Londra merkez değildir."
+  },
+  "F047": {
+    "hint": "Bu ülke İkinci Dünya Savaşı'nda Almanya'nın müttefikiydi ve Asya'dadır.",
+    "explanation": "Japonya İkinci Dünya Savaşı'nda Almanya ile müttefikti ve işgal gücü değildi. İşgal güçleri ABD, Sovyetler Birliği, Büyük Britanya ve Fransa'ydı."
+  },
+  "F048": {
+    "hint": "Bu ödül 1951'den beri var. Federal Cumhurbaşkanı verir ve haç şeklindedir.",
+    "explanation": "Federal Cumhurbaşkanı, Almanya Federal Cumhuriyeti Liyakat Nişanı (Bundesverdienstkreuz) ile insanları özel başarılarından dolayı onurlandırır. „DDR Kahramanı“ ve „Vatansever Liyakat Nişanı“ DDR'nin ödülleriydi, Federal Kartal ise arma hayvanıdır."
+  },
+  "F049": {
+    "hint": "Bu yılın 23 Mayıs'ında Temel Yasa yürürlüğe girdi – savaşın bitiminden dört yıl sonra.",
+    "explanation": "Federal Almanya Cumhuriyeti 1949'da, 23 Mayıs'ta Temel Yasa'nın yürürlüğe girmesiyle kuruldu. Aynı yılın Ekim ayında DDR de kuruldu. İkinci Dünya Savaşı 1945'te bitti."
+  },
+  "F050": {
+    "hint": "Nikâh dairesinde (Standesamt) şu anda evli olmadığını göstermen gerekir. Ama boşanmış ve dul kişiler yeniden evlenebilir.",
+    "explanation": "Almanya'da aynı anda sadece bir kişiyle evli olunabilir. Boşanmış ya da eşini kaybetmiş kişiler yeniden evlenebilir – bu erkekler ve kadınlar için aynı şekilde geçerlidir."
+  },
+  "F051": {
+    "hint": "DDR Almanya'nın doğusundaydı. Orada hangi galip güç söz sahibiydi?",
+    "explanation": "DDR 1949'da Sovyet işgal bölgesinde kuruldu. Üç batı bölgesinden (Amerikan, İngiliz, Fransız) ise Federal Almanya Cumhuriyeti doğdu."
+  },
+  "F052": {
+    "hint": "Bu koruma genellikle doğumdan 6 hafta önce ve 8 hafta sonra geçerlidir. Bu sürede kadın çalışmak zorunda değildir ve yine de para alır.",
+    "explanation": "Annelik koruması (Mutterschutz) hamile kadınları ve yeni anneleri korur: Genellikle doğumdan 6 hafta önce ve 8 hafta sonra çalışmak zorunda değildirler ve bu sürede çoğunlukla işten çıkarılamazlar. Ebeveyn izni (Elternzeit) başka bir şeydir – onu anne ve baba sonrasında alabilir."
+  },
+  "F053": {
+    "hint": "Bu komşu ülke kuzeyde, Schleswig-Holstein'ın hemen yanındadır. Başkenti Kopenhag'dır.",
+    "explanation": "Danimarka kuzeyde Schleswig-Holstein ile sınır komşusudur. İsveç, Norveç ve Finlandiya da kuzeydedir, ama Almanya ile kara sınırları yoktur."
+  },
+  "F054": {
+    "hint": "DDR 7 Ekim'de kuruldu – Federal Almanya Cumhuriyeti ile aynı yıl.",
+    "explanation": "DDR 7 Ekim 1949'da, Federal Almanya Cumhuriyeti'nden (Mayıs 1949) birkaç ay sonra kuruldu. 1953'te DDR'de 17 Haziran halk ayaklanması oldu."
+  },
+  "F055": {
+    "hint": "Bu diplomayı genellikle Gymnasium'da (liseye hazırlayan okul) 12 veya 13 yıllık okuldan sonra alırsın.",
+    "explanation": "Üniversitede okumak için normalde Abitur (genel yükseköğretim yeterliliği) gerekir. Kalfalık sınavı (Gesellenprüfung) zanaatta bir meslek eğitimini tamamlar, diploma ise ancak üniversiteden sonra alınır."
+  },
+  "F056": {
+    "hint": "Galip güçlerin her biri kendi bölgesini aldı – Fransa da, „Büyük Üçler“den biri olmamasına rağmen bir bölge aldı.",
+    "explanation": "1945'ten sonra Almanya 4 işgal bölgesine ayrıldı: bir Amerikan, bir Sovyet, bir İngiliz ve bir Fransız bölgesi. Berlin de 4 sektöre ayrıldı."
+  },
+  "F057": {
+    "hint": "Verdun'da Birinci Dünya Savaşı'nda yüz binlerce asker öldü. Eskiden „ezeli düşman“ olan iki taraf burada el ele tutuşuyor.",
+    "explanation": "1984 tarihli fotoğraf, Mitterrand ve Kohl'u Verdun'da el ele gösteriyor. Almanya ile Fransa'nın barışmasını ve AB'nin en önemli hedefini simgeliyor: ülkeleri arasında barış ve güvenlik. Fotoğrafın İngiltere ile bir ilgisi yok."
+  },
+  "F058": {
+    "hint": "Bu şehir Sovyet bölgesinin ortasındaydı, ama yine de dört galip gücün hepsi arasında paylaştırıldı.",
+    "explanation": "Berlin 1945'ten sonra dört sektöre ayrıldı (Amerikan, İngiliz, Fransız, Sovyet). Üç batı sektöründen Batı Berlin oluştu."
+  },
+  "F059": {
+    "hint": "Hamile kadınların işten çıkarılmaya karşı özel bir koruması vardır – doğumdan birkaç ay sonrasına kadar.",
+    "explanation": "Bir kadın hamile olduğu için işten çıkarılamaz: Hamile kadınlar ve yeni anneler işten çıkarılmaya karşı özel olarak korunur. Buna karşılık sık sık geç kalmak veya çalışma saatinde özel işler yapmak işten çıkarma sebebi olabilir."
+  },
+  "F060": {
+    "hint": "Çift, boşanmadan önce bir süre artık evli bir çift gibi birlikte yaşamaz – bazen aynı evde, ama ayrı ayrı.",
+    "explanation": "Ayrılık yılı (Trennungsjahr) şu demektir: Eşler en az bir yıl ayrı yaşar. Ondan sonra mahkeme genellikle boşanmaya karar verebilir. Konu evliliğin veya davanın ne kadar sürdüğü değildir."
+  },
+  "F061": {
+    "hint": "Sovyetler Birliği doğuyu, İngilizler Hamburg ile birlikte kuzeyi aldı. Fransa, Fransa sınırının hemen yanındaki bölgeleri aldı.",
+    "explanation": "Haritada 1 (kuzeybatı) İngiliz bölgesi, 2 (doğu) Sovyet bölgesi, 3 (Bavyera ve Hessen ile güney) Amerikan bölgesi ve 4 (güneybatı) Fransız bölgesidir. Sovyet bölgesinden daha sonra DDR oluştu."
+  },
+  "F062": {
+    "hint": "Misafirlere yiyecek ve özellikle alkol satan biri belediyeden özel bir izin almalıdır. Nüfus kayıt dairesi (Einwohnermeldeamt) sadece ev adresinle ilgilenir.",
+    "explanation": "Restoran açmak isteyen biri yetkili makamdan, genellikle ticaret veya zabıta dairesinden bir restoran izni (Gaststättenerlaubnis) almalıdır. Partiler izin vermez, nüfus kayıt dairesi de sadece ikamet kaydından sorumludur."
+  },
+  "F063": {
+    "hint": "Bu küçük komşu ülke batıda, Rheinland-Pfalz, Saarland, Fransa ve Belçika arasındadır.",
+    "explanation": "Lüksemburg batıda Rheinland-Pfalz ve Saarland ile sınır komşusudur. Norveç, İspanya ve Bulgaristan'ın Almanya ile sınırı yoktur."
+  },
+  "F064": {
+    "hint": "Bu döneme „Berlin Ablukası“ denir. Batı Berlin Sovyet bölgesinin ortasındaydı.",
+    "explanation": "Sovyetler Birliği 1948'de Batı Berlin'e giden tüm yolları, demiryollarını ve su yollarını kapattı (Berlin Ablukası). Bu yüzden Batılı Müttefikler neredeyse bir yıl boyunca şehre uçaklarla, „kuru üzüm bombardıman uçakları“ (Rosinenbomber) ile yiyecek ve kömür getirdi."
+  },
+  "F065": {
+    "hint": "Yaşa dikkat et: 14 yaşından küçük çocuklar yasa tarafından özel olarak korunur.",
+    "explanation": "Anne 13 yaşında hâlâ bir çocuktur. Almanya'da 14 yaşından küçük çocuklarla cinsel ilişki suçtur, bu yüzden Anne ve Tim çift olamaz. Eşcinsel çiftler ve aralarında büyük yaş farkı olan yetişkin çiftler serbesttir."
+  },
+  "F066": {
+    "hint": "CDU'lu bir politikacıydı ve 1949'dan 1963'e kadar Bonn'dan ülkeyi yönetti.",
+    "explanation": "Konrad Adenauer 1949'dan 1963'e kadar ilk Federal Şansölye'ydi. 1963'te yerine Ludwig Erhard geçti, Willy Brandt 1969'da, Gerhard Schröder 1998'de şansölye oldu."
+  },
+  "F067": {
+    "hint": "Büyük Britanya 2020'de AB'den ayrıldı. Ondan önce AB'nin 28 üyesi vardı.",
+    "explanation": "AB'nin bugün 27 üye devleti var. 2020'deki Brexit'e kadar 28 üye vardı, çünkü Büyük Britanya hâlâ üyeydi."
+  },
+  "F068": {
+    "hint": "Fotoğraf, Brandt'ı Varşova Gettosu Ayaklanması anıtının önünde diz çökmüş hâlde gösteriyor. Savaşta birçok Polonyalı ve Yahudi Almanlar tarafından öldürüldü.",
+    "explanation": "Willy Brandt, 1970'te Varşova'daki Getto Anıtı önünde diz çökerek (Kniefall) Polonya'dan ve Polonyalı Yahudilerden Almanların işlediği suçlar için af diledi. Bu görüntü bir barışma sembolü oldu. Bu jestin Doğu Bloku devletlerinin askeri ittifakı olan Varşova Paktı ile hiçbir ilgisi yoktu."
+  },
+  "F069": {
+    "hint": "Gönüllü olarak (Ehrenamt) çalışan insanlar örneğin gönüllü itfaiyede veya spor kulübünde yardım eder – ücret almadan.",
+    "explanation": "Ehrenamtlich şu demektir: gönüllü ve ücretsiz, örneğin derneklerde, kuruluşlarda veya gönüllü itfaiyede. Hastanede para kazanan biri gönüllü çalışmıyordur."
+  },
+  "F070": {
+    "hint": "Seçimlerde vatandaşlar sandık başında yardım eder ve akşam oy pusulalarını sayar.",
+    "explanation": "Seçim görevlisi (Wahlhelfer) olarak atanan kişi bu fahri görevi prensip olarak üstlenmek zorundadır. Sadece önemli bir sebeple, örneğin hastalık nedeniyle reddedebilirsin. Kulüpte antrenörlük veya kütüphane gözetmenliği gönüllü işlerdir."
+  },
+  "F071": {
+    "hint": "2021'de Almanya Yahudi yaşamının büyük bir yıldönümünü kutladı. Bununla ilgili ilk belge 321 yılından ve Köln ile ilgili.",
+    "explanation": "İlk Yahudi cemaati Köln'de 321 yılında, yani yaklaşık 1700 yıl önce belgelenmiştir. Bu yüzden 2021'de „Almanya'da 1700 Yıllık Yahudi Yaşamı“ kutlandı."
+  },
+  "F072": {
+    "hint": "Bu daire çocukların ve gençlerin iyiliğiyle ilgilenir ve ailelere danışmanlık yapar.",
+    "explanation": "Eğitim sorunlarında Gençlik Refah Ofisi (Jugendamt) yardım eder, örneğin anne babalara danışmanlık vererek. Zabıta dairesi (Ordnungsamt) kamu düzeniyle, Sağlık Dairesi (Gesundheitsamt) ise sağlığın korunmasıyla ilgilenir."
+  },
+  "F073": {
+    "hint": "1948'deki para reformundan sonra ekonomi Ludwig Erhard döneminde çok hızlı büyüdü. VW Kaplumbağa bu dönemin sembolü oldu.",
+    "explanation": "„Ekonomik mucize“ (Wirtschaftswunder) 50'li yıllardaydı: Ekonomi güçlü bir şekilde büyüdü, işsizlik azaldı ve birçok insan ilk kez araba ve buzdolabı alabildi. 40'lı yıllarda ise hâlâ savaş ve ardından savaş sonrası yoksulluk vardı."
+  },
+  "F074": {
+    "hint": "Antlaşmalar 1957'de Roma'da, aralarında Almanya ve Fransa'nın da bulunduğu altı ülke tarafından imzalandı. Konu ortak bir pazardı.",
+    "explanation": "1957 Roma Antlaşmaları ile altı devlet, AB'nin öncüsü olan Avrupa Ekonomik Topluluğu'nu (AET) kurdu. Almanya NATO'ya 1955'te katılmıştı, Oder-Neisse sınırı ise başka antlaşmalarla belirlendi."
+  },
+  "F075": {
+    "hint": "Stolpersteine („tökezleme taşları“) evlerin önündeki kaldırımlara yerleştirilmiş küçük pirinç levhalardır. Üzerlerinde 1933 ile 1945 arasında zulme uğrayan insanların isimleri yazar.",
+    "explanation": "Stolpersteine, Nasyonal Sosyalizmin kurbanlarını, örneğin Yahudileri, Sintileri ve Romanları anar. Bu insanların kendi seçtikleri son evlerinin önüne yerleştirilir. Projeyi sanatçı Gunter Demnig başlattı."
+  },
+  "F076": {
+    "hint": "Bu sınır Soğuk Savaş döneminde Avrupa'da Doğu ile Batı'yı ayırıyordu. Doğu'da Sovyetler Birliği ve müttefikleri hâkimdi.",
+    "explanation": "„Demir Perde“, Sovyetler Birliği önderliğindeki Varşova Paktı devletlerinin kendilerini Batı'dan ayırdığı sıkı korunan sınırdı. 1989'da yıkıldı. Kavramın Nazi Almanyası veya ABD ile hiçbir ilgisi yoktu."
+  },
+  "F077": {
+    "hint": "Bu okul yetişkinler içindir. Dersler genellikle işten sonra yapılır.",
+    "explanation": "Akşam lisesinde (Abendgymnasium) yetişkinler Abitur'u sonradan, çoğu zaman işlerinin yanında alabilir. Üniversitelerde ve yüksekokullarda ancak Abitur'dan sonra okunur, Hauptschule ise Abitur'a götürmez."
+  },
+  "F078": {
+    "hint": "Ayaklanma, Doğu Berlin’deki inşaat işçilerinin protestolarıyla başladı. Yaz başında, yılın ortasından kısa bir süre önceydi.",
+    "explanation": "17 Haziran 1953’te DDR’de (Doğu Almanya) birçok insan daha yüksek çalışma normlarına ve hükümete karşı protesto yaptı. Sovyet tankları ayaklanmayı bastırdı. Federal Cumhuriyet’te 17 Haziran, 1990’a kadar “Alman Birliği Günü” idi. 9 Kasım 1989’daki Duvar’ın yıkılışını, 20 Temmuz ise 1944’teki Hitler suikast girişimini hatırlatır."
+  },
+  "F079": {
+    "hint": "Anahtar kelime “hayat boyu öğrenme”. İleri eğitimi ve kursları düşün, örneğin Halk Eğitim Merkezi’ndeki (Volkshochschule) kursları.",
+    "explanation": "Meslekler ve teknoloji hızla değiştiği için okulda ve meslek eğitiminde öğrenilen bilgiler bütün hayat için yetmez. Bu yüzden yetişkinler sürekli kendilerini geliştirmek zorundadır. Daha erken çalışmayı bırakmak ya da rastgele bir şey öğrenmek işe yaramaz."
+  },
+  "F080": {
+    "hint": "Çekiç, pergel ve başak çelengi işçilerin, teknisyenlerin ve çiftçilerin sembolleriydi – sosyalist bir devlet için tipikti. Bu devlet 1949’dan 1990’a kadar vardı.",
+    "explanation": "DDR, Federal Cumhuriyet ile aynı siyah-kırmızı-altın renklerine sahipti, ama 1959’dan itibaren ortasında çekiç, pergel ve başak çelengi vardı. Federal Cumhuriyet’in bayrağı ise işaretsiz, sade siyah-kırmızı-altındır. Üçüncü Reich’ın gamalı haç bayrağı, Prusya’nın ise siyah-beyaz bir bayrağı vardı."
+  },
+  "F081": {
+    "hint": "Oy kabinini düşün: Orada yalnızsın ve kimse çarpıyı nereye koyduğunu görmez. Almanya’da oy kullanma zorunluluğu da yoktur.",
+    "explanation": "Özgür seçim şu demektir: Baskı, tehdit ya da rüşvet olmadan kendin karar verirsin ve sonrasında hiçbir dezavantaj yaşamazsın. Almanya’da oy kullanma zorunluluğu yoktur. Oyun için para kabul etmek yasaktır."
+  },
+  "F082": {
+    "hint": "Şehirlerden biri Almanya sınırındaki Alsas bölgesinde. Bir diğeri Belçika’nın başkenti.",
+    "explanation": "Avrupa Parlamentosu büyük genel kurul oturumlarını Strazburg’da yapar. Komisyonlar ve diğer toplantılar Brüksel’de yapılır, Genel Sekreterlik ise Lüksemburg’dadır. Londra Brexit’ten beri AB’ye ait değildir; Bern ve Zürih ise hiç AB üyesi olmamış İsviçre’dedir."
+  },
+  "F083": {
+    "hint": "İnşaat 13 Ağustos’ta başladı. O zamana kadar milyonlarca insan DDR’den Batı’ya kaçmıştı ve ABD’de John F. Kennedy yeni başkan olmuştu.",
+    "explanation": "13 Ağustos 1961’de DDR, Berlin’de Duvar’ı inşa etmeye başladı. Böylece vatandaşlarının Batı’ya kaçışını durdurmak istiyordu. 1953’te 17 Haziran ayaklanması oldu, ama henüz Duvar yoktu."
+  },
+  "F084": {
+    "hint": "Seçeneklerden üçü doğrudan maaştan kesilir. Bir vergiyi ise alışveriş yaparken ödersin, o malların fiyatının içindedir.",
+    "explanation": "Bayan Frost’un maaşından işveren gelir vergisini (Lohnsteuer) ve emeklilik, sağlık ve işsizlik sigortası primlerini keser. Satış vergisi (katma değer vergisi, KDV) mal ve hizmetlerin fiyatına dahildir. Bunu vergi dairesine (Finanzamt) çalışanlar maaşlarından değil, şirketler öder."
+  },
+  "F085": {
+    "hint": "Arma, Bundestag’da da duvarda asılı olan bir hayvanı gösterir. Renkleri siyah, kırmızı ve altındır.",
+    "explanation": "1. resim Federal Kartal’ı (Bundesadler) gösterir: altın sarısı zemin üzerinde kırmızı pençeli ve kırmızı gagalı siyah bir kartal – Federal Cumhuriyet’in arması. 2. resim Hristiyan bir semboldür (Hristos monogramı), 3. resim Bundeswehr’in Demir Haç’ıdır. Çekiç, pergel ve başak çelengi olan 4. resim DDR’nin armasıdır."
+  },
+  "F086": {
+    "hint": "İşe alımda cinsiyet, din ya da parti üyeliği rol oynamamalıdır. Önemli olan meslek eğitimi ya da üniversite gibi diplomalardır.",
+    "explanation": "Almanya’da iyi bir okul eğitimi, meslek eğitimi ya da üniversite diploması olan biri genellikle daha kolay iyi maaşlı bir iş bulur. Cinsiyet ya da din nedeniyle ayrımcılık yasaktır. Normal işler için parti üyeliği bir şart değildir."
+  },
+  "F087": {
+    "hint": "Bundestag’da hükümeti kuran partiler ve hükümeti eleştiren ve denetleyen başka partiler vardır.",
+    "explanation": "Muhalefete, partileri hükümette olmayan bütün milletvekilleri dahildir. Onlar hükümeti eleştirir, denetler ve kendi önerilerini sunar. Hükümetteki partiler bunun tersidir; en büyük meclis grubu (Fraktion) da çoğunlukla hükümeti kurar."
+  },
+  "F088": {
+    "hint": "Antlaşmalar 1957’de İtalya’nın başkentinde imzalandı.",
+    "explanation": "1957’de Almanya, Fransa, İtalya, Belçika, Hollanda ve Lüksemburg Roma Antlaşmaları’nı imzaladı. Böylece 1958’de bugünkü AB’nin öncüsü olan Avrupa Ekonomik Topluluğu (AET) kuruldu. 1954 Paris Antlaşmaları ise diğer konuların yanı sıra Federal Cumhuriyet’in egemenliğini ve NATO’ya katılımını düzenliyordu."
+  },
+  "F089": {
+    "hint": "İnşaat, Soğuk Savaş’ın ortasında 13 Ağustos’ta başladı. Duvar daha sonra 28 yıl boyunca ayakta kaldı.",
+    "explanation": "DDR, Batı’ya kaçışı durdurmak için Duvar’ı 13 Ağustos 1961’den itibaren inşa etti. Duvar 9 Kasım 1989’da yıkıldı. Yeniden birleşme 1990’da oldu, Hitler 1933’te iktidara geldi, Weimar Cumhuriyeti 1919’da başladı."
+  },
+  "F090": {
+    "hint": "Almanya’da devlet başkanı bir kral değildir, beş yıllığına seçilir. Fransa ve İtalya da aynı devlet biçimine sahiptir.",
+    "explanation": "Almanya bir cumhuriyettir: Devlet başkanı olan Federal Cumhurbaşkanı (Bundespräsident) belirli bir süre için seçilir. Monarşide ya da prenslikte bir kral veya prens makamı miras olarak alır. Almanya bir diktatörlük değildir, çünkü özgür seçimler ve temel haklar vardır."
+  },
+  "F091": {
+    "hint": "Bu grup çalışanların kendileri tarafından seçilir ve işyerinde onların çıkarlarını temsil eder.",
+    "explanation": "İşyeri konseyi (Betriebsrat) kadın ve erkek çalışanlar tarafından seçilir. İşverenle sorunlarda yardım eder ve işten çıkarmalar ya da çalışma saatleri gibi birçok kararda söz sahibidir. Vergi denetçisi (Betriebsprüfer) ise bir şirketin vergilerini kontrol eder, yönetim de işvereni temsil eder."
+  },
+  "F092": {
+    "hint": "DDR bir diktatörlük olmasına rağmen kendini demokratik olarak adlandırıyordu. Adındaki son kelime, kralı olmayan bir devlet biçimidir.",
+    "explanation": "DDR, “Deutsche Demokratische Republik” yani “Alman Demokratik Cumhuriyeti” demektir. 1949’dan 1990’a kadar Almanya’nın doğusundaki sosyalist devletti. Adına rağmen orada özgür seçimler yoktu."
+  },
+  "F093": {
+    "hint": "Gençlik Dairesi (Jugendamt) çocukları korumakla görevlidir. Bir çocuk tehlikedeyse, ebeveynlerin isteğine karşı da harekete geçebilir.",
+    "explanation": "Bir çocuk kötü muameleye uğruyorsa ya da ihmal ediliyorsa, Gençlik Dairesi onu aileden alıp örneğin bir koruyucu aileye yerleştirebilir. Çocuk parasını (Kindergeld) Gençlik Dairesi değil, Aile Kasası (Familienkasse) öder. Çocukların anaokuluna gitme zorunluluğu yoktur."
+  },
+  "F094": {
+    "hint": "Almanya bir demokrasidir: Güç vatandaşlardan gelir. 18 yaşından itibaren oy kullanılabilir.",
+    "explanation": "Bundestag milletvekilleri oy hakkı olan halk tarafından, normalde dört yılda bir seçilir. 18 yaşından büyük Alman vatandaşlarının oy hakkı vardır. Ekonominin, ordunun ya da yönetimin seçimde kendi oyu yoktur."
+  },
+  "F095": {
+    "hint": "1999’dan itibaren Euro önce sadece hesaplarda vardı, örneğin havaleler için. Madeni paralar ve banknotlar ancak milenyumdan sonra geldi.",
+    "explanation": "Euro 1999’dan beri kayıtlı para olarak, örneğin havaleler için vardır. 1 Ocak 2002’den beri Almanya’da Euro madeni paraları ve banknotlarıyla da ödeme yapılır. Daha önce D-Mark (Alman Markı) geçerliydi."
+  },
+  "F096": {
+    "hint": "1990’dan önce Federal Cumhuriyet’in 10 eyaleti ve Batı Berlin vardı. Yeniden birleşmeyle 5 yeni eyalet eklendi ve Berlin bir eyalet oldu.",
+    "explanation": "Almanya’nın 16 federal eyaleti (Bundesland) vardır. Bunlar arasında Berlin, Hamburg ve Bremen olmak üzere üç şehir eyaleti de bulunur. Beş doğu Alman eyaleti 1990’daki yeniden birleşmeden beri dahildir."
+  },
+  "F097": {
+    "hint": "BIZ’de meslekler ve meslek eğitimleri hakkında bilgi alırsın. Özellikle öğrenciler için düşünülmüştür.",
+    "explanation": "Federal İş Ajansı’nın Meslek Bilgilendirme Merkezi (Berufsinformationszentrum, BIZ) meslekler, meslek eğitimleri ve üniversite hakkında bilgi verir. Orada çıraklık yeri (Ausbildungsplatz) ararken yardım alınır. Vergi beyannamesi için vergi dairesi (Finanzamt), emeklilik için emeklilik sigortası sorumludur."
+  },
+  "F098": {
+    "hint": "Yeniden birleşmeden kısa süre önce, 9 Kasım’daydı. Aynı yılın sonbaharında DDR’de büyük barışçıl gösteriler vardı.",
+    "explanation": "9 Kasım 1989’da, DDR’deki barışçıl protestolardan sonra Berlin Duvarı açıldı. Bir yıl sonra, 3 Ekim 1990’da Almanya yeniden birleşti. 1987’de Duvar hâlâ ayaktaydı, 1992 ve 1995’te ise çoktan açılmıştı."
+  },
+  "F099": {
+    "hint": "Ertesi gün öylece gidemezsin. İstifa ile son iş günü arasında belirli bir süre olmalıdır.",
+    "explanation": "İşten ayrılan kişi ihbar süresine (Kündigungsfrist) uymak zorundadır. Bu süre iş sözleşmesinde, toplu sözleşmede ya da kanunda yazar; kanuna göre en az dört haftadır. İstifa ayrıca yazılı olmalıdır."
+  },
+  "F100": {
+    "hint": "Bölgelerden biri sadece 1871’den 1918’e kadar Almanya’ya aitti. Bugün Fransa’dadır.",
+    "explanation": "Alsas-Loren (Elsass-Lothringen) bir federal eyalet değil, Fransa’da bir bölgedir. 1871’den 1918’e kadar Alman İmparatorluğu’na aitti. Saksonya-Anhalt, Mecklenburg-Batı Pomeranya ve Kuzey Ren-Vestfalya Alman federal eyaletleridir."
+  },
+  "F101": {
+    "hint": "Federal Cumhuriyet 1961’den itibaren kısmen Avrupa’da, kısmen Asya’da bulunan bir ülkeden çok sayıda misafir işçi (Gastarbeiter) getirdi. Bugün Almanya’da bu ülkeden kökenli yaklaşık 3 milyon insan yaşıyor.",
+    "explanation": "Almanya’daki en büyük göçmen grubu Türkiye’den gelir. Birçoğu 1961’den itibaren misafir işçi olarak geldi, daha sonra aileleri de geldi. İtalya ve Polonya’dan da çok insan geldi, ama toplamda daha az."
+  },
+  "F102": {
+    "hint": "Hiçbir parti tek başına çoğunluğa sahip değilse, birkaç parti bir araya gelir. Örneğin 2025’ten beri CDU/CSU ve SPD bu şekilde birlikte yönetiyor.",
+    "explanation": "Koalisyon, parlamentoda birlikte çoğunluğa sahip olan ve birlikte yöneten partilerin ittifakıdır. Meclis grubu (Fraktion) ise bir partinin parlamentodaki milletvekillerinden oluşan gruptur. Bakanlık ise hükümetin bir kurumudur."
+  },
+  "F103": {
+    "hint": "Almanya’da okul zorunluluğu vardır. Bir çocuk öylece evde kalamaz.",
+    "explanation": "Okul zorunluluğu nedeniyle bir çocuk düzenli olarak okula gitmeli ve derslere katılmalıdır. Sebepsiz devamsızlık yaparsa ebeveynlere para cezası verilebilir. Dersler sadece kısmen serbestçe seçilebilir ve okula gitmek için para verilmez."
+  },
+  "F104": {
+    "hint": "Bu federal eyalet doğudadır ve Berlin şehrini çevreler. Başkenti Potsdam’dır.",
+    "explanation": "Brandenburg eskiden DDR’ye aitti ve 1990’dan beri Federal Cumhuriyet’in bir eyaletidir. Hessen, Saarland ve Bavyera her zaman Batı’daydı."
+  },
+  "F105": {
+    "hint": "İşle ilgili anlaşmazlıklar için ayrı bir mahkeme vardır: İş Mahkemesi (Arbeitsgericht). Orada işten çıkarılmadan sonraki üç hafta içinde harekete geçmen gerekir.",
+    "explanation": "Haksız bir işten çıkarmaya karşı İş Mahkemesi’nde üç hafta içinde işe iade davası (Kündigungsschutzklage) açabilirsin. Mahkeme o zaman işten çıkarmanın geçerli olup olmadığını inceler. Polis suçlarla ilgilenir, ödeme emri prosedürü (Mahnverfahren) ise ödenmemiş alacaklar içindir."
+  },
+  "F106": {
+    "hint": "Üç devlet gücü yasa yapar, yasaları uygular ve yargılar. Cevaplardan biri devletten bağımsızdır ve sadece devlet hakkında haber yapar.",
+    "explanation": "Üç devlet gücü yasama (parlamento), hükümet ve yönetim (yürütme) ile yargıdır (mahkemeler). Basın devlete ait değildir. Devleti denetlediği için bazen “dördüncü güç” olarak adlandırılır, ama özgür ve bağımsızdır."
+  },
+  "F107": {
+    "hint": "DDR, örneğin Asya ve Afrika’daki diğer sosyalist “kardeş ülkelerden” işçi getirdi. Birçoğu ABD’ye karşı savaşmış bir ülkeden geldi.",
+    "explanation": "DDR sosyalist ülkelerle anlaşmalar yaptı ve oradan “sözleşmeli işçiler” (Vertragsarbeiter) getirdi. Çoğu Vietnam, Polonya ve Mozambik’ten, ayrıca örneğin Küba ve Angola’dan geldi. Fransa gibi Batı ülkelerinden neredeyse hiç işçi gelmedi."
+  },
+  "F108": {
+    "hint": "Grundgesetz’in (Temel Yasa) 20. maddesi üç özellik sayar: Halk temsilcilerini seçer, devlet ihtiyaç içindeki insanlara yardım eder ve ülke 16 eyaletten oluşur.",
+    "explanation": "Grundgesetz’in (Temel Yasa) 20. maddesine göre Almanya demokratik ve sosyal bir federal devlettir. Demokratik, halkın seçmesi demektir; sosyal, devletin ihtiyaç içindeki insanlara yardım etmesi demektir. Almanya ne sosyalist ne komünist bir devlettir ve monarşi de değildir."
+  },
+  "F109": {
+    "hint": "Yetişkinler için “İkinci Eğitim Yolu”nda (Zweiter Bildungsweg) okullar vardır. Oradaki öğrencilerin çoğu gündüz çalışır ve iş çıkışı ders çalışır.",
+    "explanation": "Akşam lisesinde (Abendgymnasium) çalışan insanlar işlerinin yanında Abitur’u (lise bitirme sınavı) sonradan alabilir; dersler çoğunlukla akşamdır. Hauptschule Abitur’a götürmez. Bir yüksekokulda ya da üniversitede okumak için ise normalde önceden Abitur gerekir."
+  },
+  "F110": {
+    "hint": "Grundgesetz’in 5. maddesinde şöyle yazar: Herkes düşüncelerini özgürce söyleyebilir, yazabilir ve yayabilir.",
+    "explanation": "Almanya’da ifade özgürlüğü geçerlidir (Grundgesetz madde 5). Bu yüzden hükümet açıkça ve ceza almadan eleştirilebilir. Seçme hakkı, din özgürlüğü ve vergiler başka şeylerdir ve bunun nedeni değildir."
+  },
+  "F111": {
+    "hint": "Bir ceza davası, savcılık (Staatsanwaltschaft) iddianame hazırladığında başlar. Bir görüş ya da bir din suç değildir.",
+    "explanation": "Biri suç işlediğinden şüpheleniliyor ve savcılık onu suçluyorsa ceza davası açılır. Yanlış park etmek sadece bir kabahattir (Ordnungswidrigkeit), bunun için para cezası verilir. Almanya’da farklı bir görüşe sahip olmak ya da din değiştirmek serbesttir."
+  },
+  "F112": {
+    "hint": "Ağustos 1961’de DDR, sınırı şehrin tam ortasından kapattı, birçok aile ayrıldı. 9 Kasım 1989’da bu sınır açıldı.",
+    "explanation": "1961’den 1989’a kadar Berlin Duvarı şehrin doğu kısmını batı kısmından ayırdı. Doğu Berlin’deki insanlar artık özgürce Batı’ya gidemiyordu. Batı Berlin’e sadece uçakla değil, DDR üzerinden arabayla ve trenle de ulaşılabiliyordu."
+  },
+  "F113": {
+    "hint": "O zamanlar bu insanların ziyaretçiler gibi sadece kısa bir süre kalacağı düşünülüyordu. Birçoğu İtalya, İspanya, Yunanistan ve Türkiye’den geldi.",
+    "explanation": "Federal Cumhuriyet, çok sayıda boş iş olduğu için 1955’ten itibaren yabancı işçi getirdi. Geri dönecekleri düşünüldüğü için onlara “misafir işçi” (Gastarbeiter) denildi. Ama birçoğu Almanya’da kaldı. Kaçak işçiler (Schwarzarbeiter) ise vergi ve sigorta olmadan yasa dışı çalışır."
+  },
+  "F114": {
+    "hint": "Bu hükümet başkanının resmî makamı genellikle “Eyalet Başbakanlığı” (Staatskanzlei) olarak adlandırılır, örneğin Bavyera’da ya da Saksonya’da. Sadece Berlin, Hamburg ve Bremen şehir eyaletlerinde unvan farklıdır.",
+    "explanation": "13 federal eyalette hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Berlin’de Yönetici Belediye Başkanı (Regierender Bürgermeister), Hamburg’da Birinci Belediye Başkanı (Erster Bürgermeister), Bremen’de Senato Başkanı denir. “Premierminister” başka ülkelerden, örneğin Büyük Britanya’dan bir unvandır."
+  },
+  "F115": {
+    "hint": "“Strafmündig”, ceza alacak yaşta olmak demektir. Ancak gençler için ayrı bir çocuk ve gençlik ceza hukuku (Jugendstrafrecht) vardır.",
+    "explanation": "14 yaşından itibaren gençler suçlardan dolayı cezalandırılabilir. Ancak 18 yaşına kadar daha çok eğitime dayanan gençlik ceza hukuku geçerlidir; yani yetişkinler gibi muamele görmezler. Ebeveynlerin cezayı birlikte üstlenmesi gerekmez."
+  },
+  "F116": {
+    "hint": "Almanya, kendi parlamentoları ve hükümetleri olan ve birlikte ortak bir devlet oluşturan 16 eyaletten oluşur. ABD’de ya da Avusturya’da da durum benzerdir.",
+    "explanation": "Almanya bir federal devlettir: 16 federal eyaletin kendi parlamentoları ve hükümetleri vardır, birlikte Federasyon’u (Bund) oluştururlar. Almanya bir diktatörlük değil, bir demokrasi; bir monarşi değil, bir cumhuriyettir."
+  },
+  "F117": {
+    "hint": "Bu kişi senin için çalışır, ona sen ödersin. Örneğin suçlandığında seni savunur.",
+    "explanation": "Avukat (Rechtsanwältin ya da Rechtsanwalt) insanlara hukuki konularda danışmanlık yapar ve onları mahkemede temsil eder. Savcılık (Staatsanwaltschaft) ise suçları kovuşturur. Hâkimler ve halktan hâkimler (Schöffen) davada karar verir ve hiçbir tarafı temsil edemez."
+  },
+  "F118": {
+    "hint": "Devlet başkanı yurt dışından gelen konukları ağırlar ve konuşmalar yapar. Ülkeyi yönetmek ise başka bir kişinin, Federal Başbakan’ın (Bundeskanzler) işidir.",
+    "explanation": "Federal Cumhurbaşkanı’nın (Bundespräsident) ana görevi Almanya’yı içte ve dışta temsil etmektir. Ayrıca yasaları imzalar ve bakanları atar. Ülkeyi Federal Başbakan ve Federal Hükümet yönetir, yasaları parlamento kabul eder."
+  },
+  "F119": {
+    "hint": "İlk anlaşma 1955’te pizza ve makarnasıyla tanınan bir Güney Avrupa ülkesiyle yapıldı.",
+    "explanation": "Federal Cumhuriyet ilk işçi alım anlaşmasını (Anwerbeabkommen) 1955’te İtalya ile yaptı. Ardından İspanya ve Yunanistan (1960), Türkiye (1961) ve Portekiz (1964) geldi. Sonradan en çok insan Türkiye’den geldi, ama ilk gelenler onlar değildi."
+  },
+  "F120": {
+    "hint": "Kelime Yunancadan gelir ve “toplantı, cemaat” anlamına gelir. Tanınmış bir tanesi Berlin’deki Oranienburger Straße’dedir.",
+    "explanation": "Yahudilerin ibadethanesine sinagog denir. Müslümanlar camide, Hristiyanlar kilisede dua eder. Bazilika ise özel bir kilise biçimidir."
+  },
+  "F121": {
+    "hint": "Hâkim tarafsızdır ve hiçbir tarafı temsil etmez. Davanın sonunda kararı açıklar.",
+    "explanation": "Hâkim bir mahkemede çalışır ve hüküm verir. Yasaları parlamento değiştirir. Vatandaşları mahkemede avukatlar temsil eder, gençlerle Gençlik Mahkemesi Yardım Servisi (Jugendgerichtshilfe) ilgilenir."
+  },
+  "F122": {
+    "hint": "3 Ekim 1990’da DDR ve Federal Cumhuriyet yeniden tek bir devlet oldu.",
+    "explanation": "3 Ekim “Alman Birliği Günü”dür (Tag der Deutschen Einheit) ve ulusal bayramdır. 1990’da bu tarihte DDR Federal Cumhuriyet’e katıldı. Böylece Almanya yeniden birleşti."
+  },
+  "F123": {
+    "hint": "Almanya’da 18 yaşında reşit olunur ve nerede, kiminle yaşanacağına kişi kendisi karar verebilir.",
+    "explanation": "Kız 22 yaşında ve bu nedenle reşittir. Kiminle birlikte yaşayacağına kendisi karar verebilir ve ebeveynler buna saygı göstermek zorundadır. Onunla birlikte yaşamak suç değildir ve ebeveynler onu geri dönmeye ya da başka biriyle evlenmeye zorlayamaz."
+  },
+  "F124": {
+    "hint": "Her federal eyaletin genellikle “Landtag” denen kendi parlamentosu vardır. Dış politika, ordu ve para ise Federasyon’un (Bund) ya da AB’nin işidir.",
+    "explanation": "Her federal eyaletin, örneğin okullar ve polis için kendi hükümeti ve kendi parlamentosu vardır. Dış politika, Bundeswehr ve para birimi (Euro) ise Federasyon’a ya da AB’ye aittir. Bu yüzden eyaletlerin dışişleri bakanları, orduları ya da para birimleri yoktur."
+  },
+  "F125": {
+    "hint": "Halktan hâkimler (Schöffen) hukuk okumamış sıradan vatandaşlardır. Ceza davalarında gönüllü olarak görev alırlar.",
+    "explanation": "Halktan hâkimler (Schöffinnen ve Schöffen) gönüllü hâkimlerdir. Mahkemede meslekten hâkimlerle birlikte otururlar ve suç ve ceza konusunda birlikte karar verirler. Savunmayı ve hukuki danışmanlığı avukatlar yapar, belgeleri resmî daireler ya da noterler düzenler."
+  },
+  "F126": {
+    "hint": "Bu hayvan büyük bir kuştur. Bundestag’da büyük bir figür olarak duvarda asılıdır.",
+    "explanation": "Almanya’nın arma hayvanı “Federal Kartal” (Bundesadler) denen kartaldır. Altın sarısı zemin üzerinde kırmızı pençeli ve kırmızı gagalı siyah bir kartaldır. Ayı Berlin’in, aslan ise örneğin Bavyera’nın arma hayvanıdır."
+  },
+  "F127": {
+    "hint": "Avrupa’daki 27 devletin bir ittifakıdır. İkinci kelime “birleşme” anlamına gelir.",
+    "explanation": "AB (EU), “Avrupa Birliği” (Europäische Union) demektir. 2020’deki Brexit’ten beri Almanya dahil 27 üye devleti vardır. Euro birçok AB ülkesinin para birimidir, ama Birliğin adı değildir."
+  },
+  "F128": {
+    "hint": "Almanya’da 14 yaşından itibaren kişi “religionsmündig” olur, yani inancına kendisi karar verebilir. Bundan önce belirli bir okul dersi hakkında ebeveynler karar verir.",
+    "explanation": "Çocuk 14 yaşına girene kadar din dersine katılıp katılmayacağına ebeveynler karar verir. 14 yaşından itibaren çocuk kendisi karar verir. Siyaset, tarih ya da diller gibi dersler zorunludur."
+  },
+  "F129": {
+    "hint": "Devletin üç gücü vardır: Biri yasaları yapar, biri uygular, biri yargı yetkisini kullanır. Mahkemelerin hangisine ait olduğunu düşün.",
+    "explanation": "Hâkimler yargıya (Judikative), yani yargı gücüne aittir. Yasama yasaları yapar (parlamento), yürütme bunları uygular (hükümet, yönetim, polis). “Operative” bir devlet gücü değildir."
+  },
+  "F130": {
+    "hint": "Federal Konsey’de (Bundesrat) seçilmiş milletvekilleri değil, 16 eyalet hükümetinin üyeleri oturur. Federal eyaletler yasalara bu şekilde katılır.",
+    "explanation": "Federal Konsey (Bundesrat), 16 federal eyaletin hükümet temsilcilerinden, örneğin Eyalet Başbakanları ve eyalet bakanlarından oluşur. Büyük eyaletlerin küçüklerden daha fazla oyu vardır. Bundestag milletvekilleri ayrı bir organdır, federal bakanlar ise Federal Hükümet’e aittir."
+  },
+  "F131": {
+    "hint": "Almanya’da ehliyetin teorik sınavı sadece Almanca değil, örneğin Türkçe ya da İngilizce de yapılabilir.",
+    "explanation": "Almanya’da teorik sınav Almanca ve birçok yabancı dilde, örneğin İngilizce, Türkçe, Rusça ya da Arapça yapılabilir. Bunun için yıllarca Almanya’da yaşamış olmak gerekmez. Yani iyi Almanca bilmeden de ehliyet alınabilir."
+  },
+  "F132": {
+    "hint": "Bir toplumda insanların birçok farklı fikri ve çıkarı vardır. Seçimde herkes kendi görüşünü temsil eden bir parti bulabilmelidir.",
+    "explanation": "Bir demokraside vatandaşların farklı görüşlerinin temsil edilmesi için birden fazla parti vardır. Böylece seçmenlerin gerçek bir seçeneği olur. Bunun ekonomiyle ya da gösterilerin yasaklanmasıyla ilgisi yoktur – gösteriler aksine serbesttir."
+  },
+  "F133": {
+    "hint": "Katolik ve Protestan kilisesinin üyeleri fazladan bir şey öder. Vergi dairesi bunu gelir vergisiyle birlikte tahsil eder.",
+    "explanation": "Katolik ya da Protestan kilisesi gibi bir kiliseye üye olan kişi kilise vergisi (Kirchensteuer) öder. Bu vergi, ücret ya da gelir vergisinin yüzde 8 ila 9’u kadardır ve vergi dairesi bunu kiliseler adına tahsil eder. Kiliseye üye olmayan biri bu vergiyi ödemez, yani daha fazla değil, daha az öder."
+  },
+  "F134": {
+    "hint": "Bu federal eyalet doğuda, Elbe nehri kıyısındadır. Başkenti Magdeburg’dur.",
+    "explanation": "Saksonya-Anhalt eskiden DDR’ye aitti ve 1990’dan beri Federal Cumhuriyet’in bir eyaletidir. Saarland, Kuzey Ren-Vestfalya ve Hessen her zaman Batı’daydı."
+  },
+  "F135": {
+    "hint": "Devlet gücü bölünmüştür: Bir güç yasaları yapar, biri onları uygular, biri de anlaşmazlıklarda hukuka göre karar verir.",
+    "explanation": "Hâkimler yargı gücüne (Judikative) aittir: Adaleti sağlar ve hüküm verirler. Yasama gücü parlamentodur, yürütme gücü hükümet ve yönetimdir. “Planlama gücü” diye bir şey yoktur."
+  },
+  "F136": {
+    "hint": "Grundgesetz’te basın özgürlüğü konusunda şöyle yazar: “… yapılmaz.” Aranan şey sadece diktatörlüklerde olan bir şeydir.",
+    "explanation": "Basın sansürü, devletin gazeteleri ve medyayı önceden kontrol etmesi ve metinleri yasaklaması demektir. Bu, Almanya’da Grundgesetz’in 5. maddesiyle yasaklanmıştır. Düzenli seçimler, farklı partiler ve ifade özgürlüğü ise demokrasinin tipik özellikleridir."
+  },
+  "F137": {
+    "hint": "Çocukların okuldan önce bakıldığı, oyun oynadığı ve öğrendiği bir kurumla ilgili.",
+    "explanation": "Üçüncü doğum gününden okula başlayana kadar her çocuğun yasal olarak bir anaokulu (Kindergarten) yerine hakkı vardır. 2013’ten beri bir yaşından itibaren bakım hakkı bile vardır. Spor kulübü, harçlık ya da tatil kartı için bir hak yoktur."
+  },
+  "F138": {
+    "hint": "Bir hukuk devletinde kimse yasaların üstünde değildir – hükümet ve polis de değil.",
+    "explanation": "Hukuk devleti (Rechtsstaat) şu demektir: Almanya’da yaşayan herkes ve devletin kendisi de yasalara uymak zorundadır. Vatandaşlar bağımsız mahkemelerde devlete karşı kendilerini savunabilir. Yasaları mahkemeler değil, parlamento yapar."
+  },
+  "F139": {
+    "hint": "Hoşgörü, başkalarının farklı düşündüğünü ya da inandığını kabul etmek demektir. Grundgesetz inanç özgürlüğünü korur.",
+    "explanation": "Dini hoşgörü şu demektir: Herkes istediğine inanabilir ya da hiçbir dine inanmayabilir. Devlet hiçbir inancı zorunlu kılmaz (Grundgesetz madde 4). Camiler, kiliseler ve sinagoglar inşa edilebilir."
+  },
+  "F140": {
+    "hint": "Bu kurul sadece bu seçim için, genellikle beş yılda bir toplanır. Kurula bütün Bundestag milletvekilleri ve eyalet parlamentolarının gönderdiği aynı sayıda kişi katılır.",
+    "explanation": "Federal Cumhurbaşkanı’nı Federal Meclis (Bundesversammlung) seçer. Federal Meclis, bütün Bundestag milletvekillerinden ve eyalet parlamentolarının gönderdiği aynı sayıda kişiden oluşur. Yani onu ne tek başına Bundestag ne de Federal Konsey (Bundesrat) seçer."
+  },
+  "F141": {
+    "hint": "Latince “iudex” kelimesi hâkim anlamına gelir. Yasama (Legislative) yasaları yapar, yürütme (Exekutive) onları uygular.",
+    "explanation": "Hâkimler yargı (Judikative), yani yargı gücü için çalışır. Yasama parlamentodur, yürütme ise hükümet ve yönetimdir. Basın özgürdür ve devlet gücüne ait değildir."
+  },
+  "F142": {
+    "hint": "Yasama (Legislative) seçilmiş milletvekillerinin elindedir. Federal düzeyde Bundestag’da oy verirler.",
+    "explanation": "Yeni yasaları parlamento kabul eder; federal düzeyde Bundestag, çoğu zaman Federal Konsey (Bundesrat) ile birlikte. Hükümet yasa önerebilir ama tek başına kabul edemez. Mahkemeler ve polis yasaları sadece uygular."
+  },
+  "F143": {
+    "hint": "Halk Eğitim Merkezi (Volkshochschule) her yaştan yetişkin için, örneğin dil kursları ya da uyum kursları (Integrationskurs) sunar.",
+    "explanation": "Halk Eğitim Merkezi (Volkshochschule, VHS) herkes için bir ileri eğitim kurumudur. Orada örneğin dil, bilgisayar ve yemek kursları ve çoğu zaman uyum kursları da vardır. Sadece gençler ya da emekliler için değildir ve okuldaki gibi din dersi sunmaz."
+  },
+  "F144": {
+    "hint": "Grundgesetz’te şöyle yazar: “Devlet kilisesi yoktur.”",
+    "explanation": "Almanya’da devlet ve dini topluluklar birbirinden ayrıdır. Devlet tarafsızdır ve hiçbir dini kayırmaz. Yine de bazı alanlarda, örneğin din dersinde ya da kilise vergisinde onlarla iş birliği yapar."
+  },
+  "F145": {
+    "hint": "Almancada örneğin şöyle denir: “Sie hat den … gegen ihren Vermieter gewonnen” (Ev sahibine karşı …’yı kazandı). Kastedilen, dava açılmasından ya da iddianameden karara kadar mahkemedeki bütün süreçtir.",
+    "explanation": "Mahkemedeki bir sürece dava (Prozess) denir, örneğin ceza davası ya da hukuk davası. Tutanak (Protokoll) sadece duruşmanın yazılı kaydıdır. “Prozedur” kulağa benzer gelir, ama genel olarak bir işleyiş için kullanılan bir kelimedir ve mahkeme süreci için kullanılan terim değildir."
+  },
+  "F146": {
+    "hint": "DDR’de SED tek başına yönetiyordu, özgür seçimler yoktu. Mart 1990’da oradaki insanlar ilk kez özgürce oy kullanabildi.",
+    "explanation": "1989 sonbaharında yüz binlerce insan SED hükümetine karşı barışçıl şekilde protesto yaptı. Bu sayede DDR bir diktatörlükten bir demokrasiye dönüştü ve Duvar açıldı. Mart 1990’da ilk özgür Halk Meclisi (Volkskammer) seçimi yapıldı."
+  },
+  "F147": {
+    "hint": "Noel ve Paskalya gibi bayramları ve Alman şehirlerindeki birçok kiliseyi düşün.",
+    "explanation": "Hristiyanlık yüzyıllar boyunca Avrupa’da ve Almanya’da kültürü şekillendirmiştir. Bunu Noel ve Paskalya gibi bayramlarda, tatil olan pazar gününde ve birçok kilisede görebilirsin. Bugün Almanya’da başka dinlerden de birçok insan yaşıyor, örneğin Müslümanlar."
+  },
+  "F148": {
+    "hint": "2017’den beri bu makamda Frank-Walter Steinmeier var. Federal Meclis (Bundesversammlung) tarafından seçilir.",
+    "explanation": "Devlet başkanı Federal Cumhurbaşkanı’dır (Bundespräsident; 2017’den beri Frank-Walter Steinmeier). Almanya’yı temsil eder ve yasaları imzalar. Federal Başbakan (Bundeskanzler) hükümeti yönetir, ama devlet başkanı değildir."
+  },
+  "F149": {
+    "hint": "Bu kurum çocuklar, gençler ve ailelerden sorumludur. Ücretsiz çocuk eğitimi danışmanlığı da sunar.",
+    "explanation": "Çocuk eğitimiyle ilgili sorunlarda Gençlik Dairesi (Jugendamt) yardım eder, örneğin ebeveynlere danışmanlık yaparak. Sağlık Dairesi (Gesundheitsamt) sağlık ve hijyenden, Nüfus Kayıt Dairesi (Einwohnermeldeamt) ise ikamet kaydından sorumludur. Doktor hastalıklarda yardım eder, çocuk eğitimi sorularında değil."
+  },
+  "F150": {
+    "hint": "Temel haklar Grundgesetz’in başında yer alır. 5. madde görüşünü özgürce söylemene izin verir.",
+    "explanation": "İfade özgürlüğü bir temel haktır (Grundgesetz madde 5). Kendi adaletini kendin sağlamak ve “güçlü olan haklıdır” anlayışı yasaktır: Hukuku sadece polis ve mahkemeler uygulayabilir. Silah sadece özel izinle bulundurulabilir; bu bir temel hak değildir."
+  },
+  "F151": {
+    "hint": "Hâkimler yargıya (Judikative) aittir. Bir davada yasaya göre karar verirler.",
+    "explanation": "Hâkimlerin işi yargılamak, yani hüküm vermektir. Yasaları parlamento çıkarır, ülkeyi Federal Hükümet ve eyalet hükümetleri yönetir. Plan hazırlamak bir hâkimin görevlerinden değildir."
+  },
+  "F152": {
+    "hint": "Aranan kurum şehre ya da belediyeye aittir. Güvenlik ve düzenle ilgilenir, örneğin yanlış park edenlerle ya da gürültüyle.",
+    "explanation": "Zabıta Dairesi (Ordnungsamt) belediye yönetimine aittir ve kamu güvenliğini ve düzeni sağlar. Vergi dairesi (Finanzamt) eyaletin bir kurumudur, Auswärtiges Amt ise federal Dışişleri Bakanlığı’dır. Pfarramt (cemaat ofisi) devlete değil, kiliseye aittir."
+  },
+  "F153": {
+    "hint": "Almanya’da boşanmaya aile mahkemesi karar verir. Orada belirli bir kişiden hukuki yardım gerekir.",
+    "explanation": "Boşanmak için aile mahkemesine (Familiengericht) başvuru yapılmalıdır ve bunun için bir avukat gerekir. Eşler kendileri karar verir; ebeveynlerin ya da çocukların onay vermesi gerekmez. Doktor raporu gerekli değildir."
+  },
+  "F154": {
+    "hint": "Yasak kararını sadece Federal Anayasa Mahkemesi verebilir. Konu, özgür demokratik temel düzeni ortadan kaldırmak isteyen partilerdir.",
+    "explanation": "Bir parti anayasaya, yani özgür demokratik temel düzene karşı mücadele ederse yasaklanabilir. Buna sadece Federal Anayasa Mahkemesi (Bundesverfassungsgericht) karar verir; örneğin 1952’de SRP ve 1956’da KPD yasaklandı. Yeni fikirler ya da devlet başkanına yönelik eleştiriler ise serbesttir."
+  },
+  "F155": {
+    "hint": "Polis yasa yapmaz ve ordu değildir. Bir trafik kontrolünü düşün: Polisler orada neyi kontrol ediyor?",
+    "explanation": "Polis, yasalara uyulup uyulmadığını denetler ve kamu güvenliğini korur. Yasaları parlamentolar kabul eder, ülkeyi Bundeswehr (ordu) savunur. Polis telefonları yalnızca istisnai durumlarda ve sadece mahkemenin izniyle dinleyebilir."
+  },
+  "F156": {
+    "hint": "GDR, Almanya'nın doğusundaydı. Başkenti Erfurt olan eyaleti ara.",
+    "explanation": "Başkenti Erfurt olan Türingen, GDR'ye aitti. Eski GDR eyaletleri bugün Mecklenburg-Vorpommern, Brandenburg, Saksonya-Anhalt, Saksonya ve Türingen'dir, buna Doğu Berlin de eklenir. Hessen, Bavyera ve Bremen batıdaki Federal Cumhuriyet'e aitti."
+  },
+  "F157": {
+    "hint": "Almanya'da Holokost'u inkâr etmek bir suçtur (halkı kin ve düşmanlığa tahrik, Volksverhetzung). Suçlar için mahkemenin verdiği cezalar vardır.",
+    "explanation": "Holokost'u alenen inkâr eden kişi, halkı kin ve düşmanlığa tahrik (Volksverhetzung) suçunu işlemiş olur (Ceza Kanunu madde 130). Cezası beş yıla kadar hapis veya para cezasıdır. Sosyal yardımların kesilmesi suçlar için verilen bir ceza değildir."
+  },
+  "F158": {
+    "hint": "Muhalefet, Bundestag'da olup hükümette yer almayan partilerdir. Bakanlara eleştirel sorular sorarlar.",
+    "explanation": "Muhalefet hükümeti denetler: Soru önergeleri verir, eleştirir ve soruşturma komisyonu kurulmasını isteyebilir. Kimin Federal Bakan olacağını Federal Şansölye önerir. Federal Konsey'in (Bundesrat) üyelerini eyalet hükümetleri belirler."
+  },
+  "F159": {
+    "hint": "Halktan yargıçlar (Schöffen) hukuk okumamış sıradan vatandaşlardır. Ceza davalarında meslekten yargıçların yanında otururlar.",
+    "explanation": "Schöffen, fahri yargıçlardır. Çoğu hukuk okumamıştır, ama ceza davasında meslekten yargıçlarla birlikte suç ve ceza hakkında karar verirler. Böylece halk yargıya katılır."
+  },
+  "F160": {
+    "hint": "Belediye başkanı çoğu zaman bir şehrin veya köyün sakinleri tarafından doğrudan seçilir. Belediye binasındaki yönetimi o yürütür.",
+    "explanation": "Belediye başkanı (Bürgermeister veya Bürgermeisterin) bir belediyenin başıdır ve belediye binasında belediye yönetimini yürütür. Bir okulu okul müdürü, bir partiyi parti genel başkanı yönetir."
+  },
+  "F161": {
+    "hint": "Alman anayasası 23 Mayıs 1949'dan beri yürürlüktedir. O zamanlar aslında sadece geçici bir temel olması düşünülmüştü.",
+    "explanation": "Alman anayasasının adı Grundgesetz'dir (Temel Yasa). 23 Mayıs 1949'dan beri yürürlüktedir. Ona “anayasa” denmedi, çünkü Almanya o zaman bölünmüştü ve sadece geçici olması düşünülüyordu. 1990'dan beri bütün Almanya için geçerlidir."
+  },
+  "F162": {
+    "hint": "GDR doğudaydı. Dresden ve Leipzig şehirlerinin bulunduğu eyaleti ara.",
+    "explanation": "Dresden ve Leipzig'in bulunduğu Saksonya, GDR'ye aitti. Baden-Württemberg, Bavyera ve Aşağı Saksonya batıdaki Federal Cumhuriyet'teydi."
+  },
+  "F163": {
+    "hint": "Bu kişilerden birini halk değil, Federal Konvansiyon (Bundesversammlung) seçer. Bu kurul sadece beş yılda bir, yalnızca bu seçim için toplanır.",
+    "explanation": "Federal Cumhurbaşkanını halk doğrudan değil, Federal Konvansiyon (Bundesversammlung) seçer. Bu kurul, Bundestag'ın tüm milletvekilleri ve aynı sayıda eyalet temsilcisinden oluşur. Landtag'ı (eyalet parlamentosu), Bundestag'ı ve Avrupa Parlamentosu'nu vatandaşlar doğrudan seçer."
+  },
+  "F164": {
+    "hint": "Bundestag'da bir partinin milletvekilleri birlikte oturur ve aralarında oylarını koordine eder. Bu grup için milletvekillerinin en az %5'i gerekir.",
+    "explanation": "Parlamento grubu (Fraktion), parlamentoda bir partinin (veya CDU ve CSU gibi yakın partilerin) milletvekillerinin birliğidir. Muhalefet ise hükümette olmayan tüm parlamento gruplarıdır. Yaşlılar Konseyi (Ältestenrat) Bundestag'ın çalışmalarını düzenler."
+  },
+  "F165": {
+    "hint": "Tek başına bir şeyi değiştirmek zordur. Demokraside vatandaşlar bir araya gelip siyasete birlikte baskı yapabilir.",
+    "explanation": "Bir yurttaş girişiminde (Bürgerinitiative) insanlar somut bir amaç için bir araya gelir, örneğin bir otobüs hattının korunması için. İmza toplarlar ve siyasetçilerle konuşurlar. Orman idaresi ormandan, vergi dairesi vergilerden sorumludur – ikisi de otobüs hatlarına karar vermez."
+  },
+  "F166": {
+    "hint": "Temel haklar Grundgesetz'in 1 ile 19. maddeleri arasında yer alır. Devlet herkese bir iş veya bir ev garanti edemez.",
+    "explanation": "İnanç ve vicdan özgürlüğü bir temel haktır (Grundgesetz madde 4). Çalışma hakkı veya konut hakkı Grundgesetz'te temel hak olarak yer almaz. Ama birinin işi veya evi yoksa sosyal devlet yardım eder."
+  },
+  "F167": {
+    "hint": "Bu kurum GDR'de insanları gizlice gözetliyordu. Çalışanları mektupları açıyor ve telefonları dinliyordu.",
+    "explanation": "“Stasi”, Devlet Güvenlik Bakanlığı'nın (Ministerium für Staatssicherheit) kısaltmasıydı. GDR'nin gizli polisi ve istihbarat servisiydi ve birçok vatandaşı gözetliyordu. GDR'nin iktidar partisi SED idi."
+  },
+  "F168": {
+    "hint": "Anayasal organlar, Grundgesetz'in kurduğu en üst federal organlardır, örneğin Bundestag ve Federal Anayasa Mahkemesi. Cevaplardaki organlardan biri Grundgesetz'te hiç geçmez.",
+    "explanation": "Vatandaşlar Meclisi (Bürgerversammlung) anayasal bir organ değildir. Anayasal organlar arasında Bundestag, Federal Konsey (Bundesrat), Federal Hükümet, Federal Cumhurbaşkanı ve Federal Anayasa Mahkemesi vardır. Vatandaşlar meclisi en fazla yerel düzeyde, örneğin bir belediyede bulunur."
+  },
+  "F169": {
+    "hint": "Bu organda 16 eyalet hükümetinin üyeleri oturur. Birçok federal yasayı onaylaması gerekir.",
+    "explanation": "Eyaletler, Federal Konsey (Bundesrat) aracılığıyla federal yasamaya katılır. Orada eyalet hükümetlerinin temsilcileri oturur. Bundestag bütün halkın parlamentosudur, Federal Konvansiyon (Bundesversammlung) ise sadece Federal Cumhurbaşkanını seçer."
+  },
+  "F170": {
+    "hint": "Grundgesetz'in ilk maddelerini düşün: Madde 1 insan onurunu, madde 3 kanun önünde eşitliği, madde 5 ifade özgürlüğünü korur.",
+    "explanation": "Herkesin eşit miktarda paraya sahip olması gerektiği Grundgesetz'te yazmaz. Grundgesetz kanun önünde eşitliği (madde 3), ifade özgürlüğünü (madde 5) ve insan onurunu (madde 1) güvence altına alır. Farklı gelirler serbesttir."
+  },
+  "F171": {
+    "hint": "Gösteri yapmak bir temel haktır, ama polisin ve yetkili makamın haberi olmalıdır, örneğin trafik nedeniyle. Bu normalde en geç 48 saat önce yapılır.",
+    "explanation": "Açık havada yapılacak bir gösteri, önceden yetkili makama bildirilmelidir, normalde en geç 48 saat önce. İzin almak gerekmez, dernek kurmak da gerekmez. Gösteriler bir temel haktır (toplanma özgürlüğü, madde 8)."
+  },
+  "F172": {
+    "hint": "Berlin'deki federal yönetimin okullar konusunda neredeyse hiç söz hakkı yoktur. Bu yüzden Bavyera'daki okul tatilleri ve öğretim programları Berlin'dekilerden farklıdır.",
+    "explanation": "Eğitim politikası eyaletlerin işidir (eyaletlerin kültür egemenliği, Kulturhoheit der Länder). Bu yüzden farklı okul sistemleri, öğretim programları ve tatil tarihleri vardır. Öğretmenler ders verir ama eğitim politikasını onlar belirlemez."
+  },
+  "F173": {
+    "hint": "GDR doğudaydı. Baltık Denizi kıyısında, Rostock ve Schwerin şehirlerinin bulunduğu eyaleti ara.",
+    "explanation": "Baltık Denizi kıyısındaki Mecklenburg-Vorpommern GDR'ye aitti. Saarland, Schleswig-Holstein ve Hessen batıdaki Federal Cumhuriyet'teydi."
+  },
+  "F174": {
+    "hint": "İki organdan birinde eyalet hükümetlerinin temsilcileri oturur. Bir eyalet hükümeti değişince oradaki oylar da değişir.",
+    "explanation": "Her eyalet hükümeti Federal Konsey'e (Bundesrat) temsilciler gönderir. Bir eyalet hükümeti değişirse Federal Konsey'deki çoğunluk değişebilir. O zaman Federal Hükümet'in, Federal Konsey'in onaylaması gereken yasaları geçirmesi zorlaşır. Bundestag'daki çoğunluk bir Landtag seçimiyle değişmez."
+  },
+  "F175": {
+    "hint": "Bu hak, kendi ülkesinde siyasi zulme uğrayan insanları korur. Almanların Almanya'da buna ihtiyacı yoktur.",
+    "explanation": "Sığınma hakkı (Grundgesetz madde 16a) sadece yabancılar için geçerlidir: Siyasi zulme uğrayanlar koruma alır. İnsan onuru ve ifade özgürlüğü Almanya'daki herkes için geçerlidir. Ailenin korunması da herkes için geçerlidir."
+  },
+  "F176": {
+    "hint": "Yeni bir evin olduğunda iki hafta içinde kayıt yaptırman gerekir. Birçok şehirde bu daireye Bürgeramt (vatandaş dairesi) da denir.",
+    "explanation": "Taşındıktan sonra iki hafta içinde Sakinler Kayıt Ofisi'ne (Einwohnermeldeamt, çoğu zaman Bürgeramt denir) kayıt yaptırılır. Sicil ofisi (Standesamt) evlilik, doğum ve ölümden, ticaret ofisi ise işletmelerden sorumludur."
+  },
+  "F177": {
+    "hint": "Devletin üç gücü vardır: yasa yapmak, yasaları uygulamak, yargılamak. İsimleri Latinceden gelir.",
+    "explanation": "Devletin üç gücü yasama (Legislative, yasaları kabul etmek), yürütme (Exekutive, yasaları uygulamak) ve yargıdır (Judikative, yargılama). “Direktif” bunlardan biri değildir, bu kelime sadece “talimat” anlamına gelir."
+  },
+  "F178": {
+    "hint": "CSU sadece Bavyera'da vardır ve CDU'nun kardeş partisidir. “C” Hristiyan anlamına gelir, “S” ise SPD'deki ile aynı kelimedir.",
+    "explanation": "CSU, Christlich-Soziale Union (Hristiyan Sosyal Birlik) demektir. Parti sadece Bavyera'da seçime girer ve Bundestag'da CDU ile birlikte tek bir parlamento grubu oluşturur. CDU diğer bütün eyaletlerde seçime girer."
+  },
+  "F179": {
+    "hint": "Doğudaki bugünkü beş eyalet GDR'ye aitti. Bavyera, Hessen ve Aşağı Saksonya her zaman batıdaydı.",
+    "explanation": "Mecklenburg-Vorpommern, Brandenburg, Saksonya, Saksonya-Anhalt ve Türingen GDR'ye aitti. Diğer listelerin her birinde Hessen, Bavyera veya Aşağı Saksonya gibi en az bir batı eyaleti var."
+  },
+  "F180": {
+    "hint": "Grundgesetz insan onurunu ve bedeni devletin şiddetine karşı korur. Sadece bedene zarar vermeyen bir cezaya izin verilir.",
+    "explanation": "Para cezası Grundgesetz ile bağdaşır. İşkence ve dayak cezası insan onurunu çiğner. Ölüm cezası kaldırılmıştır (Grundgesetz madde 102)."
+  },
+  "F181": {
+    "hint": "Bu daire doğum, evlilik ve ölümden sorumludur. Resmî nikâh da orada kıyılır.",
+    "explanation": "Evlenmek isteyen kişi, evliliği sicil ofisine (Standesamt) bildirir. Sadece sicil ofisinde kıyılan nikâh hukuken geçerlidir, sadece dinî nikâh yeterli değildir. Sakinler Kayıt Ofisi ise ikamet yerinden sorumludur."
+  },
+  "F182": {
+    "hint": "Birinci oyla seçim bölgendeki bir kişiyi, ikinci oyla bir partiyi seçersin. İkinci oy daha önemli olan oydur.",
+    "explanation": "İkinci oy (Zweitstimme), bir partinin Bundestag'da kaç sandalye alacağını belirler. Ne kadar çok ikinci oy, o kadar çok sandalye. Birinci oyla (Erststimme) seçim bölgesindeki bir adayı seçersin."
+  },
+  "F183": {
+    "hint": "Resimde büyük bir cam kubbesi olan eski bir bina görüyorsun. Girişin üstünde “Dem Deutschen Volke” (Alman Halkına) yazıyor.",
+    "explanation": "Resim, Alman Bundestag'ının bulunduğu Berlin'deki Reichstag binasını gösteriyor. Onu cam kubbesinden ve “Dem Deutschen Volke” yazısından tanırsın. Federal Şansölyelik binası modern bir yapıdır, Federal Anayasa Mahkemesi ise Karlsruhe'dedir."
+  },
+  "F184": {
+    "hint": "GDR, Sovyetler Birliği'ne sıkı sıkıya bağlıydı. Doğu Bloku devletlerinin askerî ittifakı bir Polonya başkentinin adını taşıyordu.",
+    "explanation": "GDR, Sovyetler Birliği önderliğindeki devletlerin askerî ittifakı olan Varşova Paktı'na aitti. Federal Cumhuriyet ise NATO'ya ve dolayısıyla Batılı Güçlere aitti."
+  },
+  "F185": {
+    "hint": "Basın özgürlüğü Grundgesetz'in 5. maddesinde yer alır. Bir temel hakkın özüne, büyük bir çoğunlukla bile asla dokunulamaz.",
+    "explanation": "Basın özgürlüğü bir temel haktır (madde 5). Bir temel hakkın özüne dokunulamaz (madde 19, fıkra 2). Bu yüzden Bundestag'daki hiçbir çoğunluk, üçte iki çoğunluk bile, basın özgürlüğünü kaldıramaz."
+  },
+  "F186": {
+    "hint": "Bundestag seçiminde reşit olman gerekir. Bazı yerel ve Landtag seçimlerinde ve Avrupa seçiminde daha genç bir yaş yeterlidir.",
+    "explanation": "Bundestag seçimi için en az 18 yaşında olmak ve Alman vatandaşlığına sahip olmak gerekir. 16 yaşından itibaren bazı eyaletlerde yerel ve Landtag seçimlerinde ve Avrupa seçiminde oy kullanılabilir, ama Bundestag seçiminde kullanılamaz."
+  },
+  "F187": {
+    "hint": "Gece sessizliği güneş batınca değil, belirli bir saatte başlar. Genellikle sabah 6'ya kadar sürer.",
+    "explanation": "Gece sessizliği (Nachtruhe) saat 22'de başlar ve genellikle saat 6'ya kadar sürer. Bu sürede gürültü yapılmamalıdır, örneğin yüksek sesle müzik dinlenmemelidir. Herkes neyle karşı karşıya olduğunu bilsin diye belirli bir saat geçerlidir."
+  },
+  "F188": {
+    "hint": "2025'ten beri Julia Klöckner Bundestag Başkanıdır. Onun partisi CDU, CSU ile birlikte Bundestag'da en fazla sandalyeye sahiptir.",
+    "explanation": "Bundestag Başkanı çoğunlukla en güçlü parlamento grubunun bir milletvekili olur. Bu bir gelenektir, yasa değildir. 2025'ten beri Julia Klöckner (CDU) Bundestag Başkanıdır, çünkü CDU/CSU en güçlü parlamento grubudur."
+  },
+  "F189": {
+    "hint": "GDR'de neyin ve ne kadar üretileceğine devlet karar veriyordu. Bunun için beş yıllık planlar vardı.",
+    "explanation": "GDR'de planlı ekonomi vardı: Devlet, neyin üretileceğini ve neyin ne kadara mal olacağını planlarla belirliyordu. Federal Cumhuriyet'te ise fiyatları arz ve talebin belirlediği sosyal piyasa ekonomisi vardır."
+  },
+  "F190": {
+    "hint": "Bir hükümetin Bundestag'da oyların çoğunluğuna ihtiyacı vardır. Milletvekilleri taraf değiştirirse sayılar değişir.",
+    "explanation": "Milletvekilleri parlamento grubunu değiştirirse hükümet Bundestag'daki çoğunluğunu kaybedebilir. Milletvekilleri sadece vicdanlarına bağlıdır ve grup değiştirebilirler. Milletvekili olarak kalırlar ve Federal Cumhurbaşkanından izin almaları gerekmez."
+  },
+  "F191": {
+    "hint": "1949 anayasasına, Almanya bölünmüş olduğu için bilerek “anayasa”dan farklı bir isim verildi. Adı devletin temelini vurgular.",
+    "explanation": "Federal Cumhuriyet'in anayasasının adı Grundgesetz'dir (Temel Yasa). 23 Mayıs 1949'dan beri yürürlüktedir ve başlangıçta Almanya yeniden birleşene kadar sadece geçici olması düşünülmüştü. 1990'dan beri bütün Almanya için geçerlidir."
+  },
+  "F192": {
+    "hint": "Bir resmî dairenin çalışanlarının da bir amiri vardır. Almanya'da kötü muameleden şikâyet etme hakkın var.",
+    "explanation": "Bir resmî dairede biri sana kötü davranırsa dairenin müdürüne şikâyette bulunabilirsin (Dienstaufsichtsbeschwerde). Tehdit yasaktır ve suç olabilir. Kötü muameleye öylece katlanmak zorunda değilsin."
+  },
+  "F193": {
+    "hint": "Bakanları Federal Şansölye önerir. Resmî atamayı devlet başkanı yapar.",
+    "explanation": "Federal Cumhurbaşkanı, Federal Bakanları Federal Şansölye'nin önerisi üzerine atar (Grundgesetz madde 64). Bundestag Başkanı sadece Bundestag oturumlarını yönetir. Federal Konsey Başkanının bu konuda bir görevi yoktur."
+  },
+  "F194": {
+    "hint": "Bir trafik lambasının renkleri kırmızı, sarı ve yeşildir. Her renk bir partiyi temsil eder – böyle bir hükümet 2021'den 2024'e kadar Olaf Scholz yönetiminde vardı.",
+    "explanation": "Trafik lambası koalisyonu (Ampelkoalition), SPD (kırmızı), FDP (sarı) ve Yeşiller'den (yeşil) oluşan bir hükümettir. Böyle bir koalisyon 2021'den 2024'e kadar Federal Şansölye Olaf Scholz yönetiminde federal düzeyde hükümet etti. CDU ve SPD'nin birlikteliğine “büyük koalisyon” veya “siyah-kırmızı” denir."
+  },
+  "F195": {
+    "hint": "Yeniden birleşme 3 Ekim 1990'daydı. O zamandan beri bütün Almanya'da GDR hukuku değil, Federal Cumhuriyet'in Grundgesetz'i geçerlidir.",
+    "explanation": "3 Ekim 1990'da beş yeni eyalet Almanya Federal Cumhuriyeti'ne katıldı. Bu barışçıl bir şekilde oldu ve GDR'nin özgürce seçilmiş Halk Meclisi (Volkskammer) tarafından kararlaştırıldı. Bir işgal olmadı. O zamandan beri Grundgesetz bütün Almanya'da geçerlidir."
+  },
+  "F196": {
+    "hint": "Bina yönetmeliği çoğu zaman merdiven boşluğunda asılıdır. Orada örneğin dinlenme saatlerinin ne zaman olduğu veya merdivenleri kimin temizlediği yazar.",
+    "explanation": "Bina yönetmeliği (Hausordnung), binada birlikte yaşam için tüm sakinlerin uyması gereken kuralları içerir, örneğin dinlenme saatleri, çöplerin ayrıştırılması veya merdiven temizliği. Tüm kiracıların listesi veya otobüs ve trenler için kurallar orada yazmaz."
+  },
+  "F197": {
+    "hint": "İfade özgürlüğü hükümeti eleştirmeye de izin verir, ama hakarete izin vermez. Yasaklı örgütlerin sembolleri gösterilemez.",
+    "explanation": "İfade özgürlüğü (madde 5), fikrini söyleyebileceğin ve yazabileceğin anlamına gelir, örneğin internette. Hükümeti de eleştirebilirsin. Ama hakaret suçtur, ve Nazilerin, Hamas'ın veya İslam Devleti'nin sembollerini alenen göstermek yasaktır."
+  },
+  "F198": {
+    "hint": "İsrail 1948'de kuruldu. Bir yıl önce New York'taki uluslararası bir örgüt Filistin için bir bölünme planı kabul etmişti.",
+    "explanation": "Temel, BM Genel Kurulu'nun 1947 tarihli 181 sayılı kararıydı. Bu karar Filistin'in bir Yahudi ve bir Arap devleti olarak bölünmesini öngörüyordu. İsrail Devleti 14 Mayıs 1948'de kuruldu. Federal Cumhuriyet o zaman henüz yoktu."
+  },
+  "F199": {
+    "hint": "Seçim görevlileri sandık yerinde gönüllü olarak çalışır. Oylama gizlidir, ama sandık yerindeki sonuç akşam herkese açık olarak belirlenir.",
+    "explanation": "Seçim görevlileri, seçim saat 18'de bittikten sonra oyları sayar. Öncesinde sandık yerinde her şeyin doğru işlemesine dikkat ederler. Ara sonuçları medyaya vermezler. Seçim bildirimlerini belediye gönderir."
+  },
+  "F200": {
+    "hint": "Vergi dairesinin kararlarına karşı kendini savunabilirsin. Bunun için tebligattan sonra bir ayın var.",
+    "explanation": "Yanlış bir vergi tebligatına karşı vergi dairesine itiraz (Einspruch) edilir, normalde bir ay içinde. Hiçbir şey yapmazsan tebligat kesinleşir ve ödemek zorunda kalırsın. Yani atmak işe yaramaz."
+  },
+  "F201": {
+    "hint": "Federal Cumhuriyet 1950'lerden beri Avrupa birliğinin içindeydi. Birleşmeyle Doğu Almanya da otomatik olarak buna katıldı.",
+    "explanation": "1990'da Federal Cumhuriyet'e katılmalarıyla yeni eyaletler, bugün Avrupa Birliği adını taşıyan Avrupa Topluluğu'nun bir parçası oldu. Varşova Paktı 1991'de dağıldı. Almanya, petrol ülkelerinin örgütü olan OPEC'e hiçbir zaman üye olmadı."
+  },
+  "F202": {
+    "hint": "Nasyonal Sosyalizm döneminde bütün Avrupa'dan milyonlarca insan, kendilerine sorulmadan Alman fabrikalarında çalışmak zorunda kaldı. Grundgesetz böyle bir şeye bir daha asla izin vermemek ister (madde 12).",
+    "explanation": "Grundgesetz zorla çalıştırmayı yasaklar (madde 12). Tek istisna, mahkeme kararından sonra cezaevinde yapılan çalışmadır. Mesleği özgürce seçmek bir temel haktır bile, yurt dışında çalışmak da serbesttir. Askerlik hizmeti Grundgesetz'te öngörülmüştür."
+  },
+  "F203": {
+    "hint": "Bundestag ve Federal Konsey (Bundesrat) federal yasaları birlikte kabul eder. Mahkemeler gibi yargılama yapmazlar ve idare gibi yasaları uygulamazlar.",
+    "explanation": "Bundestag ve Federal Konsey yasamaya (Legislative), yani yasa yapan güce aittir. Yürütme (Exekutive: hükümet, idare, polis) yasaları uygular. Yargı (Judikative) mahkemelerdir. “Direktif” bir devlet gücü değildir."
+  },
+  "F204": {
+    "hint": "Seçim görevlileri sandık yerinde çalışır. Saat 18'de seçim bittiğinde hâlâ önemli bir işleri vardır.",
+    "explanation": "Seçim görevlileri seçim bittikten sonra oyları sayar. Bu herkese açık yapılır, herkes izleyebilir. Sandık yerini bildiren mektupları belediye gönderir. Seçim görevlileri ara sonuçları gazetecilere vermez."
+  },
+  "F205": {
+    "hint": "Bir resmî dairenin kararlarına karşı resmî olarak kendini savunabilirsin. Bunun için çoğu zaman bir ayın var.",
+    "explanation": "Bir resmî daire sana yanlış bir fatura veya yanlış bir karar gönderirse, o daireye itiraz (Widerspruch) edersin, çoğu zaman bir ay içinde. Faturayı sadece bekletirsen veya geri gönderirsen fatura geçerli kalır. Vergi dairesi sadece vergilerden sorumludur."
+  },
+  "F206": {
+    "hint": "GDR, Sovyetler Birliği önderliğindeki Doğu Bloku'na aitti. İttifak, Polonya'nın başkentinin adını taşır.",
+    "explanation": "GDR, Doğu Bloku devletlerinin askerî ittifakı olan Varşova Paktı'nın üyesiydi. Federal Cumhuriyet NATO'ya aitti. Ren Konfederasyonu (Rheinbund) Napolyon döneminde bir ittifaktı."
+  },
+  "F207": {
+    "hint": "Devleti, hükümeti ve dinleri eleştirmek serbesttir. Ama başka bir insanın onuru zedelendiğinde ifade özgürlüğünün sınırları vardır.",
+    "explanation": "İfade özgürlüğü, başka kişiler hakkında alenen yanlış iddialar yayıldığında sona erer (iftira veya karalama). Bu suçtur, çünkü başkalarının onurunu zedeler. Devleti veya hükümeti eleştirmek ve din hakkında tartışmak serbesttir."
+  },
+  "F208": {
+    "hint": "Son Bundestag seçimi Şubat 2025'te, ondan önceki Eylül 2021'deydi. Normalde aradan iki yıldan fazla zaman geçer.",
+    "explanation": "Bundestag 4 yıllığına seçilir (yasama dönemi). 2025 seçimi daha erken yapıldı, çünkü trafik lambası koalisyonu dağılmıştı. Landtag'lar çoğu eyalette 5 yıllığına seçilir."
+  },
+  "F209": {
+    "hint": "Bir eyaletin parlamentosuna Landtag denir. Berlin, Hamburg ve Bremen'de başka bir adı vardır, ama yine de aynı türden bir seçimdir.",
+    "explanation": "Bir eyaletin parlamentosunun seçimine Landtag seçimi (Landtagswahl) denir. Bundestag seçimi federal parlamento için, belediye seçimi belediye ve ilçe için, Avrupa seçimi ise Avrupa Parlamentosu içindir."
+  },
+  "F210": {
+    "hint": "“Stasi”, “Staatssicherheit” (devlet güvenliği) kelimesinin kısaltmasıdır. Bu kurum 1950'den 1990'a kadar vardı, merkezi Doğu Berlin'deydi.",
+    "explanation": "Stasi (Devlet Güvenlik Bakanlığı), GDR'nin gizli polisi ve istihbarat servisiydi. Birçok insanı gözetledi ve eleştirmenleri takip edip cezalandırdı. “Üçüncü Reich”taki gizli polisin adı Gestapo'ydu."
+  },
+  "F211": {
+    "hint": "İki şehirden biri başkenttir. Güneydeki diğerinde 2006'da Jakobsplatz'ta büyük yeni bir sinagog açıldı.",
+    "explanation": "Almanya'daki en büyük Yahudi cemaatleri Berlin ve Münih'tedir. Worms ve Speyer Orta Çağ'da önemli Yahudi merkezleriydi, bugün oradaki cemaatler küçüktür."
+  },
+  "F212": {
+    "hint": "Bundestag seçimi için Alman vatandaşlığı gerekir. Ayrıca reşit olmak gerekir.",
+    "explanation": "Bundestag seçiminde, Alman vatandaşı olan ve en az 18 yaşında olan herkes oy kullanabilir. Sadece Almanya'da yaşamak, uzun yıllar sonra bile yeterli değildir. Seçmen yaşı 21 değil, 18'dir."
+  },
+  "F213": {
+    "hint": "Grundgesetz'in 3. maddesi şöyle der: Bütün insanlar kanun önünde eşittir. Toplantılar, fikirler ve dilekçeler ise temel haklardır.",
+    "explanation": "Alman yasaları, devletin vatandaşlara eşit olmayan şekilde davranmasını yasaklar (Grundgesetz madde 3). Toplanma özgürlüğü, ifade özgürlüğü ve dilekçe hakkı temel haklardır, yani yasak değil, korunurlar."
+  },
+  "F214": {
+    "hint": "Yürütme yasaları uygular: hükümet ve idare. Cevaplardan biri, yargılama yapan başka bir devlet gücüne aittir.",
+    "explanation": "Mahkemeler yürütmeye değil, yargıya (Judikative) aittir. Vergi dairesi, polis ve bakanlıklar yürütmeye aittir, çünkü yasaları uygularlar."
+  },
+  "F215": {
+    "hint": "GDR kendini işçi ve köylü devleti olarak görüyordu. Arması aletleri ve tahıldan bir çelengi gösterir.",
+    "explanation": "GDR'nin arması 4. resimdir: kırmızı zemin üzerinde başaklardan bir çelenk içinde çekiç ve pergel, siyah-kırmızı-altın renkli bir şeritle. Çekiç işçileri, pergel aydınları, başaklar köylüleri temsil ediyordu. 1. resim Federal Cumhuriyet'in federal kartalı, 2. resim bir Hristiyan sembolü (Kristogram), 3. resim Bundeswehr'in amblemidir."
+  },
+  "F216": {
+    "hint": "2017 ve 2021 Bundestag seçimleri olağan zamanında yapıldı. Aradaki yılları say.",
+    "explanation": "Normalde her dört yılda bir Bundestag seçimi yapılır, çünkü yasama dönemi dört yıl sürer. Bundestag feshedilirse daha erken bir seçim mümkündür, 2025'te olduğu gibi. Landtag'lar çoğunlukla beş yılda bir seçilir."
+  },
+  "F217": {
+    "hint": "Yeni bir cihaz daha baştan bozuksa satıcı bundan sorumludur. 2 yıllık yasal garanti hakkın var.",
+    "explanation": "Televizyonu satıcıya şikâyet edip iade talebinde bulunabilirsin. Bir kusur varsa onarım veya yeni bir cihaz hakkın vardır (yasal garanti, Gewährleistung, 2 yıl). Polise şikâyette bulunmak gerekmez, ve mağazada bir cihazı sormadan öylece değiştiremezsin."
+  },
+  "F218": {
+    "hint": "Madde 1, Grundgesetz'in en önemli cümlesidir. Devletin her insanda neye saygı göstermesi ve neyi koruması gerektiğini söyler.",
+    "explanation": "Grundgesetz'in 1. maddesi şöyledir: “İnsan onuru dokunulmazdır.” Yaşam hakkı 2. maddede, din özgürlüğü 4. maddede ve ifade özgürlüğü 5. maddede yer alır."
+  },
+  "F219": {
+    "hint": "Almanya, birçok siyasi düzeyi olan federal bir devlettir – Berlin'deki hükümetten senin yaşadığın yerdeki belediye binasına kadar. Kantonlar İsviçre'de vardır.",
+    "explanation": "Almanya; federal düzey (Bund), eyaletler (Länder) ve yerel yönetimler (şehirler, belediyeler, ilçeler) olarak bölünmüştür. Kantonlar İsviçre'de vardır. İşgal bölgeleri sadece 1945'ten sonra vardı, Doğu ve Batı olarak bölünme de 1990'da sona erdi."
+  },
+  "F220": {
+    "hint": "2017 ve 2021 Bundestag seçimleri olağan zamanında yapıldı. Aradaki yılları say.",
+    "explanation": "Bundestag 4 yıllığına seçilir. 2025'te seçim daha erken yapıldı, çünkü Bundestag feshedilmişti. 5 yıl, çoğu Landtag ve Avrupa Parlamentosu için geçerlidir."
+  },
+  "F221": {
+    "hint": "Haziran 1953'te GDR'de birçok işçi daha yüksek çalışma normlarına karşı protesto etti. Sovyet tankları protestoyu bitirdi.",
+    "explanation": "17 Haziran 1953'te bütün GDR'de SED hükümetine karşı grevler ve bir halk ayaklanması oldu. Sovyet ordusu ayaklanmayı tanklarla bastırdı. Batı Almanya'da 17 Haziran bundan sonra 1990'a kadar bir bayram günüydü."
+  },
+  "F222": {
+    "hint": "Almanca Freizügigkeit kelimesi “frei ziehen” (serbestçe gitmek, yer değiştirmek) ifadesinden gelir – “umziehen” (taşınmak) kelimesindeki gibi.",
+    "explanation": "Serbest dolaşım (Freizügigkeit, Grundgesetz madde 11), bütün Almanların Almanya'da ikamet yerlerini özgürce seçebileceği anlamına gelir. Bunun giyimle hiçbir ilgisi yoktur. Meslek seçimi ve din başka temel haklardır (madde 12 ve 4)."
+  },
+  "F223": {
+    "hint": "Almanya'nın artık bir kralı ve bir imparatoru yok. Son imparator 1918'de tahttan çekildi.",
+    "explanation": "Almanya bir monarşi değil, seçilmiş bir Federal Cumhurbaşkanı olan bir cumhuriyettir. Monarşi 1918'de sona erdi. Grundgesetz'e göre Almanya demokratik ve sosyal bir hukuk devletidir."
+  },
+  "F224": {
+    "hint": "Bundestag Federal Şansölye'yi seçer, hükümeti denetler ve yasa yapar. Ama bakanları Şansölye seçer.",
+    "explanation": "Federal Kabine'yi Bundestag oluşturmaz: Bakanları Federal Şansölye önerir, Federal Cumhurbaşkanı atar. Ama Bundestag Federal Şansölye'yi seçer, hükümeti denetler ve yasa teklif edip kabul edebilir."
+  },
+  "F225": {
+    "hint": "Holokost'ta Nasyonal Sosyalistler yaklaşık altı milyon Yahudi'yi öldürdü. Bundan bugün hâlâ Almanya için bir yükümlülük doğar.",
+    "explanation": "Almanya'nın İsrail'e karşı özel sorumluluğu, Nasyonal Sosyalistlerin Yahudilere karşı işlediği suçlardan, özellikle yaklaşık altı milyon kişinin öldürüldüğü Holokost'tan gelir. Bu sorumluluk Grundgesetz'te açıkça yazmaz. AB üyeliği de bunun nedeni değildir."
+  },
+  "F226": {
+    "hint": "Grundgesetz özgürlükçü demokratik temel düzeni korur. Federal Anayasa Mahkemesi, bu düzeni ortadan kaldırmak isteyen partileri yasaklayabilir.",
+    "explanation": "Diktatörlük isteyen bir parti anayasaya aykırıdır, çünkü demokrasiyi ortadan kaldırmak ister. Federal Anayasa Mahkemesi onu yasaklayabilir (Grundgesetz madde 21). Böyle bir parti tam da yasalara bağlı veya hukuk devletine uygun değildir."
+  },
+  "F227": {
+    "hint": "Almanya'nın başında bir kral değil, seçilmiş bir cumhurbaşkanı vardır ve 16 eyaletten oluşur. Her ikisi de 1949'dan beri resmî adında yer alır.",
+    "explanation": "Tam adı Almanya Federal Cumhuriyeti'dir (Bundesrepublik Deutschland). “Federal” eyaletlerin birliğini, “Cumhuriyet” ise bir hükümdar olmadığını ifade eder. Diğer isimler yoktur."
+  },
+  "F228": {
+    "hint": "Savunma ve dış politikayı bütün Almanya için federal düzey yürütür. Bu yüzden eyaletlerin örneğin farklı tatilleri ve okul sistemleri vardır.",
+    "explanation": "Eğitim politikası esas olarak eyaletlerin görevidir (Kulturhoheit). Bu yüzden 16 farklı okul sistemi vardır. Savunma ve dış politika federal düzeyin görevleridir."
+  },
+  "F229": {
+    "hint": "Her ay brüt maaşından emeklilik, sağlık, bakım ve işsizlik sigortası primleri kesilir. İşveren de bir kısmını öder.",
+    "explanation": "Sosyal güvenlik esas olarak çalışanların ve işverenlerin ödediği sosyal güvenlik katkılarıyla finanse edilir. Bunlara emeklilik, sağlık, bakım ve işsizlik sigortası primleri dahildir. Kilise vergisini sadece kiliseler alır."
+  },
+  "F230": {
+    "hint": "Grundgesetz'in 3. maddesi, hiç kimseye cinsiyeti, kökeni, dini veya engelliliği nedeniyle daha kötü davranılamayacağını söyler.",
+    "explanation": "Eşit muamele şu demektir: Hiç kimse, örneğin engelliliği, cinsiyeti veya kökeni nedeniyle dezavantajlı duruma düşürülemez (Grundgesetz madde 3 ve Genel Eşit Muamele Yasası). Ayrımcılığa uğrayan kişi kendini savunabilir ve dava da açabilir. Kişisel nedenler ayrımcılığa izin vermez."
+  },
+  "F231": {
+    "hint": "Oy verme kabininde seni kimse göremez. Kime oy verdiğini kimse öğrenemez.",
+    "explanation": "Almanya'da seçimler gizlidir. Grundgesetz şöyle der: genel, doğrudan, serbest, eşit ve gizli (madde 38). Seçimler cinsiyete bağlı değildir – kadınlar ve erkekler eşit şekilde oy kullanabilir, kadınlar 1918'den beri."
+  },
+  "F232": {
+    "hint": "Cevap, Almanya'nın 1949 tarihli en önemli yasasıyla ilgili. Bu arada özel okullar da var ve her öğrenci bir diploma almıyor.",
+    "explanation": "Devlet okul sistemini denetler, çünkü Grundgesetz (Temel Yasa) ona bu görevi verir: 7. maddeye göre tüm okul sistemi devletin denetimi altındadır. Sadece devlet okulları olduğu doğru değil – özel okullara izin var, ama onları da devlet denetler. Ayrıca her öğrencinin diploma alması zorunlu değildir."
+  },
+  "F233": {
+    "hint": "Almanya, AB'de en kalabalık ülkedir – 70 milyonun biraz altında nüfusu olan Fransa'dan belirgin şekilde daha fazla.",
+    "explanation": "Almanya'da yaklaşık 84 milyon insan yaşar. Böylece Almanya, AB'deki diğer tüm ülkelerden daha fazla nüfusa sahiptir. 90 milyon çok fazla, 78 ve 70 milyon ise çok az."
+  },
+  "F234": {
+    "hint": "Temel Yasa, 10. maddede özel postayı korur. Kimse başkalarının mektuplarını öylece okuyamaz.",
+    "explanation": "Haberleşmenin gizliliğini (Briefgeheimnis) ihlal ettin. Bu, Temel Yasa'nın 10. maddesinde yazar ve mektupları, postayı ve telefon görüşmelerini korur. Sır saklama yükümlülüğü (Schweigepflicht) ise doktor veya avukat gibi meslekler için geçerlidir; bunlar hastaları veya müvekkilleri hakkında hiçbir şey anlatamaz."
+  },
+  "F235": {
+    "hint": "Aranan, yasal sosyal sigortanın bir parçası olan bir sigortadır. Almanya'da neredeyse herkesin bu sigortası olmak zorundadır ve bir kısmını işveren öder.",
+    "explanation": "Sağlık sigortası sosyal sigortanın bir parçasıdır ve hastalandığında seni korur. Almanya'da zorunludur; primleri çalışanlar ve işverenler birlikte öder. Sorumluluk, bina ve araç sigortaları ise eşyalara gelen zararlar veya senin başkalarına verdiğin zararlar için özel sigortalardır."
+  },
+  "F236": {
+    "hint": "Demokraside her oy aynı değerdedir – erkekten ya da kadından, işçiden ya da patrondan gelmesi fark etmez. Sonunda oylar sadece sayılır.",
+    "explanation": "Toplamda en çok oyu alan parti kazanır. Her oy eşit sayılır, bu yüzden oyların erkeklerden, kadınlardan ya da işçilerden gelmesi önemli değildir. Halk, şansölyeyi birinci oyla doğrudan seçmez – birinci oyla seçim bölgendeki bir milletvekilini seçersin."
+  },
+  "F237": {
+    "hint": "Üç kademe şunlardır: federal devlet (Bund), eyaletler ve ... – en küçük birim, yaşadığın köy ya da şehirdir.",
+    "explanation": "Almanya'da yönetimin üç kademesi vardır: federal devlet (Bund), eyaletler (Länder) ve belediyeler (Gemeinden/Kommunen). Belediye en alt kademedir; örneğin anaokulları, çöp toplama ve nüfus kayıt dairesiyle ilgilenir. Belediye meclis üyesi veya ilçe yöneticisi (Landrat) ayrı bir kademe değil, bir organ veya bir makamdır."
+  },
+  "F238": {
+    "hint": "Renkler 19. yüzyıldaki özgürlük hareketine dayanır, örneğin 1832'deki Hambach Şenliği'ne. Futbol taraftarları bu renkleri her Dünya Kupası'nda taşır.",
+    "explanation": "Alman bayrağı siyah-kırmızı-altın renklidir. Bu renkler daha 19. yüzyılda birlik ve özgürlüğü simgeliyordu, örneğin 1832'deki Hambach Şenliği'nde ve 1848'de. Siyah-beyaz-kırmızı ise Alman İmparatorluğu'nun bayrağıydı; Nasyonal Sosyalistler de daha sonra bu bayrağı kullandı."
+  },
+  "F239": {
+    "hint": "Ayrımcılık şu demektir: Biri, işle hiçbir ilgisi olmayan kişisel bir özelliği yüzünden dezavantajlı duruma düşürülür. Mesleki deneyim veya dil bilgisi eksikliği ise gerçek bir sebep olabilir.",
+    "explanation": "Kadın işi sadece anne olduğu için alamıyorsa, bu ayrımcılıktır. Genel Eşit Muamele Yasası (AGG), insanların örneğin cinsiyetleri yüzünden dezavantajlı duruma düşürülmesini yasaklar. Deneyim eksikliği, İngilizce bilmemek veya çok yüksek maaş beklentisi ise iş başvurusunda normal sebeplerdir."
+  },
+  "F240": {
+    "hint": "Almanya'da oy kullanmaya gitmeyen kimse ceza almaz. Yine de oy kullanmak sana ait olan bir şeydir.",
+    "explanation": "Almanya'da oy kullanmak bir haktır, bir zorunluluk değildir. Oy kullanmaya gidip gitmeyeceğine kendin karar verebilirsin – oy kullanmazsan bir ceza yoktur. Zorunluluk, özgür seçim ilkesine aykırı olurdu."
+  },
+  "F241": {
+    "hint": "Almanya, birlikte ortak bir devlet oluşturan 16 eyaletten oluşur. Bu ifade Temel Yasa'nın 20. maddesinde geçer.",
+    "explanation": "Temel Yasa'nın 20. maddesine göre Almanya, \"demokratik ve sosyal bir federal devlettir\" (Bundesstaat). Federal devlet şu demektir: kendi haklarına sahip 16 eyalet birlikte tek bir devlet oluşturur. Merkezi bir devlette güçlü eyaletler olmazdı. Devletler konfederasyonu ise bağımsız devletlerin sadece gevşek bir birliğidir."
+  },
+  "F242": {
+    "hint": "Fotoğrafta Helmut Schmidt, Bundestag onu seçtikten sonra belgesini alıyor. Bundestag oylama yapmadan önce Federal Başkan bir öneride bulunur.",
+    "explanation": "Federal Başkan (Bundespräsident), Bundestag'a şansölye olarak bir kişi önerir (Temel Yasa madde 63). Seçimden sonra şansölyeyi atar ve belgesini verir – tıpkı Heinemann'ın 1974'te Helmut Schmidt'e verdiği gibi. Ancak hükümeti şansölye yönetir ve bakanları da şansölye seçer."
+  },
+  "F243": {
+    "hint": "Kastedilen, GDR (Doğu Almanya) 1990'da Federal Cumhuriyet'e katıldığında görevde olan Federal Şansölye'dir. 1982'den 1998'e kadar ülkeyi yönetti.",
+    "explanation": "Almanya 3 Ekim 1990'da yeniden birleştiğinde Federal Şansölye Helmut Kohl (CDU) idi. Bu yüzden ona \"Alman Birliği Şansölyesi\" denir. Konrad Adenauer 1949'dan itibaren ilk Federal Şansölye'ydi; Helmut Schmidt Kohl'dan önce, Gerhard Schröder ise ondan sonra ülkeyi yönetti."
+  },
+  "F244": {
+    "hint": "Bir engel, birinin sayılarla iyi çalışıp çalışamayacağı hakkında hiçbir şey söylemez. Yasa, insanların engelleri yüzünden dezavantajlı duruma düşürülmesini yasaklar.",
+    "explanation": "Adam işi sadece tekerlekli sandalye kullandığı için alamıyorsa, bu engellilik nedeniyle ayrımcılıktır. Temel Yasa (madde 3) ve Genel Eşit Muamele Yasası bunu yasaklar. Deneyim eksikliği veya çok yüksek maaş beklentisi ise nesnel sebeplerdir."
+  },
+  "F245": {
+    "hint": "\"Aktif\" burada şu demektir: Seçimde çarpı işaretini sen kendin koyarsın. Tersi \"pasif\" seçme hakkıdır – o zaman oy pusulasında sen kendin yer alırsın.",
+    "explanation": "Aktif seçme hakkı, oy kullanabileceğin anlamına gelir. Pasif seçilme hakkı ise seçilebileceğin, yani kendin aday olabileceğin anlamına gelir. Almanya'da oy kullanma zorunluluğu yoktur."
+  },
+  "F246": {
+    "hint": "Hükümet Bonn'dan taşındığından beri şansölye, Reichstag'ın yakınındaki büyük ve modern bir binada çalışıyor.",
+    "explanation": "Federal Şansölye çoğunlukla Berlin'dedir, çünkü Federal Şansölyelik binası (Bundeskanzleramt) ve Bundestag oradadır. Bonn 1990'a kadar Federal Cumhuriyet'in başkentiydi, ancak hükümet 1999'da Berlin'e taşındı. Bellevue Sarayı (Schloss Bellevue) şansölyenin değil, Federal Başkan'ın makamıdır."
+  },
+  "F247": {
+    "hint": "Marş, Hoffmann von Fallersleben'in \"Almanların Şarkısı\" (Lied der Deutschen) adlı şiirinin üçüncü kıtasıdır. Demokrasi için de önemli olan üç değerden bahseder.",
+    "explanation": "Alman milli marşı \"Einigkeit und Recht und Freiheit\" (birlik, hukuk ve özgürlük) sözleriyle başlar. \"Lied der Deutschen\"in üçüncü kıtasıdır, melodisi Joseph Haydn'a aittir. \"Freude schöner Götterfunken\" Avrupa marşıdır, \"Deutschland einig Vaterland\" GDR'nin marşından gelir ve \"Völker, hört die Signale\" \"Enternasyonal\"den alınmıştır."
+  },
+  "F248": {
+    "hint": "Başkanlık kürsüsünün arkasındaki büyük duvara bak. Oradaki kuşu Alman euro madeni paralarından ve kimlik kartından da tanırsın.",
+    "explanation": "Genel kurul salonunun duvarında Federal Kartal (Bundesadler) asılıdır; Almanya Federal Cumhuriyeti'nin arma hayvanıdır. Yuvarlak şekli yüzünden pek çok kişi ona şaka yollu \"şişko tavuk\" der. İmparatorluk kartalı (Reichsadler) ve imparatorluk tacı (Reichskrone), Almanya'nın bir imparatorluk (Kaiserreich ya da Reich) olduğu eski dönemlerin simgeleridir."
+  },
+  "F249": {
+    "hint": "Almanya'da ten rengi, insanlara başkalarından farklı davranmak için bir sebep olamaz. Temel Yasa'nın 3. maddesi, tüm insanların yasa önünde eşit olduğunu söyler.",
+    "explanation": "Burada eşit muamele hakkı ihlal ediliyor. Kimse kökeni veya ten rengi yüzünden dezavantajlı duruma düşürülemez – bu, Temel Yasa'da (madde 3) ve Genel Eşit Muamele Yasası'nda yazar. Toplanma özgürlüğü, serbest dolaşım hakkı ve düşünce özgürlüğünün yüzme havuzuna girişle hiçbir ilgisi yoktur."
+  },
+  "F250": {
+    "hint": "Seçim kampanyasını ve propagandasını partiler seçimden önce yapar. Aranan, oyunu kullanma konusundaki kişisel hakkındır.",
+    "explanation": "Oy kullanma hakkın varsa, aktif seçme hakkına sahipsin. Bundestag seçiminde bu hakka 18 yaşından itibaren Alman vatandaşı olarak sahipsin. Seçim kampanyası ve seçim propagandası, partilerin seçimden önce oy kazanmak için yaptıklarıdır."
+  },
+  "F251": {
+    "hint": "Şubat 2025'teki Bundestag seçiminden sonra CDU'lu bir politikacı şansölye oldu. Daha önce Bundestag'da muhalefet lideriydi.",
+    "explanation": "Federal Şansölye Friedrich Merz'dir (CDU). Mayıs 2025'te Bundestag tarafından seçildi. Angela Merkel 2005'ten 2021'e kadar, Gerhard Schröder ise 1998'den 2005'e kadar şansölyeydi. Ursula von der Leyen, AB Komisyonu Başkanı'dır."
+  },
+  "F252": {
+    "hint": "Bakım sigortası herkes için zorunludur ve – emeklilik ve sağlık sigortası gibi – kısmen işveren tarafından ödenir.",
+    "explanation": "Bakım sigortası (Pflegeversicherung) sosyal sigortanın bir parçasıdır. Sosyal sigortanın beş dalı vardır: sağlık, bakım, emeklilik, işsizlik ve kaza sigortası. Yani bakım sigortası, kaza sigortasının bir parçası değil, onun yanında ayrı bir daldır. Ev eşyası, sorumluluk ve yangın sigortaları özel sigortalardır."
+  },
+  "F253": {
+    "hint": "GDR (Doğu Almanya), Federal Cumhuriyet'ten kısa süre sonra kuruldu ve yeniden birleşmeyle sona erdi.",
+    "explanation": "GDR 1949'dan 1990'a kadar vardı. 7 Ekim 1949'da kuruldu ve 3 Ekim 1990'da yeniden birleşmeyle sona erdi. Duvar 1961'de inşa edildi; 1933–1945 arası ise Nasyonal Sosyalizm dönemiydi."
+  },
+  "F254": {
+    "hint": "Bir iş başvurusu sadece işle ilgili sebeplerle reddedilebilir. Bir insanın dış görünüşü bunlardan biri değildir.",
+    "explanation": "Adam işi sadece koyu teni yüzünden alamıyorsa, bu ayrımcılıktır. Temel Yasa ve Genel Eşit Muamele Yasası bunu yasaklar. Deneyim eksikliği, zayıf Almanca veya çok yüksek maaş beklentisi ise nesnel sebepler olabilir."
+  },
+  "F255": {
+    "hint": "BSW, 2025 Bundestag seçiminde ikinci oyların yaklaşık %4,97'sini aldı – ve yine de Bundestag'a giremedi.",
+    "explanation": "Bir partinin Bundestag'a girebilmesi için ikinci oyların (Zweitstimme) en az %5'ini alması gerekir. Buna %5 barajı (5 %-Hürde) denir. Baraj, parlamentonun birçok küçük partiye bölünmesini ve hükümet kurmanın zorlaşmasını önlemek içindir."
+  },
+  "F256": {
+    "hint": "Devlet, herkesin ihtiyaç duyduğu ve dükkândan öylece satın alınamayan şeylerle ilgilenir – örneğin altyapı ve eğitim.",
+    "explanation": "Devlet yollar ve okullar inşa eder, çünkü altyapı ve eğitim onun görevleri arasındadır. Arabaları, otobüsleri, gıdaları ve giysileri özel şirketler üretir ve satar. Almanya'da gazeteler özel işletmelerdir; devlet onları dağıtmaz."
+  },
+  "F257": {
+    "hint": "Şubat 2025'teki Bundestag seçiminin sonucunu düşün. Birlik (CDU/CSU) en güçlü parti oldu ve hükümette olmayan bir parti ikinci oldu.",
+    "explanation": "2025 Bundestag seçiminden sonra CDU/CSU ve AfD, Bundestag'daki en büyük iki meclis grubudur (Fraktion). CDU/CSU en güçlü, AfD ikinci en güçlü parti oldu. SPD üçüncü sırada; Yeşiller ve Die Linke daha küçüktür."
+  },
+  "F258": {
+    "hint": "Aranan, özellikle Köln, Mainz ve Düsseldorf'ta büyük geçit törenleriyle kutlanan, Karnaval'ın (Karneval ya da Fasching) bir günüdür.",
+    "explanation": "Gül Pazartesisi'nde (Rosenmontag) pek çok insan renkli kostümler ve maskeler giyer. Bu gün, özellikle Ren bölgesinde, büyük geçit törenleriyle Karnaval'ın doruk noktasıdır. Münih'teki Oktoberfest'te ise pek çok kişi Dirndl ve Lederhose gibi geleneksel kıyafetler giyer, ama maske takmaz."
+  },
+  "F259": {
+    "hint": "GDR'nin 1952'ye kadar eyaletleri vardı; 1990'da bunlar yeniden kuruldu – örneğin Saksonya, Türingen ve Brandenburg. Doğudaki tüm eyaletleri say, ama Berlin'i sayma.",
+    "explanation": "1990'da beş yeni eyalet katıldı: Brandenburg, Mecklenburg-Ön Pomeranya, Saksonya, Saksonya-Anhalt ve Türingen. Doğu Berlin, Batı Berlin ile birleşerek Berlin eyaletini oluşturdu; yeni eyalet olarak sayılmaz. O zamandan beri Almanya'nın 16 eyaleti var."
+  },
+  "F260": {
+    "hint": "Cevaplardan üçü devletin gerçek görevleridir. Herkesin boş zamanı için kendisinin ödemesi gereken şeyi düşün.",
+    "explanation": "Devlet vatandaşlarının tatil seyahatlerini ödemez – herkes tatilini kendisi öder. Ama devlet ebeveynlere çocuk parası (Kindergeld) öder. Ayrıca sporcuları destekler ve müzelere maddi yardım yapar."
+  },
+  "F261": {
+    "hint": "Antisemitizm, Yahudilere karşı nefret veya önyargı demektir. Almanya'da Nasyonal Sosyalistlerin suçları hakkında bazı yalanları yaymak suçtur bile.",
+    "explanation": "Holokost'u inkâr etmek antisemitizmdir ve Almanya'da suçtur. Nasyonal Sosyalistler yaklaşık altı milyon Yahudiyi öldürdü. Bir Yahudi bayramına katılmak veya Yahudi bir takıma karşı futbol oynamak antisemitizm değildir. İsrail hükümetinin politikasını eleştirmek de, genel olarak Yahudilere yönelik olmadığı sürece serbesttir."
+  },
+  "F262": {
+    "hint": "Parlamento Berlin'deki Reichstag binasında toplanır ve üyeleri her dört yılda bir halk tarafından seçilir.",
+    "explanation": "Tüm Almanya'nın parlamentosu Bundestag'dır. Milletvekilleri halk tarafından seçilir. Federal Konvansiyon (Bundesversammlung) sadece Federal Başkan'ı seçmek için toplanır. Volkskammer GDR'nin parlamentosuydu, Federal Yüksek Mahkeme (Bundesgerichtshof) ise bir mahkemedir."
+  },
+  "F263": {
+    "hint": "Maskeler Karnaval'a, renkli yumurtalar Paskalya'ya uyar. Aralık ayında pek çok aile ormandan oturma odasına bir şey getirir.",
+    "explanation": "Noel'de Almanya'da pek çok insan bir çam ağacını (Noel ağacı) toplar, yıldızlar ve ışıklarla süsler. Maskeyle kılık değiştirmek Karnaval'a, renkli yumurta saklamak Paskalya'ya aittir. Kapının önüne bal kabağı ise Cadılar Bayramı'nda (Halloween) konur."
+  },
+  "F264": {
+    "hint": "Hukuk devletinde insanları sadece devlet – yani polis ve mahkemeler – gözaltına alabilir, o da sadece yasada yazan bir sebeple. Dikkat: Aranan, buna AİT OLMAYAN şeydir.",
+    "explanation": "Hukuk devletinde kimse sebepsiz yere tutuklanamaz, özel bir polis ise bunu hiç yapamaz. Sadece devlet polisi gözaltına alabilir ve bunu bir hâkimin incelemesi gerekir. Barışçıl gösteri yapmak, hükümeti eleştirmek ve bir suçtan sonra tutuklanmak ise hukuk devletine aittir."
+  },
+  "F265": {
+    "hint": "Sınırlar İki Artı Dört Antlaşması ile kesin olarak tanındı. Bu antlaşmayı birleşmeden kısa süre önce iki Alman devleti ve dört galip devlet imzaladı.",
+    "explanation": "Almanya bugünkü sınırlarına 1990'dan beri sahiptir. 3 Ekim 1990'daki yeniden birleşmeyle GDR'nin toprakları katıldı ve sınırlar İki Artı Dört Antlaşması ile kesin olarak belirlendi. Federal Cumhuriyet 1949'da kuruldu, ama o zaman sadece batıda."
+  },
+  "F266": {
+    "hint": "Devlet başkanı Federal Başkan'dır. Şimdiki başkan eskiden dışişleri bakanıydı ve bir SPD politikacısıdır.",
+    "explanation": "Devlet başkanı Federal Başkan Frank-Walter Steinmeier'dir. 2017'den beri görevdedir ve daha önce dışişleri bakanıydı. Joachim Gauck onun selefiydi (2012–2017). Bärbel Bas ve Bodo Ramelow başka politikacılardır, ama Federal Başkan değildir."
+  },
+  "F267": {
+    "hint": "\"Özgür\" şu demektir: Kimse sana baskı yapamaz – ne kime oy vereceğin konusunda ne de oy kullanıp kullanmayacağın konusunda.",
+    "explanation": "Özgür seçim şu demektir: Herkes zorlama olmadan oy kullanıp kullanmayacağına ve kime oy vereceğine karar verir. Kimse seni tehdit edemez veya nasıl oy vereceğini sana dayatamaz. Nerede oy kullanacağını ise serbestçe seçemezsin – seçim bildirim kartında (Wahlbenachrichtigung) yazan sandık yerine gidersin (ya da posta yoluyla oy kullanırsın)."
+  },
+  "F268": {
+    "hint": "\"Egemen\", devlette en yüksek güce sahip olandır. Demokraside bu bir hükümdar ya da tek bir devlet organı değil, tüm vatandaşların bütünüdür.",
+    "explanation": "Halk egemenliği şu demektir: Tüm devlet gücü halktan kaynaklanır. Bu, Temel Yasa'nın 20. maddesinde böyle yazar. Halk bu gücü seçimler ve oylamalar yoluyla kullanır. 1918'den beri Prusya kralı yoktur."
+  },
+  "F269": {
+    "hint": "Paskalya'da bahçede, \"Paskalya Tavşanı\"nın sakladığı renkli şeyler aranır.",
+    "explanation": "Paskalya'da pek çok insan yumurtaları boyar ve çoğu zaman çocuklar için saklar. Havai fişekler yılbaşı gecesi (Silvester) atılır, çam ağacı ise Noel'de süslenir. Bal kabakları Cadılar Bayramı'nda kapının önüne konur."
+  },
+  "F270": {
+    "hint": "27 Ocak 1945'te Sovyet ordusu, işgal altındaki Polonya'da büyük bir kampı kurtardı.",
+    "explanation": "27 Ocak, Nasyonal Sosyalizmin kurbanlarını anma günüdür. 1945'te bu gün Sovyet askerleri Auschwitz imha kampını kurtardı. Avrupa'da İkinci Dünya Savaşı ancak 8 Mayıs 1945'te sona erdi, Temel Yasa 23 Mayıs 1949'da, yeniden birleşme ise 3 Ekim 1990'da geldi."
+  },
+  "F271": {
+    "hint": "CDU; Konrad Adenauer, Helmut Kohl, Angela Merkel ve Friedrich Merz'in partisidir. \"D\" harfi \"Deutsch\" (Alman) anlamına gelmez.",
+    "explanation": "CDU, \"Christlich Demokratische Union\" (Hristiyan Demokrat Birlik) demektir. 1945'te kuruldu ve Adenauer, Kohl, Merkel ve Merz gibi pek çok Federal Şansölye çıkardı. Bavyera'da CDU yerine onun kardeş partisi CSU seçime girer."
+  },
+  "F272": {
+    "hint": "Hukuk devletinde yasalar herkes için geçerlidir – hükümet, polis ve resmi kurumlar için de.",
+    "explanation": "Hukuk devleti (Rechtsstaat) şu demektir: Devlet de yasalara uymak zorundadır. Resmi kurumlar ve polis sadece bir yasa izin verdiğinde harekete geçebilir ve bağımsız mahkemeler onları denetler. Buradaki \"Rechts\" kelimesinin sağcı partilerle hiçbir ilgisi yoktur; yasalara da çoğunlukla parlamentolar karar verir."
+  },
+  "F273": {
+    "hint": "Bundestag seçiminde iki oyun var: Biriyle seçim bölgendeki bir kişiyi, diğeriyle bir partiyi seçersin. Yani sistem iki seçim türünü birleştirir.",
+    "explanation": "Almanya'nın seçim sistemi, çoğunluk ve nispi temsil sistemlerinden oluşur. Birinci oyla (Erststimme) seçim bölgendeki bir adayı (çoğunluk sistemi), ikinci oyla (Zweitstimme) bir partiyi (nispi temsil) seçersin. Üç sınıflı seçim hakkı eskiden Prusya'da vardı; servete dayalı seçim hakkında (Zensuswahlrecht) ise oy hakkı servete bağlıydı."
+  },
+  "F274": {
+    "hint": "1970'lerdeki Doğu Antlaşmaları (Ostverträge), Polonya ve Sovyetler Birliği ile ilişkileri iyileştirmek içindi. Federal Şansölye 1970'te Varşova'da Getto anıtının önünde diz çöktü.",
+    "explanation": "Willy Brandt (SPD), Doğu Antlaşmaları ile özdeşleşmiştir. Federal Şansölye olarak 1970'lerin başında Sovyetler Birliği, Polonya ve GDR ile antlaşmalar yaptı – bu onun \"Yeni Doğu Politikası\"ydı (Neue Ostpolitik). 1971'de bunun için Nobel Barış Ödülü'nü aldı. Gorbaçov bir Alman politikacı değil, Sovyetler Birliği'nin lideriydi."
+  },
+  "F275": {
+    "hint": "Pfingsten (Hamsin Yortusu) Paskalya'dan 50 gün sonra kutlanır ve Pfingstmontag tüm Almanya'da tatil günüdür.",
+    "explanation": "Pfingsten (Hamsin Yortusu) Hristiyan bir bayramdır. Paskalya'dan 50 gün sonradır ve Hristiyanlar, Kutsal Ruh'un İsa'nın havarilerine indiğini kutlar. Pfingstmontag sadece Bavyera'da değil, tüm Almanya'da resmi tatildir."
+  },
+  "F276": {
+    "hint": "Bundeswehr 1955'te kuruldu. Askerleri, tankları, gemileri ve uçakları vardır ve ülkeyi korur.",
+    "explanation": "Bundeswehr, Almanya Federal Cumhuriyeti'nin ordusudur. 1955'te kuruldu ve NATO'nun bir parçasıdır. Polis ise başka bir şeydir: Ülke içinde güvenliği ve düzeni sağlar."
+  },
+  "F277": {
+    "hint": "İlgili cümle Temel Yasa'nın 20. maddesinde yazar. Demokraside kimin oy verdiğini ve böylece gücü kime verdiğini düşün.",
+    "explanation": "Halk egemenliği şu demektir: Devlet gücü halktan kaynaklanır (Temel Yasa madde 20). Halk parlamentoyu seçer ve böylece kimin yöneteceğini belirler. Federal Anayasa Mahkemesi de anayasanın üstünde değildir, onu korumak zorundadır. Bir kralın hükümdarlığı demokrasiye uymaz."
+  },
+  "F278": {
+    "hint": "3 Ekim 1990'dan beri Doğu ve Batı Almanya yeniden tek bir devlettir. Diğer cevaplar AB veya NATO ile ilgilidir.",
+    "explanation": "GDR'nin 3 Ekim 1990'da katılmasına Almanya'nın yeniden birleşmesi (Deutsche Wiedervereinigung) denir. O zamandan beri Almanya yeniden tek bir devlettir ve 3 Ekim Alman Birliği Günü'dür. AB'nin ve NATO'nun doğuya genişlemesi daha sonra geldi ve Doğu Avrupa'daki başka ülkeleri ilgilendiriyordu."
+  },
+  "F279": {
+    "hint": "Bir partinin ikinci oyların belirli bir yüzdesine ihtiyacı vardır. Bu terimi spordan tanıyor olabilirsin: Bir engelin üzerinden atlamak gerekir.",
+    "explanation": "Asgari oy oranına %5 barajı (5 %-Hürde, kelime anlamıyla \"%5 engeli\") denir. Bir partinin Bundestag'a girebilmesi için ikinci oyların en az %5'ini alması gerekir. Böylece parlamentoda çok fazla küçük parti olmaz."
+  },
+  "F280": {
+    "hint": "SPD, Almanya'nın en eski partisidir; Willy Brandt, Helmut Schmidt ve Olaf Scholz bu partinin üyesiydi. Avusturya'daki kardeş partisinin adı SPÖ'dür ve neredeyse aynı adı taşır.",
+    "explanation": "SPD, \"Sozialdemokratische Partei Deutschlands\" (Almanya Sosyal Demokrat Partisi) demektir. Almanya'nın en eski partisidir, kökleri 1863'e kadar uzanır. Tanınmış SPD'li şansölyeler Willy Brandt, Helmut Schmidt, Gerhard Schröder ve Olaf Scholz'dur."
+  },
+  "F281": {
+    "hint": "Bu dönemde her pazar bir çelenkteki mumlardan bir tane daha yakılır ve çocuklar her gün bir takvimin küçük bir kapısını açar.",
+    "explanation": "Noel'den önceki dört haftaya Advent dönemi (Adventszeit) denir. Dört Advent pazarının her birinde Advent çelengindeki mumlardan bir tane daha yakılır ve pek çok çocuğun bir Advent takvimi vardır. Azizler Günü (Allerheiligen) 1 Kasım'da, Hasat Şükran Bayramı (Erntedankfest) ise sonbahardadır."
+  },
+  "F282": {
+    "hint": "Almanya'da siyaset hakkında eleştiri ve tartışma düşünce özgürlüğüyle korunur. Biri kamuya açık şekilde nefrete ve şiddete kışkırttığında ise suç olur.",
+    "explanation": "İsrail'in yok edilmesi için kamuya açık bir çağrı Almanya'da yasaktır ve cezalandırılabilir. İsrail'in politikasını eleştirmek veya tartışmak ise serbesttir – bunu düşünce özgürlüğü korur. Kendi arsana İsrail bayrağı asmak da serbesttir."
+  },
+  "F283": {
+    "hint": "FDP liberal bir partidir. Bireyin özgürlüğünü ve piyasa ekonomisini vurgular – adının ilk kelimesi de buna uyar.",
+    "explanation": "FDP, \"Freie Demokratische Partei\" (Hür Demokrat Parti) demektir. Liberal bir partidir ve örneğin CDU veya SPD ile sık sık federal hükümetlerde ortak oldu. Diğer isimler mevcut değildir."
+  },
+  "F284": {
+    "hint": "Temel Yasa'da (madde 38) beş seçim ilkesi vardır: genel, doğrudan, … ve üç tane daha. Bunlardan biri, kime oy verdiğini kimsenin görmemesi anlamına gelir.",
+    "explanation": "Almanya'da seçimler özgür, eşit ve gizlidir – ayrıca genel ve doğrudandır (Temel Yasa madde 38). Özgür, zorlama olmadan; eşit, her oyun aynı değerde olması; gizli ise kime oy verdiğini kimsenin görememesi demektir. Bu yüzden \"açık\" yanlıştır."
+  },
+  "F285": {
+    "hint": "Bu mahkeme Karlsruhe'dedir ve anayasa ile ilgili sorularda en yüksek mahkemedir. Temel Yasa, Almanya'nın anayasasıdır.",
+    "explanation": "Karlsruhe'deki Federal Anayasa Mahkemesi, Temel Yasa'yı yorumlar. Örneğin bir yasanın Temel Yasa ile uyumlu olup olmadığını inceler. Sulh mahkemeleri (Amtsgericht), yüksek bölge mahkemeleri (Oberlandesgericht) ve idare mahkemeleri ise normal anlaşmazlıklara ve ceza davalarına karar verir."
+  },
+  "F286": {
+    "hint": "Bir seçimde partinin yeterince ikinci oyu olmalıdır, yoksa sandalye alamaz. Konu seçimdir, parlamentodaki yoklama değil.",
+    "explanation": "%5 barajı, bir partinin parlamentoya girmek için ihtiyaç duyduğu asgari oy oranıdır. İkinci oyların %5'inden azını alırsa normalde Bundestag'da sandalye alamaz. Bundestag'da veya Bundesrat'ta yoklama veya oylamalarla hiçbir ilgisi yoktur."
+  },
+  "F287": {
+    "hint": "Almanya'da halk şansölyeyi doğrudan seçmez. Bunu parlamentodaki seçilmiş milletvekilleri yapar.",
+    "explanation": "Federal Şansölye, Federal Başkan'ın önerisi üzerine Bundestag tarafından seçilir. Halk sadece Bundestag'ı seçer. Federal Konvansiyon (Bundesversammlung) şansölyeyi değil, Federal Başkan'ı seçer."
+  },
+  "F288": {
+    "hint": "Bundestag seçiminde Berlin'deki parlamento için milletvekillerini ve partileri seçersin. Şansölyeyi ise daha sonra bu milletvekilleri seçer.",
+    "explanation": "Bundestag seçimi, tüm Almanya'nın parlamentosunun seçimidir. Eyaletlerin parlamentolarına Landtag (eyalet parlamentosu) denir ve bunlar Landtag seçimlerinde seçilir. Şansölyeyi Bundestag, Federal Başkan'ı ise Federal Konvansiyon seçer."
+  },
+  "F289": {
+    "hint": "Kabine, federal hükümettir; yani bakanlar ve onların başı. Bu kişi politikanın ana çizgilerini belirler.",
+    "explanation": "Federal Şansölye, Federal Kabine'yi yönetir. Politikanın ana çizgilerini belirler ve bakanları önerir. Federal Başkan devlet başkanıdır, ama hükümete dahil değildir. Bundestag Başkanı ise parlamentonun oturumlarını yönetir."
+  },
+  "F290": {
+    "hint": "İnsanlar bir hükümetten memnun değilse, bir sonraki seçimde bir şeyleri değiştirebilirler – tamamen barışçıl bir şekilde.",
+    "explanation": "Düzenli seçimler, seçmenlerin çoğunluğu isterse hükümetin barışçıl şekilde değişmesini mümkün kılar. Böylece güç sadece belli bir süre için verilir. Seçimler eski yasaları korumak için yapılmaz ve Almanya'da kimse vatandaşları oy kullanmaya zorlamaz."
+  },
+  "F291": {
+    "hint": "Şansölyeyi vatandaşlar doğrudan değil, halkın Berlin'deki parlamentoda seçilmiş temsilcileri seçer.",
+    "explanation": "Bundestag, Federal Başkan'ın önerisi üzerine Federal Şansölye'yi seçer. Halk sadece Bundestag milletvekillerini seçer. Federal Konvansiyon Federal Başkan'ı seçer; federal hükümet ise ancak şansölye seçildikten sonra kurulur."
+  },
+  "F292": {
+    "hint": "Seçimden önce sandık yerinin yazdığı bir mektup alırsın. Bu mektup, kaydının bulunduğu yerden gelir.",
+    "explanation": "Bir seçimden önce belediyenden bir seçim bildirim kartı (Wahlbenachrichtigung) alırsın. Belediye, nüfus kaydını ve seçmen listesini tutar. Mektupta ne zaman ve nerede oy kullanabileceğin yazar; bu mektupla posta yoluyla oy kullanmak için de başvurabilirsin."
+  },
+  "F293": {
+    "hint": "Weimar Cumhuriyeti'ni düşün: O zamanlar Reichstag'da çok sayıda küçük parti vardı ve istikrarlı çoğunluklar bulmak zordu.",
+    "explanation": "%5 barajı, çok sayıda küçük parti hükümet kurmayı zorlaştırdığı için vardır. Weimar Cumhuriyeti'nde böyle bir baraj yoktu; parlamentoda pek çok parti vardı ve hükümetler sık sık değişiyordu. Baraj, istikrarlı çoğunlukları kolaylaştırmak içindir."
+  },
+  "F294": {
+    "hint": "Bundestag'da veya Landtag'da otururlar ve seçim bölgelerindeki ya da partilerindeki insanları temsil ederler.",
+    "explanation": "Parlamentonun seçilmiş üyelerine milletvekili (Abgeordnete) denir. Bundestag'da 2025'ten beri 630 milletvekili var. Eyalet başbakanları (Ministerpräsident) ve şansölyeler hükümet başkanıdır; büyükelçiler ise Almanya'yı yurt dışında temsil eder."
+  },
+  "F295": {
+    "hint": "Federal Başkan'ı Federal Konvansiyon, eyalet başbakanını (Ministerpräsident) Landtag seçer. Şansölyeyi daha sonra kimin seçtiğini düşün.",
+    "explanation": "Halk doğrudan Bundestag'ı seçer. Bundestag daha sonra Federal Şansölye'yi seçer, Federal Konvansiyon Federal Başkan'ı seçer ve Landtag bir eyaletin başbakanını (Ministerpräsident) seçer."
+  },
+  "F296": {
+    "hint": "Oy pusulasında iki oyun var: Her sütunda sadece bir çarpı işareti koyabilirsin. Dört resimdeki çarpıların nerede olduğuna dikkatlice bak.",
+    "explanation": "1 numaralı oy pusulası geçerlidir: Birinci oyda bir çarpı (SPD adayı) ve ikinci oyda bir çarpı (CDU) vardır. İki oyunu farklı partilere de verebilirsin. 2 numaralı pusulada ikinci oyda iki çarpı, 3 ve 4 numaralı pusulalarda ise birinci oyda birden fazla çarpı var – bu geçersizdir."
+  },
+  "F297": {
+    "hint": "Seçim günü sandık yerine gidemiyorsan, önceden posta yoluyla oy kullanabilirsin.",
+    "explanation": "Bundestag ve Landtag seçimlerinde posta yoluyla oy kullanmaya (Briefwahl) izin vardır: Oy pusulanı postayla gönderirsin. Telefonla oy kullanmak mümkün değildir ve herkes oyunu kendisi kullanmak zorundadır – bir koca da karısı yerine oy kullanamaz. Bundestag seçiminde ancak 18 yaşından itibaren oy kullanılabilir."
+  },
+  "F298": {
+    "hint": "Almanya 1957'de Roma Antlaşmaları'nı imzaladı – Fransa, İtalya ve Benelüks ülkeleriyle birlikte. Bundan daha sonra büyük bir Avrupa devletler birliği doğdu.",
+    "explanation": "Almanya, Avrupa Birliği'nin kurucu üyesidir. Federal Cumhuriyet, 1950'lerde beş ülkeyle birlikte Avrupa Topluluklarını kurdu; bunlardan AB doğdu. Federal Cumhuriyet NATO'ya ancak 1955'te, Birleşmiş Milletler'e ise 1973'te girdi. Varşova Paktı'na GDR üyeydi."
+  },
+  "F299": {
+    "hint": "Almanya'da çalışanların onda birinden azı serbest meslek sahibidir. Çoğunun bir iş sözleşmesi vardır ve her ay maaş alır.",
+    "explanation": "Almanya'da çalışanların çoğu maaşlı çalışan (Angestellte), işçi veya devlet memurudur (Beamte) – bir şirkette veya bir resmi kurumda çalışırlar. Onda birinden azı serbest meslek sahibidir. Gönüllü çalışma isteğe bağlıdır ve ücretsizdir; bu bir kazanç getiren iş değildir."
+  },
+  "F300": {
+    "hint": "Anlaşma, Lüksemburg'daki küçük bir yerin adını taşır. Dünyadaki tüm ülkeler için değil, sadece üye ülkeler arasındaki sınırlar için geçerlidir.",
+    "explanation": "Schengen Anlaşması sayesinde Almanlar Avrupa'daki pek çok ülkeye pasaport kontrolü olmadan seyahat edebilir. Ama anlaşma tüm ülkeler için geçerli değildir: Örneğin İrlanda buna katılmıyor. Dışarıdan Almanya'ya gelenler hâlâ kontrol edilir. Ayrıca her yerde euro ile ödeme yapılamaz."
+  },
+  "BW01": {
+    "hint": "Eyaletin renkleri siyah ve altındır. Armadaki hayvanlar, Svabya'dan gelen eski bir imparator ailesi olan Staufer'lerden (Hohenstaufen) gelir.",
+    "explanation": "1 numaralı resim Baden-Württemberg'in armasıdır: altın zemin üzerinde üç siyah aslan, üstünde bir taç. Aslanlar Staufer'lerin armasından gelir. 2 numaralı resim Türingen (yıldızlı kırmızı-beyaz aslan), 3 numaralı Saksonya-Anhalt, 4 numaralı ise Hamburg'dur (kapılı kale)."
+  },
+  "BW02": {
+    "hint": "Odenwald ve Neckar nehri, Baden-Württemberg'in kuzeyindedir. Nordfriesland (Kuzey Frizya) Kuzey Denizi kıyısında, Altötting ise Bavyera'dadır.",
+    "explanation": "Neckar-Odenwald-Kreis, Baden-Württemberg'in kuzeyinde bir ilçedir (Landkreis). Nordfriesland Schleswig-Holstein'da, Altötting Bavyera'da ve Mecklenburgische Seenplatte Mecklenburg-Ön Pomeranya'dadır."
+  },
+  "BW03": {
+    "hint": "Almanya'nın şehir-devlet olmayan tüm eyaletlerinde eyalet hükümetinin başı aynı unvanı taşır. Bir belediye başkanı sadece bir şehri veya belediyeyi yönetir.",
+    "explanation": "Baden-Württemberg'de hükümet başkanına Başbakan (Ministerpräsident) denir. Onu Landtag seçer. Belediye başkanı bir belediyeyi yönetir; \"Premier Minister\" veya \"Birinci Bakan\" başka ülkelerdeki unvanlardır."
+  },
+  "BW04": {
+    "hint": "Bundestag her dört yılda bir seçilir. Baden-Württemberg Landtag'ının yasama dönemi bir yıl daha uzundur.",
+    "explanation": "Baden-Württemberg Landtag'ı (eyalet parlamentosu) beş yıl için seçilir. Bundestag ise her dört yılda bir seçilir. Bugün neredeyse tüm eyaletlerde yasama dönemi beş yıldır."
+  },
+  "BW05": {
+    "hint": "Bir eyalet, eyalet içindeki işlerle ilgilenir, örneğin okullar, polis ve mahkemeler. Ama diğer devletlerle ilişkiler federal devletin (Bund) işidir.",
+    "explanation": "Baden-Württemberg'in dışişleri bakanı yoktur. Dış politika federal devletin görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Maliye, iç güvenlik ve adalet ise eyaletlerin de görevleridir; bu yüzden eyaletlerde bu bakanlar vardır."
+  },
+  "BW06": {
+    "hint": "Baden-Württemberg'deki yerel seçimlerde gençler de oy kullanabilir – seçme yaşı Bundestag seçimindekinden daha düşüktür.",
+    "explanation": "Baden-Württemberg'deki yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bundestag seçiminde seçme yaşı 18'dir. Almanya'da 14 yaşında hiçbir resmi seçimde oy kullanılamaz."
+  },
+  "BW07": {
+    "hint": "Bayrağın renklerini armada da bulursun: altın zemin üzerinde siyah aslanlar.",
+    "explanation": "Baden-Württemberg'in eyalet bayrağı siyah-altındır. Renkler, altın zemin üzerinde üç siyah aslan bulunan armadan gelir. Beyaz-mavi ise Bavyera'nın bayrağıdır."
+  },
+  "BW08": {
+    "hint": "Her eyalette siyaset, demokrasi ve seçimler hakkında tarafsız bilgi veren bir devlet kurumu vardır – kitaplar, kurslar ve internet siteleriyle.",
+    "explanation": "Siyasi konular hakkında Eyalet Siyasi Eğitim Merkezi'nden (Landeszentrale für politische Bildung) bilgi alabilirsin. Bu kurum tarafsız bilgiler, kurslar ve etkinlikler sunar. Zabıta dairesi (Ordnungsamt) belediyede güvenlik ve düzenle ilgilenir, Tüketici Danışma Merkezi (Verbraucherzentrale) ise alışveriş ve sözleşmeler konusunda danışmanlık yapar."
+  },
+  "BW09": {
+    "hint": "Mercedes-Benz ve Porsche'nin genel merkezleri Neckar nehri kıyısındaki bu şehirdedir. Eyaletin en büyük şehridir.",
+    "explanation": "Stuttgart, Baden-Württemberg'in eyalet başkentidir; Landtag (eyalet parlamentosu) ve eyalet hükümeti burada bulunur. Mannheim, Karlsruhe ve Heidelberg eyaletin büyük ve tanınmış şehirleridir ama başkent değildir. Federal Anayasa Mahkemesi (Bundesverfassungsgericht) Karlsruhe'dedir."
+  },
+  "BW10": {
+    "hint": "Baden-Württemberg Almanya'nın en güneybatısındadır; Fransa ve İsviçre ile sınırı vardır. Doğudaki büyük komşusu Bavyera'dır.",
+    "explanation": "2 numara Baden-Württemberg'dir: Güneybatıda, Ren nehri ve Konstanz Gölü (Bodensee) kıyısındadır. 4 numara güneydoğudaki Bavyera, 1 numara Rheinland-Pfalz, 3 numara Hessen'dir."
+  },
+  "BY01": {
+    "hint": "Bavyera arması, Bavyera bayrağıyla aynı deseni gösterir; bu bayrağı örneğin Oktoberfest'te her yerde görürsün.",
+    "explanation": "2 numaralı resim Bavyera'nın armasıdır: üstünde taç olan beyaz-mavi baklava desenleri. Üç siyah aslanlı 1 numaralı resim Baden-Württemberg, ayılı ve surlu 3 numaralı resim Saksonya-Anhalt, boğa başlı ve griffonlu 4 numaralı resim Mecklenburg-Batı Pomeranya'dır."
+  },
+  "BY02": {
+    "hint": "Aranan ilçe, Yukarı Bavyera'da, Avusturya sınırına yakın, ünlü bir Katolik hac yerinin adını taşır.",
+    "explanation": "Altötting, Yukarı Bavyera'da bir ilçedir (Landkreis) ve ünlü bir hac yeridir. Prignitz Brandenburg'da, Nordfriesland Schleswig-Holstein'da, Rhein-Sieg bölgesi (Rhein-Sieg-Kreis) ise Kuzey Ren-Vestfalya'dadır."
+  },
+  "BY03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Bavyera eyalet parlamentosu (Bayerischer Landtag) biraz daha seyrek seçilir.",
+    "explanation": "Bavyera eyalet parlamentosu (Landtag) 5 yıl için seçilir. Son seçim Ekim 2023'teydi. Bundestag'ın yasama dönemi ise 4 yıldır."
+  },
+  "BY04": {
+    "hint": "Örneğin Aşağı Saksonya veya Baden-Württemberg'in aksine Bavyera, yerel seçimlerde seçme yaşını düşürmedi.",
+    "explanation": "Bavyera'da yerel seçimlerde ancak 18 yaşından itibaren oy kullanılabilir, tıpkı Bundestag ve eyalet parlamentosu seçimlerinde olduğu gibi. Diğer birçok eyalette 16 yaşındakiler yerel seçimlerde oy kullanabilir, Bavyera'da ise kullanamaz."
+  },
+  "BY05": {
+    "hint": "Bavyera armasındaki baklava desenlerini düşün. Bu deseni Oktoberfest'te de her yerde görürsün.",
+    "explanation": "Bavyera'nın eyalet renkleri beyaz ve mavidir. Bayrağın iki şeritli ve bilinen baklava desenli olmak üzere iki türü vardır. Siyah-altın ise örneğin Baden-Württemberg'in renkleridir."
+  },
+  "BY06": {
+    "hint": "Bavyera eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Bavyera eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "BY07": {
+    "hint": "Oktoberfest her yıl bu şehirde yapılır. Bavyera'nın en büyük şehridir.",
+    "explanation": "Münih, Bavyera'nın eyalet başkentidir; Landtag ve eyalet hükümeti (Staatsregierung) burada bulunur. Nürnberg Bavyera'nın ikinci büyük şehridir; Regensburg ve Ingolstadt da Bavyera şehirleridir ama başkent değildir."
+  },
+  "BY08": {
+    "hint": "Markus Söder (CSU) 2018'den beri bu görevdedir. Şehir-devlet olmayan tüm eyaletlerde (Flächenländer) hükümet başkanı aynı unvanı taşır.",
+    "explanation": "Bavyera'da hükümet başkanına Başbakan (Ministerpräsident) denir; 2018'den beri bu kişi Markus Söder'dir (CSU). Belediye başkanı bir şehri veya belediyeyi yönetir. Almanya'da \"Premierminister\" veya \"Birinci Bakan\" (Erster Minister) yoktur."
+  },
+  "BY09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Bavyera eyaletinde dış politikadan sorumlu bir bakan yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "BY10": {
+    "hint": "Bavyera en büyük eyalettir. Güneydoğudadır; Avusturya ve Çekya ile sınırı vardır.",
+    "explanation": "4 numara Bavyera'dır: Alplerin bulunduğu, güneydoğudaki büyük eyalet. 2 numara Baden-Württemberg, 1 numara Hessen, 3 numara Türingen'dir."
+  },
+  "BE01": {
+    "hint": "Berlin'in armasındaki hayvanın Almanca adı, şehrin adına benzer. Beyaz zemin üzerinde dik durur.",
+    "explanation": "4 numaralı resim Berlin'in armasıdır: taçlı beyaz bir kalkan üzerinde siyah bir ayı (Bär). Kaleli 1 numaralı resim Hamburg, anahtarlı 2 numaralı resim Bremen, çizgili aslanlı 3 numaralı resim Hessen'dir."
+  },
+  "BE02": {
+    "hint": "Aranan ilçe başkentin en kuzeyindedir. Altona Hamburg'a, Prignitz Brandenburg'a aittir.",
+    "explanation": "Pankow, Berlin'in 12 ilçesinden (Bezirk) biridir. Prignitz Brandenburg'da bir ilçe, Mecklenburg Göller Bölgesi (Mecklenburgische Seenplatte) Mecklenburg-Batı Pomeranya'da bir ilçe, Altona ise Hamburg'un bir ilçesidir."
+  },
+  "BE03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Berlin Temsilciler Meclisi (Abgeordnetenhaus) biraz daha seyrek seçilir.",
+    "explanation": "Berlin'in eyalet parlamentosunun adı Temsilciler Meclisi'dir (Abgeordnetenhaus) ve 5 yıl için seçilir. 2021 seçimi birçok hata nedeniyle 2023'te tekrarlanmak zorunda kalındı. Bundestag ise 4 yıl için seçilir."
+  },
+  "BE04": {
+    "hint": "Berlin, ilçe meclisi (Bezirksverordnetenversammlung) seçiminde henüz reşit olmayan gençlere de oy hakkı verir.",
+    "explanation": "Berlin'de ilçe meclisi (Bezirksverordnetenversammlung) seçimlerinde 16 yaşından itibaren oy kullanılabilir. Bundestag seçimi için ise 18 yaşında olmak gerekir."
+  },
+  "BE05": {
+    "hint": "Berlin bayrağında ayı, açık renkli orta şeridin üzerindedir. Üstte ve altta canlı renkli birer şerit vardır.",
+    "explanation": "Berlin'in eyalet bayrağı kırmızı-beyaz-kırmızıdır ve ortasında siyah Berlin ayısı vardır. Yani renkleri beyaz ve kırmızıdır. Siyah-altın veya yeşil-beyaz-kırmızı başka renklerdir."
+  },
+  "BE06": {
+    "hint": "Berlin eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Berlin eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "BE07": {
+    "hint": "Şehir-devlet, aynı zamanda bir eyalet olan tek bir şehirdir. Aranan, Almanya'nın en büyük şehridir.",
+    "explanation": "Berlin bir şehir-devlettir: Şehir aynı zamanda bir eyalettir. Üç şehir-devlet vardır: Berlin, Hamburg ve Bremen. Brandenburg, Hessen ve Saarland ise birçok şehir ve belediyeden oluşan eyaletlerdir (Flächenländer)."
+  },
+  "BE08": {
+    "hint": "Eskiden Willy Brandt ve Klaus Wowereit bu görevdeydi. Unvan Hamburg ve Bremen'dekinden farklıdır ve içinde Almanca \"regieren\" (yönetmek) ile ilgili bir kelime vardır.",
+    "explanation": "Berlin'de hükümet başkanına İktidarda Belediye Başkanı (Regierender Bürgermeister) denir. Bu kişi eyalet hükümeti olan Senato'yu yönetir. Bremen'de hükümet başkanına Senato Başkanı, şehir-devlet olmayan eyaletlerde ise Başbakan (Ministerpräsident) denir. Lord Belediye Başkanları (Oberbürgermeister), kendi başına eyalet olmayan büyük şehirleri yönetir."
+  },
+  "BE09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Berlin eyaletinde dış politikadan sorumlu bir senatör yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "BE10": {
+    "hint": "Berlin Almanya'nın doğusundadır ve her tarafı Brandenburg ile çevrilidir.",
+    "explanation": "4 numara Berlin'dir: doğuda, Brandenburg'un ortasındaki küçük nokta. 1 numara Bremen, 2 numara Saarland, 3 numara Hamburg'dur."
+  },
+  "BB01": {
+    "hint": "Brandenburg'a \"die Mark\" da denir. Bilinen Brandenburg şarkısı \"Märkische Heide\"de şöyle denir: \"Steige hoch, du roter …\" (\"Yüksel, sen kırmızı …\") – işte armadaki hayvan budur.",
+    "explanation": "1 numaralı resim Brandenburg'un armasıdır: beyaz zemin üzerinde kırmızı bir kartal, \"Märkischer Adler\". 2 numaralı resim Rheinland-Pfalz, 3 numaralı resim Saarland, üç aslanlı 4 numaralı resim Baden-Württemberg'dir."
+  },
+  "BB02": {
+    "hint": "Aranan ilçe Brandenburg'un kuzeybatısında, yaklaşık olarak Berlin ile Hamburg arasında, Elbe nehri kıyısındadır.",
+    "explanation": "Prignitz, Brandenburg'da bir ilçedir (Landkreis). Amberg-Sulzbach Bavyera'da, Rhein-Sieg bölgesi Kuzey Ren-Vestfalya'da, Vogtlandkreis ise Saksonya'dadır."
+  },
+  "BB03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Brandenburg eyalet parlamentosu (Landtag) biraz daha seyrek seçilir.",
+    "explanation": "Brandenburg eyalet parlamentosu (Landtag) 5 yıl için seçilir; son seçim Eylül 2024'teydi. Bundestag ise her 4 yılda bir seçilir."
+  },
+  "BB04": {
+    "hint": "Brandenburg'da henüz okula giden ve reşit olmayan gençler de oy kullanabilir.",
+    "explanation": "Brandenburg'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir, hatta eyalet parlamentosu seçiminde bile. Bundestag seçiminde 18 yaşında olmak gerekir."
+  },
+  "BB05": {
+    "hint": "Bayrakta, Brandenburg armasının renklerinde iki yatay şerit vardır: kartal ve onun açık renkli zemini.",
+    "explanation": "Brandenburg'un eyalet bayrağı kırmızı-beyazdır, çoğu zaman ortasında kırmızı kartal vardır. Renkler armadan gelir: beyaz zemin üzerinde kırmızı kartal."
+  },
+  "BB06": {
+    "hint": "Brandenburg eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Brandenburg eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "BB07": {
+    "hint": "Aranan şehir Berlin'in hemen yanındadır. Büyük Friedrich'in Sanssouci Sarayı oradadır.",
+    "explanation": "Potsdam, Brandenburg'un eyalet başkentidir; Landtag ve eyalet hükümeti burada bulunur. Cottbus, Frankfurt (Oder) ve Brandenburg an der Havel eyaletin diğer şehirleridir. Dikkat: Brandenburg an der Havel şehri eyaletle aynı adı taşır ama başkent değildir."
+  },
+  "BB08": {
+    "hint": "Brandenburg, Bavyera gibi şehir-devlet olmayan bir eyalettir (Flächenland). Oradaki eyalet hükümeti başkanı, Bavyera'daki Markus Söder ile aynı unvanı taşır.",
+    "explanation": "Brandenburg'da hükümet başkanına, şehir-devlet olmayan tüm eyaletlerde olduğu gibi, Başbakan (Ministerpräsident) denir. Belediye başkanı bir şehri veya belediyeyi yönetir. Almanya'da \"Premierminister\" veya \"Birinci Bakan\" (Erster Minister) yoktur."
+  },
+  "BB09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Brandenburg eyaletinde dış politikadan sorumlu bir bakan yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "BB10": {
+    "hint": "Brandenburg, Berlin'i çevreler. Ortasında bir \"delik\" olan eyalete dikkat et.",
+    "explanation": "4 numara Brandenburg'dur: Doğudadır ve Berlin'i çevreler. 1 numara Aşağı Saksonya, 2 numara Saksonya-Anhalt, 3 numara Mecklenburg-Batı Pomeranya'dır."
+  },
+  "HB01": {
+    "hint": "Bremen Katedrali Havari Petrus'a adanmıştır. Armada, Petrus'un sık sık birlikte gösterildiği bir nesne görürsün.",
+    "explanation": "3 numaralı resim Bremen'in armasıdır: kırmızı zemin üzerinde taçlı gümüş bir anahtar. 1 numaralı resim Schleswig-Holstein, üç aslanlı 2 numaralı resim Baden-Württemberg, baklava desenli 4 numaralı resim Bavyera'dır."
+  },
+  "HB02": {
+    "hint": "Aranan semt Bremen'in güneydoğusunda, Weser nehri kıyısındadır. Babelsberg Potsdam'a, Pankow Berlin'e aittir.",
+    "explanation": "Hemelingen, Bremen'in bir semtidir (Stadtteil). Pankow Berlin'in bir ilçesi, Babelsberg Potsdam'ın bir semti, Altona ise Hamburg'un bir ilçesidir."
+  },
+  "HB03": {
+    "hint": "Bremen burada bir istisnadır: Bürgerschaft Mayıs 2023'te seçildi, bir sonraki seçim 2027'de.",
+    "explanation": "Bremen eyalet parlamentosu (Bremische Bürgerschaft) 4 yıl için seçilir; son seçim Mayıs 2023'teydi. Diğer eyaletlerin neredeyse hepsi artık eyalet parlamentolarını 5 yıl için seçer. Bundestag da 4 yıl için seçilir."
+  },
+  "HB04": {
+    "hint": "Bremen, 18 yaşından küçük gençlere eyalet parlamentosu seçiminde de oy hakkı veren ilk eyaletti.",
+    "explanation": "Bremen'de Bürgerschaft seçiminde 16 yaşından itibaren oy kullanılabilir. Bremen böylece 2011'de bunu bir eyalet parlamentosu seçiminde izin veren ilk eyalet oldu. Bundestag seçimi için 18 yaşında olmak gerekir."
+  },
+  "HB05": {
+    "hint": "Bremen bayrağında çok sayıda ince şerit ve kenarda bir dama deseni vardır. Görünüşünden dolayı ona \"Speckflagge\" (domuz pastırması bayrağı) da denir.",
+    "explanation": "Bremen bayrağı kırmızı-beyazdır: Birçok kırmızı ve beyaz şeridi vardır, direk tarafında da dama deseni bulunur. Kırmızı ve beyaz, Hansa şehirlerinin tipik renkleridir. Siyah-altın veya yeşil-beyaz-kırmızı Bremen'e ait değildir."
+  },
+  "HB06": {
+    "hint": "Bremen eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Bremen eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "HB07": {
+    "hint": "Şehir-devlet, aynı zamanda kendi başına bir eyalet olan şehirdir. Aranan, Weser nehri kıyısındaki bir Hansa şehridir.",
+    "explanation": "Bremen bir şehir-devlettir; Bremerhaven şehri de bu eyalete aittir. Erfurt Türingen'in, Münih ise Bavyera'nın başkentidir. Frankfurt büyük bir şehirdir ama kendi başına bir eyalet değildir."
+  },
+  "HB08": {
+    "hint": "Bremen'de eyalet hükümetine \"Senato\" denir. \"İktidarda Belediye Başkanı\" (Regierender Bürgermeister) ve \"İlk Belediye Başkanı\" (Erster Bürgermeister) unvanları Berlin ve Hamburg'a aittir.",
+    "explanation": "Bremen'de hükümet başkanına Senato Başkanı (Präsident des Senats) denir; bu kişi aynı zamanda belediye başkanıdır. 2019'dan beri bu görevde Andreas Bovenschulte (SPD) vardır. İktidarda Belediye Başkanı Berlin'deki, İlk Belediye Başkanı ise Hamburg'daki unvandır."
+  },
+  "HB09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Bremen eyaletinde dış politikadan sorumlu bir senatör yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "HB10": {
+    "hint": "Bremen kuzeybatıda, Weser nehri kıyısındadır ve her tarafı Aşağı Saksonya ile çevrilidir. Çok küçüktür.",
+    "explanation": "1 numara Bremen'dir: kuzeybatıda, Aşağı Saksonya'nın ortasındaki küçük nokta. 3 numara Elbe kıyısındaki Hamburg, 4 numara Berlin, 2 numara Saarland'dır."
+  },
+  "HH01": {
+    "hint": "Hamburg kendine \"Dünyaya Açılan Kapı\" (Tor zur Welt) der. Buna uygun olarak armada kuleli ve kapılı bir yapı vardır.",
+    "explanation": "2 numaralı resim Hamburg'un armasıdır: kırmızı zemin üzerinde üç kuleli ve kapılı beyaz bir kale. Atlı 1 numaralı resim Aşağı Saksonya, 3 numaralı resim Kuzey Ren-Vestfalya, 4 numaralı resim Saksonya-Anhalt'tır."
+  },
+  "HH02": {
+    "hint": "Aranan ilçe şehir merkezinin batısında, Elbe nehri kıyısındadır. Ünlü balık pazarı oradadır.",
+    "explanation": "Altona, Hamburg'un yedi ilçesinden (Bezirk) biridir. Pankow Berlin'in bir ilçesi, Hemelingen Bremen'in bir semti, Mecklenburg Göller Bölgesi (Mecklenburgische Seenplatte) ise Mecklenburg-Batı Pomeranya'da bir ilçedir."
+  },
+  "HH03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Hamburg eyalet parlamentosu (Hamburgische Bürgerschaft) biraz daha seyrek seçilir.",
+    "explanation": "Hamburg eyalet parlamentosu (Hamburgische Bürgerschaft) 5 yıl için seçilir; son seçim Mart 2025'teydi. Bremen'de ise Bürgerschaft sadece 4 yıl için seçilir."
+  },
+  "HH04": {
+    "hint": "Hamburg'da henüz reşit olmayan gençler de oy kullanabilir.",
+    "explanation": "Hamburg'da ilçe meclisleri (Bezirksversammlungen) seçiminde 16 yaşından itibaren oy kullanılabilir, Bürgerschaft seçiminde de. Bundestag seçimi için 18 yaşında olmak gerekir."
+  },
+  "HH05": {
+    "hint": "Bayrak, Hamburg armasındaki kaleyi canlı renkli bir zemin üzerinde açık bir renkte gösterir.",
+    "explanation": "Hamburg bayrağı kırmızı zemin üzerinde beyaz bir kale gösterir; yani renkleri beyaz ve kırmızıdır. Kırmızı ve beyaz, Hansa şehirlerinin tipik renkleridir. Siyah-sarı veya yeşil-beyaz-kırmızı Hamburg'a ait değildir."
+  },
+  "HH06": {
+    "hint": "Hamburg eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Hamburg eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "HH07": {
+    "hint": "Şehir-devlet, aynı zamanda bir eyalet olan şehirdir. Aranan, Elbe nehri kıyısında büyük limanı olan bir şehirdir.",
+    "explanation": "Hamburg bir şehir-devlettir: Şehir aynı zamanda bir eyalettir. Diğer şehir-devletler Berlin ve Bremen'dir. Saksonya, Bavyera ve Türingen ise birçok şehirden oluşan eyaletlerdir (Flächenländer)."
+  },
+  "HH08": {
+    "hint": "Peter Tschentscher (SPD) 2018'den beri bu görevdedir. Yardımcısının unvanı \"İkinci Belediye Başkanı\"dır (Zweite Bürgermeisterin).",
+    "explanation": "Hamburg'da hükümet başkanına İlk Belediye Başkanı (Erster Bürgermeister) denir; 2018'den beri bu kişi Peter Tschentscher'dir (SPD). Senato'yu o yönetir. İktidarda Belediye Başkanı (Regierender Bürgermeister) Berlin'deki, Başbakan (Ministerpräsident) ise şehir-devlet olmayan eyaletlerdeki unvandır."
+  },
+  "HH09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Hamburg eyaletinde dış politikadan sorumlu bir senatör yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "HH10": {
+    "hint": "Hamburg, Elbe nehri kıyısında, Schleswig-Holstein ile Aşağı Saksonya arasında, Kuzey Denizi'ne yakındır.",
+    "explanation": "3 numara Hamburg'dur: kuzeyde, Elbe kıyısındaki nokta. 1 numara daha batıda, Weser kıyısındaki Bremen, 4 numara Berlin, 2 numara Saarland'dır."
+  },
+  "HE01": {
+    "hint": "Hessen armasındaki hayvan, mavi zemin üzerinde kırmızı-beyaz çizgili yırtıcı bir hayvandır.",
+    "explanation": "1 numaralı resim Hessen'in armasıdır: mavi zemin üzerinde kırmızı-beyaz çizgili, taçlı bir aslan. Ayılı 2 numaralı resim Berlin, 3 numaralı resim Schleswig-Holstein, yeşil sedef otu çelengi (Rautenkranz) olan 4 numaralı resim Saksonya'dır."
+  },
+  "HE02": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Hessen eyalet parlamentosu (Hessischer Landtag) biraz daha seyrek seçilir.",
+    "explanation": "Hessen eyalet parlamentosu (Landtag) 5 yıl için seçilir; son seçim Ekim 2023'teydi. Bundestag ise 4 yıl için seçilir."
+  },
+  "HE03": {
+    "hint": "Taunus, Frankfurt'un kuzeyinde alçak bir dağ sırasıdır. Ammerland Aşağı Saksonya'da, Altötting Bavyera'dadır.",
+    "explanation": "Main-Taunus-Kreis, Hessen'de, Frankfurt am Main'ın batısında bir ilçedir. Prignitz Brandenburg'da, Ammerland Aşağı Saksonya'da, Altötting ise Bavyera'dadır."
+  },
+  "HE04": {
+    "hint": "Hessen'de yerel seçimler için yaş sınırı, Bundestag seçimindekiyle aynıdır.",
+    "explanation": "Hessen'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Örneğin Aşağı Saksonya gibi bazı başka eyaletlerde 16 yaşındakiler de oy kullanabilir, Hessen'de ise kullanamaz."
+  },
+  "HE05": {
+    "hint": "Bayrağın renkleri, Hessen armasındaki çizgili aslandan gelir.",
+    "explanation": "Hessen'in eyalet bayrağı kırmızı-beyazdır: üstte kırmızı, altta beyaz. Bunlar armadaki çizgili aslanın renkleridir. Armadaki mavi bayrakta yoktur."
+  },
+  "HE06": {
+    "hint": "Hessen eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Hessen eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "HE07": {
+    "hint": "Aranan şehir Ren kıyısında, Mainz'ın karşısındadır ve sıcak kaplıcalarıyla tanınır. Hessen'in en büyük şehri değildir.",
+    "explanation": "Wiesbaden, Hessen'in eyalet başkentidir; Landtag ve eyalet hükümeti burada bulunur. Frankfurt am Main Hessen'in en büyük şehridir ama başkent değildir. Kassel ve Darmstadt eyaletin diğer şehirleridir."
+  },
+  "HE08": {
+    "hint": "Boris Rhein (CDU) 2022'den beri bu görevdedir. Şehir-devlet olmayan tüm eyaletlerde (Flächenländer) hükümet başkanı aynı unvanı taşır.",
+    "explanation": "Hessen'de hükümet başkanına Başbakan (Ministerpräsident) denir; 2022'den beri bu kişi Boris Rhein'dır (CDU). Belediye başkanı bir şehri veya belediyeyi yönetir. Almanya'da \"Premierminister\" veya \"Birinci Bakan\" (Erster Minister) yoktur."
+  },
+  "HE09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Hessen eyaletinde dış politikadan sorumlu bir bakan yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "HE10": {
+    "hint": "Hessen Almanya'nın ortasındadır ve başka bir ülkeyle sınırı yoktur. Güneyinde Frankfurt am Main vardır.",
+    "explanation": "3 numara Hessen'dir: Ortada, Kuzey Ren-Vestfalya, Rheinland-Pfalz ve Türingen arasındadır. 1 numara Kuzey Ren-Vestfalya, 2 numara Rheinland-Pfalz, 4 numara Türingen'dir."
+  },
+  "MV01": {
+    "hint": "Arma eyaletin iki bölümünü birleştirir: Mecklenburg taçlı bir hayvan başını, Vorpommern (Batı Pomeranya) ise kırmızı bir masal yaratığını gösterir.",
+    "explanation": "3 numaralı resim Mecklenburg-Batı Pomeranya'nın armasıdır: solda Mecklenburg için taçlı siyah bir boğa başı, sağda Vorpommern için kırmızı bir griffon. 1 numaralı resim Türingen, kırmızı kartallı 2 numaralı resim Brandenburg, atlı 4 numaralı resim Aşağı Saksonya'dır."
+  },
+  "MV02": {
+    "hint": "Aranan ilçe, çok sayıda gölü olan bir bölgenin adını taşır, örneğin Müritz gölü.",
+    "explanation": "Mecklenburg Göller Bölgesi (Mecklenburgische Seenplatte), Mecklenburg-Batı Pomeranya'da bir ilçedir; tamamı Almanya içinde kalan en büyük göl olan Müritz buradadır. Vogtlandkreis Saksonya'da, Rhein-Sieg bölgesi Kuzey Ren-Vestfalya'da, Prignitz ise Brandenburg'dadır."
+  },
+  "MV03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Schwerin'deki eyalet parlamentosu (Landtag) biraz daha seyrek seçilir.",
+    "explanation": "Mecklenburg-Batı Pomeranya eyalet parlamentosu (Landtag) 5 yıl için seçilir. Bundestag ise 4 yıl için seçilir."
+  },
+  "MV04": {
+    "hint": "Mecklenburg-Batı Pomeranya'da yerel seçimlerde henüz reşit olmayan gençler de oy kullanabilir.",
+    "explanation": "Mecklenburg-Batı Pomeranya'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bundestag seçimi için ise 18 yaşında olmak gerekir."
+  },
+  "MV05": {
+    "hint": "Bayrakta diğer çoğu bayraktan daha fazla renk vardır, çünkü eyaletin iki bölümünün renklerini birleştirir.",
+    "explanation": "Mecklenburg-Batı Pomeranya bayrağında mavi, beyaz, sarı ve kırmızı şeritler vardır. Bayrak, Mecklenburg'un (mavi, sarı, kırmızı) ve Pomeranya'nın (mavi, beyaz) eski renklerini birleştirir. Siyah-kırmızı-altın ise Almanya Federal Cumhuriyeti'nin bayrağıdır."
+  },
+  "MV06": {
+    "hint": "Mecklenburg-Batı Pomeranya eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Mecklenburg-Batı Pomeranya eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "MV07": {
+    "hint": "Aranan şehir büyük bir gölün kıyısındadır ve bugün Landtag'ın bulunduğu ünlü bir masal şatosu vardır. Eyaletin en büyük şehri değildir.",
+    "explanation": "Schwerin, Mecklenburg-Batı Pomeranya'nın eyalet başkentidir; Landtag Schwerin Şatosu'nda bulunur. Rostock eyaletin en büyük şehridir ama başkent değildir. Wismar ve Greifswald, Baltık Denizi kıyısındaki diğer şehirlerdir."
+  },
+  "MV08": {
+    "hint": "Mecklenburg-Batı Pomeranya, Bavyera gibi şehir-devlet olmayan bir eyalettir (Flächenland). Oradaki eyalet hükümeti başkanı, Bavyera'daki Markus Söder ile aynı unvanı taşır.",
+    "explanation": "Mecklenburg-Batı Pomeranya'da hükümet başkanına, şehir-devlet olmayan tüm eyaletlerde olduğu gibi, Başbakan (Ministerpräsident veya kadınsa Ministerpräsidentin) denir. Belediye başkanı bir şehri veya belediyeyi yönetir. Almanya'da \"Premierminister\" veya \"Birinci Bakan\" (Erster Minister) yoktur."
+  },
+  "MV09": {
+    "hint": "Bir eyaletin başka ülkelerde kendi büyükelçilikleri yoktur. Hangi politikayı sadece Federal Hükümet yürütür, bunu düşün.",
+    "explanation": "Anayasa'ya (Grundgesetz) göre diğer devletlerle ilişkiler federal devletin (Bund) görevidir; bunun için Berlin'de Federal Dışişleri Bakanlığı (Auswärtiges Amt) vardır. Bu yüzden Mecklenburg-Batı Pomeranya eyaletinde dış politikadan sorumlu bir bakan yoktur. İçişleri, adalet ve maliye ise eyaletlerin de görevleri arasındadır."
+  },
+  "MV10": {
+    "hint": "Mecklenburg-Batı Pomeranya kuzeydoğuda, Baltık Denizi kıyısındadır ve Polonya ile sınırı vardır. Rügen adası bu eyalete aittir.",
+    "explanation": "3 numara Mecklenburg-Batı Pomeranya'dır: kuzeydoğuda, Baltık Denizi kıyısındaki eyalet. 1 numara Schleswig-Holstein, 2 numara Saksonya-Anhalt, 4 numara Brandenburg'dur (Berlin'in çevresinde)."
+  },
+  "NI01": {
+    "hint": "Aşağı Saksonya armasındaki hayvan, üzerine binilebilen bir hayvandır. Kırmızı zemin üzerinde şaha kalkmıştır.",
+    "explanation": "3 numaralı resim Aşağı Saksonya'nın armasıdır: kırmızı zemin üzerinde şaha kalkmış beyaz bir at, \"Sachsenross\" (Sakson atı). Baklava desenli 1 numaralı resim Bavyera, 2 numaralı resim Schleswig-Holstein, yeşil sedef otu çelengi (Rautenkranz) olan 4 numaralı resim Saksonya'dır."
+  },
+  "NI02": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Hannover'deki eyalet parlamentosu (Landtag) biraz daha seyrek seçilir.",
+    "explanation": "Aşağı Saksonya eyalet parlamentosu (Niedersächsischer Landtag) 5 yıl için seçilir; son seçim Ekim 2022'deydi. Bundestag ise 4 yıl için seçilir."
+  },
+  "NI03": {
+    "hint": "Aşağı Saksonya, 1996'da yerel seçimlerde 18 yaşından küçük gençlere de oy hakkı veren ilk eyaletti.",
+    "explanation": "Aşağı Saksonya'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Aşağı Saksonya bunu 1996'da ilk eyalet olarak getirdi. Bundestag seçimi için 18 yaşında olmak gerekir."
+  },
+  "NI04": {
+    "hint": "Aranan ilçe kuzeybatıda, Oldenburg'a ve Zwischenahner Meer gölüne yakındır. Nordfriesland adı benzer gelir ama Schleswig-Holstein'a aittir.",
+    "explanation": "Ammerland, Aşağı Saksonya'da, Oldenburg'un kuzeybatısında bir ilçedir (Landkreis). Nordfriesland Schleswig-Holstein'da, Rhein-Sieg bölgesi Kuzey Ren-Vestfalya'da, Vogtlandkreis ise Saksonya'dadır."
+  },
+  "NI05": {
+    "hint": "Aşağı Saksonya eyaletine ait, devlet kurumu olan ama partiler karşısında tarafsız bir yer aranıyor. Tüm Almanya için de böyle bir kurum var, merkezi Bonn'da; demokrasi hakkında ücretsiz kitaplar ve broşürler dağıtır.",
+    "explanation": "Her eyaletin bir Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) vardır, Aşağı Saksonya eyaletinin de. Bu kurum siyaset, demokrasi ve tarih hakkında tarafsız ve çoğu zaman ücretsiz bilgi verir. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dini topluluklardır."
+  },
+  "NI06": {
+    "hint": "Eyalet bayrağının ortasında kırmızı üzerinde beyaz atlı arma var. Arkasındaki şeritleri Almanya'nın her yerindeki federal binalardan tanıyorsun.",
+    "explanation": "Aşağı Saksonya'nın bayrağı, federal bayrak gibi siyah-kırmızı-altın renklidir; ortasında eyalet arması (kırmızı üzerinde beyaz Sakson atı) bulunur. Siyah-sarı Baden-Württemberg'in bayrağıdır, beyaz-mavi ise Bavyera'ya aittir."
+  },
+  "NI07": {
+    "hint": "Şehir Leine nehri kıyısındadır ve dünyanın en büyük sanayi fuarlarından biriyle ve Expo 2000 ile tanınır. Wolfsburg'u ise daha çok VW şehri olarak biliyorsun.",
+    "explanation": "Hannover, Aşağı Saksonya'nın eyalet başkentidir; Landtag (eyalet parlamentosu) ve eyalet hükümeti burada bulunur. Wolfsburg (VW), Braunschweig ve Osnabrück Aşağı Saksonya'nın büyük şehirleridir ama başkent değildir."
+  },
+  "NI08": {
+    "hint": "Aşağı Saksonya, kuzeybatıda Kuzey Denizi kıyısındaki büyük eyalettir. Hollanda ile sınırı vardır ve küçük Bremen şehrini çepeçevre sarar.",
+    "explanation": "Aşağı Saksonya 1 numaradır: kuzeybatıda, Kuzey Denizi kıyısı olan ve Bremen'in içinde bir ada gibi durduğu büyük eyalet. 2 numara Türingen, 3 numara Saksonya-Anhalt, 4 numara Saksonya'dır."
+  },
+  "NI09": {
+    "hint": "Bir şehrin başındaki kişinin unvanı, koca bir federal eyaletin başındaki kişininkinden farklıdır. Örneğin Bavyera'da bu görevi Markus Söder yürütür ve unvan, şehir-devleti olmayan 13 eyaletin (Flächenländer) hepsinde aynıdır.",
+    "explanation": "Aşağı Saksonya'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Bu kişi Landtag (eyalet parlamentosu) tarafından seçilir ve eyalet hükümetini yönetir. Belediye başkanları (Bürgermeister) şehirleri ve belediyeleri yönetir; „Premierminister“ ise başka ülkelerde, örneğin Büyük Britanya'da kullanılan bir unvandır."
+  },
+  "NI10": {
+    "hint": "Düşün: Almanya adına başka devletlerle antlaşma yapan ve yurt dışında büyükelçilikleri olan kim – eyalet mi, federal devlet (Bund) mi?",
+    "explanation": "Aşağı Saksonya'nın Dışişleri Bakanı yoktur, çünkü dış politika federal devletin görevidir (Berlin'deki Federal Dışişleri Bakanlığı, Auswärtiges Amt). İçişleri Bakanı (örneğin polis), Adalet Bakanı (mahkemeler) ve Maliye Bakanı (eyalet bütçesi) her federal eyalette vardır."
+  },
+  "NW01": {
+    "hint": "Kuzey Ren-Vestfalya'nın arması eyaletin üç bölümünü birleştirir: yeşil üzerinde beyaz bir nehir (Ren), Vestfalya için şaha kalkmış bir at ve Lippe için bir gül.",
+    "explanation": "2 numaralı resim Kuzey Ren-Vestfalya'nın armasıdır: solda yeşil üzerinde beyaz dalgalı şerit (Ren), sağda kırmızı üzerinde beyaz Vestfalya atı, altta kırmızı Lippe gülü. Anahtarlı 1 numaralı resim Bremen, ayılı 3 numaralı resim Saksonya-Anhalt, üç aslanlı 4 numaralı resim Baden-Württemberg'dir."
+  },
+  "NW02": {
+    "hint": "Aradığın ilçe Bonn şehrinin çevresindedir ve adını iki nehirden alır. Diğer ilçeler uzakta, kıyıda ya da doğudadır.",
+    "explanation": "Rhein-Sieg bölgesi (Rhein-Sieg-Kreis) Kuzey Ren-Vestfalya'da, Bonn çevresinde, Ren ve Sieg nehirlerinin kıyısındadır. Ammerland Aşağı Saksonya'da, Nordfriesland Schleswig-Holstein'da, Vogtlandkreis ise Saksonya'dadır."
+  },
+  "NW03": {
+    "hint": "Federal Meclis (Bundestag) her 4 yılda bir seçilir, Kuzey Ren-Vestfalya'daki Landtag ise biraz daha seyrek. Kuzey Ren-Vestfalya'daki son eyalet seçimleri 2017 ve 2022'de yapıldı.",
+    "explanation": "Kuzey Ren-Vestfalya'daki Landtag (eyalet parlamentosu) 5 yıllığına seçilir (2017 ve 2022'de seçim yapıldı, bir sonraki 2027'de). Bundestag'ın görev süresi ise 4 yıldır."
+  },
+  "NW04": {
+    "hint": "Kuzey Ren-Vestfalya'da şehir ve belediye seçimlerinde öğrenciler bile söz sahibi olabilir – bunun için reşit olmak gerekmez.",
+    "explanation": "Kuzey Ren-Vestfalya'da yerel seçimlerde (belediye meclisi, belediye başkanı) 16 yaşından itibaren oy kullanılabilir. Bundestag seçiminde ise yaş sınırı 18'dir. 14 çok küçük bir yaştır, 20 ise Almanya'da hiçbir yerde seçmen yaşı değildir."
+  },
+  "NW05": {
+    "hint": "Bayrakta üç şerit var. Renkleri eyalet armasından gelir: Ren'in bulunduğu alandan ve Vestfalya atının bulunduğu alandan.",
+    "explanation": "Kuzey Ren-Vestfalya'nın bayrağı yeşil-beyaz-kırmızıdır – yeşil ve beyaz Renanya için, beyaz ve kırmızı Vestfalya için. Siyah-altın Kuzey Ren-Vestfalya'nın bayrağı değildir; kırmızı-beyaz ise örneğin Hessen'in bayrağıdır."
+  },
+  "NW06": {
+    "hint": "Aradığın şey, eyalete ait, tarafsız ve hiçbir partiye bağlı olmayan bir kurum. Demokrasi ve siyaset hakkında ücretsiz kitaplar, broşürler ve seminerler sunar.",
+    "explanation": "Kuzey Ren-Vestfalya Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung), siyaset hakkında tarafsız bilgi verir; örneğin ücretsiz kitapçıklar, etkinlikler ve seçimlerle ilgili bilgiler sunar. Tüketici Danışma Merkezi (Verbraucherzentrale) alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzeniyle ilgilenir, kiliseler ise dinle."
+  },
+  "NW07": {
+    "hint": "Başkent, Kuzey Ren-Vestfalya'nın en büyük şehri değildir. Ren kıyısındadır ve „Kö“ (Königsallee) adlı alışveriş caddesiyle tanınır.",
+    "explanation": "Düsseldorf Kuzey Ren-Vestfalya'nın eyalet başkentidir; Landtag ve eyalet hükümeti burada bulunur. Köln en büyük şehirdir, Bonn eskiden Federal Cumhuriyet'in başkentiydi, Dortmund ise Ruhr bölgesinde büyük bir şehirdir."
+  },
+  "NW08": {
+    "hint": "Kuzey Ren-Vestfalya batıda, Hollanda ve Belçika sınırındadır. Eyalet, Aşağı Saksonya'dan küçüktür ve onun güneyindedir.",
+    "explanation": "Kuzey Ren-Vestfalya 3 numaradır: batıda, Hollanda ve Belçika sınırında, Ren nehri ve Ruhr bölgesiyle. 1 numara Aşağı Saksonya, 2 numara Renanya-Pfalz, 4 numara Hessen'dir."
+  },
+  "NW09": {
+    "hint": "Bu kişi Düsseldorf'taki Landtag tarafından seçilir ve tüm eyalet bakanlarıyla birlikte eyalet hükümetini yönetir. Unvan, şehir-devleti olmayan 13 eyaletin (Flächenländer) hepsinde aynıdır.",
+    "explanation": "Kuzey Ren-Vestfalya'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Belediye başkanları bir şehri ya da belediyeyi yönetir. Premierminister ya da Birinci Bakan (Erster Minister) başka ülkelerdeki unvanlardır, Alman eyaletlerinde yoktur."
+  },
+  "NW10": {
+    "hint": "Bir federal eyaletin kendi polisi, kendi mahkemeleri ve kendi bütçesi vardır. Ama başka devletlerle ilişkileri Berlin'deki biri yürütür.",
+    "explanation": "Kuzey Ren-Vestfalya'nın Dışişleri Bakanı yoktur, çünkü dış politika federal devletin işidir (Federal Dışişleri Bakanlığı, Auswärtiges Amt). Buna karşılık Maliye Bakanı, İçişleri Bakanı ve Adalet Bakanı her federal eyalette vardır, çünkü eyaletler bütçelerini, polislerini ve yargılarını kendileri düzenler."
+  },
+  "RP01": {
+    "hint": "Armada altın bir taç ve üç bölüm var: beyaz üzerinde kırmızı bir haç (Trier), kırmızı üzerinde beyaz bir tekerlek (Mainz) ve siyah üzerinde altın bir aslan (Pfalz).",
+    "explanation": "1 numaralı resim Renanya-Pfalz'ın armasıdır: bir taç altında kırmızı Trier haçı, beyaz Mainz tekerleği ve altın Pfalz aslanı. Kaleli 2 numaralı resim Hamburg, kırmızı-beyaz çizgili aslanlı ve yıldızlı 3 numaralı resim Türingen, aslanlı ve ısırgan yapraklı 4 numaralı resim Schleswig-Holstein'dır."
+  },
+  "RP02": {
+    "hint": "Aradığın ilçe, adını Renanya-Pfalz'ın kuzeyinde, Koblenz'in doğusundaki bir alçak dağlık bölgeden alır. Diğer ilçeler Bavyera, Aşağı Saksonya ve Brandenburg'dadır.",
+    "explanation": "Westerwaldkreis, Renanya-Pfalz'da, Westerwald dağlık bölgesindedir. Altötting Bavyera'da, Emsland Aşağı Saksonya'da, Prignitz ise Brandenburg'dadır."
+  },
+  "RP03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Renanya-Pfalz'da eyalet seçimleri örneğin 2016 ve 2021'de yapıldı.",
+    "explanation": "Renanya-Pfalz'daki Landtag (eyalet parlamentosu) 5 yıllığına seçilir (örneğin 2016 ve 2021). Bundestag'ın görev süresi 4 yılla daha kısadır."
+  },
+  "RP04": {
+    "hint": "Renanya-Pfalz'ın eyalet bayrağında, taçlı eyalet arması sol üst köşededir. Arkasındaki şeritlerin renklerini federal bayrakta da görürsün.",
+    "explanation": "Renanya-Pfalz'ın bayrağı siyah-kırmızı-altın renklidir, eyalet arması sol üst köşededir. Yeşil-beyaz-kırmızı Kuzey Ren-Vestfalya'nın, siyah-sarı Baden-Württemberg'in, beyaz-kırmızı ise örneğin Türingen'in bayrağıdır."
+  },
+  "RP05": {
+    "hint": "Başkent Ren kıyısında, Wiesbaden'in karşısındadır. Katedrali, karnavalı ve ZDF televizyon kanalıyla tanınır.",
+    "explanation": "Mainz, Renanya-Pfalz'ın eyalet başkentidir ve Landtag ile eyalet hükümetinin merkezidir. Koblenz, Ludwigshafen ve Kaiserslautern de eyaletin büyük şehirleridir ama başkent değildir."
+  },
+  "RP06": {
+    "hint": "Kuzey Ren-Vestfalya veya Baden-Württemberg gibi komşu eyaletlerde gençler yerel seçimlerde oy kullanabilir. Renanya-Pfalz bu seçimler için seçmen yaşını düşürmedi.",
+    "explanation": "Renanya-Pfalz'da yerel seçimlerde 18 yaşından itibaren oy kullanılabilir – Bundestag seçiminde olduğu gibi. Bazı diğer federal eyaletlerde, örneğin Kuzey Ren-Vestfalya'da, yerel seçimlerde 16 yaşında oy kullanılabilir."
+  },
+  "RP07": {
+    "hint": "Aradığın şey, demokrasi, seçimler ve tarih hakkında bilgi veren, eyalete ait tarafsız bir kurum. Çoğu zaman ücretsiz olarak kitaplar, kitapçıklar ve seminerler sunar.",
+    "explanation": "Renanya-Pfalz Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung), siyaset hakkında partiler üstü bilgi verir. Tüketici Danışma Merkezi sözleşme ve alışveriş sorunlarında yardımcı olur, kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, kiliseler ise dini topluluklardır."
+  },
+  "RP08": {
+    "hint": "Renanya-Pfalz güneybatıda, Lüksemburg ve Fransa sınırındadır. Küçük Saarland hemen yanında bir köşe gibi durur.",
+    "explanation": "Renanya-Pfalz 1 numaradır: batıda, Belçika, Lüksemburg ve Fransa sınırında, Saarland'ın kuzeyinde. 2 numara Baden-Württemberg, 3 numara Hessen, 4 numara Bavyera'dır."
+  },
+  "RP09": {
+    "hint": "Bu kişi Mainz'daki Landtag tarafından seçilir ve eyalet bakanlarını atar. Unvan, şehir-devleti olmayan tüm Alman eyaletlerinde (Flächenländer) aynıdır.",
+    "explanation": "Renanya-Pfalz'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Belediye başkanları şehirleri ve belediyeleri yönetir. Premierminister ve Birinci Bakan (Erster Minister) başka ülkelerde vardır, Alman eyaletlerinde yoktur."
+  },
+  "RP10": {
+    "hint": "Bir eyalet polis, mahkemeler ve kendi parasıyla ilgilenir. Ama büyükelçilikler ve başka devletlerle antlaşmalar için Berlin'deki federal devlet (Bund) sorumludur.",
+    "explanation": "Renanya-Pfalz'ın Dışişleri Bakanı yoktur, çünkü dış politikayı federal devlet yürütür (Auswärtiges Amt). İçişleri Bakanı, Adalet Bakanı ve Maliye Bakanı her eyalet hükümetinde vardır."
+  },
+  "SL01": {
+    "hint": "Saarland'ın armasında taç yoktur ve arma dört alana bölünmüştür. Bunlardan biri beyaz üzerinde kırmızı bir haç, bir diğeri siyah üzerinde altın bir aslandır.",
+    "explanation": "4 numaralı resim Saarland'ın armasıdır: mavi üzerinde beyaz bir aslan, kırmızı Trier haçı, kırmızı çapraz bir şerit üzerinde üç beyaz kartal (Lorraine) ve siyah üzerinde altın bir aslanın bulunduğu dört alan. 1 numaralı resim benzer görünür ama Renanya-Pfalz'dır (taç, Mainz tekerleği). 2 numaralı resim Hessen, 3 numaralı resim Mecklenburg-Ön Pomeranya'dır."
+  },
+  "SL02": {
+    "hint": "Bazı federal eyaletlerde, örneğin Kuzey Ren-Vestfalya'da, gençler yerel seçimlerde oy kullanabilir. Saarland bu seçimler için seçmen yaşını düşürmedi.",
+    "explanation": "Saarland'da yerel seçimlerde 18 yaşından itibaren oy kullanılabilir, tıpkı Bundestag seçiminde olduğu gibi. Bazı diğer federal eyaletlerde, örneğin Kuzey Ren-Vestfalya'da, yerel seçimlerde yaş sınırı 16'dır."
+  },
+  "SL03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Saarland'da eyalet seçimleri örneğin 2017 ve 2022'de yapıldı.",
+    "explanation": "Saarland'daki Landtag (eyalet parlamentosu) 5 yıllığına seçilir (örneğin 2017, 2022, bir sonraki 2027'de). Bundestag'ın görev süresi 4 yılla daha kısadır."
+  },
+  "SL04": {
+    "hint": "Aradığın ilçe, Saarland'da, Saarbrücken'in kuzeydoğusundaki bir şehrin adını taşır. Altötting ise Bavyera'dadır.",
+    "explanation": "Neunkirchen, Saarland'da aynı adlı şehirden adını alan bir ilçedir. Rhein-Sieg bölgesi Kuzey Ren-Vestfalya'da, Mecklenburgische Seenplatte Mecklenburg-Ön Pomeranya'da, Altötting ise Bavyera'dadır."
+  },
+  "SL05": {
+    "hint": "Saarland bayrağının ortasında dört alanlı eyalet arması bulunur. Arkasındaki şeritler federal bayrakla aynı renklerdedir.",
+    "explanation": "Saarland'ın bayrağı siyah-kırmızı-altın renklidir, ortasında eyalet arması vardır. Yeşil-beyaz-kırmızı Kuzey Ren-Vestfalya'nın, siyah-sarı Baden-Württemberg'in, beyaz-mavi Bavyera'nın bayrağıdır."
+  },
+  "SL06": {
+    "hint": "Aradığın şey, demokrasi, seçimler ve tarih hakkında bilgi veren, eyalete ait tarafsız bir kurum. Broşürler ve seminerler sunar ve hiçbir partiye ait değildir.",
+    "explanation": "Saarland Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung), siyasi konular hakkında partiler üstü bilgi verir. Kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, kiliseler dini topluluklardır, Tüketici Danışma Merkezi ise tüketicilere alışveriş ve sözleşmeler konusunda danışmanlık yapar."
+  },
+  "SL07": {
+    "hint": "Başkent eyaletin en büyük şehridir ve tam Fransa sınırındadır. Völklingen'i ise bugün Dünya Mirası olan eski demir fabrikasıyla tanırsın.",
+    "explanation": "Saarbrücken, Saarland'ın eyalet başkentidir; Saar nehri kıyısında, Fransa sınırındadır. Neunkirchen, Völklingen ve Homburg Saarland'ın diğer şehirleridir ama başkent değildir."
+  },
+  "SL08": {
+    "hint": "İşaretli alanlardan üçü şehir-devletidir: Bremen, Hamburg ve Berlin. Saarland en güneybatıda, Fransa ve Lüksemburg sınırındadır.",
+    "explanation": "Saarland 2 numaradır: güneybatıda, Fransa ve Lüksemburg sınırında küçük bir alan eyaleti (Flächenland). 1 numara Bremen, 3 numara Hamburg, 4 numara Berlin'dir – bunlar üç şehir-devletidir."
+  },
+  "SL09": {
+    "hint": "Bu kişi Saarbrücken'deki Landtag tarafından seçilir ve eyalet hükümetini yönetir. Bavyera ya da Kuzey Ren-Vestfalya'daki hükümet başkanları da aynı unvanı taşır.",
+    "explanation": "Saarland'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Belediye başkanları bir şehri ya da belediyeyi yönetir. Premierminister ve Birinci Bakan (Erster Minister) başka ülkelere ait unvanlardır."
+  },
+  "SL10": {
+    "hint": "Küçük bir federal eyaletin bile kendi polisi, kendi mahkemeleri ve kendi bütçesi vardır. Peki Almanya'yı Fransa'ya ya da başka devletlere karşı kim temsil eder?",
+    "explanation": "Saarland'ın Dışişleri Bakanı yoktur, çünkü dış politika federal devletin görevidir (Auswärtiges Amt). Adalet Bakanı, İçişleri Bakanı ve Maliye Bakanı her federal eyalette vardır."
+  },
+  "SN01": {
+    "hint": "Saksonya armasında kalkanın üzerinde taç yoktur. Siyah ve altın şeritler gösterir; bunların üzerinden çapraz olarak yeşil bir şerit (bir „Rautenkranz“, sedef otu tacı) geçer.",
+    "explanation": "4 numaralı resim Saksonya'nın armasıdır: siyah-altın şeritler ve çapraz yeşil sedef otu tacı (Rautenkranz). Beyaz-mavi baklavalı 1 numaralı resim Bavyera, ayılı 2 numaralı resim Berlin, beyaz atlı 3 numaralı resim Aşağı Saksonya'dır."
+  },
+  "SN02": {
+    "hint": "Aradığın ilçe, adını Saksonya'nın güneybatısında, Bavyera ve Çekya sınırındaki bir bölgeden alır. Oradaki ana şehir Plauen'dir.",
+    "explanation": "Vogtlandkreis Saksonya'dadır, Plauen çevresindeki Vogtland bölgesinde. Altötting Bavyera'da, Nordfriesland Schleswig-Holstein'da, Uckermark ise Brandenburg'dadır."
+  },
+  "SN03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Saksonya'da eyalet seçimleri örneğin 2019 ve 2024'te yapıldı.",
+    "explanation": "Saksonya Landtag'ı (Sächsischer Landtag) 5 yıllığına seçilir (örneğin 2019 ve 2024). Bundestag'ın görev süresi ise 4 yıldır."
+  },
+  "SN04": {
+    "hint": "Komşu eyaletler Türingen ve Saksonya-Anhalt'ta gençler yerel seçimlerde oy kullanabilir. Saksonya bu seçimler için seçmen yaşını düşürmedi.",
+    "explanation": "Saksonya'da yerel seçimlerde 18 yaşından itibaren oy kullanılabilir, Bundestag seçiminde olduğu gibi. Bazı diğer eyaletlerde, örneğin Türingen veya Saksonya-Anhalt'ta, yerel seçimlerde 16 yaşında oy kullanılabilir."
+  },
+  "SN05": {
+    "hint": "Saksonya'nın eyalet bayrağında sadece iki şerit var. Renklerden birini armadaki çapraz şeritte, yani Rautenkranz'da bulursun.",
+    "explanation": "Saksonya'nın bayrağı beyaz-yeşildir. Siyah-sarı Baden-Württemberg'in, yeşil-beyaz-kırmızı Kuzey Ren-Vestfalya'nın, mavi-beyaz-kırmızı ise Schleswig-Holstein'ın bayrağıdır."
+  },
+  "SN06": {
+    "hint": "Aradığın şey, demokrasi, seçimler ve tarih hakkında bilgi veren, Özgür Devlet'e (Freistaat) ait tarafsız bir kurum. Çoğu zaman ücretsiz olarak kitaplar ve etkinlikler sunar.",
+    "explanation": "Saksonya Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung) (Sächsische Landeszentrale für politische Bildung), siyaset hakkında partiler üstü bilgi verir. Tüketici Danışma Merkezi alışveriş ve sözleşmeler konusunda danışmanlık yapar, kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, kiliseler ise dini topluluklardır."
+  },
+  "SN07": {
+    "hint": "Başkent Elbe nehri kıyısındadır ve Frauenkirche ile Semperoper'iyle tanınır. Leipzig biraz daha büyüktür ama başkent değildir.",
+    "explanation": "Dresden, Saksonya'nın eyalet başkentidir ve Landtag ile eyalet hükümetinin (Staatsregierung) merkezidir. Leipzig, Chemnitz ve Zwickau Saksonya'nın büyük şehirleridir ama başkent değildir."
+  },
+  "SN08": {
+    "hint": "Saksonya en doğudadır ve Polonya ile Çekya'ya sınırı vardır. İşaretli eyaletler arasında en doğuya uzanan odur.",
+    "explanation": "Saksonya 4 numaradır: güneydoğuda, Polonya ve Çekya sınırında. 1 numara Aşağı Saksonya, 2 numara Türingen, 3 numara Saksonya-Anhalt'tır."
+  },
+  "SN09": {
+    "hint": "Bu kişi Dresden'deki Landtag tarafından seçilir ve eyalet hükümetini yönetir. Bir „Özgür Devlet“te (Freistaat) bile, şehir-devleti olmayan diğer eyaletlerdeki ile aynı unvanı taşır.",
+    "explanation": "Saksonya'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. „Özgür Devlet“ (Freistaat) sadece tarihi bir addır; Saksonya diğerleri gibi bir federal eyalettir. Belediye başkanları şehirleri yönetir, Premierminister ise başka ülkelerde vardır."
+  },
+  "SN10": {
+    "hint": "Bir federal eyalet polisini, mahkemelerini ve kendi bütçesini kendisi düzenler. Ama devlet olarak Polonya veya Çekya ile ilişkileri federal devlet (Bund) yürütür.",
+    "explanation": "Saksonya'nın Dışişleri Bakanı yoktur, çünkü dış politika federal devletin görevidir (Auswärtiges Amt). Maliye Bakanı, Adalet Bakanı ve İçişleri Bakanı her eyalet hükümetinde vardır."
+  },
+  "ST01": {
+    "hint": "Saksonya-Anhalt'ın armasında altta kırmızı bir duvar üzerinde siyah bir ayı görürsün. Üstte siyah-altın şeritler ve siyah bir kartal vardır.",
+    "explanation": "4 numaralı resim Saksonya-Anhalt'ın armasıdır: üstte yeşil sedef otu taçlı Sakson şeritleri ve siyah bir kartal, altta kırmızı bir duvar üzerinde Anhalt ayısı. 1 numaralı resim Bavyera, kaleli 2 numaralı resim Hamburg, haçlı, tekerlekli ve aslanlı 3 numaralı resim Renanya-Pfalz'dır."
+  },
+  "ST02": {
+    "hint": "Aradığın ilçe, adını Magdeburg çevresindeki çok verimli bir tarım bölgesinden alır.",
+    "explanation": "Börde, Saksonya-Anhalt'ta bir ilçedir ve adını çok iyi tarım toprağına sahip Magdeburger Börde'den alır. Uckermark Brandenburg'da, Ammerland Aşağı Saksonya'da, Altötting ise Bavyera'dadır."
+  },
+  "ST03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Saksonya-Anhalt'ta eyalet seçimleri örneğin 2016 ve 2021'de yapıldı.",
+    "explanation": "Saksonya-Anhalt'taki Landtag (eyalet parlamentosu) 5 yıllığına seçilir (örneğin 2016 ve 2021). Bundestag'ın görev süresi 4 yılla daha kısadır."
+  },
+  "ST04": {
+    "hint": "Saksonya-Anhalt'ta şehir ve belediye seçimlerinde gençler bile söz sahibi olabilir – bunun için reşit olmak gerekmez.",
+    "explanation": "Saksonya-Anhalt'ta yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bundestag seçiminde ise yaş sınırı 18'dir. Komşu Saksonya'da yerel seçimlerde de sınır 18'dir."
+  },
+  "ST05": {
+    "hint": "Bayrakta sadece iki şerit var. Renklerini eyalet armasının üst kısmındaki şeritlerde yeniden bulursun.",
+    "explanation": "Saksonya-Anhalt'ın bayrağı sarı-siyahtır; armadaki siyah-altın şeritlere uygundur. Beyaz-kırmızı Türingen'in, yeşil-beyaz-kırmızı Kuzey Ren-Vestfalya'nın, mavi-beyaz-kırmızı Schleswig-Holstein'ın bayrağıdır."
+  },
+  "ST06": {
+    "hint": "Aradığın şey, eyalete ait, hiçbir partiye ait olmayan tarafsız bir kurum. Demokrasi ve seçimler hakkında kitaplar, kitapçıklar ve seminerler sunar.",
+    "explanation": "Saksonya-Anhalt Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung), siyaset hakkında partiler üstü bilgi verir. Kiliseler dini topluluklardır, kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, Tüketici Danışma Merkezi alışveriş ve sözleşmeler konusunda danışmanlık yapar."
+  },
+  "ST07": {
+    "hint": "Başkent Elbe kıyısındadır ve İmparator Büyük Otto'nun gömülü olduğu büyük bir gotik katedrale sahiptir. Wittenberg'i ise daha çok Martin Luther'den tanırsın.",
+    "explanation": "Magdeburg, Saksonya-Anhalt'ın eyalet başkentidir ve Landtag ile eyalet hükümetinin merkezidir. Halle benzer büyüklükte bir şehirdir, Wittenberg Luther şehri olarak, Dessau Bauhaus ile tanınır – hiçbiri başkent değildir."
+  },
+  "ST08": {
+    "hint": "Saksonya-Anhalt, batıda Aşağı Saksonya ile doğuda Brandenburg arasındadır. Eyaletin içinden Elbe nehri geçer; güneyde Türingen ve Saksonya ile sınırı vardır.",
+    "explanation": "Saksonya-Anhalt 3 numaradır: ortada, Aşağı Saksonya (1), Brandenburg, Türingen (2) ve Saksonya (4) arasında. Yabancı bir ülkeyle sınırı yoktur."
+  },
+  "ST09": {
+    "hint": "Bu kişi Magdeburg'daki Landtag tarafından seçilir ve eyalet hükümetini yönetir. Bu görevin adı, şehir-devleti olmayan 13 eyaletin (Flächenländer) hepsinde aynıdır.",
+    "explanation": "Saksonya-Anhalt'ta hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Premierminister ve Birinci Bakan (Erster Minister) başka ülkelerdeki unvanlardır. Belediye başkanı ise sadece bir şehri ya da belediyeyi yönetir."
+  },
+  "ST10": {
+    "hint": "Saksonya-Anhalt polisini, mahkemelerini ve eyaletin parasını kendisi düzenler. Ama başka devletlerle antlaşmalar için federal devlet (Bund) sorumludur.",
+    "explanation": "Saksonya-Anhalt'ın Dışişleri Bakanı yoktur, çünkü dış politika federal devletin işidir (Auswärtiges Amt). Maliye Bakanı, İçişleri Bakanı ve Adalet Bakanı her federal eyalette vardır."
+  },
+  "SH01": {
+    "hint": "Arma iki yarıya bölünmüştür: solda sarı üzerinde iki mavi aslan (Schleswig için), sağda kırmızı üzerinde beyaz, tırtıklı bir ısırgan yaprağı (Holstein için).",
+    "explanation": "3 numaralı resim Schleswig-Holstein'ın armasıdır: altın üzerinde iki mavi aslan ve kırmızı üzerinde beyaz Holstein ısırgan yaprağı. 1 numaralı resim Saarland, ayılı 2 numaralı resim Berlin, çizgili aslanlı ve yıldızlı 4 numaralı resim Türingen'dir."
+  },
+  "SH02": {
+    "hint": "Aradığın ilçe en kuzeyde, Kuzey Denizi kıyısındadır ve Danimarka ile sınırı vardır. Sylt gibi adalar ona aittir.",
+    "explanation": "Nordfriesland, Schleswig-Holstein'da, Kuzey Denizi kıyısında, Sylt, Föhr ve Amrum adalarını kapsayan bir ilçedir. Mecklenburgische Seenplatte Mecklenburg-Ön Pomeranya'da, Rhein-Sieg bölgesi Kuzey Ren-Vestfalya'da, Ammerland ise Aşağı Saksonya'dadır."
+  },
+  "SH03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Schleswig-Holstein'da eyalet seçimleri örneğin 2017 ve 2022'de yapıldı.",
+    "explanation": "Schleswig-Holstein'daki Landtag (eyalet parlamentosu) 5 yıllığına seçilir (örneğin 2017, 2022, bir sonraki 2027'de). Bundestag'ın görev süresi 4 yıldır."
+  },
+  "SH04": {
+    "hint": "Schleswig-Holstein'da şehir ve belediye seçimlerinde gençler bile söz sahibi olabilir – bunun için reşit olmak gerekmez.",
+    "explanation": "Schleswig-Holstein'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bundestag seçiminde ise yaş sınırı 18'dir. 14 çok küçük bir yaştır, 20 ise bir seçmen yaşı değildir."
+  },
+  "SH05": {
+    "hint": "Bayrakta üç şerit var. Renkler armadan gelir: aslanların rengi, ısırgan yaprağının rengi ve arkasındaki zeminin rengi.",
+    "explanation": "Schleswig-Holstein'ın bayrağı mavi-beyaz-kırmızıdır – aslanlar gibi mavi, ısırgan yaprağı gibi beyaz, Holstein zemini gibi kırmızı. Beyaz-mavi Bavyera'nın, beyaz-kırmızı Türingen'in, yeşil-beyaz-kırmızı Kuzey Ren-Vestfalya'nın bayrağıdır."
+  },
+  "SH06": {
+    "hint": "Aradığın şey, kitapçıklar, seminerler ve seçimlerle ilgili bilgiler sunan, eyalete ait tarafsız ve partiler üstü bir kurum. Diğer federal eyaletlerin çoğunda böyle bir kuruma „Landeszentrale“ (Ajans) denir; Schleswig-Holstein'da ise farklı bir adı vardır.",
+    "explanation": "Schleswig-Holstein'da siyasi konular hakkında partiler üstü bilgiyi Devlet Vatandaşlık Eğitimi Komiseri (Landesbeauftragte/Landesbeauftragter für politische Bildung) verir – diğer eyaletlerde bunun için bir Landeszentrale (Ajans) vardır. Kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, Tüketici Danışma Merkezi alışveriş konusunda danışmanlık yapar, kiliseler ise dini topluluklardır."
+  },
+  "SH07": {
+    "hint": "Başkent Baltık Denizi kıyısındadır ve büyük bir deniz kuvvetleri limanı vardır. Her yıl haziranda orada dev bir yelken festivali yapılır. Lübeck'i ise daha çok marzipanıyla tanırsın.",
+    "explanation": "Kiel, Schleswig-Holstein'ın eyalet başkentidir ve Landtag ile eyalet hükümetinin merkezidir. Lübeck, Flensburg ve Husum eyaletin tanınmış şehirleridir ama başkent değildir."
+  },
+  "SH08": {
+    "hint": "Schleswig-Holstein en kuzeydeki federal eyalettir. Kuzey Denizi ile Baltık Denizi arasındadır ve Danimarka ile sınırı vardır.",
+    "explanation": "Schleswig-Holstein 1 numaradır: en kuzeyde, Kuzey Denizi ile Baltık Denizi arasında, Danimarka sınırında. 2 numara Aşağı Saksonya, 3 numara Mecklenburg-Ön Pomeranya, 4 numara Brandenburg'dur."
+  },
+  "SH09": {
+    "hint": "Bu kişi Kiel'deki Landtag tarafından seçilir ve eyalet hükümetini yönetir. Şehir-devleti olmayan 13 eyaletin (Flächenländer) hükümet başkanlarının hepsi aynı unvanı taşır.",
+    "explanation": "Schleswig-Holstein'da hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. Belediye başkanları şehirleri ve belediyeleri yönetir. Premierminister ve Birinci Bakan (Erster Minister) başka ülkelerdeki unvanlardır."
+  },
+  "SH10": {
+    "hint": "Schleswig-Holstein'ın Danimarka ile sınırı var. Ama Almanya adına bir devlet olarak Danimarka ile kim müzakere eder – eyalet mi, federal devlet (Bund) mi?",
+    "explanation": "Schleswig-Holstein'ın Dışişleri Bakanı yoktur, çünkü dış politikayı federal devlet yürütür (Berlin'deki Auswärtiges Amt). İçişleri Bakanı, Adalet Bakanı ve Maliye Bakanı her eyalet hükümetinde vardır."
+  },
+  "TH01": {
+    "hint": "Türingen'in armasında mavi zemin üzerinde taçlı, kırmızı-beyaz çizgili bir aslan durur. Etrafında sekiz beyaz yıldız vardır.",
+    "explanation": "4 numaralı resim Türingen'in armasıdır: mavi üzerinde altın taçlı, kırmızı-beyaz çizgili bir aslan ve sekiz beyaz yıldız. Hessen'in armasında da böyle bir aslan vardır ama yıldızsızdır. 1 numaralı resim Baden-Württemberg, 2 numaralı resim Mecklenburg-Ön Pomeranya, 3 numaralı resim Saksonya'dır."
+  },
+  "TH02": {
+    "hint": "Aradığın ilçe, adını Eisenach yakınlarındaki ünlü bir kaleden alır. Martin Luther Yeni Ahit'i orada Almancaya çevirdi.",
+    "explanation": "Wartburgkreis Türingen'dedir ve adını Eisenach yakınlarındaki Wartburg kalesinden alır. Altötting Bavyera'da, Ammerland Aşağı Saksonya'da, Nordfriesland ise Schleswig-Holstein'dadır."
+  },
+  "TH03": {
+    "hint": "Bundestag her 4 yılda bir seçilir. Türingen'de eyalet seçimleri örneğin 2019 ve 2024'te yapıldı.",
+    "explanation": "Türingen Landtag'ı (Thüringer Landtag) 5 yıllığına seçilir (örneğin 2019 ve 2024). Bundestag'ın görev süresi 4 yılla daha kısadır."
+  },
+  "TH04": {
+    "hint": "Türingen'de şehir ve belediye seçimlerinde gençler bile söz sahibi olabilir – bunun için reşit olmak gerekmez.",
+    "explanation": "Türingen'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bundestag seçiminde ise yaş sınırı 18'dir. Komşu Saksonya'da yerel seçimlerde sınır 18'dir."
+  },
+  "TH05": {
+    "hint": "Bayrakta sadece iki şerit var. Renkleri eyalet armasındaki çizgili aslanda bulursun.",
+    "explanation": "Türingen'in bayrağı beyaz-kırmızıdır (üstte beyaz, altta kırmızı). Hessen aynı renklere sahiptir ama ters sırada (üstte kırmızı). Siyah-altın, yeşil-beyaz-kırmızı (Kuzey Ren-Vestfalya) ve mavi-beyaz-kırmızı (Schleswig-Holstein) Türingen'e ait değildir."
+  },
+  "TH06": {
+    "hint": "Aradığın şey, Özgür Devlet'e (Freistaat) ait, hiçbir partiye ait olmayan tarafsız bir kurum. Demokrasi, seçimler ve tarih hakkında kitaplar, kitapçıklar ve seminerler sunar.",
+    "explanation": "Türingen Devlet Vatandaşlık Eğitimi Ajansı (Landeszentrale für politische Bildung), siyaset hakkında partiler üstü bilgi verir. Kamu düzeni ofisi (Ordnungsamt) kamu düzenini sağlar, kiliseler dini topluluklardır, Tüketici Danışma Merkezi alışveriş ve sözleşmeler konusunda danışmanlık yapar."
+  },
+  "TH07": {
+    "hint": "Başkent eyaletin ortasındadır ve katedrali ile üzerinde evler bulunan Krämerbrücke köprüsüyle tanınır. Jena'yı ise daha çok üniversite şehri olarak bilirsin.",
+    "explanation": "Erfurt, Türingen'in eyalet başkentidir ve Landtag ile eyalet hükümetinin merkezidir. Jena (üniversite, optik), Gera ve Eisenach (Wartburg) Türingen'in diğer şehirleridir ama başkent değildir."
+  },
+  "TH08": {
+    "hint": "Türingen Almanya'nın ortasında, Saksonya-Anhalt'ın güneyindedir. Güneyde Bavyera, batıda Hessen ile sınırı vardır.",
+    "explanation": "Türingen 2 numaradır: Almanya'nın ortasında; ona „Almanya'nın yeşil kalbi“ de denir. 1 numara Aşağı Saksonya, 3 numara Saksonya-Anhalt, 4 numara Saksonya'dır."
+  },
+  "TH09": {
+    "hint": "Bu kişi Erfurt'taki Landtag tarafından seçilir ve eyalet hükümetini yönetir. „Özgür Devlet“ (Freistaat) Türingen'de bile bu görevin adı, şehir-devleti olmayan diğer eyaletlerdeki ile aynıdır.",
+    "explanation": "Türingen'de hükümet başkanına Eyalet Başbakanı (Ministerpräsident ya da Ministerpräsidentin) denir. „Özgür Devlet“ (Freistaat) sadece geleneksel bir addır. Birinci Bakan (Erster Minister) ve Premierminister başka ülkelere ait unvanlardır; belediye başkanı ise sadece bir şehri yönetir."
+  },
+  "TH10": {
+    "hint": "Bir federal eyaletin kendi polisi, kendi mahkemeleri ve kendi bütçesi vardır. Ama yurt dışındaki büyükelçilikler ve başka devletlerle antlaşmalar federal devletin (Bund) işidir.",
+    "explanation": "Türingen'in Dışişleri Bakanı yoktur, çünkü dış politika federal devletin görevidir (Auswärtiges Amt). Maliye Bakanı, İçişleri Bakanı ve Adalet Bakanı her eyalet hükümetinde vardır."
+  }
+}

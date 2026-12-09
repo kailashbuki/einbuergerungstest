@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
+import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { useT } from '@/i18n/useT';
 import { MAX_HINTS, eliminatedOptions } from '@/store/session';
-import type { Question } from '@/types';
+import type { Question, TranslationLocale } from '@/types';
 
 export interface HintPanelProps {
   readonly question: Question;
@@ -12,6 +13,13 @@ export interface HintPanelProps {
   readonly lifetimeHints: number;
   readonly disabled: boolean;
   readonly onHint: () => void;
+  /**
+   * The hint in the learner's translation language, or `null`. Passed only
+   * while the question's translation is open, so the hint follows the same
+   * "Show translation" switch as the question and its answers.
+   */
+  readonly translatedHint?: string | null;
+  readonly translationLocale?: TranslationLocale | null;
 }
 
 /**
@@ -33,6 +41,8 @@ export function HintPanel({
   lifetimeHints,
   disabled,
   onHint,
+  translatedHint = null,
+  translationLocale = null,
 }: HintPanelProps): ReactNode {
   const { t } = useT();
   const exhausted = hintsUsed >= MAX_HINTS;
@@ -67,9 +77,23 @@ export function HintPanel({
         {hintsUsed >= 1 ? (
           <div>
             <p className="text-sm font-semibold text-fg">{t('hint.1.title')}</p>
-            <p className="text-sm text-fg-muted">
-              {t('hint.1.category', { category: t(`category.${question.category}`) })}
-            </p>
+            {/* The question's own hint; the topic name only for a question without one. */}
+            {question.hint !== undefined ? (
+              <>
+                <p lang="de" data-testid="hint-text" className="text-sm text-fg">
+                  {question.hint}
+                </p>
+                {translatedHint !== null && translationLocale !== null ? (
+                  <TranslationBlock locale={translationLocale} className="mt-1 text-sm text-fg-muted">
+                    {translatedHint}
+                  </TranslationBlock>
+                ) : null}
+              </>
+            ) : (
+              <p className="text-sm text-fg-muted">
+                {t('hint.1.category', { category: t(`category.${question.category}`) })}
+              </p>
+            )}
           </div>
         ) : null}
 
