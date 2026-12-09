@@ -40,12 +40,17 @@ export type MasteryCounts = Readonly<Record<MasteryBucket, number>>;
 
 /** Bucket histogram over a deck (pass the 310-question active deck, not all 460). */
 export function masteryCounts(deck: readonly Question[], progress: ProgressMap): MasteryCounts {
+  return masteryCountsOf(deck.map((q) => q.id), progress);
+}
+
+/** {@link masteryCounts} for a list of ids, e.g. a level's or a world's questions. */
+export function masteryCountsOf(questionIds: readonly QuestionId[], progress: ProgressMap): MasteryCounts {
   let bNew = 0;
   let learning = 0;
   let familiar = 0;
   let mastered = 0;
-  for (const q of deck) {
-    switch (masteryOf(progress[q.id])) {
+  for (const id of questionIds) {
+    switch (masteryOf(progress[id])) {
       case 'new':
         bNew += 1;
         break;

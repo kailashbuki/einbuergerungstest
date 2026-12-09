@@ -111,8 +111,8 @@ export type FocusArea =
       readonly kind: 'category';
       readonly category: CategoryId;
       readonly count: number;
-      /** 0–1, from `categoryStrength`. */
-      readonly strength: number;
+      /** Questions in the topic whose last answer was wrong (the ladder's "missed"). */
+      readonly missed: number;
       readonly gain: number;
     }
   | { readonly kind: 'nemesis'; readonly count: number; readonly gain: number }
@@ -152,7 +152,7 @@ export function focusAreas(
       kind: 'category',
       category: row.category,
       count: row.total,
-      strength: row.strength,
+      missed: row.counts.learning,
       gain: pointsToGain(questions, progress),
     });
   }

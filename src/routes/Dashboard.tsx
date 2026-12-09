@@ -429,7 +429,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
             return {
               key: `category-${area.category}`,
               label: t(`category.${area.category}`),
-              detail: t('dash.focus.categoryDetail', { count: area.count, percent: formatPercent(area.strength) }),
+              detail: t('dash.focus.categoryDetail', { count: formatNumber(area.count), missed: formatNumber(area.missed) }),
               gain: area.gain,
               to: `/drill/run?scope=category&category=${encodeURIComponent(area.category)}`,
             };
@@ -507,13 +507,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         title={t('dash.mastery.title', { total: formatNumber(deck.length) })}
         aside={<QuietLink to="/worlds">{t('nav.worlds')}</QuietLink>}
       >
-        <p className="-mt-1 mb-3 text-xs tabular-nums text-fg-muted">
-          {t('dash.mastery.seen', {
-            count: formatNumber(derived.answered),
-            total: formatNumber(deck.length),
-            unseen: formatNumber(deck.length - derived.answered),
-          })}
-        </p>
         <MasteryOverview groups={masteryGroups} />
       </Card>
 

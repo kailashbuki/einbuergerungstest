@@ -89,18 +89,22 @@ function seed(count: number, due: number): void {
   });
 }
 
-/** Every third question mastered, every third seen once and wrong, the rest unseen. */
+/** One step of the ladder per question, in turn: mastered, right once, missed, not tried. */
 function seedMixed(): void {
   const deck = activeDeck('BW');
+  const later = Date.now() + 86_400_000;
+  const steps = [
+    entry({ seen: 2, correct: 2, consecutiveCorrect: 2, dueAt: later }),
+    entry({ seen: 1, correct: 1, consecutiveCorrect: 1, dueAt: later }),
+    entry({ seen: 1, wrong: 1, dueAt: later }),
+    null,
+  ];
   useAppStore.setState({
     progress: Object.fromEntries(
-      deck.flatMap((q, i) =>
-        i % 3 === 0
-          ? [[q.id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2, dueAt: Date.now() + 86_400_000 })]]
-          : i % 3 === 1
-            ? [[q.id, entry({ seen: 1, wrong: 1, dueAt: Date.now() + 86_400_000 })]]
-            : [],
-      ),
+      deck.flatMap((q, i) => {
+        const step = steps[i % 4];
+        return step === null || step === undefined ? [] : [[q.id, step]];
+      }),
     ),
   });
 }
@@ -109,24 +113,13 @@ async function onboarded(): Promise<void> {
   await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
 }
 
-describe('Drill launcher — questions seen', () => {
-  it('states how many of the active deck have been answered, and how many have not', async () => {
+describe('Drill launcher — no separate "seen" card', () => {
+  it('does not show a questions-seen card: the topic bars already show what has been seen', async () => {
     await onboarded();
     seed(42, 0);
     renderDrill();
-    const card = screen.getByTestId('drill-seen');
-    expect(within(card).getByText('42 of 310')).toBeInTheDocument();
-    expect(within(card).getByText('268 not answered yet')).toBeInTheDocument();
-    expect(within(card).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '42');
-  });
-
-  it('does not count a question as seen just because it was flagged', async () => {
-    await onboarded();
-    seed(42, 0);
-    // F300 is outside the seeded 42: flagging it creates a progress row with seen 0.
-    await useAppStore.getState().toggleFlag('F300');
-    renderDrill();
-    expect(within(screen.getByTestId('drill-seen')).getByText('42 of 310')).toBeInTheDocument();
+    expect(screen.queryByTestId('drill-seen')).not.toBeInTheDocument();
+    expect(screen.queryByText(/seen/i)).not.toBeInTheDocument();
   });
 });
 
@@ -226,7 +219,7 @@ describe('Drill launcher — sets', () => {
 });
 
 describe('Drill launcher — by topic', () => {
-  it('shows every topic with its number of questions, how many were seen and how many mastered', async () => {
+  it('shows every topic with its size and one count per ladder step, and no percentage', async () => {
     await onboarded();
     seedMixed();
     renderDrill();
@@ -234,27 +227,28 @@ describe('Drill launcher — by topic', () => {
     for (const row of categoryStrength(deck, useAppStore.getState().progress)) {
       const el = screen.getByTestId(`scope-category-${row.category}`);
       expect(within(el).getByText(`${row.total} questions`)).toBeInTheDocument();
-      const seen = row.total - row.counts.new;
-      expect(el.textContent).toContain(`${seen} seen`);
-      expect(el.textContent).toContain(`${row.counts.mastered} mastered`);
+      expect(within(el).getByTestId('ladder-figures').textContent).toBe(
+        `${row.counts.mastered} mastered${row.counts.familiar} right once${row.counts.learning} missed${row.counts.new} not tried`,
+      );
+      expect(el.textContent).not.toMatch(/%|strong/);
     }
   });
 
-  it('draws mastered as part of seen: two segments that add up to the seen share', async () => {
+  it('sizes each ladder segment by its share of the topic, leaving not-tried as the empty track', async () => {
     await onboarded();
     seedMixed();
     renderDrill();
     const deck = activeDeck('BW');
     const rows = categoryStrength(deck, useAppStore.getState().progress);
-    // At least one topic must have seen > mastered > 0, or this proves nothing.
-    const telling = rows.filter((r) => r.counts.mastered > 0 && r.total - r.counts.new > r.counts.mastered);
-    expect(telling.length).toBeGreaterThan(0);
+    // Every step must occur somewhere, or this proves nothing.
+    expect(rows.some((r) => r.counts.mastered > 0 && r.counts.familiar > 0 && r.counts.learning > 0 && r.counts.new > 0)).toBe(true);
     for (const row of rows) {
-      const bar = within(screen.getByTestId(`scope-category-${row.category}`)).getByTestId('topic-coverage');
-      const width = (part: string) => parseFloat(bar.querySelector<HTMLElement>(`[data-part="${part}"]`)!.style.inlineSize);
-      const seen = row.total - row.counts.new;
+      const bar = within(screen.getByTestId(`scope-category-${row.category}`)).getByTestId('topic-ladder');
+      const width = (step: string) => parseFloat(bar.querySelector<HTMLElement>(`[data-step="${step}"]`)?.style.inlineSize ?? '0');
       expect(width('mastered')).toBeCloseTo((row.counts.mastered / row.total) * 100, 6);
-      expect(width('mastered') + width('seen')).toBeCloseTo((seen / row.total) * 100, 6);
+      expect(width('familiar')).toBeCloseTo((row.counts.familiar / row.total) * 100, 6);
+      expect(width('learning')).toBeCloseTo((row.counts.learning / row.total) * 100, 6);
+      expect(bar.querySelector('[data-step="new"]')).toBeNull();
     }
   });
 
@@ -263,8 +257,7 @@ describe('Drill launcher — by topic', () => {
     seedMixed();
     renderDrill();
     const row = screen.getByTestId('scope-category-history-geography');
-    const bold = [...row.querySelectorAll('strong')].map((el) => el.textContent);
-    expect(bold).toHaveLength(2);
+    expect([...row.querySelectorAll('strong')]).toHaveLength(4);
   });
 
   it('URL-encodes the category param on each topic row and round-trips cleanly', async () => {

@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { FocusList, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
+import { FocusList, LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
 import type { FocusRow, MasteryGroup } from './index';
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -171,32 +171,47 @@ describe('MasteryOverview', () => {
     expect(screen.getByText('3 of 10 mastered')).toBeInTheDocument();
   });
 
-  it('defines every level in words, with its count across all groups', () => {
+  it('names every ladder step, defines it and counts it across all groups', () => {
     const { container } = renderChart(<MasteryOverview groups={groups} />);
-    const rows = [...container.querySelectorAll('dl > div')].map((el) => el.textContent);
+    const rows = [...container.querySelectorAll<HTMLElement>('dl > div')].map((el) => [
+      el.dataset['step'],
+      el.querySelector('dt')?.textContent,
+      [...el.querySelectorAll('dd')].map((dd) => dd.textContent),
+    ]);
     expect(rows).toEqual([
-      'Mastered 93Right twice in a row, without hints',
-      'Familiar 62Right the last time',
-      'Learning 65Wrong the last time',
-      'New 90Not answered yet',
+      ['mastered', 'Mastered', ['Right twice in a row, without hints', '93']],
+      ['familiar', 'Right once', ['Right the last time, not mastered yet', '62']],
+      ['learning', 'Missed', ['Wrong the last time', '65›']],
+      ['new', 'Not tried', ['Never answered', '90›']],
     ]);
   });
 
-  it('sizes each bar segment by its share of that group, strongest first', () => {
-    const { container } = renderChart(<MasteryOverview groups={groups} />);
-    const [federalBar] = container.querySelectorAll('[aria-hidden="true"].flex');
-    const segments = [...federalBar!.querySelectorAll<HTMLElement>('[data-bucket]')];
-    expect(segments.map((el) => el.dataset['bucket'])).toEqual(['mastered', 'familiar', 'learning', 'new']);
-    const pct = (el: HTMLElement) => parseFloat(el.style.inlineSize);
-    expect(pct(segments[0]!)).toBeCloseTo(30, 6);
-    expect(pct(segments[3]!)).toBeCloseTo(29, 6);
+  it('links the missed and not-tried counts to the drills that work on exactly those', () => {
+    renderChart(<MasteryOverview groups={groups} />);
+    expect(screen.getByRole('link', { name: 'Drill the 65 missed questions' })).toHaveAttribute('href', '/drill/run?scope=missed');
+    expect(screen.getByRole('link', { name: 'Drill the 90 questions not tried yet' })).toHaveAttribute('href', '/drill/run?scope=new');
+    expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
-  it('draws no segment for an empty level', () => {
-    const { container } = renderChart(
-      <MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 0, new: 10 } }]} />,
-    );
-    expect([...container.querySelectorAll('[data-bucket]')].map((el) => el.getAttribute('data-bucket'))).toEqual(['new']);
+  it('does not link a step with nothing in it', () => {
+    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 10, familiar: 0, learning: 0, new: 0 } }]} />);
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+
+  it('sizes each ladder segment by its share of that group, strongest first, leaving not-tried as the empty track', () => {
+    renderChart(<MasteryOverview groups={groups} />);
+    const federal = screen.getByTestId('mastery-group-federal');
+    const segments = [...federal.querySelectorAll<HTMLElement>('[data-step]')];
+    expect(segments.map((el) => el.dataset['step'])).toEqual(['mastered', 'familiar', 'learning']);
+    const pct = (el: HTMLElement) => parseFloat(el.style.inlineSize);
+    expect(pct(segments[0]!)).toBeCloseTo(30, 6);
+    expect(pct(segments[1]!)).toBeCloseTo(20, 6);
+    expect(pct(segments[2]!)).toBeCloseTo(21, 6);
+  });
+
+  it('draws no segment for a group nobody has started', () => {
+    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 0, new: 10 } }]} />);
+    expect(screen.getByTestId('mastery-group-x').querySelectorAll('[data-step]')).toHaveLength(0);
   });
 
   it('exposes a text alternative per group', () => {
@@ -205,7 +220,33 @@ describe('MasteryOverview', () => {
     expect(descriptions).toHaveLength(2);
     expect(descriptions[0]).toContain('Federal questions');
     expect(descriptions[0]).toContain('Mastered: 90');
-    expect(descriptions[1]).toContain('New: 3');
+    expect(descriptions[1]).toContain('Not tried: 3');
+  });
+});
+
+describe('LadderBar and LadderFigures', () => {
+  it('writes one count per step, each a plain number with no percentage', () => {
+    renderChart(<LadderFigures counts={{ mastered: 12, familiar: 7, learning: 1, new: 4 }} />);
+    expect(screen.getByTestId('ladder-figures').textContent).toBe('12 mastered7 right once1 missed4 not tried');
+    expect(screen.getByTestId('ladder-figures').textContent).not.toContain('%');
+  });
+
+  it('puts the tick where it is told to, clamped to the bar', () => {
+    const { rerender } = renderChart(<LadderBar counts={{ mastered: 1, familiar: 0, learning: 0, new: 1 }} tick={0.7} />);
+    expect(screen.getByTestId('ladder-tick').style.insetInlineStart).toBe('70%');
+    rerender(
+      <I18nProvider initialLocale="en">
+        <MemoryRouter>
+          <LadderBar counts={{ mastered: 1, familiar: 0, learning: 0, new: 1 }} tick={1.4} />
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId('ladder-tick').style.insetInlineStart).toBe('100%');
+  });
+
+  it('draws missed with the hatch, so it never relies on colour alone', () => {
+    const { container } = renderChart(<LadderBar counts={{ mastered: 0, familiar: 0, learning: 3, new: 1 }} />);
+    expect(container.querySelector('[data-step="learning"]')?.className).toContain('ladder-missed');
   });
 });
 

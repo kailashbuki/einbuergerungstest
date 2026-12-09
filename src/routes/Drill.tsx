@@ -1,17 +1,17 @@
 // The Drill launcher: "what should I drill right now?"
 //
 // Order on the page:
-//   1. Questions seen — overall coverage of the active deck.
-//   2. Due for review — the primary action, saying exactly how many it starts.
-//   3. Questions per drill — 10 / 20 / 33, applied to every link below.
-//   4. Sets — new, nemesis, flagged, mixed. An empty set is shown greyed out
+//   1. Due for review — the primary action, saying exactly how many it starts.
+//   2. Questions per drill — 10 / 20 / 33, applied to every link below.
+//   3. Sets — new, nemesis, flagged, mixed. An empty set is shown greyed out
 //      with what would fill it, never as a card with a dead-end link.
-//   5. By topic — one row per topic with its size, strength and coverage.
+//   4. By topic — one row per topic: its size, and the shared question ladder
+//      (mastered / right once / missed / not tried) as a bar plus counts.
 //
 // This screen only counts and links; it never builds or runs a session. The
 // runner at `/drill/run` reads everything back out of the URL:
 //
-//   /drill/run?scope=due|new|nemesis|flagged|all&size=<n>
+//   /drill/run?scope=due|new|missed|nemesis|flagged|all&size=<n>
 //   /drill/run?scope=category&category=<url-encoded CategoryId>&size=<n>
 //
 // The `category` value is the stable `CategoryId` slug, not its display label,
@@ -28,6 +28,7 @@ import { useActiveState, useHydrated, useProgress } from '@/store';
 import { activeDeck } from '@/lib/deck';
 import { buildNemesis, DEFAULT_DRILL_SIZE, dueForReview } from '@/lib/scheduler';
 import { categoryStrength } from '@/lib/mastery';
+import { LadderBar, LadderFigures } from '@/components/charts/LadderBar';
 
 /** 33 is the real exam's length. */
 export const DRILL_SIZES = [DEFAULT_DRILL_SIZE, 20, 33] as const;
@@ -125,34 +126,8 @@ function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) {
   );
 }
 
-/** Fills of the topic coverage bar, shared with the swatches in the text below it. */
-const COVERAGE = { mastered: 'bg-mastered', seen: 'bg-accent/30 dark:bg-accent/45' } as const;
-
-/** Stand-in for the number, so a translation can put it anywhere in the sentence. */
-const MARK = '\u0000';
-
-/**
- * "32 seen" with the number bold and a swatch matching its bar segment. The
- * number is spliced into the translated template at `{count}`, so locales that
- * put it last ("Просмотрено: 32") keep their own word order. Text stays in the
- * ink colour; only the swatch wears the data colour.
- */
-function CoverageFigure({ swatch, template, value }: { readonly swatch: string; readonly template: string; readonly value: string }) {
-  const [before = '', after = ''] = template.split(MARK);
-  return (
-    <span className="inline-flex items-center gap-1">
-      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-sm ${swatch}`} />
-      <span>
-        {before}
-        <strong className="font-semibold tabular-nums text-fg">{value}</strong>
-        {after}
-      </span>
-    </span>
-  );
-}
-
 export default function Drill() {
-  const { t, formatNumber, formatPercent } = useT();
+  const { t, formatNumber } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -188,30 +163,7 @@ export default function Drill() {
         <p className="mt-1 text-sm text-fg-muted">{t('drill.subtitle')}</p>
       </header>
 
-      {/* 1 — Questions seen */}
-      <section aria-labelledby="drill-seen" data-testid="drill-seen" className="rounded-2xl border border-line bg-surface-raised p-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="drill-seen" className="text-sm font-medium text-fg">
-            {t('drill.seen.title')}
-          </h2>
-          <p className="shrink-0 text-sm tabular-nums text-fg">
-            {t('common.of', { current: formatNumber(seen), total: formatNumber(deck.length) })}
-          </p>
-        </div>
-        <div
-          role="progressbar"
-          aria-labelledby="drill-seen"
-          aria-valuemin={0}
-          aria-valuemax={deck.length}
-          aria-valuenow={seen}
-          className="mt-2 h-2 w-full overflow-hidden rounded-full bg-accent/10"
-        >
-          <div className="h-full rounded-full bg-accent" style={{ inlineSize: `${deck.length > 0 ? (seen / deck.length) * 100 : 0}%` }} />
-        </div>
-        <p className="mt-1.5 text-xs text-fg-muted">{t('drill.seen.unseen', { count: formatNumber(unseen) })}</p>
-      </section>
-
-      {/* 2 — Due for review */}
+      {/* 1 — Due for review */}
       <section aria-labelledby="drill-due" data-testid="scope-card-due" className="rounded-2xl border border-accent bg-accent/5 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -241,7 +193,7 @@ export default function Drill() {
         )}
       </section>
 
-      {/* 3 — Size */}
+      {/* 2 — Size */}
       <div className="flex items-center justify-between gap-3 px-1">
         <p id="drill-size" className="text-sm text-fg-muted">
           {t('drill.size.label')}
@@ -262,7 +214,7 @@ export default function Drill() {
         </div>
       </div>
 
-      {/* 4 — Sets */}
+      {/* 3 — Sets */}
       <section aria-label={t('drill.sets.title')} className="rounded-2xl border border-line bg-surface-raised px-4 py-1">
         <ul className="divide-y divide-line">
           <SetRow
@@ -300,7 +252,7 @@ export default function Drill() {
         </ul>
       </section>
 
-      {/* 5 — By topic */}
+      {/* 4 — By topic */}
       <section aria-labelledby="drill-topics" data-testid="scope-card-category" className="rounded-2xl border border-line bg-surface-raised px-4 pb-1 pt-4">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="drill-topics" className="text-base font-semibold text-fg">
@@ -311,7 +263,6 @@ export default function Drill() {
         <ul className="mt-1 divide-y divide-line">
           {categories.map((cat) => {
             const label = t(`category.${cat.category}`);
-            const seenHere = cat.total - cat.counts.new;
             return (
               <li key={cat.category} data-testid={`scope-category-${cat.category}`}>
                 <Link to={drillHref('category', size, cat.category)} className="flex min-h-touch items-center gap-3 py-2.5">
@@ -322,32 +273,11 @@ export default function Drill() {
                         {t('drill.count', { count: formatNumber(cat.total) })}
                       </span>
                     </span>
-                    {/* Mastered is a subset of seen, so one track carries both:
-                        solid for mastered, lighter for seen-not-yet-mastered. */}
-                    <span
-                      aria-hidden="true"
-                      data-testid="topic-coverage"
-                      className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-surface"
-                    >
-                      <span
-                        data-part="mastered"
-                        className={COVERAGE.mastered}
-                        style={{ inlineSize: `${(cat.counts.mastered / cat.total) * 100}%` }}
-                      />
-                      <span
-                        data-part="seen"
-                        className={COVERAGE.seen}
-                        style={{ inlineSize: `${((seenHere - cat.counts.mastered) / cat.total) * 100}%` }}
-                      />
+                    <span className="mt-1.5 block">
+                      <LadderBar counts={cat.counts} testId="topic-ladder" />
                     </span>
-                    <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-fg-muted">
-                      <CoverageFigure swatch={COVERAGE.seen} template={t('drill.topic.seen', { count: MARK })} value={formatNumber(seenHere)} />
-                      <CoverageFigure
-                        swatch={COVERAGE.mastered}
-                        template={t('drill.topic.mastered', { count: MARK })}
-                        value={formatNumber(cat.counts.mastered)}
-                      />
-                      <span className="ms-auto tabular-nums">{t('drill.topic.strength', { percent: formatPercent(cat.strength) })}</span>
+                    <span className="mt-1.5 block">
+                      <LadderFigures counts={cat.counts} />
                     </span>
                   </span>
                   <Chevron />

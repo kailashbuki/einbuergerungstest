@@ -1,35 +1,17 @@
-// How much of the deck is learned: one bar per question group (federal, then
-// the user's Bundesland), each headed by "93 of 300 mastered", plus a legend
-// that says in words what every level means.
+// How far through the deck the learner is: one ladder bar per question group
+// (federal, then the user's Bundesland), each headed by "93 of 300 mastered",
+// plus a legend that names every step, says what it takes to be on it, counts
+// it, and — for the two steps there is something to do about — links to the
+// drill that works on exactly those questions.
 //
-// FORM. Parts of one whole per group, so a stacked bar per group — not a grid
-// of 310 cells. The grid this replaced asked the reader to count coloured
-// squares and to decode an outlined "last row" from a caption; neither answered
-// "how am I doing?". The headline number answers it, the bar shows the rest of
-// the split, and the Worlds screen keeps per-question detail.
-//
-// COLOUR is never the only channel: every level is named, counted and defined
-// in the legend, and the headline states the number that matters as text. The
-// four mastery tokens fail the dataviz palette validator (taupe reads grey;
-// marigold↔taupe and mastered↔familiar sit under the ΔE floor), so the bar is
-// supporting detail and the words carry the meaning. Segments run strongest
-// first from the inline-start edge, and the bar is built from HTML, so it
-// mirrors under `dir="rtl"` on its own.
+// The bar is the shared `LadderBar`, so this card, the Drill topic rows and the
+// Worlds levels all draw progress the same way with the same words. There is no
+// separate "seen" figure: the filled part of the bar is what has been seen.
 
+import { Link } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import type { MasteryCounts } from '@/lib/mastery';
-import type { MasteryBucket } from '@/types';
-
-const BUCKET_FILL: Readonly<Record<MasteryBucket, string>> = {
-  mastered: 'bg-mastered',
-  familiar: 'bg-familiar',
-  learning: 'bg-learning',
-  // 55% in dark mode: at 40% the segment nearly vanished on the dark surface.
-  new: 'bg-new/40 dark:bg-new/55',
-};
-
-/** Strongest first: the bar fills from the start edge with what is done. */
-const ORDER: readonly MasteryBucket[] = ['mastered', 'familiar', 'learning', 'new'];
+import { LADDER_FILL, LadderBar, ladderTotal, type LadderStep } from './LadderBar';
 
 export interface MasteryGroup {
   readonly key: string;
@@ -42,27 +24,14 @@ export interface MasteryOverviewProps {
   readonly groups: readonly MasteryGroup[];
 }
 
-function totalOf(counts: MasteryCounts): number {
-  return counts.new + counts.learning + counts.familiar + counts.mastered;
-}
+/** Strongest first, matching the bar. */
+const ORDER: readonly LadderStep[] = ['mastered', 'familiar', 'learning', 'new'];
 
-function MasteryBar({ counts }: { readonly counts: MasteryCounts }) {
-  const total = totalOf(counts);
-  return (
-    <div aria-hidden="true" className="flex h-3 w-full gap-px overflow-hidden rounded-full bg-surface">
-      {ORDER.map((bucket) =>
-        counts[bucket] > 0 ? (
-          <div
-            key={bucket}
-            data-bucket={bucket}
-            className={BUCKET_FILL[bucket]}
-            style={{ inlineSize: `${(counts[bucket] / total) * 100}%` }}
-          />
-        ) : null,
-      )}
-    </div>
-  );
-}
+/** The steps a drill can work on directly, and the drill that does it. */
+const DRILL_FOR: Partial<Record<LadderStep, { readonly scope: string; readonly label: string }>> = {
+  learning: { scope: 'missed', label: 'dash.mastery.drillMissed' },
+  new: { scope: 'new', label: 'dash.mastery.drillNew' },
+};
 
 export function MasteryOverview({ groups }: MasteryOverviewProps) {
   const { t, formatNumber } = useT();
@@ -78,23 +47,22 @@ export function MasteryOverview({ groups }: MasteryOverviewProps) {
     <div>
       <ul className="space-y-4">
         {groups.map((group) => {
-          const total = totalOf(group.counts);
           const description = ORDER.map(
-            (bucket) => `${t(`mastery.${bucket}`)}: ${formatNumber(group.counts[bucket])}`,
+            (step) => `${t(`mastery.${step}`)}: ${formatNumber(group.counts[step])}`,
           ).join(', ');
           return (
-            <li key={group.key}>
+            <li key={group.key} data-testid={`mastery-group-${group.key}`}>
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-medium text-fg">{group.label}</span>
                 <span className="shrink-0 text-sm tabular-nums text-fg-muted">
                   {t('dash.mastery.masteredOf', {
                     count: formatNumber(group.counts.mastered),
-                    total: formatNumber(total),
+                    total: formatNumber(ladderTotal(group.counts)),
                   })}
                 </span>
               </div>
               <div className="mt-1.5">
-                <MasteryBar counts={group.counts} />
+                <LadderBar counts={group.counts} />
               </div>
               <p className="sr-only">{t('a11y.chartDescription', { description: `${group.label} — ${description}` })}</p>
             </li>
@@ -102,19 +70,33 @@ export function MasteryOverview({ groups }: MasteryOverviewProps) {
         })}
       </ul>
 
-      {/* Legend, value table and glossary in one: what each colour is, how many
-          questions are in it, and what it takes to get there. */}
+      {/* Legend, value table and glossary in one. */}
       <dl className="mt-4 space-y-2 border-t border-line pt-3">
-        {ORDER.map((bucket) => (
-          <div key={bucket} className="flex items-start gap-2 text-xs">
-            <span aria-hidden="true" className={`mt-0.5 h-3 w-3 shrink-0 rounded-sm ${BUCKET_FILL[bucket]}`} />
-            <dt className="w-20 shrink-0 font-medium text-fg">
-              {t(`mastery.${bucket}`)}{' '}
-              <span className="tabular-nums text-fg-muted">{formatNumber(overall[bucket])}</span>
-            </dt>
-            <dd className="min-w-0 text-fg-muted">{t(`dash.mastery.def.${bucket}`)}</dd>
-          </div>
-        ))}
+        {ORDER.map((step) => {
+          const drill = DRILL_FOR[step];
+          const count = overall[step];
+          return (
+            <div key={step} data-step={step} className="flex items-center gap-2 text-xs">
+              <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-sm ${LADDER_FILL[step]}`} />
+              <dt className="w-24 shrink-0 font-medium text-fg">{t(`mastery.${step}`)}</dt>
+              <dd className="min-w-0 flex-1 text-fg-muted">{t(`dash.mastery.def.${step}`)}</dd>
+              <dd className="shrink-0 text-end font-semibold tabular-nums text-fg">
+                {drill !== undefined && count > 0 ? (
+                  <Link
+                    to={`/drill/run?scope=${drill.scope}`}
+                    aria-label={t(drill.label, { count: formatNumber(count) })}
+                    className="inline-flex min-h-touch items-center gap-0.5 text-accent"
+                  >
+                    {formatNumber(count)}
+                    <span aria-hidden="true" className="rtl:-scale-x-100">›</span>
+                  </Link>
+                ) : (
+                  formatNumber(count)
+                )}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </div>
   );

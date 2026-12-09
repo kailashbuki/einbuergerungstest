@@ -11,6 +11,8 @@ import type { Level } from '@/types';
 import type { LevelGate } from '@/lib/curriculum';
 import { useT } from '@/i18n/useT';
 import { StarRating } from './StarRating';
+import { LadderBar } from '@/components/charts/LadderBar';
+import { CLEAR_THRESHOLD, type MasteryCounts } from '@/lib/mastery';
 
 export type LevelCta = 'level.start' | 'level.continue' | 'level.replay';
 
@@ -19,7 +21,17 @@ export interface LevelTileProps {
   readonly gate: LevelGate;
   readonly stars: 0 | 1 | 2 | 3;
   readonly cta: LevelCta;
+  /** The level's questions on the ladder. */
+  readonly counts: MasteryCounts;
+  /** From `isLevelCleared`, which can also count a past passing run. */
+  readonly cleared: boolean;
   readonly recommended: boolean;
+}
+
+/** How many questions must be right (mastered or right once) to clear a level of `total`. */
+export function rightToClear(total: number): number {
+  // The epsilon keeps 0.7 × 10 at 7, not 7.000000000000001 → 8.
+  return Math.ceil(CLEAR_THRESHOLD * total - 1e-9);
 }
 
 function LockIcon() {
@@ -42,10 +54,12 @@ function LockIcon() {
   );
 }
 
-export function LevelTile({ level, gate, stars, cta, recommended }: LevelTileProps) {
+export function LevelTile({ level, gate, stars, cta, counts, cleared, recommended }: LevelTileProps) {
   const { t } = useT();
   const locked = !gate.unlocked;
   const ctaLabel = locked ? t('worlds.enterAnyway') : t(cta);
+  const total = level.questionIds.length;
+  const right = counts.mastered + counts.familiar;
 
   return (
     <li>
@@ -96,7 +110,17 @@ export function LevelTile({ level, gate, stars, cta, recommended }: LevelTilePro
 
           <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             <StarRating earned={stars} />
-            <span>{t('worlds.levelCount', { count: level.questionIds.length })}</span>
+            <span>{t('worlds.levelCount', { count: total })}</span>
+          </span>
+
+          {/* The tick marks where the level clears; the text says so in numbers. */}
+          <span className="mt-2 block" data-testid="level-ladder">
+            <LadderBar counts={counts} tick={CLEAR_THRESHOLD} size="sm" />
+          </span>
+          <span className="mt-1 block text-xs tabular-nums text-fg-muted" data-testid="level-right">
+            {t('worlds.level.right', { count: right, total })}
+            {' · '}
+            {cleared ? t('worlds.star.cleared') : t('worlds.level.toClear', { count: rightToClear(total) })}
           </span>
 
           {locked && (

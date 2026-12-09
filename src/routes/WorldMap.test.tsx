@@ -122,9 +122,39 @@ describe('WorldMap', () => {
     expect(document.activeElement).toBe(link);
 
     expect(
-      within(link).getByText(new RegExp(`Clear ${UNLOCK_THRESHOLD_PERCENT}% of the previous level`)),
+      within(link).getByText(new RegExp(`Get ${UNLOCK_THRESHOLD_PERCENT}% right in the previous level`)),
     ).toBeInTheDocument();
     expect(within(link).getByText('Enter anyway')).toBeInTheDocument();
+  });
+
+  it('draws each level on the ladder with a tick where it clears, and says how many right it takes', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
+    renderWorldMap();
+    const link = screen.getByText(WORLD_1_LEVEL_2.name).closest('a');
+    if (link === null) throw new Error('unreachable');
+    const total = WORLD_1_LEVEL_2.questionIds.length;
+    const need = Math.ceil(0.7 * total - 1e-9);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 of ${total} right · need ${need} to clear`);
+    expect(within(link).getByTestId('ladder-tick').style.insetInlineStart).toBe('70%');
+    expect(link.textContent).not.toMatch(/\d+% complete/);
+  });
+
+  it('says Cleared instead of a target once the level is cleared', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    await answerCorrect(WORLD_1_LEVEL_2.questionIds, 9);
+    renderWorldMap();
+    const link = screen.getByText(WORLD_1_LEVEL_2.name).closest('a');
+    if (link === null) throw new Error('unreachable');
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`9 of ${WORLD_1_LEVEL_2.questionIds.length} right · Cleared`);
+  });
+
+  it('gives each world the same ladder figures as Drill, with no percentage', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
+    renderWorldMap();
+    const [first] = screen.getAllByTestId('world-ladder');
+    expect(within(first!).getByTestId('ladder-figures').textContent).toMatch(/^0 mastered3 right once0 missed\d+ not tried$/);
   });
 
   it('shows stars consistent with levelStars for a level cleared above the threshold', async () => {

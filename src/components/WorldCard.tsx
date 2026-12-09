@@ -1,5 +1,5 @@
-// One world's card on the world map: header (name, completion, star total)
-// plus its levels.
+// One world's card on the world map: header (name, star total), the world's
+// question ladder, and its levels.
 //
 // A world is never locked as a whole by curriculum design — `isLevelUnlocked`
 // always opens the first level of every world (`reason: 'first-in-world'`) —
@@ -9,7 +9,8 @@ import { useState, type SyntheticEvent } from 'react';
 import type { AnswerRecord, SessionResult, World } from '@/types';
 import type { ProgressMap } from '@/lib/progressModel';
 import { isLevelUnlocked } from '@/lib/curriculum';
-import { isLevelCleared, levelProgressPercent, levelStars } from '@/lib/mastery';
+import { isLevelCleared, levelProgressPercent, levelStars, masteryCountsOf } from '@/lib/mastery';
+import { LadderBar, LadderFigures } from '@/components/charts/LadderBar';
 import { lastAnswersForLevel } from '@/lib/nextStep';
 import { useT } from '@/i18n/useT';
 import { LevelTile, type LevelCta } from './LevelTile';
@@ -41,7 +42,7 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
   };
 
   const allQuestionIds = world.levels.flatMap((level) => level.questionIds);
-  const percent = levelProgressPercent(allQuestionIds, progress);
+  const counts = masteryCountsOf(allQuestionIds, progress);
 
   // Gating only ever looks at the previous level within the *same* world (see
   // `FEDERAL_LEVEL_POSITIONS` in curriculum.ts), so a percent map scoped to
@@ -76,7 +77,6 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
               </span>
             )}
           </span>
-          <span className="mt-0.5 block text-xs text-fg-muted">{t('worlds.progress', { percent })}</span>
         </span>
         {/* No dedicated i18n key exists for "N of M stars" at world scope
             (`worlds.stars` is fixed to a denominator of 3, per-level); reusing
@@ -86,12 +86,21 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
         </span>
       </summary>
 
+      {/* The same ladder as Drill and the dashboard, with counts, never a percent. */}
+      <div className="mt-1" data-testid="world-ladder">
+        <LadderBar counts={counts} />
+        <div className="mt-1.5">
+          <LadderFigures counts={counts} />
+        </div>
+      </div>
+
       <ul className="mt-3 space-y-2">
         {world.levels.map((level) => {
           const gate = isLevelUnlocked(level.id, percentByLevel);
           const passAnswers = lastAnswersForLevel(sessions, level.id);
           const stars = levelStars(level.questionIds, progress, passAnswers);
           const cta = levelCta(level.questionIds, progress, passAnswers);
+          const levelCounts = masteryCountsOf(level.questionIds, progress);
           return (
             <LevelTile
               key={level.id}
@@ -99,6 +108,8 @@ export function WorldCard({ world, progress, sessions, recommendedLevelId }: Wor
               gate={gate}
               stars={stars}
               cta={cta}
+              counts={levelCounts}
+              cleared={isLevelCleared(level.questionIds, progress, passAnswers)}
               recommended={level.id === recommendedLevelId}
             />
           );

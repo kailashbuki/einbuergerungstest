@@ -141,8 +141,20 @@ describe('focusAreas', () => {
     const areas = focusAreas(deck, progress, 100);
     const big = areas.find((a) => a.kind === 'category' && a.category === biggest.category);
     const small = areas.find((a) => a.kind === 'category' && a.category === smallest.category);
-    expect(big?.kind === 'category' && small?.kind === 'category' && big.strength > small.strength).toBe(true);
+    const strengthOf = (category: string): number => categoryStrength(deck, progress).find((r) => r.category === category)!.strength;
+    expect(strengthOf(biggest.category)).toBeGreaterThan(strengthOf(smallest.category));
     expect(areas.indexOf(big!)).toBeLessThan(areas.indexOf(small!));
+  });
+
+  it('reports how many of a topic’s questions were missed last time', () => {
+    const topic = categoryStrength(deck, {})[0]!;
+    const [first, second] = questionsOf(topic.category);
+    const progress: ProgressMap = {
+      [first!.id]: { ...MASTERED, consecutiveCorrect: 0, wrong: 1 },
+      [second!.id]: MASTERED,
+    };
+    const area = focusAreas(deck, progress, 100).find((a) => a.kind === 'category' && a.category === topic.category);
+    expect(area?.kind === 'category' ? area.missed : null).toBe(1);
   });
 
   it('reports each area’s gain as the points its own questions would add', () => {

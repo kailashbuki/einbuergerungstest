@@ -402,3 +402,34 @@ describe('the "new questions" drill', () => {
     for (const id of served) expect(unseen.has(id)).toBe(true);
   });
 });
+
+describe('the "missed" drill', () => {
+  it('serves exactly the questions whose last answer was wrong', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    const base = { seen: 1, correct: 0, wrong: 0, consecutiveCorrect: 0, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 };
+    // Four missed, plus right-once and mastered ones that must stay out.
+    const missed = new Set(deck.slice(10, 14).map((q) => q.id));
+    useAppStore.setState({
+      progress: {
+        ...Object.fromEntries(deck.slice(0, 10).map((q) => [q.id, { ...base, correct: 1, consecutiveCorrect: 1 }])),
+        ...Object.fromEntries(deck.slice(20, 30).map((q) => [q.id, { ...base, seen: 2, correct: 2, consecutiveCorrect: 2 }])),
+        ...Object.fromEntries([...missed].map((id) => [id, { ...base, wrong: 1 }])),
+      },
+    });
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={['/drill/run?scope=missed&size=10']}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBeGreaterThan(0));
+    const served = useSessionStore.getState().slots.map((slot) => slot.questionId);
+    expect(new Set(served)).toEqual(missed);
+  });
+});

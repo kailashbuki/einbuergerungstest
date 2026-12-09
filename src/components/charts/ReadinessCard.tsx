@@ -33,9 +33,9 @@ interface BandStyle {
 
 const BAND_STYLES: Readonly<Record<ReadinessBand, BandStyle>> = {
   notReady: { fill: 'bg-wrong', track: 'bg-wrong/15', glyph: 'text-wrong' },
-  borderline: { fill: 'bg-learning', track: 'bg-learning/15', glyph: 'text-learning' },
+  borderline: { fill: 'bg-caution', track: 'bg-caution/15', glyph: 'text-caution' },
   ready: { fill: 'bg-accent', track: 'bg-accent/15', glyph: 'text-accent' },
-  solid: { fill: 'bg-mastered', track: 'bg-mastered/15', glyph: 'text-mastered' },
+  solid: { fill: 'bg-correct', track: 'bg-correct/15', glyph: 'text-correct' },
 };
 
 const READY_BANDS: readonly ReadinessBand[] = ['ready', 'solid'];

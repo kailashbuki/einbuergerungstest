@@ -11,3 +11,6 @@ export type { ReadinessCardProps } from './ReadinessCard';
 
 export { bestStreak, currentStreak, StreakStrip } from './StreakStrip';
 export type { StreakStripProps } from './StreakStrip';
+
+export { LADDER_FILL, LadderBar, LadderFigures, ladderTotal } from './LadderBar';
+export type { LadderBarProps, LadderStep } from './LadderBar';

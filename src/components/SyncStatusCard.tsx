@@ -38,7 +38,7 @@ import { Button } from './ui/Button';
 const TONE_CLASS: Record<StatusDescription['tone'], string> = {
   neutral: 'text-fg-muted',
   positive: 'text-correct',
-  warning: 'text-learning',
+  warning: 'text-caution',
   danger: 'text-wrong',
 };
 
