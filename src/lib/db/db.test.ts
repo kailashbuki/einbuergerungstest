@@ -17,6 +17,7 @@ import {
   getSettings,
   loadProgressDoc,
   markPracticeDay,
+  mergeIntoProgressDoc,
   openDb,
   putQuestionProgress,
   putQuestionProgressBulk,
@@ -271,6 +272,67 @@ describe('replaceProgressDoc', () => {
     expect(doc.sessions.map((s) => s.id)).toEqual(['new']);
     expect(doc.badges).toEqual({ imported: T0 });
     expect(doc.xp).toBe(42);
+  });
+});
+
+describe('mergeIntoProgressDoc', () => {
+  it('hands the merge what is stored now and stores what it returns', async () => {
+    await saveSettings({ state: 'BE', onboarded: true }, T0);
+    await putQuestionProgress('F001', progress({ seen: 4 }), T0);
+    await addXp(7, T0);
+
+    let seenByMerge: number | undefined;
+    const result = await mergeIntoProgressDoc((local) => {
+      seenByMerge = local.progress.F001?.seen;
+      return { ...local, progress: { ...local.progress, F002: progress({ seen: 1 }) }, xp: local.xp + 1 };
+    }, T0 + 1);
+
+    expect(seenByMerge).toBe(4);
+    const doc = await loadProgressDoc();
+    expect(doc.progress.F001?.seen).toBe(4);
+    expect(doc.progress.F002?.seen).toBe(1);
+    expect(doc.xp).toBe(8);
+    expect(doc.settings.state).toBe('BE');
+    expect(result.progress.F002?.seen).toBe(1);
+  });
+
+  it('leaves the stored document untouched when the merge throws', async () => {
+    await saveSettings({ state: 'BE', onboarded: true }, T0);
+    await putQuestionProgress('F001', progress({ seen: 4 }), T0);
+    const before = await loadProgressDoc();
+
+    await expect(
+      mergeIntoProgressDoc(() => {
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
+
+    expect(await loadProgressDoc()).toEqual(before);
+  });
+
+  it('aborts instead of merging an empty store when a store fails to read', async () => {
+    await saveSettings({ state: 'BE', onboarded: true }, T0);
+    await appendSession(session('kept', 'BE'));
+    const getAll = vi.spyOn(IDBObjectStore.prototype, 'getAll').mockImplementationOnce(() => {
+      throw new Error('read failed');
+    });
+    try {
+      await expect(mergeIntoProgressDoc((local) => local, T0 + 1)).rejects.toThrow('read failed');
+    } finally {
+      getAll.mockRestore();
+    }
+    expect((await loadProgressDoc()).sessions.map((s) => s.id)).toEqual(['kept']);
+  });
+
+  it('a write issued during the merge lands after it, not under it', async () => {
+    await putQuestionProgress('F001', progress({ seen: 1 }), T0);
+    let concurrent: Promise<void> | null = null;
+    await mergeIntoProgressDoc((local) => {
+      concurrent = putQuestionProgress('F001', progress({ seen: 9 }), T0 + 5);
+      return { ...local, progress: { ...local.progress, F001: progress({ seen: 2 }) } };
+    }, T0 + 1);
+    await concurrent;
+    expect((await loadProgressDoc()).progress.F001?.seen).toBe(9);
   });
 });
 

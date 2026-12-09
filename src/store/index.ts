@@ -168,6 +168,16 @@ const INITIAL_SETTINGS: Settings = {
   updatedAt: 0,
 };
 
+/**
+ * Counts local writes that have reached IndexedDB. Bumped by every action after
+ * its write commits and before it updates the cache, so `reloadFromDb()` can
+ * tell whether its read is older than something already on screen.
+ */
+let localWrites = 0;
+
+/** After this many reads that each overlapped a write, a reload gives up. */
+const MAX_RELOAD_ATTEMPTS = 5;
+
 export const useAppStore = create<AppState>((set, get) => ({
   hydrated: false,
   settings: INITIAL_SETTINGS,
@@ -185,17 +195,36 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   async reloadFromDb() {
     try {
-      const doc = await loadProgressDoc();
-      set({
-        hydrated: true,
-        settings: doc.settings,
-        progress: doc.progress,
-        sessions: doc.sessions,
-        mocks: doc.mocks,
-        practiceDays: doc.practiceDays,
-        badges: doc.badges,
-        xp: doc.xp,
-      });
+      // A reload reads every store and only then replaces the cache. If an
+      // action writes in between (sync reloads while the user is answering),
+      // the read predates that write, and applying it would put the old value
+      // back on screen — and then on disk, because the next answer builds on
+      // the cached record. So: read again until no write happened during the
+      // read. Each write is user-paced, so this settles on the second read.
+      for (let attempt = 1; ; attempt++) {
+        const writesBefore = localWrites;
+        const doc = await loadProgressDoc();
+        if (localWrites !== writesBefore) {
+          if (attempt < MAX_RELOAD_ATTEMPTS) continue;
+          // Still racing after several reads: keep the cache, which every
+          // action keeps current itself. The next reload picks up the rest.
+          if (get().hydrated) {
+            console.warn('[store] local writes kept landing during reload; keeping the in-memory state');
+            return;
+          }
+        }
+        set({
+          hydrated: true,
+          settings: doc.settings,
+          progress: doc.progress,
+          sessions: doc.sessions,
+          mocks: doc.mocks,
+          practiceDays: doc.practiceDays,
+          badges: doc.badges,
+          xp: doc.xp,
+        });
+        return;
+      }
     } catch (err) {
       // A browser with IndexedDB blocked (private mode, hostile settings) must
       // still get a usable app rather than an infinite loading spinner. We mark
@@ -208,6 +237,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   async patchSettings(patch) {
     const next = await saveSettings(patch);
+    localWrites += 1;
     set({ settings: next });
     await tryEnqueue({ kind: 'settings', id: mutationId(), at: next.updatedAt, value: next });
   },
@@ -227,6 +257,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const next = recordAnswer(prev, { correct: input.correct, hintsUsed: input.hintsUsed, now });
 
     await putQuestionProgress(questionId, next);
+    localWrites += 1;
     set((s) => ({ progress: { ...s.progress, [questionId]: next } }));
 
     // Answering is what counts as practising today — record it here rather than
@@ -234,6 +265,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const day = dayKey(now);
     if (!get().practiceDays[day]) {
       await markPracticeDay(day, now);
+      localWrites += 1;
       set((s) => ({ practiceDays: { ...s.practiceDays, [day]: true } }));
       await tryEnqueue({ kind: 'practiceDay', id: mutationId(), at: now, day });
     }
@@ -246,6 +278,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const prev = get().progress[questionId];
     const next = setFlag(prev, !(prev?.flagged ?? false), now);
     await putQuestionProgress(questionId, next);
+    localWrites += 1;
     set((s) => ({ progress: { ...s.progress, [questionId]: next } }));
     await tryEnqueue({ kind: 'progress', id: mutationId(), at: now, questionId, value: next });
   },
@@ -254,18 +287,21 @@ export const useAppStore = create<AppState>((set, get) => ({
     const prev = get().progress[questionId];
     const next = applyNote(prev, note, now);
     await putQuestionProgress(questionId, next);
+    localWrites += 1;
     set((s) => ({ progress: { ...s.progress, [questionId]: next } }));
     await tryEnqueue({ kind: 'progress', id: mutationId(), at: now, questionId, value: next });
   },
 
   async finishSession(result) {
     await appendSession(result);
+    localWrites += 1;
     set((s) => ({ sessions: [...s.sessions, result] }));
     await tryEnqueue({ kind: 'session', id: mutationId(), at: result.finishedAt, value: result });
   },
 
   async finishMock(result) {
     await appendMock(result);
+    localWrites += 1;
     set((s) => ({ mocks: [...s.mocks, result] }));
     await tryEnqueue({ kind: 'mock', id: mutationId(), at: result.finishedAt, value: result });
   },
@@ -274,12 +310,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     // `awardBadge` is first-write-wins on disk and returns the stored time, so
     // re-earning a badge never moves its date.
     const earnedAt = await dbAwardBadge(badge, now);
+    localWrites += 1;
     set((s) => ({ badges: { ...s.badges, [badge]: earnedAt } }));
     await tryEnqueue({ kind: 'badge', id: mutationId(), at: now, badge, earnedAt });
   },
 
   async gainXp(delta) {
     const total = await dbAddXp(delta);
+    localWrites += 1;
     set({ xp: total });
     await tryEnqueue({ kind: 'xp', id: mutationId(), at: Date.now(), value: total });
   },
@@ -288,6 +326,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const state = get().settings.state;
     if (state === null) return 0;
     const removed = await dbResetState(state);
+    localWrites += 1;
     await get().reloadFromDb();
     return removed;
   },
@@ -297,6 +336,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     // first and unconditionally. Everything after this point is about the cloud
     // copy and must not be able to undo it.
     await dbResetAll();
+    localWrites += 1;
     await get().reloadFromDb();
     const cloud = await clearCloudCopy();
     return { cloud };
@@ -307,6 +347,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     // copy is the entire point of this action, and calling the reset path here
     // would silently destroy the data the user chose to keep.
     await dbResetAll();
+    localWrites += 1;
     await get().reloadFromDb();
   },
 
@@ -318,6 +359,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     // wiping would take away the fallback.
     if (outcome === 'deleted') {
       await dbResetAll();
+      localWrites += 1;
       await get().reloadFromDb();
     }
     return outcome;

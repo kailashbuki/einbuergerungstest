@@ -15,7 +15,14 @@
  *   separate concern that drains `outbox.ts`.
  */
 
-import { openDB, deleteDB, type IDBPDatabase } from 'idb';
+import {
+  openDB,
+  deleteDB,
+  type IDBPDatabase,
+  type IDBPObjectStore,
+  type IDBPTransaction,
+  type StoreNames,
+} from 'idb';
 import type {
   MockResult,
   ProgressDoc,
@@ -261,6 +268,122 @@ export async function getQuestionProgress(id: QuestionId): Promise<QuestionProgr
 }
 
 /**
+ * Where `readDoc` gets an object store from: a fresh read-only transaction per
+ * store for `loadProgressDoc`, or one shared transaction for
+ * `mergeIntoProgressDoc`.
+ */
+type StoreSource = <N extends (typeof DATA_STORES)[number] | 'meta'>(
+  name: N,
+) => IDBPObjectStore<EbtDBSchema, ArrayLike<StoreNames<EbtDBSchema>>, N, 'readonly' | 'readwrite'>;
+
+/** How `readDoc` handles a store that fails to read. */
+type ReadGuard = <T>(label: string, read: () => Promise<T>, fallback: T) => Promise<T>;
+
+async function readDoc(store: StoreSource, guard: ReadGuard): Promise<ProgressDoc> {
+  const settings = await guard(
+    'settings',
+    async () => coerceSettings(await store('settings').get(SETTINGS_KEY)),
+    defaultSettings(),
+  );
+  const fallbackState: StateCode = settings.state ?? FALLBACK_STATE;
+
+  const progress = await guard<Record<QuestionId, QuestionProgress>>(
+    'progress',
+    async () => {
+      const out: Record<QuestionId, QuestionProgress> = {};
+      let cursor = await store('progress').openCursor();
+      while (cursor) {
+        const key = cursor.key;
+        const value = coerceQuestionProgress(cursor.value);
+        if (typeof key === 'string' && value !== null) out[key] = value;
+        cursor = await cursor.continue();
+      }
+      return out;
+    },
+    {},
+  );
+
+  const sessions = await guard<SessionResult[]>(
+    'sessions',
+    async () => {
+      const raw = await store('sessions').getAll();
+      const out: SessionResult[] = [];
+      for (const row of raw) {
+        const coerced = coerceSessionResult(row, fallbackState);
+        if (coerced !== null) out.push(coerced);
+      }
+      out.sort((a, b) => a.finishedAt - b.finishedAt);
+      return out;
+    },
+    [],
+  );
+
+  const mocks = await guard<MockResult[]>(
+    'mocks',
+    async () => {
+      const raw = await store('mocks').getAll();
+      const out: MockResult[] = [];
+      for (const row of raw) {
+        const coerced = coerceMockResult(row, fallbackState);
+        if (coerced !== null) out.push(coerced);
+      }
+      out.sort((a, b) => a.finishedAt - b.finishedAt);
+      return out;
+    },
+    [],
+  );
+
+  const practiceDays = await guard<Record<string, true>>(
+    'practiceDays',
+    async () => {
+      const out: Record<string, true> = {};
+      for (const key of await store('practiceDays').getAllKeys()) {
+        if (typeof key === 'string' && key !== '') out[key] = true;
+      }
+      return out;
+    },
+    {},
+  );
+
+  const badges = await guard<Record<string, number>>(
+    'badges',
+    async () => {
+      const out: Record<string, number> = {};
+      let cursor = await store('badges').openCursor();
+      while (cursor) {
+        const key = cursor.key;
+        const value: unknown = cursor.value;
+        if (typeof key === 'string' && typeof value === 'number' && Number.isFinite(value)) {
+          out[key] = value;
+        }
+        cursor = await cursor.continue();
+      }
+      return out;
+    },
+    {},
+  );
+
+  const readMetaNumber = async (key: MetaKey): Promise<number> => {
+    const raw: unknown = await store('meta').get(key);
+    return typeof raw === 'number' && Number.isFinite(raw) ? raw : 0;
+  };
+  const xp = await guard('xp', async () => readMetaNumber('xp'), 0);
+  const updatedAt = await guard('updatedAt', async () => readMetaNumber('updatedAt'), 0);
+
+  return {
+    schemaVersion: DB_VERSION,
+    settings,
+    progress,
+    sessions,
+    mocks,
+    practiceDays,
+    badges,
+    xp,
+    updatedAt,
+  };
+}
+
+/**
  * Load the entire document.
  *
  * Each store is read independently so one corrupt store degrades to its default
@@ -274,108 +397,7 @@ export async function loadProgressDoc(): Promise<ProgressDoc> {
     warn('could not open the database; serving an empty document', error);
     return defaultProgressDoc(DB_VERSION);
   }
-
-  const settings = await safeRead(
-    'settings',
-    async () => coerceSettings(await db.get('settings', SETTINGS_KEY)),
-    defaultSettings(),
-  );
-  const fallbackState: StateCode = settings.state ?? FALLBACK_STATE;
-
-  const progress = await safeRead<Record<QuestionId, QuestionProgress>>(
-    'progress',
-    async () => {
-      const out: Record<QuestionId, QuestionProgress> = {};
-      const tx = db.transaction('progress', 'readonly');
-      let cursor = await tx.objectStore('progress').openCursor();
-      while (cursor) {
-        const key = cursor.key;
-        const value = coerceQuestionProgress(cursor.value);
-        if (typeof key === 'string' && value !== null) out[key] = value;
-        cursor = await cursor.continue();
-      }
-      await tx.done;
-      return out;
-    },
-    {},
-  );
-
-  const sessions = await safeRead<SessionResult[]>(
-    'sessions',
-    async () => {
-      const raw = await db.getAll('sessions');
-      const out: SessionResult[] = [];
-      for (const row of raw) {
-        const coerced = coerceSessionResult(row, fallbackState);
-        if (coerced !== null) out.push(coerced);
-      }
-      out.sort((a, b) => a.finishedAt - b.finishedAt);
-      return out;
-    },
-    [],
-  );
-
-  const mocks = await safeRead<MockResult[]>(
-    'mocks',
-    async () => {
-      const raw = await db.getAll('mocks');
-      const out: MockResult[] = [];
-      for (const row of raw) {
-        const coerced = coerceMockResult(row, fallbackState);
-        if (coerced !== null) out.push(coerced);
-      }
-      out.sort((a, b) => a.finishedAt - b.finishedAt);
-      return out;
-    },
-    [],
-  );
-
-  const practiceDays = await safeRead<Record<string, true>>(
-    'practiceDays',
-    async () => {
-      const out: Record<string, true> = {};
-      for (const key of await db.getAllKeys('practiceDays')) {
-        if (typeof key === 'string' && key !== '') out[key] = true;
-      }
-      return out;
-    },
-    {},
-  );
-
-  const badges = await safeRead<Record<string, number>>(
-    'badges',
-    async () => {
-      const out: Record<string, number> = {};
-      const tx = db.transaction('badges', 'readonly');
-      let cursor = await tx.objectStore('badges').openCursor();
-      while (cursor) {
-        const key = cursor.key;
-        const value: unknown = cursor.value;
-        if (typeof key === 'string' && typeof value === 'number' && Number.isFinite(value)) {
-          out[key] = value;
-        }
-        cursor = await cursor.continue();
-      }
-      await tx.done;
-      return out;
-    },
-    {},
-  );
-
-  const xp = await safeRead('xp', async () => readNumberMeta(db, 'xp', 0), 0);
-  const updatedAt = await safeRead('updatedAt', async () => readNumberMeta(db, 'updatedAt', 0), 0);
-
-  return {
-    schemaVersion: DB_VERSION,
-    settings,
-    progress,
-    sessions,
-    mocks,
-    practiceDays,
-    badges,
-    xp,
-    updatedAt,
-  };
+  return readDoc((name) => db.transaction(name, 'readonly').objectStore(name), safeRead);
 }
 
 /* ─────────────────────────────── writes ─────────────────────────────── */
@@ -503,6 +525,57 @@ export async function addXp(delta: number, now = Date.now()): Promise<number> {
 export async function replaceProgressDoc(doc: ProgressDoc, now = Date.now()): Promise<void> {
   const db = await openDb();
   const tx = db.transaction(['meta', ...DATA_STORES], 'readwrite');
+  await writeDoc(tx, doc, now);
+  await tx.done;
+}
+
+/**
+ * Read the stored document, hand it to `merge`, and write the result back — all
+ * in ONE read-write transaction, so no other write can land between the read
+ * and the write and be overwritten by a result that never saw it.
+ *
+ * This is what the sync cycle uses to fold the remote document into local data.
+ * Reading local data first and replacing it later loses any answer given in
+ * between; here IndexedDB queues that answer until this transaction commits, and
+ * it then lands on top of the merged result as an ordinary write.
+ *
+ * Unlike `loadProgressDoc`, a store that fails to read aborts the whole thing
+ * instead of reading as empty: writing a merge of "empty" back would erase that
+ * store. `merge` must be synchronous — awaiting anything else inside it would
+ * let the transaction commit early.
+ *
+ * @returns the document now stored.
+ */
+export async function mergeIntoProgressDoc(
+  merge: (local: ProgressDoc) => ProgressDoc,
+  now = Date.now(),
+): Promise<ProgressDoc> {
+  const db = await openDb();
+  const tx = db.transaction(['meta', ...DATA_STORES], 'readwrite');
+  // On abort `tx.done` rejects; the error is rethrown below, so keep that
+  // rejection from also surfacing as unhandled.
+  tx.done.catch(() => undefined);
+  try {
+    const local = await readDoc((name) => tx.objectStore(name), (_label, read) => read());
+    const merged = merge(local);
+    await writeDoc(tx, merged, now);
+    await tx.done;
+    return merged;
+  } catch (error) {
+    try {
+      tx.abort();
+    } catch {
+      // Already finished or aborted; the original error is the one that matters.
+    }
+    throw error;
+  }
+}
+
+async function writeDoc(
+  tx: IDBPTransaction<EbtDBSchema, ['meta', ...typeof DATA_STORES], 'readwrite'>,
+  doc: ProgressDoc,
+  now: number,
+): Promise<void> {
 
   const settings = tx.objectStore('settings');
   await settings.clear();
@@ -546,8 +619,6 @@ export async function replaceProgressDoc(doc: ProgressDoc, now = Date.now()): Pr
   const meta = tx.objectStore('meta');
   await meta.put(Number.isFinite(doc.xp) ? Math.max(0, doc.xp) : 0, 'xp');
   await meta.put(now, 'updatedAt');
-
-  await tx.done;
 }
 
 /**

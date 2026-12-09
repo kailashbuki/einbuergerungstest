@@ -8,7 +8,8 @@
 //   2. `mergeDocs(local, remote)` — never overwrite either side. This is the
 //      step that makes "first sign-in with existing local progress" safe.
 //   3. Write the merged document back to IndexedDB, which stays the source of
-//      truth for the UI.
+//      truth for the UI. The merge re-reads local data inside the same write
+//      transaction, so an answer given mid-cycle is never overwritten.
 //   4. Push the merged document *plus* every queued outbox mutation, so
 //      progress that predates sign-in (and therefore never went through the
 //      outbox) still reaches the cloud.
@@ -26,6 +27,7 @@ import {
   defaultProgressDoc,
   getDbInfo,
   loadProgressDoc,
+  mergeIntoProgressDoc,
   replaceProgressDoc,
   setLastSyncAt,
   setSyncedUid,
@@ -163,8 +165,12 @@ export async function runSyncCycle(adapter: SyncAdapter, now = Date.now()): Prom
     };
   }
 
-  const merged = remote === null ? local : mergeDocs(local, remote);
-  if (remote !== null) await replaceProgressDoc(merged, now);
+  // Merge against local data as it is *now*, inside one transaction, not
+  // against `local` above: an answer given since that read would otherwise be
+  // overwritten by a merge that never saw it. With no remote there is nothing
+  // to write back; anything newer than `local` is in the outbox read below.
+  const merged =
+    remote === null ? local : await mergeIntoProgressDoc((fresh) => mergeDocs(fresh, remote), now);
 
   const queued = await allQueued();
   await adapter.push([...mutationsFromDoc(merged), ...queued]);
