@@ -70,23 +70,24 @@ export function MasteryOverview({ groups }: MasteryOverviewProps) {
         })}
       </ul>
 
-      {/* Legend, value table and glossary in one. Every row is the height of a
-          touch target, not just the two with links, so the rows sit evenly. */}
-      <dl className="mt-4 border-t border-line pt-1">
+      {/* Legend, value table and glossary in one. Rows are compact and all the
+          same height; a linked count keeps a full touch target through an
+          invisible hit area that overhangs the row instead of growing it. */}
+      <dl className="mt-4 space-y-1.5 border-t border-line pt-2.5">
         {ORDER.map((step) => {
           const drill = DRILL_FOR[step];
           const count = overall[step];
           return (
-            <div key={step} data-step={step} className="flex min-h-touch items-center gap-2 text-xs">
+            <div key={step} data-step={step} className="flex min-h-7 items-center gap-2 text-xs">
               <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-sm ${LADDER_FILL[step]}`} />
               <dt className="w-24 shrink-0 font-medium text-fg">{t(`mastery.${step}`)}</dt>
-              <dd className="min-w-0 flex-1 text-fg-muted">{t(`dash.mastery.def.${step}`)}</dd>
+              <dd className="min-w-0 flex-1 leading-tight text-fg-muted">{t(`dash.mastery.def.${step}`)}</dd>
               <dd className="shrink-0 text-end font-semibold tabular-nums text-fg">
                 {drill !== undefined && count > 0 ? (
                   <Link
                     to={`/drill/run?scope=${drill.scope}`}
                     aria-label={t(drill.label, { count: formatNumber(count) })}
-                    className="inline-flex min-h-touch items-center gap-0.5 text-accent"
+                    className="relative inline-flex items-center gap-0.5 text-accent after:absolute after:-inset-x-3 after:-inset-y-2.5 after:content-['']"
                   >
                     {formatNumber(count)}
                     <span aria-hidden="true" className="rtl:-scale-x-100">›</span>

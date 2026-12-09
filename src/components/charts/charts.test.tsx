@@ -154,9 +154,17 @@ describe('MasteryOverview', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
-  it('gives every legend row the same height, linked or not', () => {
+  it('gives every legend row the same compact height, linked or not', () => {
     const { container } = renderChart(<MasteryOverview groups={groups} />);
-    for (const row of container.querySelectorAll('dl > div')) expect(row.className).toContain('min-h-touch');
+    const rows = [...container.querySelectorAll('dl > div')];
+    for (const row of rows) {
+      expect(row.className).toContain('min-h-7');
+      expect(row.className).not.toContain('min-h-touch');
+    }
+    // A linked count keeps a full touch target without growing its row.
+    const links = container.querySelectorAll('dl a');
+    expect(links.length).toBeGreaterThan(0);
+    for (const a of links) expect(a.className).toMatch(/after:-inset-y-2\.5/);
   });
 
   it('does not link a step with nothing in it', () => {
