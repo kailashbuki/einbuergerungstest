@@ -105,24 +105,14 @@ describe('WorldMap', () => {
     expect(screen.getAllByText('Bayern').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('keeps a locked level focusable and explains why it is locked, naming the level that opens it', async () => {
+  it('locks no level: a later level opens straight away, with no lock or "clear first" text', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
-
-    // With no progress at all, the second level of a world is soft-locked
-    // (reason: 'needs-previous') while the first level of every world stays open.
-    const nameNode = screen.getByText(WORLD_1_LEVEL_2.name);
-    const link = nameNode.closest('a');
-    expect(link).not.toBeNull();
+    const link = screen.getByText(WORLD_1_LEVEL_2.name).closest('a');
     if (link === null) throw new Error('unreachable');
-
-    expect(link).toHaveAttribute('href', expect.stringContaining(`/level/${WORLD_1_LEVEL_2.id}`));
-
-    link.focus();
-    expect(document.activeElement).toBe(link);
-
-    // Soft-locked, not a wall: it names the level that opens it.
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`0 of ${WORLD_1_LEVEL_2.questionIds.length} right · clear ${WORLD_1_LEVEL_1.label} first`);
+    expect(link).toHaveAttribute('href', `/level/${WORLD_1_LEVEL_2.id}`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`0 of ${WORLD_1_LEVEL_2.questionIds.length} right · need 9 to clear`);
+    expect(document.body.textContent).not.toMatch(/Locked|first$|Enter anyway/);
   });
 
   it('draws each level on the ladder with a tick where it clears, and says how many right it takes', async () => {
@@ -167,38 +157,23 @@ describe('WorldMap', () => {
     expect(within(summary!).getByText('right once')).toBeInTheDocument();
   });
 
-  it('unlocks the next level when the previous one reads as cleared by a past run, so the two rows agree', async () => {
-    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
-    // Only 3 right now, but the last run of level 1.1 passed with 10 of 12.
-    await answerCorrect(WORLD_1_LEVEL_1.questionIds, 3);
-    useAppStore.setState({
-      sessions: [
-        {
-          id: 's1',
-          mode: 'learn',
-          levelId: WORLD_1_LEVEL_1.id,
-          state: 'BW',
-          startedAt: 1,
-          finishedAt: 2,
-          answers: WORLD_1_LEVEL_1.questionIds.map((questionId, i) => ({ questionId, chosen: 'a', correct: i < 10, hintsUsed: 0, ms: 1 })),
-          correct: 10,
-          total: 12,
-        },
-      ],
-    });
-    renderWorldMap();
-    const first = screen.getByText(WORLD_1_LEVEL_1.name).closest('a')!;
-    expect(within(first).getByTestId('level-right')).toHaveTextContent('Passed · 9 to review');
-    const second = screen.getByText(WORLD_1_LEVEL_2.name).closest('a')!;
-    expect(within(second).getByTestId('level-right')).toHaveTextContent('need 9 to clear');
-  });
-
   it('opens only the world holding the next level; the others stay folded with their ladder showing', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
     const worlds = [...document.querySelectorAll('details')].filter((d) => d.id !== 'practice');
     expect(worlds.filter((d) => d.open)).toHaveLength(1);
     expect(within(worlds.find((d) => d.open)!).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
+  });
+
+  it('shows each level\'s question count in its circle and calls boss levels "Final test"', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    renderWorldMap();
+    const first = screen.getByText(WORLD_1_LEVEL_1.name).closest('a')!;
+    expect(first.querySelector('[aria-hidden="true"]')).toHaveTextContent(String(WORLD_1_LEVEL_1.questionIds.length));
+    expect(within(first).getByText(', 12 questions')).toBeInTheDocument();
+    expect(screen.getAllByText('Final test').length).toBe(worldsOf('BW').filter((w) => w.levels.some((l) => l.boss)).length);
+    expect(document.body.textContent).not.toMatch(/Boss/);
+    expect(document.body.textContent).not.toMatch(/\b1\.1\b/);
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {

@@ -4,12 +4,10 @@ import {
   FEDERAL_WORLDS,
   HEIMAT_WORLD_ID,
   HEIMAT_WORLD_INDEX,
-  UNLOCK_THRESHOLD_PERCENT,
   allLevels,
   curriculumFor,
   heimatLevelId,
   heimatWorld,
-  isLevelUnlocked,
   levelById,
   levelsOfWorld,
   nextLevel,
@@ -252,74 +250,5 @@ describe('nextLevel', () => {
   it('returns undefined after the last level and for unknown ids', () => {
     expect(nextLevel('BW', heimatLevelId('BW'))).toBeUndefined();
     expect(nextLevel('BW', 'nope')).toBeUndefined();
-  });
-});
-
-describe('soft gating', () => {
-  const firstWorld = FEDERAL_WORLDS[0];
-  const firstLevelId = firstWorld?.levels[0]?.id ?? '';
-  const secondLevelId = firstWorld?.levels[1]?.id ?? '';
-
-  it('unlocks the first level of every world at 0%', () => {
-    for (const world of FEDERAL_WORLDS) {
-      const gate = isLevelUnlocked(world.levels[0]?.id ?? '', {});
-      expect(gate.unlocked, world.id).toBe(true);
-      expect(gate.reason).toBe('first-in-world');
-      expect(gate.previousLevelId).toBeNull();
-    }
-  });
-
-  it('soft-locks the second level below 70% and opens it at 70%', () => {
-    const locked = isLevelUnlocked(secondLevelId, { [firstLevelId]: 69 });
-    expect(locked.unlocked).toBe(false);
-    expect(locked.reason).toBe('needs-previous');
-    expect(locked.previousLevelId).toBe(firstLevelId);
-    expect(locked.previousPercent).toBe(69);
-    expect(locked.requiredPercent).toBe(UNLOCK_THRESHOLD_PERCENT);
-
-    const atThreshold = isLevelUnlocked(secondLevelId, { [firstLevelId]: 70 });
-    expect(atThreshold.unlocked).toBe(true);
-    expect(atThreshold.reason).toBe('previous-cleared');
-
-    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: 100 }).unlocked).toBe(true);
-    // Sparse maps are fine: a missing entry counts as 0%.
-    expect(isLevelUnlocked(secondLevelId, {}).unlocked).toBe(false);
-  });
-
-  it('lets the cleared set alone decide when one is given', () => {
-    // Cleared by a past passing run although only 40% are right now: open.
-    const byPass = isLevelUnlocked(secondLevelId, { [firstLevelId]: 40 }, new Set([firstLevelId]));
-    expect(byPass.unlocked).toBe(true);
-    expect(byPass.previousPercent).toBe(40);
-    // 70% after rounding but not cleared: stays locked, matching "need N to clear".
-    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: 70 }, new Set()).unlocked).toBe(false);
-  });
-
-  it('gates a boss level on the last normal level of its world', () => {
-    const world = FEDERAL_WORLDS[0];
-    const lastNormal = normalLevels(world as World).at(-1);
-    const boss = world?.levels.at(-1);
-    expect(isLevelUnlocked(boss?.id ?? '', {}).previousLevelId).toBe(lastNormal?.id);
-    expect(isLevelUnlocked(boss?.id ?? '', { [lastNormal?.id ?? '']: 80 }).unlocked).toBe(true);
-  });
-
-  it('always unlocks Heimat, for every state', () => {
-    for (const state of STATE_CODES) {
-      const gate = isLevelUnlocked(heimatLevelId(state), {});
-      expect(gate.unlocked, state).toBe(true);
-      expect(gate.reason).toBe('heimat');
-    }
-  });
-
-  it('fails open for unknown level ids rather than trapping the learner', () => {
-    const gate = isLevelUnlocked('nope', {});
-    expect(gate.unlocked).toBe(true);
-    expect(gate.reason).toBe('unknown-level');
-  });
-
-  it('clamps nonsense progress values', () => {
-    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: 1000 }).previousPercent).toBe(100);
-    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: -5 }).previousPercent).toBe(0);
-    expect(isLevelUnlocked(secondLevelId, { [firstLevelId]: Number.NaN }).unlocked).toBe(false);
   });
 });

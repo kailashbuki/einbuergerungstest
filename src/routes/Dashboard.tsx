@@ -22,6 +22,8 @@ import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
 import { MasteryOverview, ReadinessCard, StreakStrip, type MasteryGroup } from '@/components/charts';
+import { levelName } from '@/components/LevelTile';
+import { worldOfLevel } from '@/lib/curriculum';
 import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
@@ -77,11 +79,12 @@ function QuietLink({ to, children }: { readonly to: string; readonly children: R
 
 function useActionProps(action: NextAction): { to: string; label: string; detail: string } {
   const { t } = useT();
+  const state = useActiveState();
   switch (action.kind) {
     case 'start':
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.start', { label: action.level.label }),
+        label: t('dash.next.start', { name: levelName(action.level, t) }),
         detail: t('dash.next.startDetail', {
           count: action.level.questionIds.length,
           minutes: minutesFor(action.level.questionIds.length),
@@ -93,8 +96,9 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
     case 'continue':
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.continue', { label: action.level.label }),
-        detail: action.level.name,
+        label: t('dash.next.continue', { name: levelName(action.level, t) }),
+        // Its world, since a final test's own name does not say which one.
+        detail: (state !== null ? worldOfLevel(state, action.level.id)?.name : undefined) ?? action.level.name,
       };
     case 'mock':
       return {

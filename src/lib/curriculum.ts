@@ -42,13 +42,6 @@ export const HEIMAT_WORLD_ID = 'heimat';
 /** Heimat sits after the 10 federal worlds, so its display labels are `11.x`. */
 export const HEIMAT_WORLD_INDEX = 11;
 
-/**
- * Soft gating threshold. The next level opens once the previous one is 70%
- * complete — but every level stays *reachable* from the map, see
- * {@link isLevelUnlocked}.
- */
-export const UNLOCK_THRESHOLD_PERCENT = 70;
-
 /* ──────────────────────── curriculum.json → typed ──────────────────────── */
 
 // `curriculum.json` is authored to match `World`/`Level` exactly. It cannot be
@@ -121,7 +114,7 @@ export function isHeimatLevelId(levelId: string): boolean {
 
 /**
  * The per-state Heimat world: one level, the state's 10 questions in dataset
- * order, no boss, always unlocked.
+ * order, no boss.
  *
  * `name` is the raw German state name (`"Bayern"`, `"Nordrhein-Westfalen"`) and
  * nothing else. The surrounding chrome ("Heimat — {state}") is a UI string that
@@ -203,98 +196,4 @@ export function nextLevel(state: StateCode, levelId: string): Level | undefined 
   const at = levels.findIndex((l) => l.id === levelId);
   if (at < 0) return undefined;
   return levels[at + 1];
-}
-
-/* ───────────────────────────── soft gating ─────────────────────────────── */
-
-/**
- * Why a level is open or closed. `unlocked === false` is a *nudge*, never a
- * hard block: the map may still let the learner in, using `previousLevelId`
- * and `previousPercent` to say "finish {previous} to 70% first" — and
- * `requiredPercent - previousPercent` to show how close they are.
- */
-export interface LevelGate {
-  readonly levelId: string;
-  readonly unlocked: boolean;
-  readonly reason:
-    | 'heimat' /** Heimat is always open — it is the state-specific home stretch. */
-    | 'first-in-world' /** First level of a world: always open. */
-    | 'previous-cleared' /** Previous level is at or above the threshold. */
-    | 'needs-previous' /** Soft-locked: show a nudge, allow entry anyway. */
-    | 'unknown-level' /** Unknown id: fail open rather than trap the learner. */;
-  readonly requiredPercent: number;
-  readonly previousLevelId: string | null;
-  readonly previousPercent: number;
-}
-
-interface LevelPosition {
-  readonly previousLevelId: string | null;
-}
-
-/**
- * Position index over the federal levels only. Federal worlds are
- * state-independent, so gating needs no `StateCode`; Heimat is handled by id.
- */
-const FEDERAL_LEVEL_POSITIONS: ReadonlyMap<string, LevelPosition> = (() => {
-  const index = new Map<string, LevelPosition>();
-  for (const world of FEDERAL_WORLDS) {
-    world.levels.forEach((level, at) => {
-      const previous = at === 0 ? null : (world.levels[at - 1]?.id ?? null);
-      index.set(level.id, { previousLevelId: previous });
-    });
-  }
-  return index;
-})();
-
-function percentOf(progressPercentByLevel: Readonly<Record<string, number>>, levelId: string): number {
-  const raw = progressPercentByLevel[levelId] ?? 0;
-  if (!Number.isFinite(raw)) return 0;
-  return Math.min(100, Math.max(0, raw));
-}
-
-/**
- * Soft gating. The first level of every world and the whole Heimat world are
- * always unlocked; any other level opens once the previous level in the same
- * world reaches {@link UNLOCK_THRESHOLD_PERCENT}.
- *
- * @param progressPercentByLevel completion per level id, 0–100. Missing entries
- *   count as 0, so the caller can pass a sparse map.
- * @param clearedLevelIds the levels `isLevelCleared` counts as cleared. When
- *   given, it alone decides: a level opens exactly when the previous one reads
- *   as cleared on screen, including by a past passing run, and a rounded 69.5%
- *   does not open it early. The percent is then only reported.
- */
-export function isLevelUnlocked(
-  levelId: string,
-  progressPercentByLevel: Readonly<Record<string, number>>,
-  clearedLevelIds?: ReadonlySet<string>,
-): LevelGate {
-  const base = { levelId, requiredPercent: UNLOCK_THRESHOLD_PERCENT } as const;
-
-  if (isHeimatLevelId(levelId)) {
-    return { ...base, unlocked: true, reason: 'heimat', previousLevelId: null, previousPercent: 0 };
-  }
-
-  const position = FEDERAL_LEVEL_POSITIONS.get(levelId);
-  if (position === undefined) {
-    return { ...base, unlocked: true, reason: 'unknown-level', previousLevelId: null, previousPercent: 0 };
-  }
-
-  const previousLevelId = position.previousLevelId;
-  if (previousLevelId === null) {
-    return { ...base, unlocked: true, reason: 'first-in-world', previousLevelId: null, previousPercent: 0 };
-  }
-
-  const previousPercent = percentOf(progressPercentByLevel, previousLevelId);
-  const unlocked =
-    clearedLevelIds !== undefined
-      ? clearedLevelIds.has(previousLevelId)
-      : previousPercent >= UNLOCK_THRESHOLD_PERCENT;
-  return {
-    ...base,
-    unlocked,
-    reason: unlocked ? 'previous-cleared' : 'needs-previous',
-    previousLevelId,
-    previousPercent,
-  };
 }

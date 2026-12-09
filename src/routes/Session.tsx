@@ -26,12 +26,11 @@ import { rightBreakdown } from '@/components/LevelTile';
 import { useT } from '@/i18n/useT';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
-import { allLevels, isLevelUnlocked, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
+import { levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
 import type { StateCode } from '@/data/states';
 import {
   CLEAR_THRESHOLD,
   isLevelCleared,
-  levelProgressPercent,
   masteryCountsOf,
   masteryOf,
 } from '@/lib/mastery';
@@ -44,8 +43,7 @@ import {
   dueForReview,
   seededRng,
 } from '@/lib/scheduler';
-import { useActiveState, useAppStore, useHydrated, useProgress, useSessions } from '@/store';
-import { clearedLevelIds } from '@/lib/nextStep';
+import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
 import {
   canRequeue,
   correctCount,
@@ -214,7 +212,6 @@ export default function Session(): ReactNode {
   const hydrated = useHydrated();
   const activeState = useActiveState();
   const progress = useProgress();
-  const sessions = useSessions();
 
   const mode = levelId !== undefined ? 'learn' : 'drill';
 
@@ -224,25 +221,10 @@ export default function Session(): ReactNode {
   const title = useMemo(() => {
     if (level === undefined || activeState === null) return t('drill.title');
     const world = worldOfLevel(activeState, level.id);
-    const base = world?.heimat === true ? world.name : level.name;
-    // Boss levels announce themselves — they force recall-first and give no hints.
-    return level.boss ? `${base} · ${t('worlds.boss')}` : base;
+    if (world?.heimat === true) return world.name;
+    // A world's final test is titled with its world: mixed recall, no hints.
+    return level.boss && world !== undefined ? `${world.name} · ${t('worlds.boss')}` : level.name;
   }, [level, activeState, t]);
-
-  /* ─────────────────────────── soft unlock gate ──────────────────────────── */
-  // A locked level is a nudge, never a wall: `worlds.enterAnyway` always exists.
-  const [enteredAnyway, setEnteredAnyway] = useState(false);
-
-  const gate = useMemo(() => {
-    if (levelId === undefined || activeState === null) return null;
-    const percentByLevel: Record<string, number> = {};
-    for (const candidate of allLevels(activeState)) {
-      percentByLevel[candidate.id] = levelProgressPercent(candidate.questionIds, progress);
-    }
-    return isLevelUnlocked(levelId, percentByLevel, clearedLevelIds(activeState, progress, sessions));
-  }, [levelId, activeState, progress, sessions]);
-
-  const blockedByGate = gate !== null && !gate.unlocked && !enteredAnyway;
 
   /* ─────────────────────────── queue construction ────────────────────────── */
 
@@ -275,7 +257,6 @@ export default function Session(): ReactNode {
     if (!hydrated || activeState === null) return;
     if (startedKeyRef.current === sessionKey) return;
     if (mode === 'learn' && level === undefined) return;
-    if (blockedByGate) return;
 
     startedKeyRef.current = sessionKey;
     committedRef.current = false;
@@ -309,7 +290,7 @@ export default function Session(): ReactNode {
       recallFirst: app.settings.recallFirst || (level?.boss ?? false),
       now,
     });
-  }, [hydrated, activeState, sessionKey, mode, level, blockedByGate, scope, category, size, idsParam, start]);
+  }, [hydrated, activeState, sessionKey, mode, level, scope, category, size, idsParam, start]);
 
   // Leaving the screen drops the runtime session. Nothing persisted is lost —
   // `answer()` already committed every answer as it happened.
@@ -455,27 +436,6 @@ export default function Session(): ReactNode {
         <Link to="/worlds" className="text-accent underline">
           {t('done.backToWorlds')}
         </Link>
-      </Shell>
-    );
-  }
-
-  if (blockedByGate && gate !== null) {
-    return (
-      <Shell title={t('worlds.locked')}>
-        <p className="text-fg">{t('worlds.unlockHint', { percent: gate.requiredPercent })}</p>
-        <p className="text-sm text-fg-muted">
-          {t('worlds.progress', { percent: gate.previousPercent })}
-        </p>
-        <p className="text-sm text-fg-muted">{t('worlds.nudge')}</p>
-        <div className="flex flex-col gap-2">
-          <Button onClick={() => setEnteredAnyway(true)}>{t('worlds.enterAnyway')}</Button>
-          <Link
-            to="/worlds"
-            className="inline-flex min-h-touch items-center justify-center rounded-xl border border-line px-5 py-3 text-fg"
-          >
-            {t('done.backToWorlds')}
-          </Link>
-        </div>
       </Shell>
     );
   }

@@ -51,7 +51,7 @@ export default function WorldMap() {
   const location = useLocation();
   const [practiceOpen, setPracticeOpen] = useState(location.hash === '#practice');
 
-  // While IndexedDB is still loading we must not render an all-locked map —
+  // While IndexedDB is still loading we must not render an all-empty map —
   // that would look wrong (and be wrong) for a returning user with progress.
   if (!hydrated) {
     return (

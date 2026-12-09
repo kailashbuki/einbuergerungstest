@@ -186,11 +186,9 @@ describe('Level tile — honest "cleared"', () => {
           <ul>
             <LevelTile
               level={level}
-              gate={{ levelId: level.id, unlocked: true, reason: 'first-in-world', requiredPercent: 70, previousLevelId: null, previousPercent: 0 }}
               counts={{ mastered: 0, familiar: right, learning: total - right, new: 0 }}
               cleared={cleared}
               recommended={false}
-              previousLabel={null}
             />
           </ul>
         </I18nProvider>
@@ -209,11 +207,9 @@ describe('Level tile — honest "cleared"', () => {
           <ul>
             <LevelTile
               level={level}
-              gate={{ levelId: level.id, unlocked: true, reason: 'first-in-world', requiredPercent: 70, previousLevelId: null, previousPercent: 0 }}
               counts={{ mastered: 8, familiar: 1, learning: total - 9, new: 0 }}
               cleared
               recommended={false}
-              previousLabel={null}
             />
           </ul>
         </I18nProvider>

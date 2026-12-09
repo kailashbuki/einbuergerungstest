@@ -1,20 +1,15 @@
 // One world's card on the Learn screen, in the same style as the practice sets:
 // header (name, levels cleared), the world's question ladder, its levels as a
 // divided list, and a last row that drills the whole world.
-//
-// A world is never locked as a whole by curriculum design — `isLevelUnlocked`
-// always opens the first level of every world (`reason: 'first-in-world'`) —
-// so all gating lives on the individual `LevelTile`s, not here.
+// Nothing is locked: every level can be played at any time.
 
 import { useState, type SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
 import { Chevron } from "@/components/practice";
 import type { SessionResult, World } from "@/types";
 import type { ProgressMap } from "@/lib/progressModel";
-import { isLevelUnlocked } from "@/lib/curriculum";
 import {
   isLevelCleared,
-  levelProgressPercent,
   masteryCountsOf,
 } from "@/lib/mastery";
 import { LadderBar, LadderFigures } from "@/components/charts/LadderBar";
@@ -53,17 +48,6 @@ export function WorldCard({
   const allQuestionIds = world.levels.flatMap((level) => level.questionIds);
   const counts = masteryCountsOf(allQuestionIds, progress);
 
-  // Gating only ever looks at the previous level within the *same* world (see
-  // `FEDERAL_LEVEL_POSITIONS` in curriculum.ts), so a percent map scoped to
-  // this world's own levels is all `isLevelUnlocked` ever needs.
-  const percentByLevel: Record<string, number> = {};
-  for (const level of world.levels) {
-    percentByLevel[level.id] = levelProgressPercent(
-      level.questionIds,
-      progress,
-    );
-  }
-
   const cleared = world.levels.map((level) =>
     isLevelCleared(
       level.questionIds,
@@ -72,9 +56,6 @@ export function WorldCard({
     ),
   );
   const clearedCount = cleared.filter(Boolean).length;
-  // Gating looks only at the previous level in the same world, so this world's
-  // own cleared levels are all `isLevelUnlocked` needs.
-  const clearedIds = new Set(world.levels.filter((_, i) => cleared[i]).map((level) => level.id));
 
   return (
     <details
@@ -124,19 +105,13 @@ export function WorldCard({
 
       <ul className="divide-y divide-line border-t border-line">
         {world.levels.map((level, index) => {
-          const gate = isLevelUnlocked(level.id, percentByLevel, clearedIds);
-          const previous = world.levels.find(
-            (l) => l.id === gate.previousLevelId,
-          );
           return (
             <LevelTile
               key={level.id}
               level={level}
-              gate={gate}
               counts={masteryCountsOf(level.questionIds, progress)}
               cleared={cleared[index]!}
               recommended={level.id === recommendedLevelId}
-              previousLabel={previous?.label ?? null}
             />
           );
         })}

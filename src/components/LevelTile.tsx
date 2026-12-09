@@ -1,13 +1,11 @@
 // One level row on the Learn screen, in the same list style as the practice
 // sets: a badge, the level's topic, its ladder, one status line and a chevron.
 //
-// Always a real `<Link>`, even when soft-locked: `isLevelUnlocked` gates are a
-// nudge, never a wall (see `src/lib/curriculum.ts`), so a locked row stays
-// focusable and navigable and says which level opens it instead of being inert.
+// No level is ever locked: any level can be played at any time, in any order.
+// The recommended next level is marked instead.
 
 import { Link } from 'react-router-dom';
 import type { Level } from '@/types';
-import type { LevelGate } from '@/lib/curriculum';
 import { useT } from '@/i18n/useT';
 import { Chevron } from '@/components/practice';
 import { LadderBar } from '@/components/charts/LadderBar';
@@ -15,14 +13,11 @@ import { CLEAR_THRESHOLD, type MasteryCounts } from '@/lib/mastery';
 
 export interface LevelTileProps {
   readonly level: Level;
-  readonly gate: LevelGate;
   /** The level's questions on the ladder. */
   readonly counts: MasteryCounts;
   /** From `isLevelCleared`, which can also count a past passing run. */
   readonly cleared: boolean;
   readonly recommended: boolean;
-  /** Label of the level that opens this one, when it is soft-locked. */
-  readonly previousLabel: string | null;
 }
 
 /**
@@ -50,55 +45,36 @@ export function rightBreakdown(
   return rightParts(t, counts, total).join(' · ');
 }
 
+/**
+ * A level's display name. Boss levels are named "Boss: <world topic>" in the
+ * curriculum data; on screen they are the world's final test, which the world
+ * card or the world name beside it already says the topic of.
+ */
+export function levelName(level: Level, t: (key: string) => string): string {
+  return level.boss ? t('worlds.boss') : level.name;
+}
+
 /** How many questions must be right (mastered or right once) to clear a level of `total`. */
 export function rightToClear(total: number): number {
   // The epsilon keeps 0.7 × 10 at 7, not 7.000000000000001 → 8.
   return Math.ceil(CLEAR_THRESHOLD * total - 1e-9);
 }
 
-function LockIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={12}
-      height={12}
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="inline-block flex-none align-[-1px]"
-    >
-      <rect x="5" y="11" width="14" height="9" rx="1.5" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-    </svg>
-  );
-}
-
-export function LevelTile({ level, gate, counts, cleared, recommended, previousLabel }: LevelTileProps) {
+export function LevelTile({ level, counts, cleared, recommended }: LevelTileProps) {
   const { t } = useT();
-  const locked = !gate.unlocked;
   const total = level.questionIds.length;
   const right = counts.mastered + counts.familiar;
   const need = rightToClear(total);
 
-  const status = locked
-    ? t('worlds.level.locked', { level: previousLabel ?? '' })
-    : !cleared
+  const status = !cleared
       ? t('worlds.level.toClear', { count: need })
       : right >= need
         ? t('worlds.star.cleared')
         : // Cleared by a past run, but fewer are right now: say so rather than
-          // show "Cleared" over a mostly red bar. `isLevelCleared` itself is
-          // unchanged, since unlocking depends on it.
+          // show "Cleared" over a mostly red bar.
           t('worlds.level.passed', { count: total - right });
 
-  const badge = recommended
-    ? 'bg-accent text-accent-fg'
-    : locked
-      ? 'bg-surface text-fg-muted'
-      : 'bg-accent/10 text-accent';
+  const badge = recommended ? 'bg-accent text-accent-fg' : 'bg-accent/10 text-accent';
 
   return (
     <li>
@@ -107,13 +83,14 @@ export function LevelTile({ level, gate, counts, cleared, recommended, previousL
           aria-hidden="true"
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums ${badge}`}
         >
-          {level.label}
+          {total}
         </span>
 
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
-            <span className="sr-only">{t('level.title', { name: level.label })}: </span>
-            <span className={`truncate text-sm font-medium ${locked ? 'text-fg-muted' : 'text-fg'}`}>{level.name}</span>
+            <span className="truncate text-sm font-medium text-fg">{levelName(level, t)}</span>
+            {/* The circle shows the question count; this is its spoken form. */}
+            <span className="sr-only">, {t('worlds.levelCount', { count: total })}</span>
             {recommended && (
               <span className="shrink-0 rounded-full bg-accent px-1.5 py-px text-[11px] font-semibold text-accent-fg">
                 {t('worlds.recommended')}
@@ -133,14 +110,7 @@ export function LevelTile({ level, gate, counts, cleared, recommended, previousL
                 {' · '}
               </span>
             ))}
-            <span className="whitespace-nowrap">
-              {locked && (
-                <>
-                  <LockIcon />{' '}
-                </>
-              )}
-              {status}
-            </span>
+            <span className="whitespace-nowrap">{status}</span>
           </span>
         </span>
 

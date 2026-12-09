@@ -78,7 +78,7 @@ export interface World {
   readonly name: string;
   /** Present for the 10 federal worlds; absent for the generated Heimat world. */
   readonly category?: CategoryId;
-  /** True for the per-state Heimat world, which is always unlocked. */
+  /** True for the per-state Heimat world. */
   readonly heimat: boolean;
   readonly levels: readonly Level[];
 }

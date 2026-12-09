@@ -18,7 +18,7 @@ import {
   saveSettings,
 } from '@/lib/db';
 import { federalQuestions, stateQuestions } from '@/lib/deck';
-import { allLevels } from '@/lib/curriculum';
+import { allLevels, worldsOf } from '@/lib/curriculum';
 import { estimatedSessionsToReady, PASS_MARK, READY_SCORE, readinessScore } from '@/lib/readiness';
 import { DEFAULT_DRILL_SIZE, NEMESIS_WRONG_THRESHOLD } from '@/lib/scheduler';
 import { useAppStore } from '@/store';
@@ -222,7 +222,7 @@ describe('Dashboard with zero progress', () => {
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', `/level/${first.id}`);
-    expect(links[0]).toHaveTextContent(`Start level ${first.label}`);
+    expect(links[0]).toHaveTextContent(`Start: ${first.name}`);
   });
 });
 
@@ -282,8 +282,11 @@ describe('Dashboard with seeded progress', () => {
   it('continues with the recommended level when nothing is due', () => {
     useAppStore.setState({ progress: notDue(progress) });
     renderDashboard();
-    const action = screen.getByRole('link', { name: /^Continue: level/ });
+    const action = screen.getByRole('link', { name: /^Continue: / });
     expect(action.getAttribute('href')).toMatch(/^\/level\//);
+    // Named by topic, with its world underneath, not by a "level 8.1" number.
+    expect(action.textContent).not.toMatch(/level \d/);
+    expect(worldsOf(STATE).some((w) => action.textContent?.endsWith(w.name))).toBe(true);
     expect(screen.queryByRole('link', { name: /Review due questions/ })).toBeNull();
   });
 

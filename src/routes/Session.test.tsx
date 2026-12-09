@@ -476,32 +476,21 @@ describe('the "world" drill', () => {
   });
 });
 
-describe('the unlock gate', () => {
-  it('lets a level in without the lock nudge when the previous one was cleared by a past run', async () => {
-    const [first, second] = allLevels('BW');
-    useAppStore.setState({
-      sessions: [
-        {
-          id: 'past',
-          mode: 'learn',
-          levelId: first!.id,
-          state: 'BW',
-          startedAt: 1,
-          finishedAt: 2,
-          answers: first!.questionIds.map((questionId) => ({ questionId, chosen: 'a', correct: true, hintsUsed: 0, ms: 1 })),
-          correct: first!.questionIds.length,
-          total: first!.questionIds.length,
-        },
-      ],
-    });
+describe('no locked levels', () => {
+  it('starts a later level straight away, with no lock screen', async () => {
+    const [, second] = allLevels('BW');
     renderLevel(second!.id);
     await screen.findByText(questionsOf(second!)[0]!.question);
     expect(screen.queryByRole('button', { name: 'Enter anyway' })).toBeNull();
-  });
-
-  it('still nudges when the previous level is not cleared', async () => {
-    const [, second] = allLevels('BW');
-    renderLevel(second!.id);
-    expect(await screen.findByRole('button', { name: 'Enter anyway' })).toBeInTheDocument();
+    expect(screen.queryByText('Locked')).toBeNull();
   });
 });
+
+describe('a final test', () => {
+  it('is titled with its world, not "Boss: …"', async () => {
+    const boss = allLevels('BW').find((l) => l.boss)!;
+    renderLevel(boss.id);
+    expect(await screen.findByRole('heading', { name: 'History & Geography · Final test' })).toBeInTheDocument();
+  });
+});
+
