@@ -406,5 +406,6 @@
   "mock.leave.title": "هل تريد مغادرة الاختبار التجريبي؟",
   "mock.leave.body": "إجاباتك محفوظة ويمكنك العودة لإكماله، لكن الوقت يستمر في الجريان.",
   "mock.leave.stay": "العودة إلى الاختبار",
-  "worlds.levelCount": "{count} سؤال"
+  "worlds.levelCount": "{count} سؤال",
+  "learn.practiseWorldNew": "الأسئلة الجديدة فقط"
 }

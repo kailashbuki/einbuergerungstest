@@ -406,5 +406,6 @@
   "mock.leave.title": "क्या आप मॉक परीक्षा छोड़ना चाहते हैं?",
   "mock.leave.body": "आपके जवाब सुरक्षित रहेंगे और आप इसे पूरा करने के लिए लौट सकते हैं, लेकिन समय चलता रहेगा।",
   "mock.leave.stay": "परीक्षा पर लौटें",
-  "worlds.levelCount": "{count} सवाल"
+  "worlds.levelCount": "{count} सवाल",
+  "learn.practiseWorldNew": "सिर्फ़ नए सवाल"
 }

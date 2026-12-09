@@ -110,6 +110,7 @@ export default function WorldMap() {
               sessions={sessions}
               recommendedLevelId={recommendedLevelId}
               practiceHref={drillHref('world', size, { world: world.id })}
+              practiceNewHref={drillHref('new', size, { world: world.id })}
             />
           </li>
         ))}

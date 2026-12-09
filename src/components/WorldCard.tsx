@@ -25,6 +25,8 @@ export interface WorldCardProps {
   readonly recommendedLevelId: string | null;
   /** Runs a drill over this world's own questions. */
   readonly practiceHref: string;
+  /** Runs a drill over this world's questions never answered yet. */
+  readonly practiceNewHref: string;
 }
 
 export function WorldCard({
@@ -33,6 +35,7 @@ export function WorldCard({
   sessions,
   recommendedLevelId,
   practiceHref,
+  practiceNewHref,
 }: WorldCardProps) {
   const { t } = useT();
   const [open, setOpen] = useState(
@@ -45,7 +48,8 @@ export function WorldCard({
     setOpen(event.currentTarget.open);
   };
 
-  const allQuestionIds = world.levels.flatMap((level) => level.questionIds);
+  // Each question once: a final test reuses questions from the levels before it.
+  const allQuestionIds = [...new Set(world.levels.flatMap((level) => level.questionIds))];
   const counts = masteryCountsOf(allQuestionIds, progress);
 
   const cleared = world.levels.map((level) =>
@@ -125,6 +129,22 @@ export function WorldCard({
             <Chevron />
           </Link>
         </li>
+        {/* Only while there is something new left in this world. */}
+        {counts.new > 0 && (
+          <li>
+            <Link
+              to={practiceNewHref}
+              data-testid="practise-world-new"
+              className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-sm font-medium text-accent"
+            >
+              {t("learn.practiseWorldNew")}
+              <span className="flex items-center gap-1">
+                <span className="tabular-nums text-fg">{counts.new}</span>
+                <Chevron />
+              </span>
+            </Link>
+          </li>
+        )}
       </ul>
     </details>
   );

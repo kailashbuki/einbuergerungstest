@@ -143,7 +143,7 @@ function worldQuestionIds(state: StateCode, worldId: string | null): readonly Qu
  * reloading must not silently hand the user a different drill.
  */
 function buildDrillQueue({
-  deck,
+  deck: fullDeck,
   progress,
   now,
   scope,
@@ -152,6 +152,12 @@ function buildDrillQueue({
   size,
   ids,
 }: DrillQueueInput): readonly Question[] {
+  // A `world` narrows every scope to that world's questions, so "new questions
+  // in this world" is `scope=new&world=…`. A stale or unknown world id degrades
+  // to the whole deck rather than an empty screen.
+  const inWorld = worldIds === null ? [] : fullDeck.filter((q) => worldIds.includes(q.id));
+  const deck = inWorld.length > 0 ? inWorld : fullDeck;
+
   // An explicit id list (used by "drill the ones you missed") is honoured in the
   // order given and never truncated — it is already exactly what was asked for.
   if (scope === 'ids') {
@@ -178,11 +184,8 @@ function buildDrillQueue({
     const filtered = category === null ? deck : deck.filter((q) => q.category === category);
     pool = filtered.length > 0 ? filtered : deck;
   } else if (scope === 'world') {
-    // A world's own questions, as grouped by the curriculum. A stale or unknown
-    // world id degrades to the whole deck, like an unknown category.
-    const inWorld = new Set(worldIds ?? []);
-    const filtered = deck.filter((q) => inWorld.has(q.id));
-    pool = filtered.length > 0 ? filtered : deck;
+    // The world's own questions; `deck` is already narrowed to them above.
+    pool = deck;
   } else if (scope === 'new') {
     // Never answered. All equally weak to `buildDrill`, so the day-seeded
     // shuffle below picks a different handful each day, stable across reloads.

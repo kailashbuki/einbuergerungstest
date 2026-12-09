@@ -406,5 +406,6 @@
   "mock.leave.title": "Leave the mock exam?",
   "mock.leave.body": "Your answers are kept and you can come back to finish it, but the clock keeps running.",
   "mock.leave.stay": "Back to the exam",
-  "worlds.levelCount": "{count} questions"
+  "worlds.levelCount": "{count} questions",
+  "learn.practiseWorldNew": "New questions only"
 }

@@ -406,5 +406,6 @@
   "mock.leave.title": "Вийти з пробного іспиту?",
   "mock.leave.body": "Відповіді збережуться, і можна повернутися, щоб завершити, але час іде далі.",
   "mock.leave.stay": "Повернутися до іспиту",
-  "worlds.levelCount": "Питань: {count}"
+  "worlds.levelCount": "Питань: {count}",
+  "learn.practiseWorldNew": "Лише нові питання"
 }

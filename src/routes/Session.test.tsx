@@ -462,6 +462,19 @@ describe('the "world" drill', () => {
     for (const slot of useSessionStore.getState().slots) expect(inWorld.has(slot.questionId)).toBe(true);
   });
 
+  it('serves only never-answered questions from that world for scope=new', async () => {
+    const { worldsOf } = await import('@/lib/curriculum');
+    const world = worldsOf('BW')[0]!;
+    const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
+    const base = { seen: 1, correct: 1, wrong: 0, consecutiveCorrect: 1, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 };
+    // Everything in the world answered except the last three.
+    const unseen = new Set(ids.slice(-3));
+    useAppStore.setState({ progress: Object.fromEntries(ids.filter((id) => !unseen.has(id)).map((id) => [id, base])) });
+    renderDrill(`scope=new&world=${encodeURIComponent(world.id)}&size=10`);
+    await waitFor(() => expect(useSessionStore.getState().slots.length).toBe(3));
+    expect(new Set(useSessionStore.getState().slots.map((slot) => slot.questionId))).toEqual(unseen);
+  });
+
   it('falls back to the whole deck for an unknown world rather than an empty drill', async () => {
     renderDrill('scope=world&world=no-such-world&size=10');
     await waitFor(() => expect(useSessionStore.getState().slots.length).toBe(10));

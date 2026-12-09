@@ -176,6 +176,15 @@ describe('WorldMap', () => {
     expect(document.body.textContent).not.toMatch(/\b1\.1\b/);
   });
 
+  it('counts each of a world\'s questions once, though its final test reuses them', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    renderWorldMap();
+    const world = worldsOf('BW')[0]!;
+    const unique = new Set(world.levels.flatMap((level) => level.questionIds)).size;
+    const [first] = screen.getAllByTestId('world-ladder');
+    expect(within(first!).getByTestId('ladder-figures')).toHaveTextContent(`${unique} not tried`);
+  });
+
   it('marks the level that nextLevel returns as recommended', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     // Fully clear the very first level so there is an unambiguous "next" level.

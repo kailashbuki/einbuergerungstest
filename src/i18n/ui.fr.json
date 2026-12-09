@@ -406,5 +406,6 @@
   "mock.leave.title": "Quitter l’examen blanc ?",
   "mock.leave.body": "Tes réponses sont conservées et tu peux revenir le terminer, mais le chrono continue de tourner.",
   "mock.leave.stay": "Retour à l’examen",
-  "worlds.levelCount": "{count} questions"
+  "worlds.levelCount": "{count} questions",
+  "learn.practiseWorldNew": "Seulement les nouvelles questions"
 }

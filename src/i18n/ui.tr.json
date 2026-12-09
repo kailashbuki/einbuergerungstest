@@ -406,5 +406,6 @@
   "mock.leave.title": "Deneme sınavından çıkılsın mı?",
   "mock.leave.body": "Cevapların saklanır ve bitirmek için geri dönebilirsin, ama süre işlemeye devam eder.",
   "mock.leave.stay": "Sınava dön",
-  "worlds.levelCount": "{count} soru"
+  "worlds.levelCount": "{count} soru",
+  "learn.practiseWorldNew": "Yalnızca yeni sorular"
 }

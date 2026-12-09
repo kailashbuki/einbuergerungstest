@@ -100,6 +100,23 @@ describe('Learn — practise a world', () => {
     });
   });
 
+  it('offers new questions only, per world, with how many are left', () => {
+    renderLearn();
+    const world = worldsOf('BW')[0]!;
+    const unique = new Set(world.levels.flatMap((level) => level.questionIds)).size;
+    const link = screen.getAllByTestId('practise-world-new')[0]!;
+    expect(link).toHaveAttribute('href', `/drill/run?scope=new&world=${encodeURIComponent(world.id)}&size=10`);
+    expect(link).toHaveTextContent(`New questions only${unique}`);
+  });
+
+  it('drops the new-only row once a world has nothing new left', async () => {
+    const world = worldsOf('BW')[0]!;
+    const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
+    useAppStore.setState({ progress: Object.fromEntries(ids.map((id) => [id, entry({ seen: 1, correct: 1, consecutiveCorrect: 1 })])) });
+    renderLearn();
+    expect(screen.getAllByTestId('practise-world-new')).toHaveLength(worldsOf('BW').length - 1);
+  });
+
   it('has no topic list: the upstream categories did not match the worlds', () => {
     renderLearn();
     expect(screen.queryByText('By topic')).toBeNull();
