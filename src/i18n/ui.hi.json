@@ -156,7 +156,7 @@
   "done.drillMistakes": "गलत हुए {count} सवालों का ड्रिल करें",
   "done.perfect": "हर एक सवाल सही।",
   "done.cleared": "लेवल पूरा।",
-  "done.notCleared": "अभी पूरा नहीं हुआ — इस लेवल को पूरा करने के लिए {percent}% चाहिए।",
+  "done.notCleared": "अभी पूरा नहीं हुआ — हर सवाल का कम से कम एक बार जवाब दें और {percent}% सही करें।",
   "done.again": "फिर से खेलें",
   "drill.title": "ड्रिल",
   "drill.empty": "अभी दोहराने के लिए कुछ नहीं है। पहले एक लेवल खेलें।",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "परीक्षा पर लौटें",
   "worlds.levelCount": "{count} सवाल",
   "learn.practiseWorldNew": "सिर्फ़ नए सवाल",
-  "learn.seen": "{total} में से {count} सवाल देखे"
+  "learn.seen": "{total} में से {count} सवाल देखे",
+  "worlds.level.tryRest": "पूरा करने के लिए बाकी {count} सवाल आज़माएं"
 }

@@ -6,6 +6,7 @@ import {
   CLEAR_THRESHOLD,
   categoryStrength,
   isLevelCleared,
+  untriedCount,
   levelProgressPercent,
   masteryCounts,
   masteryOf,
@@ -108,13 +109,23 @@ describe('levelProgressPercent / isLevelCleared', () => {
   it('clears at exactly 7/10 and not at 6/10', () => {
     expect(CLEAR_THRESHOLD).toBe(0.7);
 
-    const seven = firstN(7, streak(1));
+    const wrong = prog({ seen: 1, correct: 0, wrong: 1, consecutiveCorrect: 0 });
+    const allTried = (right: number): ProgressMap => ({ ...firstN(10, wrong), ...firstN(right, streak(1)) });
+
+    const seven = allTried(7);
     expect(levelProgressPercent(LEVEL, seven)).toBe(70);
     expect(isLevelCleared(LEVEL, seven)).toBe(true);
 
-    const six = firstN(6, streak(1));
+    const six = allTried(6);
     expect(levelProgressPercent(LEVEL, six)).toBe(60);
     expect(isLevelCleared(LEVEL, six)).toBe(false);
+  });
+
+  it('needs every question answered at least once, however many are right', () => {
+    // 9 of 10 right, one never answered: not cleared.
+    expect(isLevelCleared(LEVEL, firstN(9, streak(1)))).toBe(false);
+    expect(untriedCount(LEVEL, firstN(9, streak(1)))).toBe(1);
+    expect(isLevelCleared(LEVEL, firstN(10, streak(1)))).toBe(true);
   });
 
   it('is 0 for an untouched level and 100 when all current', () => {
@@ -134,9 +145,12 @@ describe('levelProgressPercent / isLevelCleared', () => {
   });
 
   it('can be cleared by a past pass alone', () => {
-    const pass = LEVEL.slice(0, 8).map((id) => answer(id, true));
+    // A pass over every question, 8 right: cleared.
+    const pass = LEVEL.map((id, i) => answer(id, i < 8));
     expect(isLevelCleared(LEVEL, {}, pass)).toBe(true);
-    expect(isLevelCleared(LEVEL, {}, LEVEL.slice(0, 6).map((id) => answer(id, true)))).toBe(false);
+    expect(isLevelCleared(LEVEL, {}, LEVEL.map((id, i) => answer(id, i < 6)))).toBe(false);
+    // 8 right but 2 never reached: not cleared.
+    expect(isLevelCleared(LEVEL, {}, LEVEL.slice(0, 8).map((id) => answer(id, true)))).toBe(false);
   });
 });
 

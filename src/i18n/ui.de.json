@@ -156,7 +156,7 @@
   "done.drillMistakes": "Die {count} falschen üben",
   "done.perfect": "Alles richtig.",
   "done.cleared": "Level geschafft.",
-  "done.notCleared": "Noch nicht geschafft — du brauchst {percent}%, um dieses Level zu bestehen.",
+  "done.notCleared": "Noch nicht geschafft – beantworte jede Frage mindestens einmal und hab {percent} % richtig.",
   "done.again": "Nochmal",
   "drill.title": "Training",
   "drill.empty": "Nichts zu wiederholen. Spiel zuerst ein Level.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "Zurück zum Test",
   "worlds.levelCount": "{count} Fragen",
   "learn.practiseWorldNew": "Nur neue Fragen",
-  "learn.seen": "{count} von {total} Fragen gesehen"
+  "learn.seen": "{count} von {total} Fragen gesehen",
+  "worlds.level.tryRest": "die {count} offenen versuchen, um zu schaffen"
 }

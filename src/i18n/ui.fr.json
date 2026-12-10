@@ -156,7 +156,7 @@
   "done.drillMistakes": "Réviser les {count} ratées",
   "done.perfect": "Toutes les réponses sont correctes.",
   "done.cleared": "Niveau réussi.",
-  "done.notCleared": "Pas encore réussi — il te faut {percent} % pour valider ce niveau.",
+  "done.notCleared": "Pas encore réussi — réponds au moins une fois à chaque question et obtiens {percent} % de bonnes réponses.",
   "done.again": "Recommencer",
   "drill.title": "Révision",
   "drill.empty": "Rien à revoir pour l'instant. Joue d'abord un niveau.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "Retour à l’examen",
   "worlds.levelCount": "{count} questions",
   "learn.practiseWorldNew": "Seulement les nouvelles questions",
-  "learn.seen": "{count} questions vues sur {total}"
+  "learn.seen": "{count} questions vues sur {total}",
+  "worlds.level.tryRest": "essaie les {count} pas encore tentées pour réussir"
 }

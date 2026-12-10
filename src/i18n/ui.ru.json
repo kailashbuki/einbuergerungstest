@@ -156,7 +156,7 @@
   "done.drillMistakes": "Тренировать пропущенные ({count})",
   "done.perfect": "Все до единого правильно.",
   "done.cleared": "Уровень пройден.",
-  "done.notCleared": "Пока не пройдено — нужно {percent}%, чтобы закрыть уровень.",
+  "done.notCleared": "Пока не пройдено — ответь на каждый вопрос хотя бы раз и набери {percent}% верных.",
   "done.again": "Ещё раз",
   "drill.title": "Тренировка",
   "drill.empty": "Пока ничего не требует повторения. Сначала пройди уровень.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "Вернуться к экзамену",
   "worlds.levelCount": "Вопросов: {count}",
   "learn.practiseWorldNew": "Только новые вопросы",
-  "learn.seen": "Просмотрено вопросов: {count} из {total}"
+  "learn.seen": "Просмотрено вопросов: {count} из {total}",
+  "worlds.level.tryRest": "попробуй оставшиеся {count}, чтобы пройти"
 }

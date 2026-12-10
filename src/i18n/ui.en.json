@@ -156,7 +156,7 @@
   "done.drillMistakes": "Drill the {count} you missed",
   "done.perfect": "Every single one correct.",
   "done.cleared": "Level cleared.",
-  "done.notCleared": "Not cleared yet — you need {percent}% to clear this level.",
+  "done.notCleared": "Not cleared yet — answer every question at least once and get {percent}% right.",
   "done.again": "Go again",
   "drill.title": "Drill",
   "drill.empty": "Nothing due for review. Play a level first.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "Back to the exam",
   "worlds.levelCount": "{count} questions",
   "learn.practiseWorldNew": "New questions only",
-  "learn.seen": "{count} of {total} questions seen"
+  "learn.seen": "{count} of {total} questions seen",
+  "worlds.level.tryRest": "try the {count} not tried to clear"
 }

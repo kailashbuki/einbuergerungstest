@@ -67,7 +67,10 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
   const need = rightToClear(total);
 
   const status = !cleared
+    ? right < need
       ? t('worlds.level.toClear', { count: need })
+      : // Enough right, but clearing also needs every question answered once.
+        t('worlds.level.tryRest', { count: counts.new })
       : right >= need
         ? t('worlds.star.cleared')
         : // Cleared by a past run, but fewer are right now: say so rather than

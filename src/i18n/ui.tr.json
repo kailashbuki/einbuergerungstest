@@ -156,7 +156,7 @@
   "done.drillMistakes": "Yanlış yaptığın {count} soruyu tekrarla",
   "done.perfect": "Hepsi doğru.",
   "done.cleared": "Seviye tamamlandı.",
-  "done.notCleared": "Henüz tamamlanmadı — bu seviyeyi geçmek için %{percent} gerekiyor.",
+  "done.notCleared": "Henüz geçilmedi — her soruyu en az bir kez cevapla ve %{percent} doğru yap.",
   "done.again": "Tekrar dene",
   "drill.title": "Tekrar",
   "drill.empty": "Tekrar edilecek bir şey yok. Önce bir seviye oyna.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "Sınava dön",
   "worlds.levelCount": "{count} soru",
   "learn.practiseWorldNew": "Yalnızca yeni sorular",
-  "learn.seen": "{total} sorudan {count} tanesi görüldü"
+  "learn.seen": "{total} sorudan {count} tanesi görüldü",
+  "worlds.level.tryRest": "geçmek için denenmemiş {count} soruyu dene"
 }

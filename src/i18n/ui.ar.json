@@ -156,7 +156,7 @@
   "done.drillMistakes": "تدرّب على الأسئلة التي أخطأت فيها ({count})",
   "done.perfect": "كل الإجابات صحيحة.",
   "done.cleared": "اكتمل المستوى.",
-  "done.notCleared": "لم يكتمل المستوى بعد — تحتاج إلى {percent}% لإكماله.",
+  "done.notCleared": "لم يُجتز بعد — أجب عن كل سؤال مرة واحدة على الأقل واحصل على {percent}% إجابات صحيحة.",
   "done.again": "إعادة المحاولة",
   "drill.title": "تدريب",
   "drill.empty": "لا توجد أسئلة مستحقة للمراجعة. جرّب مستوى أولاً.",
@@ -408,5 +408,6 @@
   "mock.leave.stay": "العودة إلى الاختبار",
   "worlds.levelCount": "{count} سؤال",
   "learn.practiseWorldNew": "الأسئلة الجديدة فقط",
-  "learn.seen": "الأسئلة التي رأيتها: {count} من {total}"
+  "learn.seen": "الأسئلة التي رأيتها: {count} من {total}",
+  "worlds.level.tryRest": "جرّب الأسئلة المتبقية ({count}) لاجتيازه"
 }

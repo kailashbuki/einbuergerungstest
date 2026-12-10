@@ -128,13 +128,25 @@ describe('WorldMap', () => {
     expect(link.textContent).not.toMatch(/\d+% complete/);
   });
 
-  it('says Cleared instead of a target once the level is cleared', async () => {
+  it('says Cleared once every question is answered and enough are right', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await answerCorrect(WORLD_1_LEVEL_1.questionIds, 9);
+    for (const id of WORLD_1_LEVEL_1.questionIds.slice(9)) {
+      await useAppStore.getState().answer(id, { correct: false, hintsUsed: 0 });
+    }
     renderWorldMap();
     const link = screen.getByText(WORLD_1_LEVEL_1.name).closest('a');
     if (link === null) throw new Error('unreachable');
     expect(within(link).getByTestId('level-right')).toHaveTextContent('9 right once · Cleared');
+  });
+
+  it('with enough right but some never answered, asks for those instead of saying Cleared', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    await answerCorrect(WORLD_1_LEVEL_1.questionIds, 10);
+    renderWorldMap();
+    const link = screen.getByText(WORLD_1_LEVEL_1.name).closest('a');
+    if (link === null) throw new Error('unreachable');
+    expect(within(link).getByTestId('level-right')).toHaveTextContent('10 right once · try the 2 not tried to clear');
   });
 
   it('gives each world the same ladder figures as Drill, with no percentage', async () => {

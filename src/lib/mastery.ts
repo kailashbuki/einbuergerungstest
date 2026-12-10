@@ -90,12 +90,18 @@ export function levelProgressPercent(questionIds: readonly QuestionId[], progres
   return Math.round(clearedRatio(questionIds, progress) * 100);
 }
 
+/** How many of the level's questions have never been answered, anywhere. */
+export function untriedCount(questionIds: readonly QuestionId[], progress: ProgressMap): number {
+  return questionIds.filter((id) => (progress[id]?.seen ?? 0) === 0).length;
+}
+
 /**
- * ★ condition. Compared on the raw ratio, not the rounded percent, so 69.5%
- * does not sneak through as 70%.
+ * A level is cleared once every one of its questions has been answered at
+ * least once (in the level or in any drill), and ≥70% are right. Compared on
+ * the raw ratio, not the rounded percent, so 69.5% does not sneak through.
  *
- * A supplied pass record can also clear the level on its own: scoring ≥70% in
- * one run counts even if the user has since got some of those questions wrong.
+ * A supplied pass record can also meet the 70%: scoring ≥70% in one run counts
+ * even if the user has since got some of those questions wrong.
  */
 export function isLevelCleared(
   questionIds: readonly QuestionId[],
@@ -103,6 +109,10 @@ export function isLevelCleared(
   lastPassAnswers?: readonly AnswerRecord[],
 ): boolean {
   if (questionIds.length === 0) return false;
+  // A question answered in the supplied pass counts as tried, even before its
+  // progress row is written.
+  const inPass = new Set((lastPassAnswers ?? []).map((a) => a.questionId));
+  if (questionIds.some((id) => (progress[id]?.seen ?? 0) === 0 && !inPass.has(id))) return false;
   if (clearedRatio(questionIds, progress) >= CLEAR_THRESHOLD) return true;
   const pass = passStats(questionIds, lastPassAnswers);
   return pass !== null && pass.ratio >= CLEAR_THRESHOLD;
