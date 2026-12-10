@@ -48,7 +48,7 @@ export function WorldCard({
     setOpen(event.currentTarget.open);
   };
 
-  // Each question once: a final test reuses questions from the levels before it.
+  // Each question once, in case a question ever sits in two levels.
   const allQuestionIds = [...new Set(world.levels.flatMap((level) => level.questionIds))];
   const counts = masteryCountsOf(allQuestionIds, progress);
 
@@ -77,15 +77,14 @@ export function WorldCard({
       <summary className="block cursor-pointer list-none pb-2.5 [&::-webkit-details-marker]:hidden">
         <span className="flex min-h-touch items-center justify-between gap-3">
           <span className="min-w-0">
-            <span className="flex flex-wrap items-center gap-2">
-              <h2 className="truncate text-base font-semibold text-fg">
-                {world.name}
-              </h2>
-              {world.heimat && (
-                <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-fg">
-                  {t("worlds.alwaysOpen")}
-                </span>
-              )}
+            <h2 className="truncate text-base font-semibold text-fg">
+              {world.name}
+            </h2>
+            <span
+              className="block text-xs tabular-nums text-fg-muted"
+              data-testid="world-total"
+            >
+              {t("worlds.levelCount", { count: allQuestionIds.length })}
             </span>
           </span>
           <span className="flex flex-none items-center gap-1 text-xs tabular-nums text-fg-muted">

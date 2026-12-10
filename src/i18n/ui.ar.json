@@ -84,8 +84,6 @@
   "worlds.subtitle": "اكتمال {cleared} من {total} مستوى",
   "worlds.level.right": "{count} من {total} صحيحة",
   "worlds.level.toClear": "تحتاج {count} لاجتيازه",
-  "worlds.boss": "الاختبار النهائي",
-  "worlds.alwaysOpen": "مفتوح دائماً",
   "worlds.recommended": "التالي",
   "worlds.star.cleared": "مكتمل",
   "level.review": "مراجعة الأسئلة",

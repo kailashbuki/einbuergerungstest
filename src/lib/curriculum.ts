@@ -5,7 +5,7 @@
 // Every other prep tool ships the catalogue as one 310-question deck, which is
 // endless, shapeless and demotivating. Here the catalogue is cut into 10
 // hand-curated federal worlds plus one per-state Heimat world, and each world
-// into levels of 10–12 questions that end in a boss level. A learner always
+// into levels of 10–12 questions. A learner always
 // sees one small, finite, winnable next step.
 //
 // Two rules shaped the hand curation in `src/data/curriculum.json`:
@@ -55,7 +55,6 @@ interface RawLevel {
   readonly label: string;
   readonly name: string;
   readonly questionIds: readonly string[];
-  readonly boss: boolean;
 }
 
 interface RawWorld {
@@ -80,7 +79,6 @@ function toLevel(raw: RawLevel): Level {
     label: raw.label,
     name: raw.name,
     questionIds: raw.questionIds,
-    boss: raw.boss,
   };
 }
 
@@ -114,7 +112,7 @@ export function isHeimatLevelId(levelId: string): boolean {
 
 /**
  * The per-state Heimat world: one level, the state's 10 questions in dataset
- * order, no boss.
+ * order.
  *
  * `name` is the raw German state name (`"Bayern"`, `"Nordrhein-Westfalen"`) and
  * nothing else. The surrounding chrome ("Heimat — {state}") is a UI string that
@@ -135,7 +133,6 @@ export function heimatWorld(state: StateCode): World {
         label: `${HEIMAT_WORLD_INDEX}.1`,
         name: stateName,
         questionIds: stateQuestions(state).map((q) => q.id),
-        boss: false,
       },
     ],
   };
@@ -167,7 +164,7 @@ export function worldById(state: StateCode, worldId: string): World | undefined 
   return worldsOf(state).find((w) => w.id === worldId);
 }
 
-/** All levels of one world, in play order (boss last). Empty for unknown ids. */
+/** All levels of one world, in play order. Empty for unknown ids. */
 export function levelsOfWorld(state: StateCode, worldId: string): readonly Level[] {
   return worldById(state, worldId)?.levels ?? [];
 }

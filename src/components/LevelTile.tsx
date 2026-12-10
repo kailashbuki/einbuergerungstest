@@ -45,15 +45,6 @@ export function rightBreakdown(
   return rightParts(t, counts, total).join(' · ');
 }
 
-/**
- * A level's display name. Boss levels are named "Boss: <world topic>" in the
- * curriculum data; on screen they are the world's final test, which the world
- * card or the world name beside it already says the topic of.
- */
-export function levelName(level: Level, t: (key: string) => string): string {
-  return level.boss ? t('worlds.boss') : level.name;
-}
-
 /** How many questions must be right (mastered or right once) to clear a level of `total`. */
 export function rightToClear(total: number): number {
   // The epsilon keeps 0.7 × 10 at 7, not 7.000000000000001 → 8.
@@ -91,7 +82,7 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
 
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
-            <span className="truncate text-sm font-medium text-fg">{levelName(level, t)}</span>
+            <span className="truncate text-sm font-medium text-fg">{level.name}</span>
             {/* The circle shows the question count; this is its spoken form. */}
             <span className="sr-only">, {t('worlds.levelCount', { count: total })}</span>
             {recommended && (

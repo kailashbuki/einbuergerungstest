@@ -84,8 +84,6 @@
   "worlds.subtitle": "{total} में से {cleared} लेवल पूरे",
   "worlds.level.right": "{total} में से {count} सही",
   "worlds.level.toClear": "पूरा करने के लिए {count} चाहिए",
-  "worlds.boss": "अंतिम टेस्ट",
-  "worlds.alwaysOpen": "हमेशा खुला",
   "worlds.recommended": "अगला",
   "worlds.star.cleared": "पूरा हुआ",
   "level.review": "सवाल दोबारा देखें",

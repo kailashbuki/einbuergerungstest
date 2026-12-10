@@ -84,8 +84,6 @@
   "worlds.subtitle": "{cleared} з {total} рівнів пройдено",
   "worlds.level.right": "Правильно: {count} з {total}",
   "worlds.level.toClear": "потрібно {count}, щоб пройти",
-  "worlds.boss": "Підсумковий тест",
-  "worlds.alwaysOpen": "Завжди відкрито",
   "worlds.recommended": "Далі",
   "worlds.star.cleared": "Пройдено",
   "level.review": "Переглянути питання",

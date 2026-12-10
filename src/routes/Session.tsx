@@ -126,7 +126,7 @@ interface DrillQueueInput {
   readonly ids: readonly QuestionId[];
 }
 
-/** Every question of a world, once (boss levels reuse earlier questions). */
+/** Every question of a world, once. */
 function worldQuestionIds(state: StateCode, worldId: string | null): readonly QuestionId[] | null {
   if (worldId === null) return null;
   const world = worldById(state, worldId);
@@ -224,9 +224,7 @@ export default function Session(): ReactNode {
   const title = useMemo(() => {
     if (level === undefined || activeState === null) return t('drill.title');
     const world = worldOfLevel(activeState, level.id);
-    if (world?.heimat === true) return world.name;
-    // A world's final test is titled with its world: mixed recall, no hints.
-    return level.boss && world !== undefined ? `${world.name} · ${t('worlds.boss')}` : level.name;
+    return world?.heimat === true ? world.name : level.name;
   }, [level, activeState, t]);
 
   /* ─────────────────────────── queue construction ────────────────────────── */
@@ -288,9 +286,7 @@ export default function Session(): ReactNode {
       mode,
       levelId: level?.id ?? null,
       questionIds,
-      // Boss levels force recall-first regardless of the setting: a boss is
-      // meant to be the moment you find out whether you actually know it.
-      recallFirst: app.settings.recallFirst || (level?.boss ?? false),
+      recallFirst: app.settings.recallFirst,
       now,
     });
   }, [hydrated, activeState, sessionKey, mode, level, scope, category, size, idsParam, start]);
@@ -359,7 +355,6 @@ export default function Session(): ReactNode {
   const question: Question | undefined =
     slot === undefined ? undefined : questionById(slot.questionId);
 
-  const hintsAllowed = mode === 'learn' ? !(level?.boss ?? false) : true;
 
   const onAnswer = useCallback((key: OptionKey) => {
     const sessionState = useSessionStore.getState();
@@ -574,7 +569,7 @@ export default function Session(): ReactNode {
           key={`slot-${index}`}
           question={question}
           hintsUsed={slot.hintsUsed}
-          {...(hintsAllowed ? { onHint } : {})}
+          onHint={onHint}
           optionsRevealed={slot.optionsRevealed}
           onReveal={onReveal}
           chosen={slot.chosen}

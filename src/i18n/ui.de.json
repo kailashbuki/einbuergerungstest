@@ -84,8 +84,6 @@
   "worlds.subtitle": "{cleared} von {total} Levels geschafft",
   "worlds.level.right": "{count} von {total} richtig",
   "worlds.level.toClear": "{count} nötig zum Schaffen",
-  "worlds.boss": "Abschlusstest",
-  "worlds.alwaysOpen": "Immer offen",
   "worlds.recommended": "Als Nächstes",
   "worlds.star.cleared": "Geschafft",
   "level.review": "Fragen ansehen",

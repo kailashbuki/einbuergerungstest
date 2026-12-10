@@ -84,8 +84,6 @@
   "worlds.subtitle": "{cleared} sur {total} niveaux réussis",
   "worlds.level.right": "{count} sur {total} justes",
   "worlds.level.toClear": "{count} pour réussir",
-  "worlds.boss": "Test final",
-  "worlds.alwaysOpen": "Toujours ouvert",
   "worlds.recommended": "Suivant",
   "worlds.star.cleared": "Réussi",
   "level.review": "Revoir les questions",

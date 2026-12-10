@@ -84,8 +84,6 @@
   "worlds.subtitle": "Пройдено уровней: {cleared} из {total}",
   "worlds.level.right": "Верно: {count} из {total}",
   "worlds.level.toClear": "нужно {count}, чтобы пройти",
-  "worlds.boss": "Итоговый тест",
-  "worlds.alwaysOpen": "Всегда открыт",
   "worlds.recommended": "Дальше",
   "worlds.star.cleared": "Пройдено",
   "level.review": "Повторить вопросы",

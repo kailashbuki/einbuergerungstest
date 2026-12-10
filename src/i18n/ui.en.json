@@ -84,8 +84,6 @@
   "worlds.subtitle": "{cleared} of {total} levels cleared",
   "worlds.level.right": "{count} of {total} right",
   "worlds.level.toClear": "need {count} to clear",
-  "worlds.boss": "Final test",
-  "worlds.alwaysOpen": "Always open",
   "worlds.recommended": "Next",
   "worlds.star.cleared": "Cleared",
   "level.review": "Review questions",

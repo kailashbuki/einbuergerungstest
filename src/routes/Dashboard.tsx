@@ -22,7 +22,6 @@ import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
 import { MasteryOverview, ReadinessCard, StreakStrip, type MasteryGroup } from '@/components/charts';
-import { levelName } from '@/components/LevelTile';
 import { worldOfLevel } from '@/lib/curriculum';
 import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
@@ -87,7 +86,7 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
     case 'start':
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.start', { name: levelName(action.level, t) }),
+        label: t('dash.next.start', { name: action.level.name }),
         detail: t('dash.next.startDetail', {
           count: action.level.questionIds.length,
           minutes: minutesFor(action.level.questionIds.length),
@@ -99,8 +98,8 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
     case 'continue':
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.continue', { name: levelName(action.level, t) }),
-        // Its world, since a final test's own name does not say which one.
+        label: t('dash.next.continue', { name: action.level.name }),
+        // Its world, so the topic has its context.
         detail: (state !== null ? worldOfLevel(state, action.level.id)?.name : undefined) ?? action.level.name,
       };
     case 'mock':

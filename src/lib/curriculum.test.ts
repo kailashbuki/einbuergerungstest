@@ -20,14 +20,13 @@ import type { Level, World } from '@/types';
 
 const FEDERAL_IDS: readonly string[] = federalQuestions().map((q) => q.id);
 
-const normalLevels = (world: World): readonly Level[] => world.levels.filter((l) => !l.boss);
-const bossLevels = (world: World): readonly Level[] => world.levels.filter((l) => l.boss);
+const normalLevels = (world: World): readonly Level[] => world.levels;
 
 describe('federal coverage', () => {
   // The single most important invariant in the app: a question that is in no
   // normal level is invisible to the learner forever, and a question in two
   // normal levels is busywork that inflates every completion number.
-  it('places all 300 federal questions in exactly one non-boss federal level', () => {
+  it('places all 300 federal questions in exactly one federal level', () => {
     const owner = new Map<string, string>();
     const duplicates: string[] = [];
 
@@ -60,30 +59,10 @@ describe('federal coverage', () => {
   });
 });
 
-describe('boss levels', () => {
-  it('only contain ids from their own world (they are a mixed review of it)', () => {
-    for (const world of FEDERAL_WORLDS) {
-      const own = new Set(normalLevels(world).flatMap((l) => l.questionIds));
-      for (const boss of bossLevels(world)) {
-        for (const id of boss.questionIds) expect(own.has(id), `${boss.id} → ${id}`).toBe(true);
-      }
-    }
-  });
-
-  it('are the last level of every world, exactly one per world', () => {
-    for (const world of FEDERAL_WORLDS) {
-      expect(bossLevels(world).length, world.id).toBe(1);
-      expect(world.levels.at(-1)?.boss, world.id).toBe(true);
-    }
-  });
-
-  it('hold 12–16 questions', () => {
-    for (const world of FEDERAL_WORLDS) {
-      for (const boss of bossLevels(world)) {
-        expect(boss.questionIds.length, boss.id).toBeGreaterThanOrEqual(12);
-        expect(boss.questionIds.length, boss.id).toBeLessThanOrEqual(16);
-      }
-    }
+describe('no review levels', () => {
+  it('has no level that repeats another level\'s questions: the mock exam is the mixed test', () => {
+    const all = FEDERAL_WORLDS.flatMap((w) => w.levels.flatMap((l) => l.questionIds));
+    expect(new Set(all).size).toBe(all.length);
   });
 });
 
@@ -146,7 +125,6 @@ describe('heimatWorld', () => {
 
       const level = world.levels[0];
       expect(level).toBeDefined();
-      expect(level?.boss).toBe(false);
       expect(level?.id).toBe(heimatLevelId(state));
       expect(level?.label).toBe(`${HEIMAT_WORLD_INDEX}.1`);
       expect(level?.questionIds).toEqual(stateQuestions(state).map((q) => q.id));
@@ -240,11 +218,9 @@ describe('nextLevel', () => {
     for (let at = 0; at < levels.length - 1; at += 1) {
       expect(nextLevel('BW', levels[at]?.id ?? '')?.id).toBe(levels[at + 1]?.id);
     }
-    // The boss of world 1 leads into the first level of world 2.
-    const firstWorld = FEDERAL_WORLDS[0];
-    const boss = firstWorld?.levels.at(-1);
-    expect(boss?.boss).toBe(true);
-    expect(nextLevel('BW', boss?.id ?? '')?.id).toBe(FEDERAL_WORLDS[1]?.levels[0]?.id);
+    // The last level of world 1 leads into the first level of world 2.
+    const last = FEDERAL_WORLDS[0]?.levels.at(-1);
+    expect(nextLevel('BW', last?.id ?? '')?.id).toBe(FEDERAL_WORLDS[1]?.levels[0]?.id);
   });
 
   it('returns undefined after the last level and for unknown ids', () => {

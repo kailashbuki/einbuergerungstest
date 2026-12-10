@@ -498,12 +498,3 @@ describe('no locked levels', () => {
     expect(screen.queryByText('Locked')).toBeNull();
   });
 });
-
-describe('a final test', () => {
-  it('is titled with its world, not "Boss: …"', async () => {
-    const boss = allLevels('BW').find((l) => l.boss)!;
-    renderLevel(boss.id);
-    expect(await screen.findByRole('heading', { name: 'History & Geography · Final test' })).toBeInTheDocument();
-  });
-});
-

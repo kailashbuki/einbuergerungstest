@@ -68,8 +68,6 @@ export interface Level {
   /** Short English name; translated at render time via the UI locale. */
   readonly name: string;
   readonly questionIds: readonly QuestionId[];
-  /** Boss levels force recall-first and disable hints. */
-  readonly boss: boolean;
 }
 
 export interface World {

@@ -177,14 +177,13 @@ describe('WorldMap', () => {
     expect(within(worlds.find((d) => d.open)!).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
   });
 
-  it('shows each level\'s question count in its circle and calls boss levels "Final test"', async () => {
+  it('shows each level\'s question count in its circle, and has no final-test levels', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
     const first = screen.getByText(WORLD_1_LEVEL_1.name).closest('a')!;
     expect(first.querySelector('[aria-hidden="true"]')).toHaveTextContent(String(WORLD_1_LEVEL_1.questionIds.length));
     expect(within(first).getByText(', 12 questions')).toBeInTheDocument();
-    expect(screen.getAllByText('Final test').length).toBe(worldsOf('BW').filter((w) => w.levels.some((l) => l.boss)).length);
-    expect(document.body.textContent).not.toMatch(/Boss/);
+    expect(document.body.textContent).not.toMatch(/Boss|Final test/);
     expect(document.body.textContent).not.toMatch(/\b1\.1\b/);
   });
 
@@ -195,6 +194,16 @@ describe('WorldMap', () => {
     const unique = new Set(world.levels.flatMap((level) => level.questionIds)).size;
     const [first] = screen.getAllByTestId('world-ladder');
     expect(within(first!).getByTestId('ladder-figures')).toHaveTextContent(`${unique} not tried`);
+  });
+
+  it('gives every world its total number of questions', async () => {
+    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
+    renderWorldMap();
+    const totals = screen.getAllByTestId('world-total').map((el) => el.textContent);
+    expect(totals).toEqual(
+      worldsOf('BW').map((w) => `${new Set(w.levels.flatMap((l) => l.questionIds)).size} questions`),
+    );
+    expect(totals[0]).toBe('48 questions');
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {

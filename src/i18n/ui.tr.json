@@ -84,8 +84,6 @@
   "worlds.subtitle": "{total} seviyeden {cleared} tamamlandı",
   "worlds.level.right": "{total} sorudan {count} doğru",
   "worlds.level.toClear": "geçmek için {count} gerekli",
-  "worlds.boss": "Final testi",
-  "worlds.alwaysOpen": "Her zaman açık",
   "worlds.recommended": "Sıradaki",
   "worlds.star.cleared": "Tamamlandı",
   "level.review": "Soruları incele",
