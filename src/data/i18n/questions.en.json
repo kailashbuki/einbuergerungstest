@@ -2273,11 +2273,11 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "a former Federal Chancellor",
-      "b": "one member of parliament from the strongest parliamentary group",
+      "b": "a member of parliament from the largest parliamentary group",
       "c": "the oldest member of parliament",
-      "d": "the Prime Minister of the largest State"
+      "d": "the Minister-President of the largest federal state"
     },
-    "question": "Who is usually the president of the German Bundestag?"
+    "question": "Who is usually elected President of the German Bundestag?"
   },
   "F189": {
     "explanation": "The question relates to the German Democratic Republic (GDR), a socialist state that existed from 1949 to 1990. In order to find the right answer, one should have a basic knowledge of political and economic systems of the 20th century. In particular, it deals with the differences between state-controlled economy, free market economy and capitalist systems, as well as how production, prices and distribution of goods were organised.",

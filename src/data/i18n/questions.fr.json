@@ -2272,12 +2272,12 @@
   "F188": {
     "explanation": "Question importante pour la vie en Allemagne",
     "options": {
-      "a": "un ancien Bundeskanzler",
-      "b": "Un député issu du groupe parlementaire le plus fort",
-      "c": "Le membre le plus âgé du Parlement",
-      "d": "le Premier ministre du plus grand État"
+      "a": "un ancien chancelier fédéral ou une ancienne chancelière fédérale",
+      "b": "un ou une député(e) du groupe parlementaire le plus important",
+      "c": "le ou la député(e) le plus âgé(e) du Parlement",
+      "d": "le ministre-président ou la ministre-présidente du plus grand Land"
     },
-    "question": "Qui est généralement le président de la Bundestag allemand ?"
+    "question": "Qui est généralement élu à la présidence du Bundestag allemand ?"
   },
   "F189": {
     "explanation": "La question concerne la République démocratique allemande (RDA), un État socialiste qui a existé de 1949 à 1990. Pour trouver la bonne réponse, il faut avoir une connaissance de base des systèmes politiques et économiques du XXe siècle. En particulier, il traite des différences entre l'économie contrôlée par l'État, l'économie de marché libre et les systèmes capitalistes, ainsi que la manière dont la production, les prix et la distribution des biens étaient organisés.",

@@ -2272,12 +2272,12 @@
   "F188": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "eski bir Federal Şansölye",
-      "b": "En güçlü Parlamento Grubundan bir milletvekili",
-      "c": "En yaşlı milletvekili",
-      "d": "en büyük Başbakan Eyalet"
+      "a": "eski bir federal başbakan",
+      "b": "en büyük meclis grubundan bir milletvekili",
+      "c": "meclisteki en yaşlı milletvekili",
+      "d": "en büyük eyaletin başbakanı"
     },
-    "question": "Genellikle başkan Alman Bundestagı mı?"
+    "question": "Alman Federal Meclisi'nin (Bundestag) başkanlığına genellikle kim seçilir?"
   },
   "F189": {
     "explanation": "Soru, 1949'dan 1990'a kadar var olan sosyalist bir devlet olan Almanya Demokratik Cumhuriyeti (GDR) ile ilgilidir. Doğru cevabı bulmak için, 20. yüzyılın siyasi ve ekonomik sistemleri hakkında temel bir bilgiye sahip olmak gerekir. Özellikle, devlet kontrolündeki ekonomi, serbest piyasa ekonomisi ve kapitalist sistemler arasındaki farkları, ayrıca üretim, fiyatlar ve malların dağılımının nasıl organize edildiğini ele alır.",
