@@ -13,11 +13,11 @@
     "explanation": "Soru, Almanya'nın idari yapısıyla ilgilidir. Almanya, federal eyaletlere ayrılmıştır; bu eyaletler ise kırsal bölgeler ve bağımsız şehirlerden oluşur. Brandenburg, Almanya'nın doğusunda bir federal eyalettir. Çoktan seçmeli soruda, farklı bölgeler adlandırılır ve bunlar farklı federal eyaletlere ait olabilir. Amaç, Brandenburg eyaletine ait olan ilçeyi, Almanya'nın diğer bölgelerinden gelen ilçelerle karşılaştırmak için tanımlamaktır.",
     "options": {
       "a": "Amberg-Sulzbach",
-      "b": "Rhein-Sieg bölgesi",
+      "b": "Rhein-Sieg-Kreis",
       "c": "Prignitz",
       "d": "Vogtlandkreis"
     },
-    "question": "Brandenburg'da hangi bir ilçe var?"
+    "question": "Hangisi Brandenburg'da bir ilçedir?"
   },
   "BB03": {
     "explanation": "Soru, federal Brandenburg eyaletinin parlamenter sistemiyle ilgilidir. Landtag, eyalet parlamentosudur ve düzenli aralıklarla seçilir. Landtag'ların seçim dönemleri federal eyalete göre farklılık gösterir. Bu görev, Brandenburg'da bir yasama döneminin süresi hakkında bilgi test eder ve seçilebilecek birkaç olası cevap sunar.",
@@ -47,17 +47,17 @@
       "c": "Yeşil-beyaz-kırmızı",
       "d": "Mavi-beyaz-kırmızı"
     },
-    "question": "Brandenburg devlet bayrağı hangi renklere sahip?"
+    "question": "Brandenburg eyalet bayrağı hangi renklere sahip?"
   },
   "BB06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "belediyenin kamu düzeni ofisinde",
-      "b": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "b": "Eyalet Siyasi Eğitim Merkezi'nde",
       "c": "Tüketici Danışma Merkezi'nde",
       "d": "kiliselerde"
     },
-    "question": "Brandenburg'daki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Brandenburg'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "BB07": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -72,7 +72,7 @@
   "BB08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Belediye Başkanı",
       "c": "Birinci Bakan",
       "d": "Başbakan"
@@ -107,14 +107,14 @@
       "c": "3",
       "d": "4"
     },
-    "question": "Berlin devletine ait hangi arma var?"
+    "question": "Hangi arma Berlin eyaletine aittir?"
   },
   "BE02": {
     "explanation": "Soru, Almanya'nın idari yapısıyla ilgilidir. Berlin, özel bir belediye yönetim biçimini temsil eden birkaç ilçeye ayrılmıştır. Cevap seçenekleri farklı coğrafi isimler içerir: Bazıları Berlin ilçeleri, diğerleri ise diğer federal eyaletler veya şehirlerdeki ilçeler veya bölgelerdir. Amaç, Berlin'e ait olan ilçeyi belirlemektir.",
     "options": {
       "a": "Pankow",
       "b": "Prignitz",
-      "c": "Mecklenburg Göller Bölgesi",
+      "c": "Mecklenburgische Seenplatte",
       "d": "Altona"
     },
     "question": "Berlin'in bir ilçesi hangisi?"
@@ -137,7 +137,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "Berlin'de yerel seçimlere katılma hangi yaştan itibaren izin veriliyor (seçim İlçe meclisinin)?"
+    "question": "Berlin'de yerel seçimlerde (ilçe meclisi seçimlerinde) kaç yaşından itibaren oy kullanılabilir?"
   },
   "BE05": {
     "explanation": "Aşağıdaki soru, Almanya federal eyaletleri hakkında genel bilgiye atıfta bulunmaktadır. Özellikle, Berlin'in devlet bayrağı, yani Almanya başkentinin resmi bayrağı hakkındadır. Cevap seçeneklerine dayanarak, bu bayrağın hangi renklerden oluştuğu tespit edilebilmelidir. Soru, Almanya'nın ulusal ve bölgesel sembolleri hakkında bilgi test eder.",
@@ -147,7 +147,7 @@
       "c": "beyaz-kırmızı",
       "d": "Mavi-beyaz-kırmızı"
     },
-    "question": "Berlin devlet bayrağı hangi renklere sahip?"
+    "question": "Berlin eyalet bayrağı hangi renklere sahip?"
   },
   "BE06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -155,9 +155,9 @@
       "a": "belediyenin kamu düzeni ofisinde",
       "b": "kiliselerde",
       "c": "Tüketici Danışma Merkezi'nde",
-      "d": "Devlet Vatandaşlık Eğitimi Ajansı'nda"
+      "d": "Eyalet Siyasi Eğitim Merkezi'nde"
     },
-    "question": "Berlin'deki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Berlin'de siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "BE07": {
     "explanation": "Almanya'da farklı siyasi ve coğrafi yapılara sahip 16 federal eyalet bulunmaktadır. Bazı federal eyaletler birkaç şehir ve bölgeden oluşurken, diğerleri yalnızca bir büyük şehirden oluşur ve bu nedenle özel yönetim biçimlerine sahiptir. Bu sözde şehir devletleri sadece birkaç federal eyaleti kapsar. Aşağıdaki soru, bahsedilen federal eyaletlerden hangisinin bu özel kategoriye ait olduğunu bilip bilmediğinizi kontrol eder.",
@@ -172,10 +172,10 @@
   "BE08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "İktidarda Belediye Başkanı",
+      "a": "Yönetici Belediye Başkanı",
       "b": "Senato Başkanı",
-      "c": "Başbakan",
-      "d": "Lord Belediye Başkanı"
+      "c": "Eyalet Başbakanı",
+      "d": "Büyükşehir Belediye Başkanı"
     },
     "question": "Berlin şehir devletinde hükümet başkanına ne denir?"
   },
@@ -217,15 +217,15 @@
       "c": "Altötting",
       "d": "Mecklenburg Göller Bölgesi"
     },
-    "question": "Baden-Württemberg'de hangi bir ilçe?"
+    "question": "Hangisi Baden-Württemberg'de bir ilçedir (Landkreis)?"
   },
   "BW03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Belediye Başkanı",
-      "b": "Başbakan",
-      "c": "Başbakan",
-      "d": "Birinci Bakan"
+      "a": "Bürgermeister (Belediye Başkanı)",
+      "b": "Ministerpräsident (Eyalet Başbakanı)",
+      "c": "Premierminister (Başbakan)",
+      "d": "Erster Minister (Birinci Bakan)"
     },
     "question": "Baden-Württemberg'de hükümet başkanına ne denir?"
   },
@@ -267,17 +267,17 @@
       "c": "Mavi-beyaz-kırmızı",
       "d": "siyah-altın"
     },
-    "question": "Baden-Württemberg devlet bayrağı hangi renklere sahip?"
+    "question": "Baden-Württemberg eyalet bayrağı hangi renklere sahip?"
   },
   "BW08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "a": "Eyalet Siyasi Eğitim Merkezi'nde",
       "b": "belediyenin kamu düzeni ofisinde",
       "c": "kiliselerde",
       "d": "Tüketici Danışma Merkezi'nde"
     },
-    "question": "Baden-Württemberg'deki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Baden-Württemberg'de siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "BW09": {
     "explanation": "Soru, Alman federal devletlerinin siyasi ve coğrafi yapılarıyla ilgilidir. Baden-Württemberg, Almanya'nın 16 federal eyaletinden biridir ve hükümet ile parlamentonun sandalyelerinin bulunduğu belirlenmiş bir eyalet başkentine sahiptir. Cevap seçenekleri, eyaletteki tanınmış şehirleri belirtir; bunlardan sadece biri başkenttir.",
@@ -315,9 +315,9 @@
       "a": "Altötting",
       "b": "Prignitz",
       "c": "Nordfriesland",
-      "d": "Rhein-Sieg bölgesi"
+      "d": "Rhein-Sieg-Kreis"
     },
-    "question": "Bavyera'da hangi bir ilçe?"
+    "question": "Hangisi Bavyera'da bir ilçedir?"
   },
   "BY03": {
     "explanation": "Almanya'da eyaletler, kendi parlamentolarına sahip kendi siyasi varlıklarıdır; sözde Landtag olarak adlandırılır. Bu parlamentolar vatandaşlar tarafından düzenli aralıklarla seçilir. Seçim süresi yasayla belirlenir ve eyaletten eyalete değişebilir. Soru özellikle Bavyera Landtag'ı ve yasama süresiyle ilgilidir.",
@@ -347,17 +347,17 @@
       "c": "Mavi-beyaz-kırmızı",
       "d": "Yeşil-beyaz-kırmızı"
     },
-    "question": "Bavyera devlet bayrağı hangi renklere sahip?"
+    "question": "Bavyera eyalet bayrağı hangi renklere sahip?"
   },
   "BY06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "kiliselerde",
       "b": "belediyenin kamu düzeni ofisinde",
-      "c": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "c": "Eyalet Siyasi Eğitim Merkezi'nde",
       "d": "Tüketici Danışma Merkezi'nde"
     },
-    "question": "Bavyera'daki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Bavyera'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "BY07": {
     "explanation": "Soru, Almanya hakkında coğrafya ve genel bilgi alanından geliyor. Alman federal eyaletleri ve onların siyasi merkezleri anlamına gelir. \"Eyalet başkenti\", bir federal eyaletin hükümetinin bulunduğu şehri ifade eder. Bavyera, Almanya'nın 16 federal eyaletinden biridir ve seçilebilecek birkaç önemli şehir vardır.",
@@ -372,7 +372,7 @@
   "BY08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Belediye Başkanı",
       "c": "Başbakan",
       "d": "Birinci Bakan"
@@ -402,8 +402,8 @@
   "F001": {
     "explanation": "Soru, 20. yüzyılda Alman ve Avrupa tarihinde önemli bir tarihe atıfta bulunuyor. Zaman açısından çok farklı olan birkaç tarihi olay seçiliyor. Doğru cevabı bulmak için İkinci Dünya Savaşı'nın gidişatı, Almanya'daki savaş sonrası dönem ve hükümet değişiklikleri veya Soğuk Savaş gibi önemli siyasi gelişmeler hakkında temel bilgiye sahip olmak faydalıdır.",
     "options": {
-      "a": "II. Dünya Savaşı'nın Avrupa'da Sonu",
-      "b": "Tod Adolf Hitlers",
+      "a": "İkinci Dünya Savaşı'nın Avrupa'da sona ermesi",
+      "b": "Adolf Hitler'in ölümü",
       "c": "Konrad Adenauer'in Federal Şansölye olarak Seçimi",
       "d": "Berlin Duvarı'nın inşasının başlangıcı"
     },
@@ -432,12 +432,12 @@
   "F004": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "5 yıl",
-      "b": "6 yıl",
-      "c": "7 yıl",
-      "d": "8 yıl"
+      "a": "5 yılda bir",
+      "b": "6 yılda bir",
+      "c": "7 yılda bir",
+      "d": "8 yılda bir"
     },
-    "question": "Avrupa Parlamentosu düzenli olarak seçilir, yani: hepsi ..."
+    "question": "Avrupa Parlamentosu düzenli olarak seçilir, yani her …"
   },
   "F005": {
     "explanation": "İkinci Dünya Savaşı'nın sona ermesinin ardından, 1949'da yeni bir Batı Almanya eyaleti olarak Federal Almanya Cumhuriyeti kuruldu. Demokratik bir siyasi sistemin kurulmasıyla birlikte, hükümetin liderliğini devralan Federal Şansölye makamı da getirildi. Federal Cumhuriyet'in ilk on yıllarında, çeşitli politikacılar yeniden yapılanmada, Batı ile entegrasyonda ve Alman savaş sonrası politikasının şekillenmesinde önemli rol oynadı. Soru, bu merkezi hükümet ofisinin ilk görevlisiyle ilgilidir.",
@@ -457,7 +457,7 @@
       "c": "19",
       "d": "21"
     },
-    "question": "Almanya'da kaç yaşında yetişkin oluyorsunuz?"
+    "question": "Almanya'da kaç yaşından itibaren reşit olunur?"
   },
   "F007": {
     "explanation": "Soru, Avrupa hakkında bir coğrafya sınavından geliyor. Almanya ve yakın komşularındaki durum hakkında bilgi inceliyor. Doğru cevabı bulmak için, hangi ülkelerin Almanya ile sınır paylaştığını ve hangilerinin daha uzakta olduğunu bilmelisiniz. Avrupa haritası bilgisi bu konuda faydalıdır.",
@@ -493,11 +493,11 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Çocuk yardımı",
-      "b": "Konut ödevi",
+      "b": "Konut yardımı",
       "c": "Sosyal yardım",
       "d": "Sosyal Güvenlik"
     },
-    "question": "Almanya'da sabit bir ödeme yaparsanız otomatik olarak ne ödersiniz?"
+    "question": "Almanya'da kadrolu olarak çalışan biri otomatik olarak ne öder?"
   },
   "F011": {
     "explanation": "Almanya'da sendikalar çalışma hayatında önemli bir rol oynar. Belirli grupları savunuyor, işverenlerle ücret, çalışma saatleri ve çalışma koşulları konusunda müzakere ediyor ve siyaset ile toplumdaki çıkarları temsil ediyorlar. Soruyu doğru yanıtlayabilmek için, hangi grup insan sendikaları tarafından organize edildiğini ve desteklendiğini bilmek gerekir.",
@@ -505,7 +505,7 @@
       "a": "küçük işletmeler",
       "b": "Çalışanlar",
       "c": "Büyük şirketler",
-      "d": "Serbest meslek"
+      "d": "Serbest meslek sahipleri"
     },
     "question": "Almanya'daki sendikalar kimi temsil ediyor?"
   },
@@ -517,14 +517,14 @@
       "c": "1932'den 1950'ye",
       "d": "1918'den 1923'e"
     },
-    "question": "Adolf Hitler ile birlikte Ulusal Sosyalistler ne zaman vardı Almanya iktidarda mı?"
+    "question": "Adolf Hitler liderliğindeki Nasyonal Sosyalistler Almanya'da ne zaman iktidardaydı?"
   },
   "F013": {
     "explanation": "Almanya'da çocuklar ve ergenler için geçerli olan belirli yasal düzenlemeler vardır. Bu düzenlemeler, eğitim, günlük yaşamdaki hak ve görevler ile devlet ve ebeveynlerin sorumluluğunu da kapsamaktadır. Bazı yükümlülükler yasayla belirlenirken, bazıları yalnızca belirli gruplar veya durumlar için geçerlidir. Bu arka plan altında, aşağıdaki soru, Almanya'daki çoğu çocuğa uygulanan yükümlülüğün hangisi incelemeyi amaçlamaktadır.",
     "options": {
-      "a": "Schulpflicht",
-      "b": "Dini görev",
-      "c": "Gizlilik",
+      "a": "Okul zorunluluğu",
+      "b": "Din zorunluluğu",
+      "c": "Sır saklama yükümlülüğü",
       "d": "Zorunlu oy kullanma"
     },
     "question": "Almanya'daki çoğu çocuk için ne geçerli?"
@@ -532,7 +532,7 @@
   "F014": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Bu terim, Avrupa devletlerinin birliğini ifade eder AB'ye",
+      "a": "Bu terim, Avrupa devletlerinin AB çatısı altında birleşmesini ifade eder",
       "b": "Bu, Avrupa'daki Amerikan göçmenlerini ifade eder",
       "c": "Bu, ABD'deki Avrupalı göçmenlere atıfta bulunur",
       "d": "Bu terim, Avrupa'ya göçün durdurulmasını ifade eder"
@@ -577,13 +577,13 @@
       "c": "1938",
       "d": "1945"
     },
-    "question": "Ulusal Sosyalistler hangi yılda sinagogları yok etti ve Almanya'daki Yahudi işletmeleri mi?"
+    "question": "Nasyonal Sosyalistler hangi yıl Almanya'daki sinagogları ve Yahudi işletmelerini tahrip etti?"
   },
   "F019": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Sadece işverenler",
-      "b": "Tüm Ulusal Şampiyonalar",
+      "b": "tüm vatandaşlar",
       "c": "İşverenler ve Çalışanlar",
       "d": "Sadece çalışanlar"
     },
@@ -593,17 +593,17 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "ebeveynlerin",
-      "b": "okullar",
-      "c": "büyükanne ve büyükbabalarından",
-      "d": "Eyaletin"
+      "b": "okulların",
+      "c": "büyükanne ve büyükbabaların",
+      "d": "devletin"
     },
-    "question": "Almanya'da çocukların eğitimi her şeyden önce bir görevdir …"
+    "question": "Almanya'da çocukların yetiştirilmesi her şeyden önce … görevidir."
   },
   "F021": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Ulusal Sosyalistler bir seçimi kaybeder ve Reichstag",
-      "b": "Yahudi dükkanları ve sinagogları şunlardır Ulusal Sosyalistler ve destekçileri yok edildi",
+      "a": "Nasyonal Sosyalistler bir seçimi kaybeder ve Reichstag'ı feshederler",
+      "b": "Yahudi dükkanları ve sinagoglar Nasyonal Sosyalistler ve destekçileri tarafından tahrip edilir",
       "c": "Polonya'ya yapılan saldırı, İkinci Dünya Savaşı'nın başlangıcını işaret eder",
       "d": "Hitler, Reich Başkanı olur ve tüm partileri yasaklar"
     },
@@ -612,18 +612,18 @@
   "F022": {
     "explanation": "Almanya'da hukuki bir sorununuz olduğunu ve hangi mahkemenin yetkili olduğunu düşündüğünüzü hayal edin. Çatışmanın niteliğine bağlı olarak – örneğin, iş hayatında, yol trafiğinde, evde veya özel alanda – farklı mahkemeler sorumludur. Aşağıdaki soru, iş mahkemesine başvurmanız gereken dava hakkındaki bilginizi test eder.",
     "options": {
-      "a": "patronunuz tarafından haksız bir işten çıkarılma.",
+      "a": "patronunuzun sizi haksız yere işten çıkarması.",
       "b": "Trafik kazasından sonra yaşanan zorluklar.",
-      "c": "yanlış fatura.",
+      "c": "hatalı yan gider hesabı.",
       "d": "Komşularla ilgili sorunlar."
     },
-    "question": "Almanya'daki iş mahkemesine ..."
+    "question": "Almanya'da şu durumda iş mahkemesine başvurursunuz: …"
   },
   "F023": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Tek başına bir baba, iki çocuğuyla birlikte yaşıyor birlikte.",
-      "b": "Koca ve karı boşanmış ve yeni partnerlerle yaşıyorlar Birlikte",
+      "a": "Tek başına çocuk yetiştiren bir baba, iki çocuğuyla birlikte yaşıyor.",
+      "b": "Bir erkek ve bir kadın boşanmış ve yeni partnerleriyle birlikte yaşıyorlar.",
       "c": "Bir erkek, aynı anda iki kadınla evlidir",
       "d": "İki kadın birlikte yaşıyor"
     },
@@ -647,7 +647,7 @@
       "c": "Tüm İnsanlar",
       "d": "Sadece dindar kişiler"
     },
-    "question": "Yaklaşık 40 Yahudi Maccabi spor kulübüne katılımına kim izin veriliyor Üye olmak mı?"
+    "question": "Yaklaşık 40 Yahudi Makkabi spor kulübüne kimler üye olabilir?"
   },
   "F026": {
     "explanation": "Soru, Avrupa Birliği'nin tüm Üye Devletlerinde düzenli olarak yapılan Avrupa seçimleriyle ilgilidir. Bunu yaparken, vatandaşlar hangi AB kurumunun kendi oylarıyla belirlendiğini anlamalıdır. Cevap seçenekleri, hangi siyasi organın seçmenler tarafından doğrudan seçildiğini kontrol etmek için AB düzeyindeki çeşitli kurumlar ve kararlar tarafından verilir.",
@@ -657,17 +657,17 @@
       "c": "Avrupa Komisyonu",
       "d": "AB'ye katılmasına izin verilen ülkeler"
     },
-    "question": "Avrupa seçimlerinde kim seçilecek?"
+    "question": "Avrupa seçimlerinde kim seçilir?"
   },
   "F027": {
     "explanation": "Soru, Nazi döneminde Alman tarihinde önemli bir kişiye atıfta bulunuyor. Claus Schenk Graf von Stauffenberg, II. Dünya Savaşı sırasında Wehrmacht'ta subaydı. Her şeyden önce, Adolf Hitler'e karşı siyasi ve askeri muhalefetteki eylemleriyle tanındı. Doğru cevabı bulmak için, Nazi rejimine karşı direnişin tarihsel arka planını bilmek faydalı olacaktır.",
     "options": {
       "a": "20 Temmuz 1944'te Hitler'e yönelik suikast girişimi.",
-      "b": "Wehrmacht'ın gelişimi.",
-      "c": "1936 Yaz Olimpiyatları'nda altın madalya kazandı.",
+      "b": "Wehrmacht'ın kurulması.",
+      "c": "1936 Olimpiyat Oyunları'nda kazandığı altın madalya.",
       "d": "Reichstag binasının inşası."
     },
-    "question": "Claus Schenk Graf von Stauffenberg, ..."
+    "question": "Claus Schenk Graf von Stauffenberg, … ile tanınmıştır."
   },
   "F028": {
     "explanation": "Soru Alman sosyal güvenlik sistemiyle ilgilidir. Almanya'da, vatandaşları önemli hayat risklerinden korumak için çeşitli zorunlu sigorta poliçeleri bulunmaktadır. Bunlar arasında, hastalık, bakım ihtiyalı, işsizlik veya yaşlılık durumunda koruma da yer alır. Bu devlet tarafından düzenlenen sigortaların yanı sıra, özel sigorta türleri de mevcuttur. Doğru cevabı bulmak için, hangi sigortaların yasal sosyal sigortanın parçası olup hangilerinin olmadığını bilmeniz gerekir.",
@@ -694,10 +694,10 @@
     "options": {
       "a": "Devlet",
       "b": "Akrabalar",
-      "c": "ebeveynlerin",
+      "c": "Ebeveynler",
       "d": "okullar"
     },
-    "question": "Almanya'da ise esas olarak Çocuk yetiştirmek mi?"
+    "question": "Almanya'da çocukların yetiştirilmesinden esas olarak kim sorumludur?"
   },
   "F031": {
     "explanation": "Soru, 1933 ile 1945 yılları arasında Almanya'daki Nazi devletine atıfta bulunuyor. Bu dönemde, Ulusal Sosyalist rejim Adolf Hitler yönetiminde bir diktatörlük kurdu. Siyasi muhalifler zulme uğradı, temel haklar ciddi şekilde kısıtlandı ve Ulusal Sosyalistlerin ideolojisi devleti ve toplumu belirledi. Bu kuralın temel özellikleri hakkındaki arka plan bilgisi, sorunun doğru cevabını anlamaya yardımcı olur.",
@@ -717,22 +717,22 @@
       "c": "Yerel Mahkeme",
       "d": "Aile Mahkemesi"
     },
-    "question": "Almanya'da çatışmalar durumunda hangi mahkeme sorumludur İş dünyası mı?"
+    "question": "Almanya'da çalışma hayatındaki anlaşmazlıklarda hangi mahkeme yetkilidir?"
   },
   "F033": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "İş Dairesinden izin istemesi gerekiyor",
       "b": "Sağlık sigortası şirketine yazmak zorunda",
-      "c": "Hiçbir şey yapmak zorunda değil, çünkü otomatik olarak ebeveynlik harçlığı alıyor",
-      "d": "Ebeveynlik ücreti ofisine başvuru sunmak zorundadır"
+      "c": "Hiçbir şey yapmasına gerek yok, çünkü ebeveyn parasını otomatik olarak alır.",
+      "d": "Ebeveyn parası dairesine başvuruda bulunmalıdır."
     },
-    "question": "Bayan Seger çocuk sahibi oluyor. Ebeveynlik desteği almak için ne yapması gerekiyor?"
+    "question": "Bayan Seger çocuk sahibi oluyor. Ebeveyn parası (Elterngeld) almak için ne yapması gerekiyor?"
   },
   "F034": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Yahudilere Yönelik Zulmü",
+      "a": "Yahudilere yönelik zulüm",
       "b": "özgür seçimler",
       "c": "Basın sansürü",
       "d": "keyfi tutuklamalar"
@@ -747,7 +747,7 @@
       "c": "Çek Cumhuriyeti",
       "d": "Norveç"
     },
-    "question": "Başka hangi ülkede büyük bir Almanca konuşan var Nüfus?"
+    "question": "Başka hangi ülkede Almanca konuşan büyük bir nüfus vardır?"
   },
   "F036": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -757,7 +757,7 @@
       "c": "Bir diktatörlük.",
       "d": "bir monarşi."
     },
-    "question": "1933'te, Adolf Hitler ile birlikte Ulusal Sosyalistler Almanya ..."
+    "question": "1933'te Adolf Hitler liderliğindeki Nasyonal Sosyalistler Almanya'da … kurdu."
   },
   "F037": {
     "explanation": "Soru, Almanya'daki siyasi ve sosyal sistemle ilgilidir. Hangi grupların çıkarlarının organizasyonlar tarafından temsil edildiği anlaşılmasını inceler. Sendikalar, toplu pazarlık, çalışma koşulları ve ortak belirlenimde çalışma hayatında önemli bir rol oynar. Doğru cevabı bulmak için, sendikaların geleneksel olarak kimin çıkarlarını temsil ettiğini bilmeniz gerekir.",
@@ -767,7 +767,7 @@
       "c": "çalışanlar.",
       "d": "gençler."
     },
-    "question": "Sendikalar, ..."
+    "question": "Sendikalar, şu kesimin çıkar örgütleridir: …"
   },
   "F038": {
     "explanation": "Soru, Avrupa hakkında temel coğrafi bilgiye atıfta bulunur. Almanya'nın komşu ülkeleri hakkında bilgi sahibi olmayı gerektirir. Almanya, Orta Avrupa'da yer almakta olup birkaç ülkeyle sınır komşusudur. Verilen cevap seçenekleri arasında, Almanya ile doğrudan sınırı olan ülke seçilmelidir.",
@@ -782,7 +782,7 @@
   "F039": {
     "explanation": "İkinci Dünya Savaşı'ndan sonra Almanya Doğu ve Batı olarak ikiye bölündü ve Berlin Soğuk Savaş'ın ortasında bölünmüş bir şehirdi. Siyasi gerilimler, farklı ekonomik sistemler ve birçok kişinin Doğu'dan göçü sert önlemlere yol açtı. Bu bağlamda, Berlin Duvarı 1961 yılında Doğu ve Batı Berlin arasındaki sınırı güvence altına almak için inşa edilmiştir.",
     "options": {
-      "a": "GDR",
+      "a": "DDR",
       "b": "ABD",
       "c": "Birleşik Krallık",
       "d": "Almanya Federal Cumhuriyeti"
@@ -792,32 +792,32 @@
   "F040": {
     "explanation": "Soru, Alman hukuku ve çocuklara yönelik şiddetin ele alınmasıyla ilgilidir. Almanya'da çocukların yasal olarak şiddetsiz bir yetiştirilme hakkı vardır. Sorunun bağlamı, yetişkinlerin çocuklara fiziksel şiddet uygulamasının hukuki ve toplumsal sonuçlarını anlamaya yardımcı olmak ve bunun özel bir mesele mi yoksa suç davranışı mı olarak kabul edildiğini anlamaya yardımcı olmaktır.",
     "options": {
-      "a": "Sadece ailenin işi mi",
-      "b": "Kimsenin işi değil",
+      "a": "bu yalnızca aileyi ilgilendirir",
+      "b": "bu kimseyi ilgilendirmez",
       "c": "Bunun için cezalandırılabilirsin",
       "d": "Bunun için cezalandırılamazsın"
     },
-    "question": "Almanya'da bir çocuğa çarpırsan, ..."
+    "question": "Almanya'da bir çocuğa vurursan, …"
   },
   "F041": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "1968'de Almanya Federal Cumhuriyeti'ndeki gösterilerde",
-      "b": "1989'da GDR'deki Pazartesi gösterilerinde",
-      "c": "1953 GDR'deki işçi ayaklanmasında",
-      "d": "1985'te nükleer karşıtı gösterilerde Almanya Federal Cumhuriyeti"
+      "b": "1989'da DDR'deki Pazartesi gösterilerinde",
+      "c": "1953'te DDR'deki işçi ayaklanmasında",
+      "d": "1985'te Almanya Federal Cumhuriyeti'ndeki nükleer karşıtı gösterilerde"
     },
-    "question": "Almanya'daki gösteriler sırasında insanlar bağırarak bağırdı \"Biz halkız\" mı?"
+    "question": "Almanya'da hangi gösterilerde insanlar \"Biz halkız\" diye bağırdı?"
   },
   "F042": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "devlet, arz ve talep tarafından planlanır ve kontrol edilir dikkate alınmaz.",
+      "a": "devlet tarafından planlanır ve yönetilir, arz ve talep dikkate alınmaz.",
       "b": "yurtdışındaki talebe dayanır.",
       "c": "arz ve talebe dayanır, ancak devlet Sosyal dengeyi sağlar.",
       "d": "kendini yalnızca arz ve talebe göre kontrol eder."
     },
-    "question": "Sosyal piyasa ekonomisi, ekonominin ..."
+    "question": "Sosyal piyasa ekonomisi şu anlama gelir: ekonomi …"
   },
   "F043": {
     "explanation": "Genel eğitim ve Avrupa sembolleri üzerine bir bilgi yarışmasında katılımcılar bilgilerini test edeceklerdir. Aşağıdaki soru Avrupa Birliği ve resmi sembolleriyle ilgilidir. Birkaç görüntü gösteriliyor, bunlardan sadece biri gerçek Avrupa Birliği bayrağını temsil ediyor. Doğru olan resmi seçin.",
@@ -857,7 +857,7 @@
       "c": "Paris",
       "d": "Londra"
     },
-    "question": "Avrupa Parlamentosu merkezi nerede?"
+    "question": "Avrupa Parlamentosu'nun merkezlerinden biri nerede?"
   },
   "F047": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -874,10 +874,10 @@
     "options": {
       "a": "Federal Kartal",
       "b": "\"Alman Demokratik Cumhuriyeti'nin Kahramanı\" onursal unvanı",
-      "c": "Almanya Federal Cumhuriyeti Liyakat Nişanı",
+      "c": "Federal Liyakat Nişanı",
       "d": "Vatansever Liyakat Nişanı"
     },
-    "question": "Federal Almanya Cumhuriyeti'nde neyle onur gösterebilirsiniz? siyasi, ekonomik, kültürel, entelektüel veya sosyal alan Performans gösterdimi? Ile..."
+    "question": "Almanya Federal Cumhuriyeti'nde siyasi, ekonomik, kültürel, entelektüel veya sosyal alanda özel bir başarı gösteren kişi neyle onurlandırılabilir? … ile"
   },
   "F049": {
     "explanation": "İkinci Dünya Savaşı'nın sona ermesinden sonra, Almanya zafer kazanan güçler tarafından işgal edildi ve farklı bölgelere bölündü. Batı işgal bölgelerinde, yeni bir demokratik devlet inşa etmek için siyasi yapılar gelişti. Bu tarihsel bağlamda, kendi anayasası ve hükümeti olan yeni bir devlet ortaya çıktı. Soru, bu Batı Alman devletinin resmi olarak kurulduğu yılla ilgilidir.",
@@ -893,9 +893,9 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Aynı anda birden fazla eşiniz olabilir .",
-      "b": "Aynı anda sadece bir partnerle çalışabilirsiniz partner.",
-      "c": "Kadın, kocası ise yeniden evlenemez öldü.",
-      "d": "Evlendikten sonra yeniden evlenmenize izin verilmez Vardı."
+      "b": "aynı anda yalnızca bir kişiyle evli olunabilir.",
+      "c": "bir kadın, kocası öldükten sonra yeniden evlenemez.",
+      "d": "bir kez evlenmiş olan kişi yeniden evlenemez."
     },
     "question": "Almanya'da ..."
   },
@@ -907,15 +907,15 @@
       "c": "Amerikan işgal bölgesi",
       "d": "İngiliz işgal bölgesi"
     },
-    "question": "GDR hangi işgal bölgesinde kuruldu? İçinde..."
+    "question": "DDR hangi işgal bölgesinde kuruldu?"
   },
   "F052": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Doğum hazırlığı",
       "b": "Ebeveyn izni",
-      "c": "Doğum sonrası",
-      "d": "Doğum izni"
+      "c": "Lohusalık",
+      "d": "Annelik koruması"
     },
     "question": "Bir kadın hamiledir. Çocuğunun doğumundan kısa bir süre önce ve sonra yasa tarafından özel olarak korunur. Bu korumanın adı nedir?"
   },
@@ -937,14 +937,14 @@
       "c": "1953",
       "d": "1956"
     },
-    "question": "GDR ne zaman kuruldu?"
+    "question": "DDR ne zaman kuruldu?"
   },
   "F055": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Abitur",
       "b": "Vekaletname",
-      "c": "Bir kalça sınavı",
+      "c": "Bir kalfalık sınavı",
       "d": "Bir diploma"
     },
     "question": "Almanya'da bir üniversitede öğrenime başlamak için normalde hangi okul diplomasına ihtiyaç vardır?"
@@ -967,7 +967,7 @@
       "c": "Tüm AB ülkelerine seyahat özgürlüğü",
       "d": "İngiltere ile Almanya arasındaki dostluk"
     },
-    "question": "O dönemin Fransa Cumhurbaşkanı François Mitterrand ve dönemin Almanya Şansölyesi Helmut Kohl Verdun'da her iki dünya savaşının ölüleriyle birlikte. Amaç nedir Avrupa Birliği'nin bu toplantıda net olduğu anlaşılıyor mu?"
+    "question": "Dönemin Fransa Cumhurbaşkanı François Mitterrand ve dönemin Almanya Federal Şansölyesi Helmut Kohl, Verdun'da her iki dünya savaşının ölülerini birlikte anıyor. Bu buluşmada Avrupa Birliği'nin hangi amacı belirginleşiyor?"
   },
   "F058": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -977,13 +977,13 @@
       "c": "Frankfurt/Oder",
       "d": "Berlin"
     },
-    "question": "Hangi Alman şehri dört bölüme ayrılmıştı Sektörler bölündü?"
+    "question": "İkinci Dünya Savaşı'ndan sonra hangi Alman şehri dört sektöre bölündü?"
   },
   "F059": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Kadın sık sık işe geç kalırdı.",
-      "b": "Kadının bir çocuğu var ve patronu bunu biliyor.",
+      "b": "Kadın bir çocuk bekliyor ve patronu bunu biliyor.",
       "c": "Kadın uzun zamandır hasta ve çalışamıyor.",
       "d": "Kadın çalışma saatlerinde özel işler yapıyor."
     },
@@ -992,12 +992,12 @@
   "F060": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Eşler bir yıl evli, ardından Boşanma mümkün.",
+      "a": "Eşler bir yıl evli kalır, ardından boşanma mümkündür.",
       "b": "Boşanma süreci bir yıl sürüyor.",
-      "c": "Eşler en az bir yıldır ayrı yaşıyorlar. Kendi hayatı. Bundan sonra boşanma mümkündür.",
+      "c": "Eşler en az bir yıl boyunca ayrı ayrı kendi hayatlarını yaşar. Bundan sonra boşanma mümkündür.",
       "d": "Çocukların ziyaret hakkı bir yıl boyunca geçerlidir."
     },
-    "question": "Almanya'da evli çiftlerin boşanmasına izin verilmektedir. Çoğu zaman \"ayrılık yılı\"na uymak zorundadırlar. Ne yapar O mu?"
+    "question": "Almanya'da evli çiftlerin boşanmasına izin verilmektedir. Çoğu zaman bunun için \"ayrılık yılı\"na uymak zorundadırlar. Bu ne anlama gelir?"
   },
   "F061": {
     "explanation": "1945'te II. Dünya Savaşı'nın sona ermesinden sonra Almanya Müttefikler tarafından işgal edildi ve dört işgal bölgesine ayrıldı. Her bölge farklı bir zafer kazanan güç tarafından yönetiliyordu: ABD, Sovyetler Birliği, Büyük Britanya ve Fransa. Birçok temsilde, bu yerleşim alanları haritalarda numara veya renklerle işaretlenir. Soru böyle bir temsile atıfta bulunur ve hangi işgalci gücün hangi numaralı bölgeye ait olduğunu bilmek ister.",
@@ -1017,7 +1017,7 @@
       "c": "Polisten bir izin",
       "d": "yetkili makamdan restoran izni"
     },
-    "question": "Bir çift Almanya'da bir restoran açmak istiyor. Ne Kesinlikle gerekli mi?"
+    "question": "Bir çift Almanya'da bir restoran açmak istiyor. Bunun için mutlaka neye ihtiyaçları var?"
   },
   "F063": {
     "explanation": "Aşağıdaki soru, Avrupa hakkında temel coğrafi bilgilere atıfta bulunur. Almanya, Avrupa'nın orta kesiminde yer almakta olup birkaç başka ülkeyle sınır komşusudur. Doğru cevabı bulmak için, Almanya ile doğrudan kara sınırı paylaşan devletleri ve Avrupa'da bulunan ama Almanya ile sınır komşusu olmayan devletleri bilmelisiniz.",
@@ -1032,22 +1032,22 @@
   "F064": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Büyük Britanya için hava nakliyatı yoluyla sağlanan tedarik şuydu daha hızlı.",
-      "b": "Fransa için ise Batı Berlinlilerin bir kaynağı Uçak ile nüfus daha maliyet etkin.",
-      "c": "Sovyetler Birliği, tüm trafiği kesintiye çıkardı Landwege.",
-      "d": "Amerikan askerleri Kara taşımacılığı Soygun korkusu."
+      "a": "Büyük Britanya için hava köprüsü üzerinden ikmal daha hızlıydı.",
+      "b": "Fransa için Batı Berlin halkını uçakla ikmal etmek daha ucuzdu.",
+      "c": "Sovyetler Birliği kara yolu üzerindeki tüm ulaşımı kesti.",
+      "d": "Amerikan askerleri kara taşımacılığında saldırıya uğramaktan korkuyordu."
     },
-    "question": "Haziran 1948'den Mayıs 1949'a kadar vatandaşlar Batı Berlin'den bir hava nakliyası ile geldi. Hangi durum Bunun sorumlusu muydu?"
+    "question": "Haziran 1948'den Mayıs 1949'a kadar Batı Berlin vatandaşları bir hava köprüsüyle ikmal edildi. Bunun sebebi hangi durumdu?"
   },
   "F065": {
     "explanation": "Soru, Almanya'da çift olarak birlikte yaşama yasal çerçevesine atıfta bulunuyor. Reşit olmayanların korunması, yaş sınırları ve eşit haklar bunda büyük rol oynar. Yetişkinlerin cinsiyet veya yaş farkına bakılmaksızın birlikte yaşamasına izin verilir. Ancak, yetişkin-reşit olmayan ilişkiler, gençleri korumak için sıkı yasal kısıtlamalara tabi tutulur. Bu bağlamsal bilgi, cevap seçeneklerinin yasal olarak sınıflandırılmasına yardımcı olur.",
     "options": {
-      "a": "Hans (20 yıl) ve Marie (19 yıl)",
+      "a": "Hans (20 yaşında) ve Marie (19 yaşında)",
       "b": "Sofie (35 yaşında) ve Lisa (40 yaşında)",
-      "c": "Tom (20 yıl) ve Klaus (45 yıl)",
+      "c": "Tom (20 yaşında) ve Klaus (45 yaşında)",
       "d": "Anne (13 yaşında) ve Tim (25 yaşında)"
     },
-    "question": "Almanya'da kim çift olarak birlikte yaşamaya izin verilmez?"
+    "question": "Almanya'da kimlerin çift olarak birlikte yaşamasına izin verilmez?"
   },
   "F066": {
     "explanation": "İkinci Dünya Savaşı'ndan sonra, Almanya işgal bölgelerine bölündüğünde, 1949'da batı bölgelerinde Federal Almanya Cumhuriyeti kuruldu. Bu Alman devlet biçimi parlamenter demokrasiye dayanıyordu. İlk hükümet 1949 federal seçimlerinden sonra kuruldu. İlk Şansölye, savaş sonrası dönemin başlarında Almanya'nın yeniden inşasında ve uluslararası konumlanmasında merkezi bir rol oynadı. Soru, Almanya'nın savaş sonrası tarihini anlamak için önemli olan bu kritik hükümet başkanı görevini ilk kimin elinde tuttuğunu bulmayı amaçlıyor.",
@@ -1073,21 +1073,21 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Bilinmeyen Asker'in Mezarı'nda dua etti",
-      "b": "Varşova Paktı önünde alçgönüllülüğünü gösterdi",
+      "b": "Varşova Paktı önünde alçakgönüllülüğünü gösterdi",
       "c": "Eski Müttefiklere boyun eğmiştir",
       "d": "Polonya ve Polonyalı Yahudilerden af istedi"
     },
-    "question": "Willy Brandt, 1970'te ilk dizindeki diz çökmesiyle ne yapmak istiyordu Varşova'daki Yahudi gettosu mu?"
+    "question": "Willy Brandt, 1970'te Varşova'daki eski Yahudi gettosunda diz çökerek neyi ifade etmek istedi?"
   },
   "F069": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Federal hükümetde çalışıyorsun.",
+      "a": "Federal hükümette çalışıyorlar.",
       "b": "Bir hastanede çalışıyorlar ve bu süreçte para kazanıyorlar.",
-      "c": "Derneklerde gönüllü ve ücretsiz çalışıyorlar ve İlişkiler.",
+      "c": "Derneklerde ve kuruluşlarda gönüllü ve ücretsiz olarak çalışıyorlar.",
       "d": "Asker olarak çalışıyorlar."
     },
-    "question": "Almanya'da birçok kişi boş zamanlarında çalışıyor gönüllü esasta. Bu ne anlama geliyor?"
+    "question": "Almanya'da birçok kişi boş zamanlarında gönüllü olarak çalışıyor. Bu ne anlama geliyor?"
   },
   "F070": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1095,7 +1095,7 @@
       "a": "Kütüphane denetimi",
       "b": "Kulüp antrenörü",
       "c": "Öğretmen",
-      "d": "Anket görevlisi"
+      "d": "Sandık görevlisi"
     },
     "question": "Alman vatandaşları çağrıldıklarında hangi fahri görevi üstlenmek zorundadır?"
   },
@@ -1117,7 +1117,7 @@
       "c": "Okul Otoritesi.",
       "d": "Sağlık Departmanı."
     },
-    "question": "Ebeveynlik sorunları durumunda, Almanya'daki ebeveynler yardım alabilir alındı ..."
+    "question": "Almanya'da ebeveynler çocuk yetiştirme sorunlarında şu kurumdan yardım alabilir: …"
   },
   "F073": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1127,7 +1127,7 @@
       "c": "50'ler",
       "d": "40'lar"
     },
-    "question": "Ne zaman \"Ekonomik mucize\" mi?"
+    "question": "Almanya Federal Cumhuriyeti'nde \"Ekonomik Mucize\" ne zamandı?"
   },
   "F074": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1143,7 +1143,7 @@
     "explanation": "Birçok Alman şehrinde, konut binalarının önündeki kaldırımda küçük pirinç plakalar bulunabilir. Bu taşlar isimler, yaşam tarihleri ve orada yaşamış kişiler hakkında kısa bilgiler taşır. Proje sanatçı Gunter Demnig tarafından başlatılmış ve özel bir tarihsel öneme sahiptir. Bu konuda \"tökezleyen\" herkes, Alman tarihinin belirli bölümlerini bilinçli olarak hatırlamalı ve bu insanların kaderini düşünmelidir.",
     "options": {
       "a": "ünlü Alman politikacılara",
-      "b": "trafik kazaları",
+      "b": "trafik kazalarında ölenlere",
       "c": "ünlü Yahudi müzisyenlere",
       "d": "Nasyonal Sosyalizmin mağdurlarına"
     },
@@ -1152,42 +1152,42 @@
   "F076": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Nazi Almanyası, Müttefiklere karşı",
-      "b": "Avrupa ile ABD",
-      "c": "Kuzey Almanya Güney Almanya'ya karşı",
-      "d": "Batı'ya karşı Varşova Paktı"
+      "a": "Nazi Almanyası'nın Müttefiklere karşı",
+      "b": "Avrupa'nın ABD'ye karşı",
+      "c": "Kuzey Almanya'nın Güney Almanya'ya karşı",
+      "d": "Varşova Paktı'nın Batı'ya karşı"
     },
-    "question": "\"Demir Perde\" ifadesi neyi temsil ediyordu? Çünkü İzolasyon.."
+    "question": "\"Demir Perde\" ifadesi neyi simgeliyordu? … kendini yalıtmasını."
   },
   "F077": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "özel bir üniversitenin",
-      "b": "Bir akşam Gramer Okulu",
-      "c": "Bir Hauptschule",
-      "d": "bir üniversitenin bir yerine."
+      "a": "özel bir üniversitede",
+      "b": "bir akşam lisesinde",
+      "c": "bir Hauptschule'de",
+      "d": "bir yükseköğretim kurumunda"
     },
-    "question": "Almanya'da yetişkin bir kadın liseden mezun olmak istiyor . Bunu ..."
+    "question": "Almanya'da yetişkin bir kadın Abitur'u sonradan tamamlamak istiyor. Bunu … yapabilir."
   },
   "F078": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "9. Kasım",
+      "a": "9 Kasım",
       "b": "20 Temmuz",
       "c": "17 Haziran",
-      "d": "1. Mayıs"
+      "d": "1 Mayıs"
     },
-    "question": "1953'te DDR'de bir ayaklanma yaşandı ve bu uzun süre Almanya Federal Cumhuriyeti'nde. Ne zaman O muydu?"
+    "question": "1953'te DDR'de bir ayaklanma oldu ve Almanya Federal Cumhuriyeti'nde uzun süre bir resmi tatil bu ayaklanmayı andı. Bu hangi gündü?"
   },
   "F079": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Çocuklar işte önemli olan her şeyi okulda öğrenirler. Okuldan sonra öğrenmeye devam etmek zorunda değilsin.",
-      "b": "Herkes daha erken çalışmayı bırakmak zorunda çünkü her şey Değişiklikler.",
-      "c": "Ne öğrenirsen öğrenirsen, önemli değil.",
-      "d": "Yetişkinler eğitimlerinden sonra bile devam etmek zorunda Öğren."
+      "b": "Her şey değiştiği için herkes daha erken çalışmayı bırakmak zorunda.",
+      "c": "Ne öğrenildiği önemli değil.",
+      "d": "Yetişkinler eğitimlerinden sonra da öğrenmeye devam etmek zorundadır."
     },
-    "question": "İş için yapabilmen gerekenler gelecekte değişecek Çok hızlı. Ne yapılabilir?"
+    "question": "İş için bilinmesi gerekenler gelecekte çok hızlı değişecek. Ne yapılabilir?"
   },
   "F080": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1197,17 +1197,17 @@
       "c": "Prusya",
       "d": "Almanya Federal Cumhuriyeti"
     },
-    "question": "Hangi Alman eyaletinde siyah-kırmızı-altın bayrak vardı Çekiç, pusula ve buğday çelengi mi?"
+    "question": "Hangi Alman devletinin çekiç, pergel ve başak çelengi bulunan siyah-kırmızı-altın bir bayrağı vardı?"
   },
   "F081": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Oy hakkı olan tüm kişiler oy kullanmak zorundadır.",
-      "b": "Belirli bir miktar para öderseniz para kabul edebilirsiniz. Adaylar belirli bir adayı seçer.",
-      "c": "Seçmen seçimde etkilenmez veya belirli oylar ve dezavantajları yoktur Kendi isteğiyle.",
-      "d": "Sadece hiç hapse girmemiş kişiler buna izin verilir ."
+      "b": "Belirli bir adaya oy verirseniz, bunun için para kabul edebilirsiniz.",
+      "c": "Seçmen seçimde ne etkilenebilir ne de belirli bir şekilde oy vermeye zorlanabilir ve oy kullandığı için hiçbir dezavantaja uğramaz.",
+      "d": "Yalnızca hiç hapse girmemiş kişilerin oy kullanmasına izin verilir."
     },
-    "question": "Almanya'da seçimler ücretsizdir. Bu ne anlama geliyor?"
+    "question": "Almanya'da seçimler özgürdür. Bu ne anlama geliyor?"
   },
   "F082": {
     "explanation": "Bu soru, Avrupa Birliği'nin merkezi bir kurumu olan Avrupa Parlamentosu'nun çalışma yerleriyle ilgilidir. Parlamento'nun resmi faaliyetlerini, örneğin parlamento oturumları, komite çalışmaları veya idari gibi faaliyetlerini hangi Avrupa şehirlerinde yürüttüğü bilinmek meselesidir. Cevap seçenekleri, seçilebilecek farklı şehir kombinasyonlarını listeliyor.",
@@ -1235,7 +1235,7 @@
       "a": "İşsizlik sigortası katkıları",
       "b": "Emeklilik ve sağlık sigortasına yapılan katkılar",
       "c": "Katma Değer Vergisi",
-      "d": "Bordro vergisi"
+      "d": "Ücret vergisi"
     },
     "question": "Bayan Frost bir ofiste kadrolu bir çalışan olarak çalışıyor. Maaşından ne ödemesi gerekmiyor?"
   },
@@ -1262,7 +1262,7 @@
   "F087": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "İktidar partisine mensup olmayan tüm milletvekilleri/ Yönetim partileri.",
+      "a": "İktidar partisine/partilerine mensup olmayan tüm milletvekilleri.",
       "b": "İktidar partileri.",
       "c": "son seçimde %5 engelini geçen tüm partiler .",
       "d": "en çok milletvekili olan parlamento grubu."
@@ -1277,7 +1277,7 @@
       "c": "\"Roma Antlaşmaları\" ile",
       "d": "\"Londra Antlaşmaları\" ile"
     },
-    "question": "Federal Almanya Cumhuriyeti hangi antlaşmalarla sonuçlandı Almanya ile diğer devletler Avrupa'ya ekonomik topluluk mu?"
+    "question": "Almanya Federal Cumhuriyeti hangi antlaşmalarla diğer devletlerle birlikte Avrupa Ekonomik Topluluğu'nu kurdu?"
   },
   "F089": {
     "explanation": "İkinci Dünya Savaşı'ndan sonra Almanya iki devlete ayrıldı: batıda Federal Almanya Cumhuriyeti ve doğuda Alman Demokratik Cumhuriyeti. Berlin doğudaydı, ancak aynı zamanda bölünmüştü. Birçok kişi Doğu Almanya'dan Batı Berlin üzerinden ayrıldı, bu da Soğuk Savaş sırasında siyasi gerilimlere yol açtı. Bu göçü durdurmak için GDR liderliği, sınırı Berlin içinde güvence altına almaya karar verdi. Soru, bu tarihi olayın zamanlamasıyla ilgilidir.",
@@ -1287,7 +1287,7 @@
       "c": "1933",
       "d": "1919"
     },
-    "question": "GDR Berlin'de Duvar'ı ne zaman inşa etti?"
+    "question": "DDR Berlin'de Duvar'ı ne zaman inşa etti?"
   },
   "F090": {
     "explanation": "Soru, devletler ve onların yönetim biçimleri hakkında temel siyasi bilgiye atıfta bulunur. Bunlara cevap vermek için, bir devletin nasıl organize olduğunu, kimin zirvede olduğunu ve siyasi gücün nasıl kullanıldığını bilmek gerekir. Tarih boyunca monarşiler, cumhuriyetler veya diktatörlükler gibi farklı yönetim biçimleri olmuştur. Almanya tarih boyunca çeşitli sistemlerden geçti, bu yüzden mevcut devlet yapısını bilmek önemlidir.",
@@ -1297,17 +1297,17 @@
       "c": "Cumhuriyet",
       "d": "Diktatörlük"
     },
-    "question": "Almanya'nın nasıl bir hükümeti var?"
+    "question": "Almanya'nın devlet biçimi nedir?"
   },
   "F091": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Vergi denetçisi",
       "b": "Operasyon yönetimi",
-      "c": "İş Konseyi",
+      "c": "İşyeri konseyi",
       "d": "Operasyon Grubu"
     },
-    "question": "Bir şirkette çalışanlara yardımcı olan hangi organizasyon ve İşveren/işverenle ilgili sorunlar durumunda çalışanlar İşveren mi?"
+    "question": "Bir şirkette çalışanlara işverenle sorun yaşadıklarında hangi kurum yardımcı olur?"
   },
   "F092": {
     "explanation": "Aşağıdaki soru, 20. yüzyıldan itibaren Alman tarihine ve siyasi terimlere atıfta bulunmaktadır. Bu, İkinci Dünya Savaşı'ndan sonra Almanya'nın bölünmesiyle bağlantılı olarak sıkça kullanılan bir kısaltmadır. Doğru cevabı bulmak için, Almanya'nın eski eyalet bölümü ve resmi isimleri hakkında temel bilgiye sahip olmak faydalıdır.",
@@ -1323,7 +1323,7 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Çocuğun anaokuluna gidip gitmediğini kontrol eder.",
-      "b": "Dövülen ya da aç kalan bir çocuk ailenin.",
+      "b": "Dövülen ya da aç kalan bir çocuğu ailesinden alabilir.",
       "c": "Çocuk yardımını ebeveynlere öder.",
       "d": "Çocuğun hangi okula gideceğine karar verir."
     },
@@ -1334,7 +1334,7 @@
     "options": {
       "a": "Oy hakkı olan insanlar",
       "b": "ekonomi",
-      "c": "Askeri",
+      "c": "Ordu",
       "d": "Yönetim"
     },
     "question": "Almanya'da Bundestag üyelerini kim seçer?"
@@ -1367,7 +1367,7 @@
       "c": "Emeklilik hesaplaması",
       "d": "Sağlık sigortası"
     },
-    "question": "Federal Ajans'taki BIZ Kariyer Bilgi Merkezi Almanya'da çalışmak ..."
+    "question": "Almanya'da Federal İş Ajansı bünyesindeki Meslek Bilgi Merkezi BIZ … konusunda yardımcı olur."
   },
   "F098": {
     "explanation": "Soru, Alman tarihindeki önemli bir tarihi olayla ilgilidir. Berlin Duvarı, Soğuk Savaş sırasında onlarca yıl boyunca Doğu ve Batı Berlin'i ayırdı. Açılışı Almanya ve Avrupa için büyük siyasi ve sosyal sonuçlar doğurdu. Doğru cevabı bulmak için Almanya'nın bölünmesinin sona ermesi ve Duvar'ın yıkılmasıyla ilgili olaylarla ilgilenmek gerekir.",
@@ -1407,7 +1407,7 @@
       "c": "Polonya",
       "d": "Fas"
     },
-    "question": "En çok hangi ülkeden göçmen geliyor Almanya'ya mı geldin?"
+    "question": "Almanya'ya en çok göçmen hangi ülkeden geldi?"
   },
   "F102": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1417,7 +1417,7 @@
       "c": "Parlamento grubu.",
       "d": "Birlik."
     },
-    "question": "Hükümet kurmak için partilerin iş birliği Almanya'da denir ..."
+    "question": "Almanya'da partilerin hükümet kurmak için yaptığı iş birliğine … denir."
   },
   "F103": {
     "explanation": "Soru, Alman eğitim sistemi ve okul çağındaki çocukların temel hak ve görevleriyle ilgilidir. Almanya'da, düzenli okul katılımını sağlamak ve eşit eğitim fırsatlarını sağlamak için yasalarla belirlenen bazı kurallar vardır. Bu, çocukların sahip olduğu haklar ve yerine getirmeleri gereken yükümlülükler hakkındaki gereklilikleri de kapsar. Olası cevaplar, okul sisteminin tipik yanlış anlamalarını veya temel ilkelerini yansıtır.",
@@ -1425,9 +1425,9 @@
       "a": "Tüm dersler için seçim özgürlüğü.",
       "b": "Sınırsız serbest zaman hakkı.",
       "c": "Zorunlu katılım.",
-      "d": "Okul ücretleri hakkı."
+      "d": "Okul ücreti alma hakkı."
     },
-    "question": "Almanya'da okulda bir çocuk..."
+    "question": "Almanya'da bir çocuğun okulda … vardır."
   },
   "F104": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1437,27 +1437,27 @@
       "c": "Brandenburg",
       "d": "Bavyera"
     },
-    "question": "Günümüz Alman devleti eskiden bölgeye ait olduğu GDR'den mi?"
+    "question": "Bugünkü hangi Alman federal eyaleti eskiden DDR topraklarına aitti?"
   },
   "F105": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "İşten çıkarılmaya karşı koruma davasında bulun",
+      "a": "İşten çıkarmaya karşı koruma davası açın",
       "b": "İşvereni polise bildirin",
       "c": "Çalışmaya devam et ve patrona dostça davran",
-      "d": "işverene karşı ödeme emri Lider"
+      "d": "İşverene karşı ödeme emri takibi başlatın"
     },
-    "question": "Almanya'da ne yapabilirim ki, eğer benim İşverenim yanlış bir şekilde reddetti mi?"
+    "question": "Almanya'da işverenim beni haksız yere işten çıkardıysa ne yapabilirim?"
   },
   "F106": {
     "explanation": "Almanya'da siyasi sistem güçler ayrılığı ilkesine dayanır. Devlet görevleri, gücü kontrol etmek için farklı bölgelere dağıtılır. Geleneksel olarak, yasama, yürütme yetkisi ve yetki arasında bir ayrım yapılır. Bu devlet güçlerine ek olarak, devlet gücünün parçası olmadan siyaset ve kamuoyu üzerinde etkisi olan diğer sosyal aktörlerden de sık sık bahsedilir.",
     "options": {
-      "a": "Yönetim",
-      "b": "İçtihat Sistemi",
+      "a": "Hükümet",
+      "b": "Yargı",
       "c": "Yasama",
       "d": "Basın"
     },
-    "question": "Almanya'da devlet otoritesi ne değildir?"
+    "question": "Almanya'da hangisi bir devlet gücü değildir?"
   },
   "F107": {
     "explanation": "Soru, Almanya Demokratik Cumhuriyeti'ndeki (GDR) göçle ilgilidir. Yabancı işçiler ve sözleşmeli işçiler GDR'de yaşıyor ve çalışıyordu; bunların çoğu devlet anlaşmaları temelinde sosyalist veya dost ülkelerden geliyordu. Ağırlıklı olarak sanayi, tarım ve inşaatta kullanıldı. Bu göçmenlerin menşe ülkeleri hakkında bilgi, GDR'nin göç politikasını ve uluslararası ilişkilerini daha iyi anlamak için önemlidir.",
@@ -1467,27 +1467,27 @@
       "c": "Fransa, Romanya, Somali.",
       "d": "Vietnam, Polonya, Mozambik"
     },
-    "question": "GDR'de ise çoğunlukla ..."
+    "question": "DDR'de yaşayan göçmenler çoğunlukla şu ülkelerdendi: …"
   },
   "F108": {
     "explanation": "Aşağıdaki soru medeni eğitim alanından gelir ve Alman siyasi sisteminin temel bilgilerini test eder. Bu durum, hükümet biçimini ve Almanya Federal Cumhuriyeti Grundgesetz'inde (Temel Yasa) belirlenen temel ilkeleri ifade eder. Doğru cevabı bulmak için Almanya'nın siyasi olarak nasıl organize olduğunu ve devleti hangi değerler ve yapıların tanımladığını, örneğin demokrasi, federalizm ve sosyal sorumluluk gibi konuları bilmek gerekir.",
     "options": {
-      "a": "sosyal ve sosyalist bir federal eyalet.",
+      "a": "sosyal ve sosyalist bir federal devlet.",
       "b": "Komünist bir cumhuriyet.",
-      "c": "demokratik ve sosyal federal bir eyalet.",
-      "d": "kapitalist ve sosyal monarşi."
+      "c": "demokratik ve sosyal bir federal devlet.",
+      "d": "kapitalist ve sosyal bir monarşi."
     },
     "question": "Almanya ..."
   },
   "F109": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Bir Hauptschule",
-      "b": "Bir akşam Gramer Okulu",
-      "c": "bir üniversitenin",
-      "d": "özel bir üniversitenin"
+      "a": "Bir Hauptschule'de",
+      "b": "Bir akşam lisesinde",
+      "c": "Bir yükseköğretim kurumunda",
+      "d": "Özel bir üniversitede"
     },
-    "question": "Bir adam 30 yaşında Almanya'da liseden mezun olmak istiyor . Bunu nerede yapabilir? Üzerinde ..."
+    "question": "30 yaşında bir adam Almanya'da Abitur'unu sonradan tamamlamak istiyor. Bunu nerede yapabilir? …"
   },
   "F110": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1497,14 +1497,14 @@
       "c": "Burada din özgürlüğü geçerli.",
       "d": "İnsanlar vergi ödüyor."
     },
-    "question": "Almanya'da insanlar hükümete açıkça karşı bir şeyler yapmalarına izin veriliyor Neden?"
+    "question": "Almanya'da insanlar hükümete karşı açıkça bir şey söyleyebilir, çünkü …"
   },
   "F111": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "hükümetinkinden farklı bir görüşe sahiptir",
       "b": "arabasını yanlış park etmiş ve araba çekilmiştir",
-      "c": "Başka bir dine geçişler",
+      "c": "başka bir dine geçerse",
       "d": "bir suç işledi ve suçlanıyor"
     },
     "question": "Almanya'da mahkemede ne zaman bir duruşma olacak? Eğer biri..."
@@ -1512,9 +1512,9 @@
   "F112": {
     "explanation": "Soru, İkinci Dünya Savaşı'ndan sonraki Soğuk Savaş dönemine atıfta bulunuyor. Almanya iki devlete ayrılmıştı ve Berlin ayrıca özel bir siyasi statüye sahipti. 1961 ile 1989 yılları arasında, siyasi gerilimler, sınır surları ve farklı siyasi sistemler şehrin ve sakinlerinin günlük yaşamını şekillendirdi. Bu tarihsel arka plan karşısında, Berlin'in bu dönemde nasıl organize edildiği ve şekillendirildiği sorusu netleştirilmelidir.",
     "options": {
-      "a": "bir duvarla bölünmüştür.",
-      "b": "ayrı bir eyalet.",
-      "c": "sadece uçakla ulaşılabilir.",
+      "a": "bir duvarla bölünmüştü.",
+      "b": "ayrı bir devletti.",
+      "c": "yalnızca uçakla ulaşılabilirdi.",
       "d": "Belediye başkanı olmadan."
     },
     "question": "1961'den 1989'a kadar Berlin ..."
@@ -1524,18 +1524,18 @@
     "options": {
       "a": "Misafir işçiler",
       "b": "Geçici işçiler",
-      "c": "Açıklanmamış işçiler",
+      "c": "Kaçak işçiler",
       "d": "Vardiyalı çalışanlar"
     },
-    "question": "Yabancı çalışanlar 50'ler ve 60'lar Almanya Federal Cumhuriyeti tarafından işe alındı, çağrıldı ..."
+    "question": "50'li ve 60'lı yıllarda Almanya Federal Cumhuriyeti tarafından işe alınan yabancı işçilere … denirdi."
   },
   "F114": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Senatör/Senatör",
+      "a": "Senatör",
       "b": "Birinci Bakan",
-      "c": "Başbakan",
-      "d": "Başbakan"
+      "c": "Başbakan (Premierminister)",
+      "d": "Başbakan (Ministerpräsident)"
     },
     "question": "Almanya'daki federal eyaletlerin çoğunda hükümet başkanına ne denir?"
   },
@@ -1547,7 +1547,7 @@
       "c": "yetişkin gibi muamele görüyorlar.",
       "d": "cezalandırılmazlar."
     },
-    "question": "Almanya'da, 14 yaşından itibaren gençler ceza sorumluluğuna sahiptir. The Anlamlar: 14 yaş ve üzeri gençler ve ceza yasalarını ihlal ediyor, ..."
+    "question": "Almanya'da gençler 14 yaşından itibaren cezai sorumluluğa sahiptir. Bu şu anlama gelir: 14 yaşında veya daha büyük olup ceza yasalarını ihlal eden gençler …"
   },
   "F116": {
     "explanation": "Bu soru, Alman siyasi sistemi hakkında temel bilgilerle ilgilidir. Almanya Federal Cumhuriyeti'nin hangi yönetim biçimine sahip olduğunu ve devletin nasıl yapılandırıldığını inceler. Bu tür sorular, Almanya'daki demokrasi, devlet örgütlenmesi ve tarihsel gelişmelerin anlaşılmasını test etmek için siyaset derslerinde veya vatandaşlık testlerinde sıkça gündeme gelir.",
@@ -1562,12 +1562,12 @@
   "F117": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Bir laik yargıç",
+      "a": "Bir halk hakimi",
       "b": "Bir Kamu Savcısı",
       "c": "bir avukat",
       "d": "bir yargıç"
     },
-    "question": "Almanya'daki insanlara hukuki konularda danışmanlık yapan ve mahkemede onları mı temsil ediyor?"
+    "question": "Almanya'da insanlara hukuki konularda kim danışmanlık yapar ve onları mahkemede temsil eder?"
   },
   "F118": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1575,7 +1575,7 @@
       "a": "ülkeyi temsil eder.",
       "b": "ülkeyi yönetiyor.",
       "c": "yasaya uyumu izler.",
-      "d": "yasaları taslak olarak hazırladı"
+      "d": "yasa taslaklarını hazırlar"
     },
     "question": "Almanya Federal Cumhurbaşkanı'nın ana görevi nedir? O ..."
   },
@@ -1587,7 +1587,7 @@
       "c": "Türkiye",
       "d": "İspanya"
     },
-    "question": "İlk misafir işçiler hangi ülkeden geldi ve Almanya'ya misafir işçiler mi?"
+    "question": "Almanya Federal Cumhuriyeti'ne ilk misafir işçiler hangi ülkeden geldi?"
   },
   "F120": {
     "explanation": "Bir din veya genel bilgi testinde, çeşitli dünya dinleri hakkında temel terimler sorulur. Soru, Yahudilikte dua evinin adlandırılmasına atıfta bulunur ve bunu diğer dinlerin dua evleriyle karşılaştırır.",
@@ -1604,10 +1604,10 @@
     "options": {
       "a": "yasaları değiştirir",
       "b": "mahkemede gençleri denetler",
-      "c": "vatandaşları mahkeme önünde temsil etmek",
+      "c": "vatandaşları mahkeme önünde temsil eder",
       "d": "Mahkemede çalışır ve kararlar verir"
     },
-    "question": "Bir yargıcın ana görevi nedir Almanya mı? Bir yargıç ..."
+    "question": "Almanya'da bir yargıcın ana görevi nedir? Bir yargıç …"
   },
   "F122": {
     "explanation": "3 Ekim, Almanya'da Alman Birliği Günü olarak bilinen ulusal bir bayramdır. Bu gün, Soğuk Savaş ve Berlin Duvarı'nın onlarca yıl süren bölünmesinin ardından 1990'da Doğu ve Batı Almanya'nın yeniden birleşmesini anmaktadır. Ayrılmanın sonunu ve ulusal birliğin yeni bir çağının başlangıcını simgeler. Bu gün, ülke genelinde barış, özgürlük ve birlik kutlamak için çok sayıda kutlama ve etkinlik düzenlenmektedir.",
@@ -1617,27 +1617,27 @@
       "c": "Ulus.",
       "d": "Şehirler."
     },
-    "question": "3 Ekim'de Almanya, Almanlar Günü'nü kutluyor ..."
+    "question": "Almanya'da 3 Ekim'de Alman … Günü kutlanır."
   },
   "F123": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Polise gidip kızını ihbar edebilirler.",
-      "b": "Kızını ailesinin evine gönderme hakkın var .",
+      "b": "Kızlarını ailenin evine geri getirme hakları vardır.",
       "c": "Kızları için başka bir adam arıyorlar.",
-      "d": "Yetişkin kızın kararının farkında olmalıdırlar saygı."
+      "d": "Reşit kızlarının kararına saygı göstermek zorundadırlar."
     },
     "question": "Almanya'da 22 yaşında genç bir kadın erkek arkadaşıyla birlikte yaşıyor. Kadının ailesi bundan hoşlanmıyor çünkü erkek arkadaşını sevmiyorlar. Ebeveynler ne yapabilir?"
   },
   "F124": {
     "explanation": "Almanya, 16 federal eyaletten oluşan bir federal eyalettir. Bu federal eyaletlerin siyasi sistem içinde farklı sorumlulukları ve hakları vardır. Hangi görevlerin ve kurumların eyalet düzeyinde, hangilerinin federal düzeyde düzenlendiğini anlamak için Alman devlet yapısının temel yapısını bilmek önemlidir. Soru bu bilgiyi test ediyor.",
     "options": {
-      "a": "kendi başına bir hükümet",
+      "a": "kendi hükümeti",
       "b": "kendi Dışişleri Bakanı",
-      "c": "kendi başına bir ordu",
-      "d": "kendi başına bir para birimi"
+      "c": "kendi ordusu",
+      "d": "kendi para birimi"
     },
-    "question": "Her Alman devletinin neleri var?"
+    "question": "Her Alman federal eyaletinin neyi vardır?"
   },
   "F125": {
     "explanation": "Almanya'da, profesyonel yargıçların yanı sıra, gönüllü laik yargıçlar da mahkemeye katılmaktadır. Bunlara laik yargıçlar denir. Nüfus arasından seçilir ve özellikle ceza davalarında mahkeme duruşmalarına katılırlar. Bunu yaparken, belirli hak ve yükümlülüklere sahiptirler ve mahkeme kararlarından sorumludurlar. Bu arka plan karşısında, mahkemedeki tam görevi sorusu ortaya çıkıyor.",
@@ -1647,17 +1647,17 @@
       "c": "Vatandaşlara hukuki danışmanlık verir",
       "d": "suçluluk ve ceza konusunda yargıçlarla birlikte karar verir"
     },
-    "question": "Almanya'da jüri üyesi ne yapar? O ..."
+    "question": "Almanya'da bir halk hakimi ne yapar? O …"
   },
   "F126": {
     "explanation": "Soru, devlet sembolleri ve Almanya'nın armakarlığına atıfta bulunur. Birçok ülkenin tarihini, değerlerini veya güçlerini simgeleyen bir armatik hayvanı vardır. Doğru seçeneği seçmek için Alman ulusal arması ve tarihsel önemi hakkında temel bilgi edinmek faydalıdır.",
     "options": {
       "a": "Ayı",
-      "b": "Eagle",
+      "b": "Kartal",
       "c": "Aslan",
       "d": "At"
     },
-    "question": "Almanya Federal Cumhuriyeti'nin armatik hayvanı hangisidir?"
+    "question": "Almanya Federal Cumhuriyeti'nin arma hayvanı hangisidir?"
   },
   "F127": {
     "explanation": "Soru, siyasi eğitim ve uluslararası organizasyonların temel bilgisine atıfta bulunur. Okulda, eğitimde veya genel bilgi testlerinde sıkça sorulur. Bunları yanıtlayabilmek için, Avrupa devletlerinin birliğini, ortak hedeflerini ve siyaset, ekonomi ve toplum için önemini bilmek gerekir. Cevap seçenekleri benzer terimler içerir, bunlardan yalnızca biri bu eyaletler konfederasyonunun resmi ve doğru adını temsil eder.",
@@ -1672,22 +1672,22 @@
   "F128": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Dini eğitim",
-      "b": "Siyaset dersleri.",
-      "c": "Tarih dersleri.",
-      "d": "dil dersleri."
+      "a": "din dersine",
+      "b": "siyaset dersine",
+      "c": "tarih dersine",
+      "d": "dil dersine"
     },
-    "question": "Almanya'da 14 yaşına kadar ebeveynler Okula gidip gitmemeye karar verecekler?"
+    "question": "Almanya'da ebeveynler, çocukları 14 yaşına gelene kadar, çocuğun okulda … katılıp katılmayacağına karar verebilir."
   },
   "F129": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Operasyon",
-      "b": "yönetici.",
-      "c": "Yargı",
-      "d": "Yasama"
+      "a": "Operatif güce",
+      "b": "Yürütmeye",
+      "c": "Yargıya",
+      "d": "Yasamaya"
     },
-    "question": "Almanya'da bir yargıç ..."
+    "question": "Almanya'da bir yargıç … aittir."
   },
   "F130": {
     "explanation": "Almanya'da, federal düzeyde çeşitli anayasal organlar vardır ve her birinin farklı görevleri vardır. Bundestag'ın yanı sıra, Bundesrat yasama sürecinde önemli bir rol oynar çünkü federal eyaletlerin çıkarlarını temsil eder. Siyasi sistemi doğru anlamak için, Federal Konsey'i hangi kişiler veya gruplar oluşturduğunu ve diğer eyalet organlarından nasıl farklılaştığını bilmek önemlidir.",
@@ -1697,17 +1697,17 @@
       "c": "Bundestag üyeleri",
       "d": "Federal Hükümet Bakanları"
     },
-    "question": "Alman Bundesrat'ı kim kurar?"
+    "question": "Alman Bundesrat'ını kim oluşturur?"
   },
   "F131": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Almanca bilmiyorsa, ehliyet alamaz .",
-      "b": "Ehliyetini senin ülkede alması gerekiyor onların dilini konuşuyor.",
-      "c": "Teori sınavını geçebilir. Ana dili. Ondan fazla dil vardır Seçim.",
-      "d": "En az on yıl Almanya'da yaşaması gerekiyor Ehliyetini alabilir."
+      "b": "Ehliyetini, kendi dilinin konuşulduğu ülkede almak zorundadır.",
+      "c": "Teori sınavına belki kendi anadilinde girebilir. Seçebileceği ondan fazla dil vardır.",
+      "d": "Ehliyet alabilmek için en az on yıl Almanya'da yaşamış olması gerekir."
     },
-    "question": "Genç bir kadın ehliyetini almak istiyor. Korkuyor sınavdan önce ana dilleri Almanca olmadığı için. Hangisi doğru?"
+    "question": "Genç bir kadın ehliyet almak istiyor. Anadili Almanca olmadığı için sınavdan korkuyor. Hangisi doğru?"
   },
   "F132": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1715,7 +1715,7 @@
       "a": "siyasette rüşveti sınırlamak için",
       "b": "ekonomik rekabeti teşvik etmek",
       "c": "siyasi gösterileri önlemek için",
-      "d": "çünkü vatandaşların farklı görüşlerini dikkate alır ve Vatandaşlar"
+      "d": "çünkü böylece vatandaşların farklı görüşleri temsil edilir"
     },
     "question": "Bir demokraside neden birden fazla parti var?"
   },
@@ -1725,7 +1725,7 @@
       "a": "Kilise vergi beyannamesinden sorumludur.",
       "b": "bu Almanya'daki istatistik için önemlidir.",
       "c": "Kiliseye ait değilseniz daha fazla vergi ödemeniz gerekiyor .",
-      "d": "gelir ve gelire ödenen bir kilise vergisi vardır ve Ücret vergisi."
+      "d": "gelir vergisine ve ücret vergisine bağlı bir kilise vergisi vardır."
     },
     "question": "Almanya'da vergi beyannamesinde bir kiliseye üye olup olmadığınızı neden yazmanız gerekir? Çünkü ..."
   },
@@ -1737,17 +1737,17 @@
       "c": "Hessen",
       "d": "Saksonya-Anhalt"
     },
-    "question": "Günümüz Alman devleti eskiden bölgeye ait olduğu GDR'den mi?"
+    "question": "Bugünkü hangi Alman federal eyaleti eskiden DDR topraklarına aitti?"
   },
   "F135": {
     "explanation": "Soru, Almanya'da devletin organizasyonu ve güçler ayrılığı ilkesiyle ilgilidir. Bu ilke, devlet gücünü farklı alanlara ayırarak gücün kötüye kullanımını önler. Her alanın kendine özgü görevleri ve sorumlulukları vardır. Bu soruyu yanıtlayabilmek için, yargıçların devlet sisteminde hangi rolün oynandığını ve çalışmalarının hangi devlet otoritesine verildiğini bilmek gereklidir.",
     "options": {
-      "a": "yargı.",
-      "b": "yürütme yetkisi.",
-      "c": "yasama yetkisi.",
-      "d": "şiddet planlıyordu."
+      "a": "yargı gücüne.",
+      "b": "yürütme gücüne.",
+      "c": "yasama gücüne.",
+      "d": "planlama gücüne."
     },
-    "question": "Almanya'da bir yargıç ..."
+    "question": "Almanya'da bir yargıç … aittir."
   },
   "F136": {
     "explanation": "Aşağıdaki soru, demokratik bir yönetim biçiminin temel özelliklerine atıfta bulunur. Bu yöntem, demokrasiye özgü ilke ve hakların hangi ilkelerin ve hakların daha fazla çelişip çelişmediğini kontrol etmeye yardımcı olmak için tasarlanmıştır. Bunun çeşitli özellikleri belirtilir, bunlardan sadece biri demokrasinin ayırt edici özelliği değildir.",
@@ -1767,34 +1767,34 @@
       "c": "aylık cep harçlığı.",
       "d": "Bir tatil bileti."
     },
-    "question": "Almanya'da, üç yaşından çocuklara kadar hakkı ..."
+    "question": "Almanya'da üç yaşından okula başlayana kadar çocukların … hakkı vardır."
   },
   "F138": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Mahkemeler yasaları yapar.",
       "b": "Sadece Almanlar yasalara uymak zorunda.",
-      "c": "Tüm sakinler ve eyalet bu şartlara uymak zorundadır Yasaları tutun.",
+      "c": "Tüm sakinler ve devlet yasalara uymak zorundadır.",
       "d": "Devlet yasaya uymak zorunda değildir."
     },
-    "question": "Almanya, hukuk devletiyle yönetilen bir devlettir. Bu ne anlama geliyor?"
+    "question": "Almanya bir hukuk devletidir. Bu ne anlama geliyor?"
   },
   "F139": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Herkes istediğine inanabilir.",
       "b": "Tüm insanlar Tanrı'ya inanır.",
-      "c": "Cami inşa edilmez.",
+      "c": "Cami inşa edilmesine izin verilmez.",
       "d": "Devlet, insanların hangi Tanrı'ya inanacağına karar verir."
     },
-    "question": "Almanya'daki insanlar şu ilkeye göre yaşar dini hoşgörü. Bu ne anlama geliyor?"
+    "question": "Almanya'daki insanlar dini hoşgörü ilkesine göre yaşar. Bu ne anlama geliyor?"
   },
   "F140": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Federal Konsey",
       "b": "Federal Anayasa Mahkemesi",
-      "c": "Federal Konvansiyon",
+      "c": "Federal Kurul",
       "d": "Federal Parlamento"
     },
     "question": "Almanya'da Federal Cumhurbaşkanını kim seçer?"
@@ -1804,15 +1804,15 @@
     "options": {
       "a": "Yasama",
       "b": "Yargı",
-      "c": "Yönetici",
+      "c": "Yürütme",
       "d": "Basın"
     },
-    "question": "Almanya'da devlet gücü bölünmüştür. Hangi için Devlet gücü, bir yargıç çalışır mı? Çünkü ..."
+    "question": "Almanya'da devlet gücü bölünmüştür. Bir yargıç hangi devlet gücü için çalışır? … için."
   },
   "F142": {
     "explanation": "Almanya'da önemli siyasi kararlar çeşitli devlet kurumları tarafından alınır. Bunlar arasında düzen ve hukuku sağlayan kurumlar ile siyasi yönergeler belirleyen veya yasaları uygulayan kurumlar bulunur. Yeni yasaların nasıl oluşturulduğunu anlamak için, bu organların görevlerinin ne olduğunu ve siyasi sistemde ne rol oynadıklarını bilmek önemlidir. Aşağıdaki soru, yeni yasaların kabul edilmesinden hangi organın sorumlu olduğuna dair ilgilidir.",
     "options": {
-      "a": "Yemekler",
+      "a": "Mahkemeler",
       "b": "Polis",
       "c": "Hükümet",
       "d": "Parlamento"
@@ -1843,11 +1843,11 @@
     "explanation": "Almanya'da, mahkeme süreçleri için hukuk sisteminde çeşitli terimler vardır. Bazı kelimeler günlük dilde kullanılırken, bazıları yasal terimlerdir. Doğru cevabı bulmak için, bir mahkeme davasının resmi olarak ne adlandırıldığını ve hangi terimlerin idare, teknoloji veya dokümantasyon gibi diğer alanlardan geldiğini bilmek faydalı olur.",
     "options": {
       "a": "Protokol",
-      "b": "Süreç",
+      "b": "Dava",
       "c": "Program",
       "d": "Prosedür"
     },
-    "question": "Almanya'da bir mahkeme davasına ne denir?"
+    "question": "Almanya'da mahkemede yürütülen bir yargılamaya ne denir?"
   },
   "F146": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1857,7 +1857,7 @@
       "c": "Diktatörlükten demokrasiye",
       "d": "liberal piyasa ekonomisinden sosyalizme geçiş yaptı."
     },
-    "question": "Neden 1989 sonbaharındaki zamana GDR'de \"The Wende\" deniyor? Bu dönemde GDR siyasi olarak değişti ..."
+    "question": "1989 sonbaharında DDR'deki döneme neden \"Die Wende\" (Dönüm) denir? Bu dönemde DDR siyasi olarak … değişti."
   },
   "F147": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1867,12 +1867,12 @@
       "c": "Budizm",
       "d": "İslam"
     },
-    "question": "Avrupa ve Alman kültürünün dini nedir?"
+    "question": "Avrupa ve Alman kültürünü hangi din şekillendirmiştir?"
   },
   "F148": {
     "explanation": "Soru Almanya'nın siyasi sistemiyle ilgilidir. Almanya Federal Cumhuriyeti'nde, hükümet, parlamento ve Bundesrat gibi farklı görevleri olan çeşitli önemli devlet organları bulunmaktadır. Doğru cevabı bulmak için, devlet başkanının resmi olarak temsil ettiği ve her şeyden önce temsilci görevleri üstlendiği hangi makamı bilmelisiniz.",
     "options": {
-      "a": "İsviçre Konfederasyonu Başkanı",
+      "a": "Federal Cumhurbaşkanı",
       "b": "Bundestag Başkanı",
       "c": "Federal Şansölye",
       "d": "Bundesrat Başkanı"
@@ -1892,20 +1892,20 @@
   "F150": {
     "explanation": "Almanya'da temel haklar Grundgesetz'te (Temel Yasa) yer almakta ve bireyin özgürlüğü ile onurunu korur. Bu haklar, demokratik ve özgür bir arada yaşamın temelini oluşturur. Temel haklardan biri ifade özgürlüğüdür; bu da vatandaşların devlet zulmü korkusu olmadan görüşlerini kamuoyuna ifade etmesini sağlar. Öte yandan, kanunsuz adalet, silah sahipliği ve yumruk hakkı Grundgesetz'in ilkelerine aykırıdır ve temel haklar olarak tanınmaz. İfade özgürlüğü, demokratik söylemi ve görüş çeşitliliğini teşvik eder.",
     "options": {
-      "a": "Kanunsuz adalet.",
+      "a": "Kendi adaletini sağlamak",
       "b": "İfade özgürlüğü",
       "c": "Silah bulundurma",
-      "d": "Yumruk Yasası"
+      "d": "Güçlünün hakkı"
     },
-    "question": "Almanya'da hangi yasa temel haklardan biridir?"
+    "question": "Almanya'da hangi hak temel haklardan biridir?"
   },
   "F151": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Adaletin yönetimi",
-      "b": "Planlar oluşturun",
-      "c": "Yasalar çıkar",
-      "d": "Almanya'yı Yönetme"
+      "a": "Hüküm vermek",
+      "b": "Plan yapmak",
+      "c": "Yasa çıkarmak",
+      "d": "Almanya'yı yönetmek"
     },
     "question": "Almanya'da bir hâkimin işi nedir?"
   },
@@ -1924,7 +1924,7 @@
     "options": {
       "a": "Ebeveyn Onayı",
       "b": "Bir Avukatın Desteği",
-      "c": "Bir Doktorluk Sertifikası",
+      "c": "Bir doktor raporu",
       "d": "çocukların rızasını"
     },
     "question": "Almanya'da boşanma için neye ihtiyacınız var?"
@@ -1932,7 +1932,7 @@
   "F154": {
     "explanation": "Almanya'da, bir siyasi partinin yasaklanabileceği koşulları belirleyen net yasal kurallar vardır. Bu kurallar, özgür demokratik temel düzeni korumaya hizmet etmekte ve partilerin demokratik ilkeleri tehlikeye atmamasını sağlamak için tasarlanmıştır. Aşağıdaki soru, bu yasal temellere atıfta bulunur ve parti yasağı için hangi şartların karşılanması gerektiğinin anlaşılmasını inceler.",
     "options": {
-      "a": "Anayasaya karşı savaştığında",
+      "a": "Anayasaya karşı mücadele ettiğinde",
       "b": "programları yeni bir yön önerdiğinde",
       "c": "seçim kampanyaları çok pahalıysa",
       "d": "devlet başkanına yönelik eleştirilerde bulunduğunda"
@@ -1945,9 +1945,9 @@
       "a": "vatandaşları dinlemek",
       "b": "ülkeyi savunmak",
       "c": "Yasalara uyumu izlemek",
-      "d": "yasaları geçirmek için"
+      "d": "yasaları kabul etmek"
     },
-    "question": "Almanya'da polisin görevi nedir?"
+    "question": "Almanya'da polisin görevlerinden biri nedir?"
   },
   "F156": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -1957,12 +1957,12 @@
       "c": "Bremen",
       "d": "Türingen"
     },
-    "question": "Günümüz Alman devleti eskiden bölgeye ait olduğu GDR'den mi?"
+    "question": "Bugünkü Alman federal eyaletlerinden hangisi eskiden DDR topraklarına aitti?"
   },
   "F157": {
     "explanation": "Alman kurumsal ve hukuk sistemi hakkında soru",
     "options": {
-      "a": "Hiç de yok, Holokost inkârı izin veriliyor",
+      "a": "Hiç cezalandırılamaz, Holokost inkârı serbesttir",
       "b": "Sosyal faydaların azaltılması",
       "c": "beş yıla kadar hapis veya para cezası ile",
       "d": "100 saate kadar toplum hizmeti"
@@ -1973,9 +1973,9 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Federal Konsey'de kimlerin oturacağını belirler.",
-      "b": "federal eyaletlerin hükümet başkanlarına teklif eder .",
+      "b": "federal eyaletlerin hükümet başkanlarını önerir.",
       "c": "hükümeti kontrol ediyor.",
-      "d": "Federal Bakan olanın kim olacağına karar verir."
+      "d": "Kimin federal bakan olacağına karar verir."
     },
     "question": "Alman Bundestag'ındaki parlamento muhalefeti ..."
   },
@@ -1987,13 +1987,13 @@
       "c": "şehir başkanının yardımcısı",
       "d": "fahri yargıç"
     },
-    "question": "Almanya'da bir mahkeme yargıcı ..."
+    "question": "Almanya'da bir Schöffe (Gerichtsschöffe) ..."
   },
   "F160": {
     "explanation": "Soru, Almanya'daki siyasi ve idari sistemle ilgilidir. Belediye düzeyinde, kendi özerk yönetimine sahip belediyeler ve şehirler vardır. Orada, seçilmiş temsilciler belirli görevleri üstlenir ve belediyyeyi dış dünyaya temsil eder. Doğru cevabı bulmak için, bir belediyede hangi işlevlerin var olduğunu ve hangi görevlerin okul, bankacılık veya partilere ait olduğunu bilmeniz gerekir.",
     "options": {
-      "a": "bir belediye başkanı",
-      "b": "Bir okul başkanı",
+      "a": "bir belediyenin başı",
+      "b": "bir okulun müdürü",
       "c": "Bir bankanın başı",
       "d": "Bir partinin başkanı"
     },
@@ -2003,9 +2003,9 @@
     "explanation": "Aşağıdaki soru Almanya'da siyaset ve tarih alanından geliyor. Bu devlet, Federal Cumhuriyet'in eyalet temelini ifade eder; bu kurum, eyaletin temel kurallarını, haklarını ve görevlerini ile eyaletin yapısını tanımlar. Bunun bilgisi, Alman demokrasisini ve hukuk sistemini anlamak için önemlidir.",
     "options": {
       "a": "Grundgesetz",
-      "b": "Alman hukuku",
-      "c": "Halk Hukuku",
-      "d": "Federal hukuk"
+      "b": "Alman Yasası",
+      "c": "Halk Yasası",
+      "d": "Federal Yasa"
     },
     "question": "Alman anayasasının adı nedir?"
   },
@@ -2017,7 +2017,7 @@
       "c": "Bavyera",
       "d": "Aşağı Saksonya"
     },
-    "question": "Günümüz Alman devleti eskiden bölgeye ait olduğu GDR'den mi?"
+    "question": "Bugünkü Alman federal eyaletlerinden hangisi eskiden DDR topraklarına aitti?"
   },
   "F163": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2027,7 +2027,7 @@
       "c": "Federal Cumhurbaşkanı",
       "d": "Bundestag üyeleri"
     },
-    "question": "Almanya'da vatandaş olarak doğrudan kimlerle iletişime geçemezsiniz?"
+    "question": "Almanya'da vatandaş olarak kimi doğrudan seçemezsiniz?"
   },
   "F164": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2042,12 +2042,12 @@
   "F165": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Bir spor kulübünün üyesi oluyorum ve bisikletimi eğitiyorum .",
-      "b": "Koruma amacıyla bir vatandaş girişimine katılıyorum. Otobüs hattına girebilir veya kendiniz bir girişim başlatabilirsiniz.",
+      "a": "Bir spor kulübüne üye oluyorum ve bisiklet antrenmanı yapıyorum.",
+      "b": "Otobüs hattının korunması için bir vatandaş girişimine katılıyorum ya da kendim bir girişim kuruyorum.",
       "c": "Belediye ormancılık ofisine bir mektup yazıyorum.",
-      "d": "Vergi dairesine yöneliyorum çünkü bir vergi mükellefi olarak / Vergi mükellefinin otobüs hattı üzerinde bir hakkı vardır."
+      "d": "Vergi dairesine başvuruyorum, çünkü vergi mükellefi olarak otobüs hattı üzerinde hakkım var."
     },
-    "question": "Her zaman işe götüren otobüs hattını kaldırmak istiyorlar . Otobüs hattını korumak için ne yapabilirsiniz?"
+    "question": "Her zaman işe gitmek için kullandığınız otobüs hattı kaldırılmak isteniyor. Otobüs hattını korumak için ne yapabilirsiniz?"
   },
   "F166": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2057,7 +2057,7 @@
       "c": "Din ve vicdan özgürlüğü",
       "d": "Eğlence"
     },
-    "question": "Alman anayasasına göre güvence altına alınan temel haklardan biri hangisidir? Hakkı ..."
+    "question": "Alman anayasasına göre güvence altına alınan temel haklardan biri hangisidir? ... hakkı"
   },
   "F167": {
     "explanation": "1949'dan 1990'a kadar var olan Alman Demokratik Cumhuriyeti'nde (GDR), Stasi \"Devlet Güvenlik Bakanlığı\"nın resmi adıydı. Stasi, nüfusun gözetimi ve kontrolünden sorumluydu ve GDR diktatörlüğünde merkezi bir rol oynadı. Yöntemleri arasında bilgi toplamak, vatandaşları gözetlemek ve muhalefeti bastırmak yer alıyordu. Stasi, bu dönemde GDR'de hüküm süren baskı ve gözetim devletinin bir sembolüdür.",
@@ -2067,7 +2067,7 @@
       "c": "Parlamento.",
       "d": "Devlet Güvenlik Bakanlığı."
     },
-    "question": "GDR'de \"Stasi\" kısaltması ..."
+    "question": "DDR'de \"Stasi\" kısaltmasıyla ... kastediliyordu."
   },
   "F168": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2075,7 +2075,7 @@
       "a": "Hükümet",
       "b": "Vatandaşlar Meclisi",
       "c": "Federal Konsey",
-      "d": "İsviçre Konfederasyonu Başkanı"
+      "d": "Federal Cumhurbaşkanı"
     },
     "question": "Almanya'nın anayasal organlarından hangisi değildir?"
   },
@@ -2085,9 +2085,9 @@
       "a": "Bundestag.",
       "b": "Federal Hükümet.",
       "c": "Federal Konsey.",
-      "d": "Federal Konvansiyon."
+      "d": "Federal Kurul."
     },
-    "question": "Alman eyaletleri, Federal ile ..."
+    "question": "Alman federal eyaletleri federal yasamaya ... aracılığıyla katılır."
   },
   "F170": {
     "explanation": "Grundgesetz, Almanya Federal Cumhuriyeti'nin anayasasıdır. Devlet için temel kuralların yanı sıra vatandaşların insan onuru, ifade özgürlüğü ve kanun önünde eşitlik gibi temel hakları da içermektedir. Aşağıdaki soru, hangi ifadenin bu temel haklara ait olduğunu, hangisinin Grundgesetz'te belirtilmediğini incelemeyi amaçlamaktadır. Grundgesetz'in içeriği ve amaçları hakkında temel bir anlayış bu konuda faydalıdır.",
@@ -2102,12 +2102,12 @@
   "F171": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Gösteriyi kaydetmelisiniz.",
-      "b": "Maik ve Sybille yeni bir kulüp kurmak zorunda, çünkü sadece Kulüplerin gösteri yapma izni vardır",
-      "c": "Hiçbir şey yapamıyorlar, çünkü gösteriler var Almanya prensipte yasak",
-      "d": "Hiçbir şey yapmak zorunda değilsin. Almanya'da bunu istediğiniz zaman yapabilirsiniz Her yerde gösteri yapın."
+      "a": "Gösteriyi bildirmek zorundalar.",
+      "b": "Maik ve Sybille yeni bir dernek kurmak zorunda, çünkü yalnızca dernekler gösteri yapabilir",
+      "c": "Hiçbir şey yapamazlar, çünkü Almanya'da gösteriler temelde yasaktır",
+      "d": "Hiçbir şey yapmaları gerekmez. Almanya'da her zaman her yerde gösteri yapılabilir."
     },
-    "question": "Maik ve Sybille, Almanya'daki ikametgahlarında arkadaşlarıyla kalmak istiyor Sokakta bir gösteri düzenleyin. Ne yapmaları gerekiyor Önceden yapılacak mı?"
+    "question": "Maik ve Sybille, Almanya'da oturdukları yerde arkadaşlarıyla birlikte sokakta bir gösteri düzenlemek istiyor. Önceden ne yapmaları gerekir?"
   },
   "F172": {
     "explanation": "Almanya'da eğitim, siyasi sistemin önemli bir parçasıdır. Federal yapı nedeniyle sorumluluklar federal hükümet, eyaletler ve diğer aktörler arasında bölünmüştür. Özellikle okul sektöründe, müfredat, okul türleri ve organizasyon hakkında kimin karar vereceğini belirleyen net yasal düzenlemeler vardır. Doğru cevabı bulmak için Alman devletinin nasıl yapılandırıldığını ve hangi seviyenin hangi görevleri üstlendiğini bilmeniz gerekir.",
@@ -2127,17 +2127,17 @@
       "c": "Hessen",
       "d": "Mecklenburg-Vorpommern"
     },
-    "question": "Günümüz Alman devleti eskiden bölgeye ait olduğu GDR'den mi?"
+    "question": "Bugünkü Alman federal eyaletlerinden hangisi eskiden DDR topraklarına aitti?"
   },
   "F174": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "eğer bu, yeni partilerin Federal Konsey'e seçilmesi anlamına gelirse .",
-      "b": "Zengin bir federal eyalet ise daha kolay.",
-      "c": "Bundestag'daki çoğunluk ise daha da zorlaştırılır Değişiklikler.",
-      "d": "Bundesrat'taki çoğunluğun olduğu anlamına geliyorsa daha da zorlaştırılır değişti."
+      "a": "bu yolla Bundesrat'a yeni partiler girerse daha kolaylaşır.",
+      "b": "zengin bir federal eyalet söz konusuysa daha kolaylaşır.",
+      "c": "bu yolla Bundestag'daki çoğunluk değişirse daha zorlaşır.",
+      "d": "bu yolla Bundesrat'taki çoğunluk değişirse daha zorlaşır."
     },
-    "question": "Almanya'da, federal bir eyalette hükümet değişikliği federal siyaset üzerinde etkisi var. Yönetici ..."
+    "question": "Almanya'da bir federal eyaletteki hükümet değişikliği federal siyaseti etkileyebilir. Ülkeyi yönetmek ..."
   },
   "F175": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2147,17 +2147,17 @@
       "c": "Ailenin korunması",
       "d": "Sığınma"
     },
-    "question": "Almanya'da hangi temel hak yalnızca şu şekilde geçerlidir Yabancılar mı? Temel hak ..."
+    "question": "Almanya'da hangi temel hak yalnızca yabancılar için geçerlidir? ... temel hakkı"
   },
   "F176": {
     "explanation": "Almanya içinde yeni bir daireye ya da başka bir şehirde taşındığınızı hayal edin. Taşınmanın yanı sıra, yerine getirilmesi gereken yasal yükümlülükler de vardır. Devlet, idari konuları doğru şekilde düzenlemek için insanların nerede yaşadığını bilmek istiyor. Bu bağlamda, yeni adresinizi resmi olarak hangi otoriteye kaydettirmeniz gerektiği sorusu ortaya çıkar.",
     "options": {
       "a": "Ticaret Ofisinde",
       "b": "Sakinler Kayıt Ofisi'nde",
-      "c": "Kayıt Ofisinde",
+      "c": "Sicil Ofisinde",
       "d": "Kamu Düzeni Ofisinde"
     },
-    "question": "Almanya'ya taşınırsanız nerede kayıt yaptırmanız gerekir?"
+    "question": "Almanya'da taşındığınızda nerede kayıt yaptırmanız gerekir?"
   },
   "F177": {
     "explanation": "Soru, Alman siyasi sistemi ve güçler ayrılığı ilkesiyle ilgilidir. Demokraside, devlet görevleri farklı güçler arasında dağıtılır ve böylece güç kötüye kullanımını önler. Genellikle, yasama, yürütme ve yargı alanlarında net işlevlere sahip belirli devlet yetkileri arasında bir ayrım yapılır. Olası cevaplar arasında terimler bulunur, ancak bunların hepsi bu tanınmış devlet otoritelerine ait değildir.",
@@ -2165,9 +2165,9 @@
       "a": "Yargı",
       "b": "Direktif",
       "c": "Yasama",
-      "d": "Yönetici"
+      "d": "Yürütme"
     },
-    "question": "Almanya'da devlet otoritesi ne değildir?"
+    "question": "Almanya'da hangisi bir devlet erki değildir?"
   },
   "F178": {
     "explanation": "Almanya'da siyasi partiler genellikle CDU, SPD veya CSU gibi kısaltmalarla anılır. Siyasi haberleri, oy pusulalarını veya tarihsel metinleri anlamak için bu kısaltmaların neyi temsil ettiğini bilmek önemlidir. Soru, \"CSU\" kısaltmasının anlamına atıfta bulunur ve özellikle Hristiyan partilerle ilgili olarak Alman parti sistemi ve onun tanımları hakkında bilgi test eder.",
@@ -2185,15 +2185,15 @@
       "a": "Saksonya, Thüringen, Hessen, Aşağı Saksonya, Brandenburg",
       "b": "Bavyera, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Saksonya",
       "c": "Aşağı Saksonya, Kuzey Ren-Vestfalya, Hessen, Schleswig-Holstein, Brandenburg",
-      "d": "Mecklenburg-Batı Pomeranya, Brandenburg, Saksonya, Saksonya-Anhalt, Türingen"
+      "d": "Mecklenburg-Batı Pomeranya, Brandenburg, Saksonya, Saksonya-Anhalt, Thüringen"
     },
-    "question": "Aşağıdaki listelerden hangisi sadece federal eyaletleri içeriyor eski GDR topraklarına mı ait mi?"
+    "question": "Aşağıdaki listelerden hangisi yalnızca eski DDR topraklarına ait federal eyaletleri içerir?"
   },
   "F180": {
     "explanation": "Bu soru, Almanya Federal Cumhuriyeti Anayasası'na atıfta bulunur. Temel hak ve değerleri belirler; özellikle insan onurunun korunması ve uygulanabilecek ceza türlerini belirler. Soruyu yanıtlamak için, Grundgesetz kapsamında hangi ceza ve yaptırım biçimlerinin izin verildiğini veya açıkça yasaklandığını bilmek gereklidir. İnsan hakları ve ceza hukuku makalelerini bilmek bu konuda faydalıdır.",
     "options": {
       "a": "İşkence",
-      "b": "Ceza",
+      "b": "Para cezası",
       "c": "Bedensel Ceza",
       "d": "İdam Cezası"
     },
@@ -2205,9 +2205,9 @@
       "a": "kamu düzeni ofisine",
       "b": "Sakinler Kayıt Ofisi'ne",
       "c": "sicil ofisine",
-      "d": "İş Kaynakları Ajansına"
+      "d": "İş Ajansına"
     },
-    "question": "Almanya'da evlendiğinizde önce nereye gitmeniz gerekiyor?"
+    "question": "Almanya'da evlenmek istediğinizde önce nereye gitmeniz gerekir?"
   },
   "F182": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2215,7 +2215,7 @@
       "a": "Parti parlamentoda daha fazla sandalye kazanacak.",
       "b": "Koalisyon kurmak zorunda kalma riski daha büyük.",
       "c": "Daha az ilk oya sahip olabilir.",
-      "d": "partinin daha doğrudan adayları parlamentoya girer."
+      "d": "partinin daha fazla doğrudan adayı parlamentoya girer."
     },
     "question": "Bir parti Bundestag seçiminde ne kadar çok \"ikinci oy\" alırsa o kadar ..."
   },
@@ -2235,19 +2235,19 @@
       "a": "NATO'ya",
       "b": "Batılı Güçlere",
       "c": "Bağlantısız devletlere",
-      "d": "Varşova Paktı hakkında"
+      "d": "Varşova Paktı'na"
     },
-    "question": "\"Soğuk Savaş\" sırasında GDR kime aitti?"
+    "question": "\"Soğuk Savaş\" sırasında DDR hangi tarafa aitti?"
   },
   "F185": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Hayır, çünkü basın özgürlüğü temel bir haktır. Olabilir kaldırılamaz",
-      "b": "Hayır, çünkü sadece Federal Konsey basın özgürlüğünü garanti edebilir kaldırıldı.",
-      "c": "Evet, ama bunun olması için, milletvekillerinin üçte ikisi Bundestag lehine",
-      "d": "Evet, Bundestag üyelerinin yarısından fazlası destekliyor."
+      "a": "Hayır, çünkü basın özgürlüğü temel bir haktır. Kaldırılamaz.",
+      "b": "Hayır, çünkü basın özgürlüğünü yalnızca Federal Konsey kaldırabilir.",
+      "c": "Evet, ama bunun için Bundestag'daki milletvekillerinin üçte ikisinin bunu desteklemesi gerekir",
+      "d": "Evet, Bundestag'daki milletvekillerinin yarısından fazlası destekliyorsa."
     },
-    "question": "Almanya Bundestag'ında bir parti basın özgürlüğü istiyor kaldırıldı. Bu mümkün mü?"
+    "question": "Alman Bundestag'ındaki bir parti basın özgürlüğünü kaldırmak istiyor. Bu mümkün mü?"
   },
   "F186": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2267,7 +2267,7 @@
       "c": "Saat 0'da, gece yarısı",
       "d": "Komşular uyuduğunda"
     },
-    "question": "Almanya'da yasal gece uykusu ne zaman başlar?"
+    "question": "Almanya'da yasal gece sessizliği ne zaman başlar?"
   },
   "F188": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2287,17 +2287,17 @@
       "c": "Piyasa ekonomisi",
       "d": "Arz ve talep"
     },
-    "question": "GDR'nin ekonomik sisteminin adı neydi?"
+    "question": "DDR'nin ekonomik sisteminin adı neydi?"
   },
   "F190": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Hükümet çoğunluğunu kaybedebilir.",
-      "b": "Federal Başkan önce Onayını ver.",
-      "c": "Bu milletvekillerinin seçmenleri hâlâ Bir kez oy verin.",
-      "d": "Artık Parlamento oturumlarına katılmalarına izin verilmiyor Katıl"
+      "b": "Federal Cumhurbaşkanı önceden onay vermelidir.",
+      "c": "bu milletvekillerinin seçmenleri bir kez daha oy kullanabilir.",
+      "d": "artık parlamento oturumlarına katılamazlar."
     },
-    "question": "Alman Bundestagı üyeleri değişik, ..."
+    "question": "Alman Bundestag'ındaki milletvekilleri meclis gruplarını değiştirirse ..."
   },
   "F191": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2314,10 +2314,10 @@
     "options": {
       "a": "Kişiyi tehdit ediyorum.",
       "b": "Hiçbir şey yapamıyorum.",
-      "c": "Bu muameleyle katlanmak zorundayım.",
-      "d": "Otorite başkanıyla iletişime geçebilirim şikayet ediyor."
+      "c": "Bu muameleye katlanmak zorundayım.",
+      "d": "Kurum amirine şikâyette bulunabilirim."
     },
-    "question": "İletişim kişiniz tarafından bilgilendirilirseniz ne yapmalısınız / Alman otoritesinde iletişim kişiniz tedavi edilmek mi?"
+    "question": "Bir Alman resmi kurumunda muhatabınız size kötü davranırsa ne yapmalısınız?"
   },
   "F193": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2325,49 +2325,49 @@
       "a": "Bundestag Başkanı",
       "b": "Federal Anayasa Mahkemesi Başkanı",
       "c": "Bundesrat Başkanı",
-      "d": "İsviçre Konfederasyonu Başkanı"
+      "d": "Federal Cumhurbaşkanı"
     },
     "question": "Almanya'da federal hükümetin bakanlarını kim atar?"
   },
   "F194": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "CSU'dan, Die LINKE ve Bündnis 90/Die Grünen Yönetim",
-      "b": "CDU ve SPD milletvekilleri",
-      "c": "Bundestag'daki CDU ve CSU parlamento gruplarının",
+      "a": "CSU, Die LINKE ve Bündnis 90/Die Grünen tek bir hükümette",
+      "b": "Bundestag'daki CDU ve SPD meclis grupları",
+      "c": "Bundestag'daki CDU ve CSU meclis grupları",
       "d": "SPD, FDP ve Bündnis 90/Die Grünen tek bir hükümette"
     },
-    "question": "Almanya'da \"trafik ışığı koalisyonu\" olarak ne denir? The İşbirliği ..."
+    "question": "Almanya'da \"trafik ışığı koalisyonu\" olarak ne adlandırılır? Şunlar arasındaki işbirliği: ..."
   },
   "F195": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "GDR, Almanya Federal Cumhuriyeti'ni işgal etti.",
-      "b": "Batı federal eyaletleri GDR'ye katıldı.",
-      "c": "Almanya Federal Cumhuriyeti GDR'yi işgal etti.",
-      "d": "Bugünün beş doğu federal eyaleti şunlardır: Almanya Federal Cumhuriyeti."
+      "a": "DDR, Almanya Federal Cumhuriyeti'ni işgal etti.",
+      "b": "Batı federal eyaletleri DDR'ye katıldı.",
+      "c": "Almanya Federal Cumhuriyeti DDR'yi işgal etti.",
+      "d": "Bugünkü beş doğu federal eyaleti Almanya Federal Cumhuriyeti'ne katıldı."
     },
-    "question": "Almanya Federal Cumhuriyeti ve GDR nasıl bir Devlet mi?"
+    "question": "Almanya Federal Cumhuriyeti ve DDR nasıl tek bir devlet oldu?"
   },
   "F196": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "En yakın kamu düzeni ofisinin adresi.",
-      "b": "Kamusal kullanım kuralları.",
+      "b": "Toplu taşıma araçlarının kullanım kuralları.",
       "c": "binadaki tüm kiracılar.",
-      "d": "Tüm sakinlerin uyduğu kurallar ."
+      "d": "Tüm sakinlerin uyması gereken kurallar."
     },
-    "question": "Almanya'daki çoğu apartman binasında bir \"Ev kuralları\". Böyle \"ev kuralları\" ne der? Onlar çağrılar"
+    "question": "Almanya'daki kiralık apartmanların çoğunda bir \"ev düzeni yönetmeliği\" (Hausordnung) vardır. Böyle bir \"ev düzeni yönetmeliğinde\" ne yazar? Yönetmelikte şunlar belirtilir: ..."
   },
   "F197": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Görüşümü editöre mektuplarla ifade edebilirim.",
-      "b": "sokakta geçenlere hakaret edildi.",
-      "c": "sadece görüşümü ifade edebiliyorum, sadece ben böyle olduğum sürece hükümet.",
-      "d": "Nazi, Hamas veya İslam Devleti sembolleri kamuya açık ."
+      "a": "Görüşümü internette ifade edebilirim.",
+      "b": "sokakta yoldan geçenlere hakaret edebilirim.",
+      "c": "görüşümü ancak hükümete karşı çıkmadığım sürece ifade edebilirim.",
+      "d": "Nazi, Hamas veya İslam Devleti sembollerini kamuoyu önünde taşıyabilirim."
     },
-    "question": "Almanya'da ifade özgürlüğü demek ki ben..."
+    "question": "Almanya'da ifade özgürlüğü şu anlama gelir: ..."
   },
   "F198": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2377,14 +2377,14 @@
       "c": "SSCB'nin bir önerisi",
       "d": "Siyonist Kongresi'nin bir kararı"
     },
-    "question": "İsrail Devleti hangi yasal temele dayanıyordu?"
+    "question": "İsrail Devleti hangi hukuki temele dayanılarak kuruldu?"
   },
   "F199": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Ara sonuçları medyaya iletiyorlar.",
-      "b": "Yaşlıların oy kullanmalarına yardımcı olurlar. Oy verme kabini.",
-      "c": "Seçim bittikten sonra oylar sayılır.",
+      "b": "Yaşlıların oy verme kabininde oy kullanmalarına yardımcı olurlar.",
+      "c": "Seçim bittikten sonra oyları sayarlar.",
       "d": "Seçim bildirimlerini seçimden önce yazıyorlar."
     },
     "question": "Almanya'da seçim görevlilerinin bir görevi nedir?"
@@ -2393,21 +2393,21 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "itiraz et.",
-      "b": "Bildirimi at.",
+      "b": "Kararı çöpe at.",
       "c": "Başka bir karar gelene kadar bekle.",
       "d": "Hiçbir şey yapma."
     },
-    "question": "Almanya'da yanlış vergi değerlendirmesine itiraz ederseniz Kendini savunmak istiyorsan, ..."
+    "question": "Almanya'da hatalı bir vergi kararına karşı hakkınızı aramak istiyorsanız, şunu yapmalısınız: ..."
   },
   "F201": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Avrupa Savunma Topluluğu üzerine bir açıklama yaptı.",
+      "a": "Avrupa Savunma Topluluğu'na.",
       "b": "Varşova Paktı'na.",
-      "c": "Avrupa Birliği'ne de geçer.",
+      "c": "Avrupa Birliği'ne.",
       "d": "OPEC'e."
     },
-    "question": "GDR'nin Almanya Federal Cumhuriyeti'ne katılmasıyla birlikte, Yeni federal eyaletler de şimdi ..."
+    "question": "DDR'nin Almanya Federal Cumhuriyeti'ne katılmasıyla yeni federal eyaletler artık şuna da dahildir: ..."
   },
   "F202": {
     "explanation": "Grundgesetz, Almanya Federal Cumhuriyeti'nin anayasasıdır ve vatandaşların temel hak ve görevlerini belirler. Bireyin özgürlüğünü korur ve devletin eylemi için net sınırlar belirler. Bu bağlamda, hangi eylemlerin veya koşulların açıkça yasaklandığına dair soru ilgilidir. Olası cevaplar iş, meslek özgürlüğü ve devlete karşı görevler gibi farklı yönlerle ilgilidir.",
@@ -2424,26 +2424,26 @@
     "options": {
       "a": "Yargı.",
       "b": "Direktif.",
-      "c": "yönetici.",
-      "d": "Yasama yapısal."
+      "c": "Yürütme.",
+      "d": "Yasama."
     },
-    "question": "Almanya'da Bundestag ve Bundesrat, ..."
+    "question": "Almanya'da Bundestag ve Bundesrat ... erkine aittir."
   },
   "F204": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Kartlar ve mektuplar yazıyorlar, Oy verme merkezi.",
+      "a": "Oy verme yerini bildiren kartlar ve mektuplar yazarlar.",
       "b": "Ara sonuçları gazetecilere iletiyorlar.",
-      "c": "Seçim bittikten sonra oylar sayılır.",
+      "c": "Seçim bittikten sonra oyları sayarlar.",
       "d": "Çocukların ve yaşlıların oy kullanmalarına yardımcı olurlar."
     },
-    "question": "Almanya'da, gönüllü seçim görevlileri ve Seçimlerdeki görevliler. Görev nedir Anket görevlileri mi?"
+    "question": "Almanya'da gönüllü seçim görevlileri seçimlerde yardımcı olur. Seçim görevlilerinin bir görevi nedir?"
   },
   "F205": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Faturayı otoriteye geri gönderiyorum.",
-      "b": "Faturayı geride bırakıyorum.",
+      "a": "Faturayı kuruma geri gönderiyorum.",
+      "b": "Faturayı öylece bırakıyorum.",
       "c": "Yetkililere itiraz ediyorum.",
       "d": "Faturayla vergi dairesine gidiyorum."
     },
@@ -2457,14 +2457,14 @@
       "c": "Ren Konfederasyonu'nda",
       "d": "Avrupa İttifakı'nda"
     },
-    "question": "GDR hangi askeri ittifakın üyesiydi?"
+    "question": "DDR hangi askeri ittifakın üyesiydi?"
   },
   "F207": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "devletin eleştirilmesi durumunda",
       "b": "Federal Hükümet hakkında görüşlerinizi ifade ederken",
-      "c": "Yanlış iddiaların kamuoyuna yayılması Bireysel kişiler",
+      "c": "bireyler hakkında yanlış iddiaların kamuoyunda yayılması durumunda",
       "d": "dinler üzerine tartışmalarda"
     },
     "question": "Almanya'da ifade özgürlüğü ne zaman kısıtlanıyor?"
@@ -2487,12 +2487,12 @@
       "c": "Bundestag seçimi.",
       "d": "Belediye seçimleri."
     },
-    "question": "Bir Alman federal eyaletinin Landtag'ı (eyalet parlamentosu) seçildiğinde, buna ... denir."
+    "question": "Bir Alman federal eyaletinin parlamentosu seçildiğinde, buna ... denir."
   },
   "F210": {
     "explanation": "Soru, özellikle Soğuk Savaş sırasında Alman bölünmesi dönemi olan 20. yüzyıldaki Alman tarihiyle ilgilidir. Doğu ve Batı Almanya'da kendi devlet kurumlarına sahip farklı siyasi sistemler vardı. \"Stasi\" terimi, gözetim, gizli servisler ve GDR hakkında tarihsel raporlarda, filmlerde ve tartışmalarda sıkça yer alır. Cevap seçenekleri farklı dönemlerden çeşitli kuruluşlar ve kurumlar tarafından sunulmaktadır.",
     "options": {
-      "a": "GDR'nin gizli servisi",
+      "a": "DDR'nin gizli servisi",
       "b": "II. Dünya Savaşı sırasında Alman spor kulübü",
       "c": "\"Üçüncü Reich\"teki gizli servis",
       "d": "ünlü bir Alman anıtı"
@@ -2512,22 +2512,22 @@
   "F212": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "En az 3 yıldır Almanya Federal Cumhuriyeti'nde bulunuyorlar hayatlar.",
-      "b": "Almanya Federal Cumhuriyeti vatandaşıdır ve en az 21 yaşında.",
-      "c": "Almanya Federal Cumhuriyeti'nde yaşıyor ve oy kullanmak istiyor.",
-      "d": "Almanya Federal Cumhuriyeti vatandaşıdır ve en az 18 yaşında."
+      "a": "en az 3 yıldır Almanya Federal Cumhuriyeti'nde yaşayanlar.",
+      "b": "Almanya Federal Cumhuriyeti vatandaşı olan ve en az 21 yaşında olanlar.",
+      "c": "Almanya Federal Cumhuriyeti'nde oturan ve oy kullanmak isteyenler.",
+      "d": "Almanya Federal Cumhuriyeti vatandaşı olan ve en az 18 yaşında olanlar."
     },
-    "question": "Almanya'da bir Bundestag seçiminde herkesin oy kullanma hakkı var, ..."
+    "question": "Almanya'da bir Bundestag seçiminde şu kişilerin her biri oy kullanabilir: ..."
   },
   "F213": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "vatandaşlara eşit olmayan muamele Devlet.",
+      "a": "Devletin vatandaşlara eşit olmayan muamelesi.",
       "b": "Sakinlerin toplanma özgürlüğü.",
       "c": "Sakinlerin ifade özgürlüğü.",
       "d": "Vatandaşların dilekçeleri."
     },
-    "question": "Alman yasaları ..."
+    "question": "Alman yasaları şunu yasaklar: ..."
   },
   "F214": {
     "explanation": "Almanya'da devlet otoritesi, Grundgesetz'e (Temel Yasa) göre farklı alanlara ayrılmıştır. Bu güç ayrılığı, güç kötüye kullanımını önlemek ve farklı kurumların farklı görevleri olmasını sağlamak amacıyla tasarlanmıştır. Yasa yapan organlar, yasaları uygulayanlar ve doğru ile yanlışı belirleyen organlar var. Soru, bahsedilen kurumlardan hangisinin yürütme gücüne ait olmadığıyla ilgilidir.",
@@ -2535,7 +2535,7 @@
       "a": "Vergi Dairesi",
       "b": "Polis",
       "c": "Bakanlıklar",
-      "d": "Yemekler"
+      "d": "Mahkemeler"
     },
     "question": "Almanya'da yürütme organına ait olmayan ne var?"
   },
@@ -2563,11 +2563,11 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "televizyondan şikayet etmek",
-      "b": "Bir reklam yaz",
-      "c": "Garantiyi uzatma",
-      "d": "Cihazı sormadan değiştirin"
+      "b": "bir ilan yazmak",
+      "c": "garantiyi uzatmak",
+      "d": "cihazı sormadan değiştirmek"
     },
-    "question": "Almanya'da televizyon aldın. Evde Televizyonu açın ama işe yaramıyor. The TV bozuk. Ne yapabilirsin?"
+    "question": "Almanya'da bir televizyon satın aldınız. Evde televizyonu kutusundan çıkarıyorsunuz, ama çalışmıyor. Televizyon bozuk. Ne yapabilirsiniz?"
   },
   "F218": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2585,9 +2585,9 @@
       "a": "16 kanton.",
       "b": "Dört işgal bölgesi.",
       "c": "federal, eyalet ve yerel yönetimler.",
-      "d": "Doğu eyaleti ve batı eyaleti."
+      "d": "bir doğu devleti ve bir batı devleti."
     },
-    "question": "Bugün, Almanya Federal Cumhuriyeti ..."
+    "question": "Almanya Federal Cumhuriyeti bugün şu şekilde yapılanmıştır: ..."
   },
   "F220": {
     "explanation": "Soru, Almanya'nın siyasi sistemi ve parlamenter demokrasinin işleyişi ile ilgilidir. Bundestag, federal düzeyde en önemli yasama organıdır. Vatandaşlar, temsilcilerini genel seçimlerde düzenli olarak seçer. Bu seçim döneminin süresi hakkında bilgi sahibi olmak, demokratik süreçleri anlamak için esastır.",
@@ -2607,12 +2607,12 @@
       "c": "Varşova Paktı'na törensel katılım",
       "d": "1. SED Parti Kongresi"
     },
-    "question": "17 Haziran 1953'te GDR'de ne oldu?"
+    "question": "17 Haziran 1953'te DDR'de ne oldu?"
   },
   "F222": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Sadece halka açık alanda hafif giyinmenize izin verilir .",
+      "a": "Kamusal alanda yalnızca hafif giyinik dolaşılabilir.",
       "b": "Kendi ikamet yerinizi seçebilirsiniz.",
       "c": "Mesleğini değiştirebilirsin.",
       "d": "Başka bir din seçebilirsin."
@@ -2632,10 +2632,10 @@
   "F224": {
     "explanation": "Soru, Almanya Federal Cumhuriyeti'nin siyasi sistemindeki görev ve sorumluluklarıyla ilgilidir. Bundestag, halk tarafından seçilen parlamentodur ve hem yasamada hem de federal hükümetin kontrolünde merkezi bir rol oynar. Soruyu anlamak için, Grundgesetz'e (Temel Yasa) göre Bundestag'a hangi işlevlerin atandığını ve diğer devlet organlarına hangi görevlerin verildiğini bilmek önemlidir.",
     "options": {
-      "a": "Federal hükümeti kontrol etmek için.",
-      "b": "Federal Şansölye'yi seçmek için.",
-      "c": "Yasa taslağı.",
-      "d": "Federal Kabine'yi kurmak için."
+      "a": "Federal hükümeti denetlemek.",
+      "b": "Federal Şansölye'yi seçmek.",
+      "c": "Yasa tasarıları hazırlamak.",
+      "d": "Federal Kabine'yi kurmak."
     },
     "question": "Aşağıdakilerden hangisi Alman Bundestag'ının görevleri arasında değildir?"
   },
@@ -2657,7 +2657,7 @@
       "c": "hoşgörülü.",
       "d": "hukuk üstünlüğüne dayanıyor."
     },
-    "question": "Almanya'da bir parti, bir diktatörlüğü önleme hedefini takip ediyor . O zaman ..."
+    "question": "Almanya'da bir parti bir diktatörlük kurmayı hedefliyor. Bu durumda parti ..."
   },
   "F227": {
     "explanation": "Soru genel bilgi ve siyasi eğitim alanından geliyor. Bu ad, yasalarda, uluslararası antlaşmalarda ve tarihsel belgelerde kullanılan Almanya'nın resmi devlet adını ifade eder. Doğru cevabı bulmak için, Almanya'daki siyasi yapı ve yönetim biçimi hakkında temel bilgiye sahip olmak, ayrıca resmi ismin günlük terimlerden nasıl ayrıldığını bilmek faydalıdır.",
@@ -2677,7 +2677,7 @@
       "c": "Dış politika",
       "d": "Ekonomik politika"
     },
-    "question": "Almanya'da, her şeyden önce Federal eyaletler mi?"
+    "question": "Almanya'da hangisi her şeyden önce federal eyaletlerin görevidir?"
   },
   "F229": {
     "explanation": "Soru, sağlık, emeklilik, işsizlik ve uzun süreli bakım sigortası gibi merkezi faydaları içeren Alman sosyal güvenlik sistemiyle ilgilidir. Bu sosyal güvenlik sistemlerini sürdürmek için devletin düzenli gelirlere ihtiyacı vardır. Siyasi ve ekonomik derslerde, bu finansmanın kaynakları ve vatandaşlar ile işverenlerin oynadığı rol sıkça tartışılmaktadır.",
@@ -2692,12 +2692,12 @@
   "F230": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Dezavantajlı kişilere kimse dava açamaz .",
-      "b": "Örneğin, kimse engellilik nedeniyle ayrımcılığa uğrayamaz. .",
-      "c": "Her yıl tüm hukuk, dezavantajlı gruplara uygulanabilir Para bağışlamak için.",
-      "d": "Yeterli olursa diğer kişilere ayrımcılık yapılmasına izin verilir Bunu yapmanın kişisel nedenleri var."
+      "a": "Dezavantajlı duruma düşürülen hiç kimse başkalarına dava açamaz.",
+      "b": "Örneğin hiç kimse engelliliği nedeniyle ayrımcılığa uğratılamaz.",
+      "c": "Dezavantajlı gruplara her yıl para bağışlamak herkes için yasal bir zorunluluktur.",
+      "d": "Yeterli kişisel nedenler varsa başkalarına ayrımcılık yapılabilir."
     },
-    "question": "Prensip ne Eşit muamele mi?"
+    "question": "Almanya'da eşit muamele ilkesi ne anlama gelir?"
   },
   "F231": {
     "explanation": "Almanya'da siyasi seçimler sabit demokratik ilkelere göre yapılır. Bu kurallar, oy kullanma hakkı olan tüm vatandaşların eşit şartlarda ve baskı olmadan oy kullanabilmesini sağlamak amacıyla tasarlanmıştır. Soru, bu seçim ilkeleri hakkındaki bilgiyi ve seçimlerin hangi özelliklere sahip olup olmayabileceğinin anlaşılıp anlaşılmadığını test eder. Cevap seçenekleri farklı özellikleri tanımlar, bunlardan sadece biri geçerli.",
@@ -2715,7 +2715,7 @@
       "a": "Çünkü federal eyaletlerde farklı okullar var",
       "b": "Çünkü Almanya'da sadece devlet okulları var",
       "c": "çünkü bu Grundgesetz'e (Temel Yasa) göre onun görevidir",
-      "d": "Çünkü tüm öğrencilerin okul mezuniyet sertifikası vardır Olmalı"
+      "d": "Çünkü tüm öğrencilerin okul diploması alması gerekir"
     },
     "question": "Almanya'daki okul sistemini neden devlet kontrol ediyor?"
   },
@@ -2727,7 +2727,7 @@
       "c": "78 milyon",
       "d": "70 milyon"
     },
-    "question": "Almanya'nın kaç nüfusu var?"
+    "question": "Almanya'nın nüfusu ne kadardır?"
   },
   "F234": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2737,7 +2737,7 @@
       "c": "Sessiz kalma hakkı",
       "d": "Yazışmaların gizliliği"
     },
-    "question": "Almanya'da kasıtlı olarak bir mektup açtınız başka bir kişiye hitabetlenmiştir. Sende ne yok Fark ettin mi?"
+    "question": "Almanya'da başka bir kişiye gönderilmiş bir mektubu bilerek açtınız. Neye uymadınız?"
   },
   "F235": {
     "explanation": "Almanya'da sosyal güvenlik, insanları hastalık, işsizlik veya yaşlılık gibi temel yaşam risklerinden koruyan devlet önlemlerini ifade eder. Bunun için farklı sigorta türleri vardır. Bazıları yasal sosyal sistemin bir parçasıdır, diğerleri ise mülkiyetin özel korunmasına veya tazminat taleplerine karşı hizmet eder. Sorunun amacı, yukarıda bahsedilen sigortalardan hangilerinin nüfusun sosyal güvenliğine katkıda bulunduğunu belirlemektir.",
@@ -2747,17 +2747,17 @@
       "c": "Bina sigortası",
       "d": "Araba sigortası"
     },
-    "question": "Almanya'da sosyal güvenlik önlemi nedir?"
+    "question": "Almanya'da hangi önlem sosyal güvence sağlar?"
   },
   "F236": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "çoğunlukla erkeklere oy verdiler.",
-      "b": "mavi yakalı işçiler arasında en çok oyu aldı .",
-      "c": "şansölye adayları için en çok ilk oyu aldı Şansölye adayı olarak.",
-      "d": "en çok oyu alıyor."
+      "a": "erkeklerin çoğunluğunun oy verdiği",
+      "b": "işçilerden en çok oyu alan",
+      "c": "şansölye adayı için en çok birinci oyu alan",
+      "d": "en çok oyu alan"
     },
-    "question": "Almanya'da seçimler, ..."
+    "question": "Almanya'da seçimleri ... parti kazanır."
   },
   "F237": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2767,7 +2767,7 @@
       "c": "Belediye meclis üyeleri",
       "d": "İlçe yöneticileri"
     },
-    "question": "Almanya Federal Cumhuriyeti ise üç aşamalı bir sistem benimsemiştir İdari yapı. En alt siyasi seviyenin adı nedir?"
+    "question": "Almanya Federal Cumhuriyeti'nin üç kademeli bir idari yapısı vardır. En alt siyasi kademenin adı nedir?"
   },
   "F238": {
     "explanation": "Aşağıdaki soru, Almanya'nın ulusal sembolleri hakkında temel bilgiye atıfta bulunur. Ulusal bayraklar, tarihsel olarak büyüyen sabit renklere sahiptir ve kimlik, tarih ve devlet temsilinde önemli bir rol oynar. Doğru cevabı bulmak için Almanya bayrağının nasıl göründüğünü ve resmi olarak hangi renklerin kullanıldığını bilmeniz gerekir.",
@@ -2784,17 +2784,17 @@
     "options": {
       "a": "Bu meslekte deneyimi yok.",
       "b": "İngilizce konuşmuyor.",
-      "c": "Anne.",
+      "c": "annedir.",
       "d": "çok yüksek maaş beklentileri var."
     },
-    "question": "Almanya'da iki yaşında bir çocuğu olan bir kadın bir işe başvuruyor. Ayrımcılık için bir örnek nedir? İşi alamamasının tek nedeni onun ..."
+    "question": "Almanya'da iki yaşında bir çocuğu olan bir kadın bir işe başvuruyor. Hangisi ayrımcılığa bir örnektir? İşi yalnızca şu nedenle alamıyor: ..."
   },
   "F240": {
     "explanation": "Almanya'da demokratik seçimler siyasi sistemin temel bir parçasıdır. Oy kullanma hakkı olan tüm vatandaşlar oy kullanma hakkına sahiptir. Bu, insanların siyasi manzarayı etkilemesine olanak tanıyan sivil hakların kritik bir unsurudur. Seçimlere katılmak bir vatandaşlık görevi olarak kabul edilse de, zorunlu değildir. Bu nedenle, doğru cevap bunun seçimlere katılma hakkı olduğudur. Demokrasi ve vatandaş katılımı üzerine yapılan tartışmalarda, bu hakkın demokratik bir toplumun işleyişi için ne kadar önemli olduğu sıkça vurgulanır.",
     "options": {
       "a": "bir zorlama.",
       "b": "bir yük.",
-      "c": "Bir sağ.",
+      "c": "bir hak.",
       "d": "bir görev."
     },
     "question": "Almanya'da demokratik seçimlere katılmak ..."
@@ -2802,9 +2802,9 @@
   "F241": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Merkezi hükümet.",
+      "a": "merkezi devlet.",
       "b": "Devletler Birliği.",
-      "c": "Federal Eyalet.",
+      "c": "federal devlet.",
       "d": "Devletler Konfederasyonu."
     },
     "question": "Almanya Federal Cumhuriyeti demokratik ve sosyal ..."
@@ -2827,23 +2827,23 @@
       "c": "Gerhard Schröder",
       "d": "Helmut Kohl"
     },
-    "question": "\"Alman Birliği Şansölyesi\" kim olarak adlandırılır?"
+    "question": "Kim \"Alman Birliği Şansölyesi\" olarak adlandırılır?"
   },
   "F244": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "çok yüksek maaş beklentileri var.",
       "b": "Deneyimi yok.",
-      "c": "tekerlekli sandalyede.",
+      "c": "tekerlekli sandalye kullanıyor.",
       "d": "İngilizce konuşmuyor."
     },
-    "question": "Tekerlekli sandalyede bir adam muhasebeci olarak işe başvurdu . Ayrımcılığa bir örnek nedir? O İşi alamamasının tek sebebi ..."
+    "question": "Tekerlekli sandalye kullanan bir adam muhasebeci olarak bir işe başvurdu. Hangisi ayrımcılığa bir örnektir? İşi yalnızca şu nedenle alamıyor: ..."
   },
   "F245": {
     "explanation": "Almanya'da seçimlerle ilgili çeşitli haklar vardır. Bunlar hem seçime katılma olasılığı hem de aday olarak aday olma ihtimaliyle ilgilidir. Birçok kişi \"aktif\" ve \"pasif oy hakkı\" gibi terimleri duyar, ancak bunların tam olarak ne anlama geldiğini bilmez. Farkı anlamak için, vatandaşların Bundestag, Landtag veya yerel seçimlerde hangi haklara sahip olduğunu bilmek önemlidir.",
     "options": {
       "a": "Oyların sayımına gitmen gerekiyor.",
-      "b": "Seçebilirsin.",
+      "b": "Oy kullanabilirsin.",
       "c": "Seçilebilirsin.",
       "d": "Oy vermeniz gerekiyor."
     },
@@ -2852,12 +2852,12 @@
   "F246": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Federal Hükümet'in misafirhanesi olan Schloss Meseberg'de, Devlet misafirleri.",
-      "b": "Berlin'de, çünkü Federal Şansölyelik ve Bundestag.",
-      "c": "İsviçre Konfederasyonu Başkanı'nın resmi ikametgahı olan Bellevue Sarayı'nda Federal Başkanlar eyalet misafirlerini kabul eder.",
-      "d": "Bonn'da, çünkü Federal Şansölyelik ve Bundestag."
+      "a": "Federal Hükümet'in misafirhanesi olan Schloss Meseberg'de, devlet konuklarını ağırlamak için.",
+      "b": "Berlin'de, çünkü Federal Şansölyelik ve Bundestag oradadır.",
+      "c": "Federal Cumhurbaşkanının resmi konutu olan Bellevue Sarayı'nda, devlet konuklarını ağırlamak için.",
+      "d": "Bonn'da, çünkü Federal Şansölyelik ve Bundestag oradadır."
     },
-    "question": "Almanya Şansölyesi nerede En sık şansölye mi? Çoğu zaman, o..."
+    "question": "Alman Federal Şansölyesi en çok nerede bulunur? En çok ..."
   },
   "F247": {
     "explanation": "Soru, Alman milli marşına ve onun tarihsel geçmişine atıfta bulunuyor. Marşı hangi kelime dizisinin açtığını kontrol ediyor. Ulusal marşın \"Deutschlandlied\"den geldiğini ve sadece belirli bir kıtanın resmi olarak söylendiğini bilmek önemlidir.",
@@ -2893,11 +2893,11 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "aktif oy hakkı.",
-      "b": "aktif seçim kampanyası.",
+      "b": "aktif seçim mücadelesi.",
       "c": "aktif seçim kampanyası.",
       "d": "aktif seçim süreci."
     },
-    "question": "Almanya'da bir Bundestag seçiminde oy kullanırsanız Bu demek ki ..."
+    "question": "Almanya'da bir Bundestag seçiminde oy kullanabiliyorsanız, buna ... denir."
   },
   "F251": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2933,11 +2933,11 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Meslekte hiçbir deneyimi yok.",
-      "b": "Koyu tenli var.",
+      "b": "Teni koyu.",
       "c": "Almanca bilgisi çok düşük.",
       "d": "Çok yüksek maaş beklentileri var."
     },
-    "question": "Koyu tenli bir adam Almanya'da bir restoranda garson olarak bir işe başvuruyor. Ayrımcılık için bir örnek nedir? İşi alamamasının tek sebebi ..."
+    "question": "Koyu tenli bir adam Almanya'da bir restoranda garson olarak bir işe başvuruyor. Hangisi ayrımcılığa bir örnektir? İşi yalnızca şu nedenle alamıyor: ..."
   },
   "F255": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2952,32 +2952,32 @@
   "F256": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Tüm sakinlere ücretsiz hizmet sunmaktadır Gazeteler.",
+      "a": "Tüm sakinlere ücretsiz gazete sağlar.",
       "b": "Arabalar ve otobüsler üretiyor.",
       "c": "Yollar ve okullar inşa ediyor.",
       "d": "Yiyecek ve giysi satıyor."
     },
-    "question": "Alman devletinin birçok görevi vardır. Hangi görevin ait olduğu Buna mı?"
+    "question": "Alman devletinin birçok görevi vardır. Hangisi bu görevlerden biridir?"
   },
   "F257": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "CDU/CSU ve AfD.",
       "b": "Die Linke ve Bündnis 90/Die Grünen.",
-      "c": "Alliance 90/Yeşiller ve SPD.",
+      "c": "Bündnis 90/Die Grünen ve SPD.",
       "d": "Die Linke ve CDU/CSU."
     },
-    "question": "Almanya Bundestagı'ndaki en büyük iki parlamento grubu şunlardır şu anda ..."
+    "question": "Alman Bundestag'ındaki en büyük iki meclis grubu şu anda şunlardır: ..."
   },
   "F258": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Pentekost'ta",
       "b": "Oktoberfest'te",
-      "c": "Shrove Pazartesi'nde",
+      "c": "Rosenmontag'da",
       "d": "Mayıs Günü'nde"
     },
-    "question": "Almanya'da insanlar hangi festival için renkli kostümler giyiyor Ve maskeler?"
+    "question": "Almanya'da insanlar hangi bayramda renkli kostümler giyip maske takar?"
   },
   "F259": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -2995,7 +2995,7 @@
       "a": "Sporcuları teşvik eder.",
       "b": "Müzeleri desteklemektedir.",
       "c": "Çocuk yardımı ödüyor.",
-      "d": "Tüm vatandaşlar için tatil gezileri için ödeme yapılır."
+      "d": "Tüm vatandaşların tatil gezilerinin parasını öder."
     },
     "question": "Alman devletinin birçok görevi vardır. Bu görevlerden hangisi buna ait değildir?"
   },
@@ -3013,7 +3013,7 @@
     "explanation": "Soru siyaset ve sosyal bilgiler alanından gelir ve Almanya Federal Cumhuriyeti'nin siyasi sistemine atıfta bulunur. En önemli devlet organlarının bilinip bilinmediğini kontrol etmek için kullanılır. Almanya, federal düzeyde farklı görevleri olan çeşitli kurumlara sahip federal, demokratik bir devlettir. Bu kurumlardan biri, federal düzeyde vatandaşları temsil eden parlamentodur.",
     "options": {
       "a": "Bundestag",
-      "b": "Federal Konvansiyon",
+      "b": "Federal Kurul",
       "c": "Federal Adalet Mahkemesi",
       "d": "Halk Meclisi"
     },
@@ -3023,11 +3023,11 @@
     "explanation": "Soru, Almanya'da belirli tatillerde korunan tipik gelenek ve geleneklere atıfta bulunur. Noel, en önemli festivallerden biridir ve genellikle aile çevresinde kutlanır. Cevap seçeneklerinde çeşitli gelenekler belirtilir, bunların bazıları başka festivallere veya mevsimlere aittir. Almanya'da geleneksel olarak Noel ile ilişkilendirilen gelenek tercih edilir.",
     "options": {
       "a": "Maske ve kostümlerle giyinmek",
-      "b": "Renkli yumurtaları saklayın",
+      "b": "renkli yumurtalar saklamak",
       "c": "Kapının önüne balkabağı koymak",
-      "d": "Noel ağacını süslemek için"
+      "d": "bir Noel ağacı süslemek"
     },
-    "question": "Almanya'da Noel günü gelenek nedir?"
+    "question": "Almanya'da bir Noel geleneği nedir?"
   },
   "F264": {
     "explanation": "Soru, hukuk üstünlüğüne dayalı demokratik bir devletin temel özellikleriyle ilgilidir. Böyle bir devlette, vatandaşların hak ve özgürlükleri yasayla korunur, devletin eylemi yasa ve düzenle bağlıdır ve suçlarla ve güçle başa çıkmak için net kurallar vardır. Cevap seçenekleri, vatandaşların izin verilen davranışlarından devlet veya özel aktörlerin yasa dışı eylemlerine kadar çeşitli durumları tanımlar.",
@@ -3037,7 +3037,7 @@
       "c": "birisi suç işleyip tutuklanıyor.",
       "d": "İnsanlar özel bir polis teşkilatı tarafından sebepsiz yere tutuklanıyor."
     },
-    "question": "Hukuk devleti altında demokratik bir devletin parçası değildir ki ..."
+    "question": "Demokratik bir hukuk devletinde şu olmaz: ..."
   },
   "F265": {
     "explanation": "Soru, İkinci Dünya Savaşı'ndan sonraki Almanya'nın tarihsel gelişimiyle ilgilidir. Farklı yıllarda Almanya'nın yönetim biçimi, siyasi düzeni ve toprak sınırları değişti. Federal Almanya Cumhuriyeti'nin kuruluşu, Doğu ve Batı Almanya'ya bölünmesi ve Almanya'nın yeniden birleşmesi özellikle önemlidir. Zamansal bağlam, Almanya Federal Cumhuriyeti'nin mevcut sınırlarının hangi yıldan itibaren var olduğunu anlamaya yardımcı olur.",
@@ -3047,7 +3047,7 @@
       "c": "1971",
       "d": "1990"
     },
-    "question": "Almanya Federal Cumhuriyeti, bugün sınırlarını kapattı ..."
+    "question": "Almanya Federal Cumhuriyeti bugünkü sınırlarına ... yılından beri sahiptir."
   },
   "F266": {
     "explanation": "Soru Almanya'nın siyasi sistemiyle ilgilidir. Almanya Federal Cumhuriyeti'nde ise net görevleri olan farklı eyalet ofisleri bulunmaktadır. Devlet başkanı hükümet başkanı değildir, öncelikle temsili ve resmi işlevleri üstlenir. Cevap seçeneklerinde farklı makamlardan ve dönemlerden tanınmış Alman politikacılar yer alır, bu nedenle güncel siyasi bilgi gereklidir.",
@@ -3062,12 +3062,12 @@
   "F267": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Her kişi zorlamadan oy verip vermeyeceğine karar verebilir ve kime oy vermek istediğini.",
+      "a": "Herkes, oy verip vermeyeceğine ve kime oy vereceğine zorlama olmadan karar verebilir.",
       "b": "Nerede oy kullanmak istediğime karar vermekte özgürüm.",
-      "c": "Tüm mahkum kişilerin .",
-      "d": "Oy kullanmak istiyorsam, işverenim/işverenim bunu yapmak zorunda İşveren izin ver"
+      "c": "Hüküm giymiş suçluların hiçbiri oy kullanamaz.",
+      "d": "Oy kullanmak istersem, işverenim bana izin vermek zorundadır"
     },
-    "question": "Almanya'da seçimler ücretsizdir. Bu ne anlama geliyor?"
+    "question": "Almanya'da seçimler serbesttir. Bu ne anlama gelir?"
   },
   "F268": {
     "explanation": "Soru, Alman devlet düzeninin temel ilkeleriyle ilgilidir. Siyasi eğitim, bir demokraside devlet gücünün nereden geldiğini açıklar. Grundgesetz (Temel Yasa), demokratik seçimler ve vatandaşların rolü gibi kavramlar bu işin merkezinde yer alır. \"Halk egemenliği\" terimi, siyasi kararların nasıl meşrulaştırıldığını ve devlet iktidarının hangi kurum veya bireyler tarafından taşındığını anlamada önemli bir rol oynar.",
@@ -3082,10 +3082,10 @@
   "F269": {
     "explanation": "Aşağıdaki soru Almanya'daki geleneksel geleneklere atıfta bulunmaktadır. Paskalya, İsa Mesih'in baharını ve dirilişini kutlayan önemli bir Hristiyan festivalidir. Bu dönemde, bölgeye göre değişebilen çeşitli tipik gelenekler vardır. Cevap seçenekleri çeşitli eylemleri tanımlar; bunlardan sadece biri Almanya'daki ünlü Paskalya geleneklerinden biridir.",
     "options": {
-      "a": "Füzeleri havaya fırlat",
-      "b": "Noel ağacını süslemek için",
+      "a": "havaya havai fişek atmak",
+      "b": "bir Noel ağacı süslemek",
       "c": "Kapının önüne balkabağı koymak",
-      "d": "Boya yumurtaları"
+      "d": "yumurta boyamak"
     },
     "question": "Almanya'da Paskalya geleneği nedir?"
   },
@@ -3093,8 +3093,8 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Grundgesetz'in (Temel Yasa) kabulüne",
-      "b": "Nasyonal Sosyalizmin mağdurlarına",
-      "c": "İkinci Dünya Savaşı'nın sonunda",
+      "b": "Nasyonal Sosyalizmin kurbanlarına (Auschwitz imha kampının kurtuluş günü)",
+      "c": "İkinci Dünya Savaşı'nın sonuna",
       "d": "Almanya'nın yeniden birleşmesine"
     },
     "question": "27 Ocak Almanya'da resmi bir anma günüdür. Bu gün bize neyi hatırlatıyor?"
@@ -3125,7 +3125,7 @@
       "a": "evrensel erkek oy hakkı.",
       "b": "Çoğunluk ve orantılı temsil.",
       "c": "Üç sınıflı oy hakkı.",
-      "d": "Nüfus sayımı oy hakkı."
+      "d": "Servete dayalı oy hakkı."
     },
     "question": "Almanya'daki seçim sistemi ..."
   },
@@ -3163,9 +3163,9 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Federal Anayasa Mahkemesi anayasanın üstünde durur.",
-      "b": "Çıkar grupları, egemenliği birlikte hükümet.",
+      "b": "Çıkar grupları egemenliği hükümetle birlikte kullanır.",
       "c": "Devlet gücü halktan gelir.",
-      "d": "Kral/kraliçe halkın hükmedişini sağlar."
+      "d": "Kral/kraliçe halka hükmeder."
     },
     "question": "\"Halk egemenliği\" ne anlama geliyor?"
   },
@@ -3183,11 +3183,11 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Temel varlık.",
-      "b": "%5 engel.",
+      "b": "%5 barajı.",
       "c": "Direktif.",
       "d": "Giriş sınırı."
     },
-    "question": "Bir parti Almanya Bundestag'ına girmek istiyor. Ama olmalı minimum oy payına sahip olmak. Bu demek ki ..."
+    "question": "Bir parti Alman Bundestag'ına girmek istiyor. Ancak asgari bir oy payına sahip olması gerekir. Buna ... denir."
   },
   "F280": {
     "explanation": "Soru, Alman siyasi sisteminin temel bilgilerine atıfta bulunur. Alman siyasetinde genellikle kısaltmalarla anılan çeşitli partiler vardır. Siyasi haberleri, seçimleri veya tarihsel gelişmeleri anlamak için bu kısaltmaların neyi temsil ettiğini bilmek önemlidir. Aşağıdaki soru bu temel bilgiyi test eder.",
@@ -3207,14 +3207,14 @@
       "c": "Şükran Günü.",
       "d": "Tövbe ve Dua Günü."
     },
-    "question": "Almanya'da, son dört hafta önce Noel ..."
+    "question": "Almanya'da Noel'den önceki son dört haftaya ... denir."
   },
   "F282": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "İsrail'in politikalarını kamuoyuna eleştirmek",
-      "b": "İsrail bayrağı asmak Özel mülkiyet",
-      "c": "İsrail'in yok edilmesi çağrısı",
+      "b": "Özel mülke İsrail bayrağı asmak",
+      "c": "İsrail'in yok edilmesi için kamuoyu önünde çağrı yapmak",
       "d": "İsrail'in politikası üzerine bir tartışma"
     },
     "question": "Almanya'da İsrail Devleti'yle ilgili hangi eylemler yasaktır?"
@@ -3237,7 +3237,7 @@
       "c": "Güvenli, açık, gönüllü.",
       "d": "açık, güvende, özgür."
     },
-    "question": "Almanya'da seçimlerin ilkesi nedir? Seçimler Almanya ..."
+    "question": "Almanya'da seçimler hangi ilkeye tabidir? Almanya'da seçimler ..."
   },
   "F285": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3254,35 +3254,35 @@
     "options": {
       "a": "Bundestag'da oylar için katılım kontrolü",
       "b": "Parlamentoya girmek için minimum oy payı",
-      "c": "Bundesrat'ta oy kontrolü yapılabilir",
+      "c": "Bundesrat'ta oylamalar için katılım kontrolü",
       "d": "Bundestag'da küçük partiler için oy kullanma düzenlemesi"
     },
-    "question": "Almanya'da \"%5 engel\" nedir?"
+    "question": "Almanya'da \"%5 barajı\" nedir?"
   },
   "F287": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "İnsanlar",
+      "a": "Halk",
       "b": "Federal Konsey",
       "c": "Bundestag",
-      "d": "Federal Konvansiyon"
+      "d": "Federal Kurul"
     },
-    "question": "Federal Şansölye'yi kim seçer Almanya mı?"
+    "question": "Almanya'da Federal Şansölye'yi kim seçer?"
   },
   "F288": {
     "explanation": "Almanya'da vatandaşların önemli siyasi makamları seçtiği seçimler düzenli olarak yapılır. Bu seçimlerden biri Bundestag seçimi. Soruyu doğru yanıtlamak için, hangi devlet organının Bundestag seçimleriyle seçildiğini ve bu organın Alman siyasi sisteminde hangi görevleri olduğunu bilmek gerekir. Bundestag, federal hükümet ve federal yapılar hakkında bilgi bu konuda faydalıdır.",
     "options": {
-      "a": "federal eyaletlerin parlamentolarının üyeleri.",
-      "b": "Federal Başkan'ın işi.",
-      "c": "Federal Şansölye'nin takdiri.",
-      "d": "Almanya Parlamentosu'nun işi."
+      "a": "federal eyalet parlamentolarının",
+      "b": "Federal Cumhurbaşkanının",
+      "c": "Federal Şansölyenin",
+      "d": "Almanya parlamentosunun"
     },
-    "question": "Almanya'da Bundestag seçimi ..."
+    "question": "Almanya'da Bundestag seçimi ... seçimidir."
   },
   "F289": {
     "explanation": "Almanya'da farklı görevleri olan birkaç önemli anayasal organ bulunmaktadır. Federal Hükümet, bakanların önemli siyasi kararları hazırlayıp uyguladığı Federal Kabine'den oluşur. Ayrıca, Federal Cumhurbaşkanı, Bundesrat ve Bundestag gibi başka makamlar da vardır; bunların her biri siyasi sistemde kendi rollerine sahiptir. Soruyu yanıtlamak için, Federal Kabine liderliğinin hangi işlevi üstlendiğini bilmek önemlidir.",
     "options": {
-      "a": "İsviçre Konfederasyonu Başkanı",
+      "a": "Federal Cumhurbaşkanı",
       "b": "Bundesrat Başkanı",
       "c": "Federal Şansölye",
       "d": "Bundestag Başkanı"
@@ -3292,30 +3292,30 @@
   "F290": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "ülkedeki mevcut yasaları korumak için.",
-      "b": "yoksullara daha fazla güç vermek için.",
-      "c": "vatandaşları seslerini duyurmaya zorlamak .",
-      "d": "Seçmenlerin çoğunluğunun iradesine göre, hükümet değişikliği ."
+      "a": "ülkedeki mevcut yasaları korumak.",
+      "b": "yoksullara daha fazla güç vermek.",
+      "c": "vatandaşları oy kullanmaya zorlamak.",
+      "d": "seçmen çoğunluğunun iradesine göre hükümetin değişmesini sağlamak."
     },
-    "question": "Bir demokraside, bir işlev düzenli seçimlerden oluşur, …"
+    "question": "Bir demokraside düzenli seçimlerin işlevlerinden biri şudur: …"
   },
   "F291": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Federal Konvansiyon",
+      "a": "Federal Kurul",
       "b": "Federal Hükümet",
-      "c": "İnsanlar",
+      "c": "Halk",
       "d": "Bundestag"
     },
-    "question": "Alman Şansölyesi'ni kim seçer Federal Şansölye mi?"
+    "question": "Alman Federal Şansölyesi'ni kim seçer?"
   },
   "F292": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Federal Meclis'ten bir bildirim",
+      "a": "Federal Kurul'dan bir bildirim",
       "b": "Kilise ofisinden bir bildirim",
       "c": "Belediyeden bir seçmen bildirimi",
-      "d": "Federal Başkan/ İsviçre Konfederasyonu Başkanı"
+      "d": "Federal Cumhurbaşkanından bir oy kullanma izni"
     },
     "question": "Almanya'da oy verme hakkına sahip vatandaşlar bir seçimden önce ne alır?"
   },
@@ -3323,9 +3323,9 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Birçok küçük parti hükümet kurmayı zorlaştırır.",
-      "b": "küçük partilerin desteklemek için yeterli parası yok politikacılar.",
-      "c": "birçok küçük partinin programları, birçoğunu ortak noktaları var.",
-      "d": "birçok küçük partinin vatandaşları Yönelimi kaybediyorum."
+      "b": "küçük partilerin politikacılara ödeme yapacak kadar parası yoktur.",
+      "c": "birçok küçük partinin programlarında pek çok ortak nokta vardır.",
+      "d": "vatandaşlar çok sayıda küçük parti arasında yönlerini kaybedebilir."
     },
     "question": "Almanya Federal Cumhuriyeti'nin seçim yasasında neden %5 barajı vardır? Bunun nedeni ..."
   },
@@ -3333,21 +3333,21 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Elçiler.",
-      "b": "Bakan-Başkanlar.",
+      "b": "Eyalet başbakanları.",
       "c": "Milletvekilleri.",
       "d": "Şansölyeler."
     },
-    "question": "Vatandaşlar tarafından seçilen milletvekilleri ..."
+    "question": "Vatandaşlar tarafından seçilen parlamento üyelerine ... denir."
   },
   "F295": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Federal Başkan.",
+      "a": "Federal Cumhurbaşkanı.",
       "b": "Bundestag.",
-      "c": "Başkan Başbakanı Federal eyalet.",
+      "c": "Bir federal eyaletin başbakanı.",
       "d": "Federal Şansölye."
     },
-    "question": "Almanya'da seçimler halk tarafından yapılır ..."
+    "question": "Almanya'da halk tarafından ... seçilir."
   },
   "F296": {
     "explanation": "Almanya'daki Bundestag seçimlerinde, seçmenler birinci ve ikinci oylu bir oy pusulası alır. Oy pusulasının geçerli olması için belirli kurallara uyulmalıdır; örneğin net işaretleme, sadece işaretlere izin verilmeli ve ekleme veya yorum yapılmamalıdır. Aşağıdaki soruda, birkaç örnek oy pusulası gösterilmiştir. Amaç, yasal gerekliliklere göre hangilerinin geçerli sayıldığını değerlendirmek.",
@@ -3362,10 +3362,10 @@
   "F297": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Oy vermeyi posta yoluyla oylayabilirsin.",
-      "b": "Oy vermeyi seçim günü telefonla verebilirsiniz.",
+      "a": "Posta yoluyla oy kullanılabilir.",
+      "b": "Seçim günü telefonla oy kullanılabilir.",
       "c": "14 yaşından itibaren çocukların oy kullanma hakkı vardır.",
-      "d": "Koca, eşine oy verir."
+      "d": "Koca, karısı adına da oy kullanır."
     },
     "question": "Almanya'da Bundestag ve Landtag seçimlerinde ne yapılmasına izin verilir?"
   },
@@ -3373,31 +3373,31 @@
     "explanation": "Soru, İkinci Dünya Savaşı sonrası Almanya Federal Cumhuriyeti'nin dış politika entegrasyonuyla ilgilidir. 20. yüzyılın ikinci yarısında ortaya çıkan uluslararası örgütler ve askeri ittifaklar hakkındaki bilgileri inceler. Federal Almanya Cumhuriyeti'nin ne zaman kurulduğunu ve o dönemde hangi uluslararası derneklerin zaten var olduğunu veya daha sonra ortaya çıktığını bilmek önemlidir. Bu da Almanya'nın başından beri hangi kuruluşlara dahil olduğunu değerlendirmeyi mümkün kılar.",
     "options": {
       "a": "Avrupa Birliği (AB)",
-      "b": "Kuzey Atlantik Antlaşması Örgütü (NATO) üyesi",
+      "b": "Kuzey Atlantik Antlaşması Örgütü (NATO)",
       "c": "Varşova Paktı",
       "d": "Birleşmiş Milletler (BM)"
     },
-    "question": "Almanya Federal Cumhuriyeti kurucu üyelerden biridir ..."
+    "question": "Almanya Federal Cumhuriyeti ... kurucu üyesidir."
   },
   "F299": {
     "explanation": "Soru, Alman işgücü piyasasıyla ilgili ve orada en sık hangi istihdam biçiminin görüldüğünü kontrol etmeyi amaçlamaktadır. Almanya'da ekonomi, iş veya toplum üzerine bilgi veya oryantasyon testi için tipik bir durumdur. Doğru cevabı seçebilmek için Almanya'da istihdam, istihdam, serbest çalışma ve gönüllü çalışma hakkında temel bilgiye sahip olmalısınız.",
     "options": {
-      "a": "bir şirket veya otorite tarafından çalıştırılır.",
-      "b": "kendi şirketiyle kendi işini yapıyordu.",
-      "c": "küçük aile işletmelerinde.",
-      "d": "Federal eyalette gönüllü olmak."
+      "a": "bir şirkette veya kamu kurumunda çalışır.",
+      "b": "kendi şirketiyle serbest olarak çalışır.",
+      "c": "küçük aile işletmelerinde çalışır.",
+      "d": "bir federal eyalet için gönüllü olarak çalışır."
     },
     "question": "Almanya'da çalışanların çoğu ..."
   },
   "F300": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Tüm insanlar kimlik kontrolü olmadan Almanya'ya girebilir Giriş",
-      "b": "Almanlar, pasaport kontrolü olmadan birçok Avrupa ülkesine girebiliyor Seyahat",
+      "a": "Herkes kimlik kontrolü olmadan Almanya'ya girebilir",
+      "b": "Almanlar pasaport kontrolü olmadan birçok Avrupa ülkesine seyahat edebilir",
       "c": "Almanlar herhangi bir ülkede euro ile ödeme yapabilir",
       "d": "Almanlar pasaport kontrolü olmadan herhangi bir ülkeye seyahat edebiliyor"
     },
-    "question": "Almanya, Schengen Anlaşması'nın bir üyesidir. Ne Bu ne demek oluyor?"
+    "question": "Almanya, Schengen Anlaşması'nın üyesidir. Bu ne anlama gelir?"
   },
   "HB01": {
     "explanation": "Soru, Alman ulusal armaları hakkında bilgi sahibiyle ilgilidir. Görevde, birkaç numaralı arma sunulur; bunlardan biri Bremen'in Özgür Hansa Şehri'nin resmi armasını gösterir. Doğru cevabı bulmak için Bremen armasının nasıl göründüğünü ve içinde hangi tarihi sembolleri barındırdığını bilmeniz gerekir. Sonra bu bilgiyi gösterilen 1'den 4'e kadar olan seçeneklerle karşılaştırın ve uygun sayıyı seçin.",
@@ -3407,7 +3407,7 @@
       "c": "3",
       "d": "4"
     },
-    "question": "Hangi arma Bremen'in Özgür Hansa Şehri'ne aittir?"
+    "question": "Hangi arma Özgür Hansa Şehri Bremen'e aittir?"
   },
   "HB02": {
     "explanation": "Soru, Alman şehirleri ve ilçeleriyle ilgilidir. Bremen, bağımsız bir şehir ve birkaç bölgeye sahip federal bir eyalettir. Cevap seçeneklerinde, bazen Berlin veya Hamburg olmak üzere farklı Alman şehirlerine ait ilçelerin isimleri yer alır. Görev, bahsedilen bölgelerden hangilerinin gerçekten Bremen'e ait olduğunu belirlemektir.",
@@ -3427,7 +3427,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "Bremen'deki eyalet parlamentosu kaç yıl boyunca görev yapacak Seçildi?"
+    "question": "Bremen'deki eyalet parlamentosu kaç yıl için seçilir?"
   },
   "HB04": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3443,11 +3443,11 @@
     "explanation": "Soru, Alman federal eyaletlerinin ulusal bayraklarına atıfta bulunuyor. Almanya'daki her eyaletin, tarihsel ve kültürel anlamları olan kendine özgü renklere sahip kendi bayrağı vardır. Doğru cevabı bulmak için, Bremen şehir devletinin sembolleri ve renkleri ile tarihsel kökenleri hakkında temel bilgiye sahip olmak faydalıdır.",
     "options": {
       "a": "Yeşil-beyaz-kırmızı",
-      "b": "siyah-sarı",
+      "b": "siyah-altın",
       "c": "kırmızı ve beyaz",
       "d": "Mavi-beyaz-kırmızı"
     },
-    "question": "Bremen'in devlet bayrağı hangi renktedir?"
+    "question": "Bremen'in eyalet bayrağı hangi renktedir?"
   },
   "HB06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3455,7 +3455,7 @@
       "a": "belediyenin kamu düzeni ofisinde",
       "b": "kiliselerde",
       "c": "Tüketici Danışma Merkezi'nde",
-      "d": "Devlet Vatandaşlık Eğitimi Ajansı'nda"
+      "d": "Eyalet Siyasi Eğitim Merkezi'nde"
     },
     "question": "Bremen'de siyasi konuları nereden öğrenebilirsiniz?"
   },
@@ -3467,15 +3467,15 @@
       "c": "Münih",
       "d": "Frankfurt"
     },
-    "question": "Alman şehir-devleti nedir?"
+    "question": "Hangisi bir Alman şehir devletidir?"
   },
   "HB08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Senato Başkanı",
-      "b": "Başbakan",
-      "c": "İktidarda Belediye Başkanı",
-      "d": "İlk Belediye Başkanı"
+      "b": "Eyalet Başbakanı",
+      "c": "Yönetici Belediye Başkanı",
+      "d": "Birinci Belediye Başkanı"
     },
     "question": "Bremen şehir devletinde hükümet başkanına ne denir?"
   },
@@ -3517,7 +3517,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "Hessen eyalet parlamentosu kaç yıl boyunca seçilecek?"
+    "question": "Hessen'deki Landtag (eyalet parlamentosu) kaç yıl için seçilir?"
   },
   "HE03": {
     "explanation": "Soru, Almanya'nın idari yapısıyla ilgilidir. Almanya, federal eyaletlere ayrılmıştır; bu eyaletler ise kırsal bölgeler ve bağımsız şehirlerden oluşur. Hesse bu federal eyaletlerden biridir. Doğru cevabı bulmak için, bahsedilen bölgelerden hangisinin aslında Hessen'de olduğunu ve hangilerinin diğer federal eyaletlere ait olduğunu bilmeniz gerekir.",
@@ -3527,7 +3527,7 @@
       "c": "Ammerland",
       "d": "Altötting"
     },
-    "question": "Hessen'de hangi bir ilçe?"
+    "question": "Hangisi Hessen'de bir ilçedir?"
   },
   "HE04": {
     "explanation": "Soru, bir Alman federal eyaletinde yerel seçimlerde oy kullanma hakkıyla ilgilidir. Almanya'da oy kullanma yaşı düzenlemeleri, seçim türüne ve federal eyalete bağlı olarak farklılık gösterir. Yerel seçimler, belediye düzeyinde, örneğin şehir veya belediye meclislerinde temsilcilerin seçimini içerir. Oy kullanma yaşı özellikle ilginçtir çünkü bazen Bundestag veya Avrupa seçimlerinden daha düşük olarak belirlenir. Cevap seçenekleri, siyasi veya hukuki açıdan önemli olabilecek çeşitli olası yaş sınırlarını gösterir.",
@@ -3537,7 +3537,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "Hessen'de yerel seçimlerde hangi yaşta oy kullanabilirsiniz?"
+    "question": "Hessen'de yerel seçimlerde hangi yaştan itibaren oy kullanabilirsiniz?"
   },
   "HE05": {
     "explanation": "Soru, Alman federal eyaletleri hakkında genel bilgiye atıfta bulunur. Hessen, Almanya'nın ortasında yer alan bir federal eyalettir ve tüm federal eyaletler gibi kendi eyalet bayrağı vardır. Doğru cevabı bulmak için Hessen bayrağının sembolleri ve renkleri hakkında aşina olmalı veya Alman devlet bayrakları hakkında temel bilgiye sahip olmalısınız.",
@@ -3547,17 +3547,17 @@
       "c": "Yeşil-beyaz-kırmızı",
       "d": "Mavi-beyaz-kırmızı"
     },
-    "question": "Hessen devlet bayrağı hangi renktedir?"
+    "question": "Hessen eyalet bayrağı hangi renktedir?"
   },
   "HE06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Tüketici Danışma Merkezi'nde",
-      "b": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "b": "Eyalet Siyasi Eğitim Merkezi'nde",
       "c": "kiliselerde",
       "d": "belediyenin kamu düzeni ofisinde"
     },
-    "question": "Hessen'deki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Hessen'de siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "HE07": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3573,7 +3573,7 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Belediye Başkanı",
-      "b": "Başbakan",
+      "b": "Eyalet Başbakanı",
       "c": "Başbakan",
       "d": "Birinci Bakan"
     },
@@ -3614,7 +3614,7 @@
     "options": {
       "a": "Pankow",
       "b": "Altona",
-      "c": "Mecklenburg Göller Bölgesi",
+      "c": "Mecklenburgische Seenplatte",
       "d": "Hemelingen"
     },
     "question": "Hamburg'un bir ilçesi hangisi?"
@@ -3637,7 +3637,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "Hamburg'da yerel seçimlerde oy kullanmaya hangi yaştan itibaren izin veriliyor (seçim bölge meclislerinin bir kısmı)?"
+    "question": "Hamburg'da yerel seçimlerde (ilçe meclisleri seçimlerinde) kaç yaşından itibaren oy kullanılabilir?"
   },
   "HH05": {
     "explanation": "Aşağıdaki soru, Almanya federal eyaletleri ve onların resmi sembollerine atıfta bulunmaktadır. Her eyaletin tarihsel ve kültürel açıdan önemli belirli renklere sahip kendi bayrağı vardır. Doğru cevabı bulmak için, özellikle Hamburg şehri hakkında Alman şehir veya ülkelerinin bayrakları hakkında temel bilgi edinmek faydalıdır.",
@@ -3647,13 +3647,13 @@
       "c": "Mavi-beyaz-kırmızı",
       "d": "Yeşil-beyaz-kırmızı"
     },
-    "question": "Hamburg devlet bayrağı hangi renklere sahip?"
+    "question": "Hamburg eyalet bayrağı hangi renklere sahip?"
   },
   "HH06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Tüketici Danışma Merkezi'nde",
-      "b": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "b": "Eyalet Siyasi Eğitim Merkezi'nde",
       "c": "belediyenin kamu düzeni ofisinde",
       "d": "kiliselerde"
     },
@@ -3672,10 +3672,10 @@
   "HH08": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "İlk Belediye Başkanı",
-      "b": "Lord Belediye Başkanı",
-      "c": "Başbakan",
-      "d": "İktidarcı Senatör"
+      "a": "Birinci Belediye Başkanı",
+      "b": "Büyükşehir Belediye Başkanı",
+      "c": "Eyalet Başbakanı",
+      "d": "Yönetici Senatör"
     },
     "question": "Hamburg şehir devletinde hükümet başkanına ne denir?"
   },
@@ -3707,17 +3707,17 @@
       "c": "3",
       "d": "4"
     },
-    "question": "Mecklenburg-Vorpommern devletine hangi arma aittir?"
+    "question": "Mecklenburg-Vorpommern eyaletine hangi arma aittir?"
   },
   "MV02": {
     "explanation": "Soru, Almanya hakkında temel coğrafi bilgiye atıfta bulunur. Alman bölgelerinin bilinip bilinmediğini ve doğru federal eyaletlere atanabiliyor olup olmadığını kontrol eder. Çoktan seçmeli görevde, her biri Almanya'nın farklı bölgelerinde bulunan birkaç ilçe adlandırılır ve hangisinin Mecklenburg-Vorpommern eyaletinde olduğu sorulur.",
     "options": {
       "a": "Vogtlandkreis",
-      "b": "Rhein-Sieg bölgesi",
-      "c": "Mecklenburg Göller Bölgesi",
+      "b": "Rhein-Sieg-Kreis",
+      "c": "Mecklenburgische Seenplatte",
       "d": "Prignitz"
     },
-    "question": "Mecklenburg-Vorpommern'de hangi bir ilçe?"
+    "question": "Hangisi Mecklenburg-Vorpommern'de bir ilçedir?"
   },
   "MV03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3737,7 +3737,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "Mecklenburg-Vorpommenne'de hangi yaştan itibaren izin verilmektedir Yerel seçimlerde oy kullanmak mı?"
+    "question": "Mecklenburg-Vorpommern'de yerel seçimlerde kaç yaşından itibaren oy kullanılabilir?"
   },
   "MV05": {
     "explanation": "Soru, Alman federal eyaletleri ve resmi sembolleri hakkında bilgi sahibi olmakla ilgilidir. Mecklenburg-Batı Pomeranya, kuzeydoğu Almanya'da kendi devlet bayrağı olan bir eyalettir. Doğru cevabı bulmak için bu bayrağın hangi renkleri taşıdığını bilmelisiniz. Bu tür sorular genellikle coğrafya, siyaset veya genel bilgi sınavlarında, özellikle Alman devletleri ve onların devlet özellikleriyle ilgili olarak ortaya çıkar.",
@@ -3747,17 +3747,17 @@
       "c": "siyah-kırmızı-altın",
       "d": "Yeşil-beyaz-kırmızı"
     },
-    "question": "Mecklenburg-Batı Pomeranya devlet bayrağı hangi renklere sahip?"
+    "question": "Mecklenburg-Batı Pomeranya eyalet bayrağı hangi renklere sahip?"
   },
   "MV06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Tüketici Danışma Merkezi'nde",
       "b": "belediyenin kamu düzeni ofisinde",
-      "c": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "c": "Eyalet Siyasi Eğitim Merkezi'nde",
       "d": "kiliselerde"
     },
-    "question": "Siyaset hakkında nereden bilgi edinebilirsiniz Konuları bilgilendirmek mi?"
+    "question": "Mecklenburg-Vorpommern'de siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "MV07": {
     "explanation": "Soru, Almanya'nın federal eyaletleri hakkındaki siyasi ve coğrafi bilgiye atıfta bulunur. Her federal eyaletin kendi eyalet başkenti vardır ve hükümet ile parlamento burada bulunur. Mecklenburg-Batı Pomeranya, Almanya'nın kuzeydoğusunda yer almaktadır. Cevap seçenekleri, bu eyaletin tanınmış şehirlerini isimlendiriyor.",
@@ -3773,16 +3773,16 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Belediye Başkanı",
-      "b": "Başbakan",
+      "b": "Eyalet Başbakanı",
       "c": "Başbakan",
-      "d": "İlk Belediye Başkanı"
+      "d": "Birinci Bakan"
     },
     "question": "Mecklenburg-Batı Pomeranya'da hükümet başkanına ne denir?"
   },
   "MV09": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Maliye Senatörü",
+      "a": "Maliye Bakanı",
       "b": "Dışişleri Bakanı",
       "c": "İçişleri Bakanı",
       "d": "Adalet Bakanı"
@@ -3832,22 +3832,22 @@
   "NI04": {
     "explanation": "Soru, Almanya'nın idari yapısıyla ilgilidir. Almanya, federal eyaletlere ayrılmıştır; bu eyaletler ise kırsal bölgeler ve bağımsız şehirlerden oluşur. Her bölge aynı federal eyalete ait değildir. Doğru cevabı bulmak için, bahsedilen bölgelerden hangisinin Aşağı Saksonya eyaletinde olduğunu bilmeniz gerekir.",
     "options": {
-      "a": "Rhein-Sieg bölgesi",
+      "a": "Rhein-Sieg-Kreis",
       "b": "Vogtlandkreis",
       "c": "Nordfriesland",
       "d": "Ammerland"
     },
-    "question": "Aşağı Saksonya'da hangi bir ilçe?"
+    "question": "Hangisi Aşağı Saksonya'da bir ilçedir?"
   },
   "NI05": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Tüketici Danışma Merkezi'nde",
-      "b": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "b": "Eyalet Siyasi Eğitim Merkezi'nde",
       "c": "belediyenin kamu düzeni ofisinde",
       "d": "kiliselerde"
     },
-    "question": "Aşağı Saksonya'daki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Aşağı Saksonya'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "NI06": {
     "explanation": "Soru, Alman devletleri ve onların resmi sembolleri hakkında bilgi edinmekle ilgilidir. Ülke bayrakları önemli tanımlama özellikleridir ve genellikle tarihsel veya siyasi öneme sahip belirli renklerden oluşur. Burada, Aşağı Saksonya eyaletinin bayrağına ait olan renk kombinasyonunun belirlenmesi önemlidir.",
@@ -3857,14 +3857,14 @@
       "c": "beyaz-mavi",
       "d": "siyah-sarı"
     },
-    "question": "Aşağı Saksonya devlet bayrağı hangi renklere sahiptir?"
+    "question": "Aşağı Saksonya eyalet bayrağı hangi renklere sahiptir?"
   },
   "NI07": {
     "explanation": "Almanya'da her eyalet idari alanlara ayrılır ve kendi eyalet başkenti vardır; hükümet ve parlamento burada kendi sandalyelerini oluşturur. Aşağı Saksonya, Almanya'nın kuzeyinde yer almakta olup alan açısından en büyük federal eyaletlerden biridir. Soru, Aşağı Saksonya için bu merkezi siyasi ve idari işlevi hangi şehrin üstleneceğiyle ilgilidir. Cevap seçenekleri, Aşağı Saksonya'da bulunan veya eyaletle yakından bağlantılı olan tanınmış şehirleri belirtir.",
     "options": {
       "a": "Wolfsburg",
       "b": "Hannover",
-      "c": "Brunswick",
+      "c": "Braunschweig",
       "d": "Osnabrück"
     },
     "question": "Aşağı Saksonya'nın eyalet başkenti ..."
@@ -3882,7 +3882,7 @@
   "NI09": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Başbakan",
       "c": "Belediye Başkanı",
       "d": "Birinci Bakan"
@@ -3914,10 +3914,10 @@
     "options": {
       "a": "Ammerland",
       "b": "Nordfriesland",
-      "c": "Rhein-Sieg bölgesi",
+      "c": "Rhein-Sieg-Kreis",
       "d": "Vogtlandkreis"
     },
-    "question": "Kuzey Ren-Vestfalya'da hangi bir ilçe?"
+    "question": "Hangisi Kuzey Ren-Vestfalya'da bir ilçedir?"
   },
   "NW03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -3937,7 +3937,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "Kuzey Ren-Vestfalya'da bu yasa hangi yaştan itibaren izin verilmektedir Yerel seçimlerde oy kullanmak mı?"
+    "question": "Kuzey Ren-Vestfalya'da yerel seçimlerde kaç yaşından itibaren oy kullanılabilir?"
   },
   "NW05": {
     "explanation": "Soru, Alman federal eyaletleri hakkındaki genel bilgiye atıfta bulunur. Her federal eyaletin kendine özgü renklere sahip ulusal bayrağı vardır. Doğru cevabı bulmak için, Almanya'nın batısında eyalet başkenti Düsseldorf'a sahip Kuzey Ren-Vestfalya bayrağının nasıl göründüğünü bilmelisiniz.",
@@ -3954,7 +3954,7 @@
     "options": {
       "a": "kiliselerde",
       "b": "Tüketici Danışma Merkezi'nde",
-      "c": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "c": "Eyalet Siyasi Eğitim Merkezi'nde",
       "d": "belediyenin kamu düzeni ofisinde"
     },
     "question": "Kuzey Ren-Vestfalya'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
@@ -3982,7 +3982,7 @@
   "NW09": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Belediye Başkanı",
       "c": "Birinci Bakan",
       "d": "Başbakan"
@@ -4017,7 +4017,7 @@
       "c": "Emsland",
       "d": "Prignitz"
     },
-    "question": "Rheinland-Pfalz'da hangi bir ilçe?"
+    "question": "Hangisi Rheinland-Pfalz'da bir ilçedir?"
   },
   "RP03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -4037,7 +4037,7 @@
       "c": "Yeşil-beyaz-kırmızı",
       "d": "siyah-sarı"
     },
-    "question": "Rheinland-Pfalz devlet bayrağı hangi renklere sahip?"
+    "question": "Rheinland-Pfalz eyalet bayrağı hangi renklere sahip?"
   },
   "RP05": {
     "explanation": "Bu bağlamda, Alman coğrafyası ve federal eyaletlerin siyasi yapısı hakkında temel bilgilerle ilgilidir. Renland-Pfalz, Almanya'nın 16 federal eyaletinden biridir. Soru, bu federal eyaletin hükümet merkezi ve idari merkezi olarak hangi şehrin hizmet verdiği bilinip bilinmediğini inceliyor.",
@@ -4057,14 +4057,14 @@
       "c": "16",
       "d": "20"
     },
-    "question": "Rheinland-Pfalz'da hangi yaştan itibaren izin verilmektedir Yerel seçimlerde oy kullanmak mı?"
+    "question": "Rheinland-Pfalz'da yerel seçimlerde kaç yaşından itibaren oy kullanılabilir?"
   },
   "RP07": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "kiliselerde",
       "b": "Tüketici Danışma Merkezi'nde",
-      "c": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "c": "Eyalet Siyasi Eğitim Merkezi'nde",
       "d": "belediyenin kamu düzeni ofisinde"
     },
     "question": "Rheinland-Pfalz'da siyasi konuları nereden öğrenebilirsiniz?"
@@ -4082,7 +4082,7 @@
   "RP09": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Belediye Başkanı",
       "c": "Birinci Bakan",
       "d": "Başbakan"
@@ -4113,11 +4113,11 @@
     "explanation": "Almanya federal eyaletlere ayrılmış ve bunlar da bölgelere ayrılmıştır. Her bölge tam olarak bir federal eyalete aittir. Schleswig-Holstein, Almanya'nın kuzeyinde, Kuzey Denizi ile Baltık Denizi arasında yer almaktadır. Soru, bahsedilen bölgelerden hangilerinin Schleswig-Holstein'e ait olup olmadığını, hangilerinin Mecklenburg-Batı Pomeranya, Kuzey Ren-Vestfalya veya Aşağı Saksonya gibi diğer federal eyaletlere atanma olasılığının daha yüksek olup olmadığını inceliyor.",
     "options": {
       "a": "Nordfriesland",
-      "b": "Mecklenburg Göller Bölgesi",
-      "c": "Rhein-Sieg bölgesi",
+      "b": "Mecklenburgische Seenplatte",
+      "c": "Rhein-Sieg-Kreis",
       "d": "Ammerland"
     },
-    "question": "Schleswig-Holstein'de hangi bir ilçe var?"
+    "question": "Hangisi Schleswig-Holstein'da bir ilçedir?"
   },
   "SH03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -4137,7 +4137,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "Hangi yaştan itibaren izin veriliyor Yerel seçimlerde oy kullanmak mı?"
+    "question": "Schleswig-Holstein'da yerel seçimlerde kaç yaşından itibaren oy kullanılabilir?"
   },
   "SH05": {
     "explanation": "Aşağıdaki soru, ülkenin kuzeyinde bulunan bir Alman devletine atıfta bulunmaktadır. Doğru cevap vermek için, Alman ulusal bayrakları hakkında temel bilgi faydalı olacaktır. Her ülke bayrağının belirli renkleri vardır ve bunlar genellikle tarihsel veya kültürel öneme sahiptir. Soru, Schleswig-Holstein bayrağına resmi olarak hangi renklerin ait olduğunu bilip bilmediğinizi kontrol eder.",
@@ -4147,13 +4147,13 @@
       "c": "Mavi-beyaz-kırmızı",
       "d": "beyaz-kırmızı"
     },
-    "question": "Schleswig-Holstein devlet bayrağı hangi renklere sahip?"
+    "question": "Schleswig-Holstein eyalet bayrağı hangi renklere sahip?"
   },
   "SH06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "belediyenin kamu düzeni ofisinde",
-      "b": "Devlet Vatandaşlık Eğitimi Komiseri ile",
+      "b": "Eyalet Siyasi Eğitim Sorumlusu'ndan",
       "c": "kiliselerde",
       "d": "Tüketici Danışma Merkezi'nde"
     },
@@ -4182,7 +4182,7 @@
   "SH09": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Başbakan",
+      "a": "Eyalet Başbakanı",
       "b": "Belediye Başkanı",
       "c": "Birinci Bakan",
       "d": "Başbakan"
@@ -4207,7 +4207,7 @@
       "c": "3",
       "d": "4"
     },
-    "question": "Saarland devletine ait hangi arma var?"
+    "question": "Hangi arma Saarland eyaletine aittir?"
   },
   "SL02": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -4232,12 +4232,12 @@
   "SL04": {
     "explanation": "Soru, Almanya'nın idari yapısıyla ilgilidir. Almanya, federal eyaletlere ayrılmıştır; bu eyaletlerin ise bölgeleri ve bağımsız şehirleri vardır. Saarland eyaletine ait bir ilçe arıyoruz. Cevap seçeneklerinde Almanya'nın farklı bölgelerinden ilçe isimleri yer alır, bu nedenle hangi ilçelerin hangi eyalete ait olduğunu bilmek önemlidir.",
     "options": {
-      "a": "Rhein-Sieg bölgesi",
+      "a": "Rhein-Sieg-Kreis",
       "b": "Neunkirchen",
-      "c": "Mecklenburg Göller Bölgesi",
+      "c": "Mecklenburgische Seenplatte",
       "d": "Altötting"
     },
-    "question": "Saarland'da hangi bir ilçe?"
+    "question": "Hangisi Saarland'da bir ilçedir?"
   },
   "SL05": {
     "explanation": "Saarland, Almanya'nın 16 federal eyaletinden biridir ve her federal eyalet gibi, bir arma ve bir devlet bayrağı gibi kendi amblemlerine sahiptir. Bayrak resmi etkinliklerde, kamu binalarında ve devlet etkinliklerinde dalgalandırılır. Soru, bu ülke bayrağının doğru renklerini tanımaya yöneliktir.",
@@ -4247,17 +4247,17 @@
       "c": "siyah-sarı",
       "d": "beyaz-mavi"
     },
-    "question": "Saarland devlet bayrağı hangi renklere sahip?"
+    "question": "Saarland eyalet bayrağı hangi renklere sahip?"
   },
   "SL06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "belediyenin kamu düzeni ofisinde",
-      "b": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "b": "Eyalet Siyasi Eğitim Merkezi'nde",
       "c": "kiliselerde",
       "d": "Tüketici Danışma Merkezi'nde"
     },
-    "question": "Saarland'daki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Saarland'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "SL07": {
     "explanation": "Soru, Almanya hakkında temel coğrafi bilgiye atıfta bulunur. Saarland, Almanya Federal Cumhuriyeti'nin 16 federal eyaletinden biridir ve eyaletin güneybatısında yer almaktadır. Saarland eyalet başkenti aranmaktadır. Saarland'dan seçilebilecek birkaç tanınmış şehir vardır ve bunlardan yalnızca biri bu işlevi yerine getirmektedir.",
@@ -4285,7 +4285,7 @@
       "a": "Belediye Başkanı",
       "b": "Birinci Bakan",
       "c": "Başbakan",
-      "d": "Başbakan"
+      "d": "Eyalet Başbakanı"
     },
     "question": "Saarland'da hükümet başkanına ne denir?"
   },
@@ -4317,7 +4317,7 @@
       "c": "Vogtlandkreis",
       "d": "Uckermark"
     },
-    "question": "Saksonya'da hangi bir ilçe nedir?"
+    "question": "Hangisi Saksonya'da bir ilçedir?"
   },
   "SN03": {
     "explanation": "Bağlam: Soru, Almanya'daki Saksonya Özgür Devleti'nin siyasi sistemiyle ilgilidir. Landtag, eyalet parlamentosudur ve düzenli aralıklarla yeniden seçilir. Sorun, yasama döneminin uzunluğu, yani Saksonya Landtag'ı üyelerinin seçildiği yıl sayısıyla ilgilidir.",
@@ -4347,7 +4347,7 @@
       "c": "Mavi-beyaz-kırmızı",
       "d": "Beyaz-yeşil"
     },
-    "question": "Saksonya devlet bayrağı hangi renklere sahip?"
+    "question": "Saksonya eyalet bayrağı hangi renklere sahip?"
   },
   "SN06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -4355,9 +4355,9 @@
       "a": "Tüketici Danışma Merkezi'nde",
       "b": "belediyenin kamu düzeni ofisinde",
       "c": "kiliselerde",
-      "d": "Devlet Vatandaşlık Eğitimi Ajansı'nda"
+      "d": "Eyalet Siyasi Eğitim Merkezi'nde"
     },
-    "question": "Saksonya'daki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Saksonya'da siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "SN07": {
     "explanation": "Bu soru, Almanya'daki federal eyaletler hakkındaki siyasi ve coğrafi bilgiye atıfta bulunur. Her federal eyaletin kendi eyalet başkenti vardır ve hükümet ile idari burada bulunur. Saksonya Özgür Devleti örneğinde, hangi şehrin bu merkezi işlevi üstleneceği bilinip bilinmediği incelenecektir.",
@@ -4383,7 +4383,7 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Belediye Başkanı",
-      "b": "Başbakan",
+      "b": "Eyalet Başbakanı",
       "c": "Başbakan",
       "d": "Birinci Bakan"
     },
@@ -4417,7 +4417,7 @@
       "c": "Börde",
       "d": "Altötting"
     },
-    "question": "Saksonya-Anhalt'ta hangi bir ilçe?"
+    "question": "Hangisi Saksonya-Anhalt'ta bir ilçedir?"
   },
   "ST03": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
@@ -4444,27 +4444,27 @@
     "options": {
       "a": "sarı-siyah",
       "b": "Yeşil-beyaz-kırmızı",
-      "c": "beyaz-mavi",
-      "d": "Mavi-beyaz-kırmızı"
+      "c": "mavi-beyaz-kırmızı",
+      "d": "beyaz-kırmızı"
     },
-    "question": "Saksonya-Anhalt devlet bayrağı hangi renklere sahiptir?"
+    "question": "Saksonya-Anhalt eyalet bayrağı hangi renklere sahiptir?"
   },
   "ST06": {
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
-      "a": "Devlet Vatandaşlık Eğitimi Ajansı'nda",
+      "a": "Eyalet Siyasi Eğitim Merkezi'nde",
       "b": "kiliselerde",
       "c": "belediyenin kamu düzeni ofisinde",
       "d": "Tüketici Danışma Merkezi'nde"
     },
-    "question": "Saksonya-Anhalt'taki siyasi konuları nereden öğrenebilirsiniz?"
+    "question": "Saksonya-Anhalt'ta siyasi konular hakkında nereden bilgi alabilirsiniz?"
   },
   "ST07": {
     "explanation": "Bu soru, Almanya'nın federal eyaletleriyle ilgili bir coğrafya veya genel bilgi testinden geliyor. Her ülkenin siyasi ve idari başkentleri hakkındaki bilgileri test eder. Saksonya-Anhalt, 16 federal eyaletten biridir ve görev, birkaç tanınmış şehir arasından doğru eyalet başkentini seçmektir.",
     "options": {
       "a": "Magdeburg",
       "b": "Wittenberg",
-      "c": "Salon",
+      "c": "Halle",
       "d": "Dessau"
     },
     "question": "Saksonya-Anhalt eyalet başkenti ..."
@@ -4484,7 +4484,7 @@
     "options": {
       "a": "Başbakan",
       "b": "Belediye Başkanı",
-      "c": "Başbakan",
+      "c": "Eyalet Başbakanı",
       "d": "Birinci Bakan"
     },
     "question": "Saksonya-Anhalt'ta hükümet başkanına ne denir?"
@@ -4517,7 +4517,7 @@
       "c": "Ammerland",
       "d": "Nordfriesland"
     },
-    "question": "Türingen'de hangi ilçe var?"
+    "question": "Hangisi Türingen'de bir ilçedir?"
   },
   "TH03": {
     "explanation": "Soru, Almanya'nın Thüringen eyaletinin siyasi sistemiyle ilgilidir. Landtag, eyalet parlamentosudur ve oy hakkı olan vatandaşlar tarafından düzenli aralıklarla seçilir. Seçim süresinin süresi yasayla belirlenir ve milletvekillerinin yetki süresini ne kadar sürede kullanacağını belirler.",
@@ -4555,7 +4555,7 @@
       "a": "belediyenin kamu düzeni ofisinde",
       "b": "kiliselerde",
       "c": "Tüketici Danışma Merkezi'nde",
-      "d": "Devlet Vatandaşlık Eğitimi Ajansı'nda"
+      "d": "Eyalet Siyasi Eğitim Merkezi'nde"
     },
     "question": "Türingen'de siyasi konuları nereden öğrenebilirsiniz?"
   },
@@ -4583,7 +4583,7 @@
     "explanation": "Almanya'daki hayat için önemli bir soru",
     "options": {
       "a": "Birinci Bakan",
-      "b": "Başbakan",
+      "b": "Eyalet Başbakanı",
       "c": "Belediye Başkanı",
       "d": "Başbakan"
     },

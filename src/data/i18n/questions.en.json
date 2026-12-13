@@ -27,7 +27,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Brandenburg be elected?"
+    "question": "For how many years is the state parliament in Brandenburg elected?"
   },
   "BB04": {
     "explanation": "Important question for life in Germany",
@@ -37,7 +37,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Brandenburg? ?"
+    "question": "From what age can you vote in local elections in Brandenburg?"
   },
   "BB05": {
     "explanation": "The question refers to the knowledge of German federal states and their official symbols. Each state in Germany has its own state flag with certain colors and often a coat of arms. The national flags are displayed at official events, on public buildings and at regional events. To find the right answer, one should know the flag of the state of Brandenburg or know which colors are traditionally associated with this state.",
@@ -57,7 +57,7 @@
       "c": "at the Consumer Advice Centre",
       "d": "at the churches"
     },
-    "question": "Where can you find out about political issues in Brandenburg? ?"
+    "question": "Where can you find out about political issues in Brandenburg?"
   },
   "BB07": {
     "explanation": "Important question for life in Germany",
@@ -72,7 +72,7 @@
   "BB08": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Mayor",
       "c": "First Minister",
       "d": "Prime Minister"
@@ -127,7 +127,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Berlin elected?"
+    "question": "For how many years is the state parliament in Berlin elected?"
   },
   "BE04": {
     "explanation": "Important question for life in Germany",
@@ -137,7 +137,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "From what age is it allowed to participate in local elections in Berlin (election of the district council)?"
+    "question": "From what age can you vote in local elections in Berlin (election of the district assembly)?"
   },
   "BE05": {
     "explanation": "The following question refers to general knowledge about German federal states. Specifically, it is about the state flag of Berlin, i.e. the official flag of the German capital. Based on the answer options, it should be possible to recognize which colors this flag consists of. The question tests knowledge of national and regional symbols of Germany.",
@@ -157,7 +157,7 @@
       "c": "at the Consumer Advice Centre",
       "d": "at the State Agency for Civic Education"
     },
-    "question": "Where can you find out about political issues in Berlin? ?"
+    "question": "Where can you find out about political issues in Berlin?"
   },
   "BE07": {
     "explanation": "There are 16 federal states in Germany with different political and geographical structures. Some federal states consist of several cities and regions, while others consist of only one large city and therefore have special forms of administration. These so-called city states include only a few federal states. The following question checks whether you know which of the mentioned federal states belongs to this special category.",
@@ -174,7 +174,7 @@
     "options": {
       "a": "Governing Mayor",
       "b": "President of the Senate",
-      "c": "Prime Minister",
+      "c": "Minister-President",
       "d": "Lord Mayor"
     },
     "question": "What do you call the head of government of the city-state of Berlin?"
@@ -223,7 +223,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "Mayor",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Prime Minister",
       "d": "First Minister"
     },
@@ -237,7 +237,7 @@
       "c": "5",
       "d": "4"
     },
-    "question": "For how many years will the state parliament in Baden-Württemberg elected?"
+    "question": "For how many years is the state parliament in Baden-Württemberg elected?"
   },
   "BW05": {
     "explanation": "Important question for life in Germany",
@@ -247,7 +247,7 @@
       "c": "Foreign Minister",
       "d": "Minister of Justice"
     },
-    "question": "Which minister does Baden-Württemberg have? Isn't it?"
+    "question": "Which minister does Baden-Württemberg not have?"
   },
   "BW06": {
     "explanation": "Important question for life in Germany",
@@ -257,7 +257,7 @@
       "c": "20",
       "d": "14"
     },
-    "question": "From what age can you take part in Baden-Württemberg Vote for local elections?"
+    "question": "From what age can you vote in local elections in Baden-Württemberg?"
   },
   "BW07": {
     "explanation": "The question refers to the knowledge of German federal states and their symbols. Baden-Württemberg is one of the 16 federal states of Germany and, like each federal state, has its own state flag. In a multiple-choice format, different color combinations are offered. To choose the correct answer, one should know the flags of German states or be familiar with German geography and heraldry.",
@@ -277,7 +277,7 @@
       "c": "at the churches",
       "d": "at the Consumer Advice Centre"
     },
-    "question": "Where can you find out about political issues in Baden-Württemberg? ?"
+    "question": "Where can you find out about political issues in Baden-Württemberg?"
   },
   "BW09": {
     "explanation": "The question relates to the political and geographical structures of the German federal states. Baden-Württemberg is one of the 16 federal states of Germany and has a designated state capital in which the government and parliament have their seats. The answer options name well-known cities in the state, of which only one is the capital.",
@@ -327,7 +327,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Bavaria be elected?"
+    "question": "For how many years is the state parliament in Bavaria elected?"
   },
   "BY04": {
     "explanation": "In Germany, different legal regulations apply to elections, which can differ depending on the type of election and the federal state. Especially in local elections, some federal states have lowered the voting age to enable younger people to participate in politics. The following question refers specifically to the age limit for the right to vote in local elections in the state of Bavaria.",
@@ -357,7 +357,7 @@
       "c": "at the State Agency for Civic Education",
       "d": "at the Consumer Advice Centre"
     },
-    "question": "Where can you find out about political issues in Bavaria ?"
+    "question": "Where can you find out about political issues in Bavaria?"
   },
   "BY07": {
     "explanation": "The question comes from the field of geography and general knowledge about Germany. It refers to the German federal states and their political centres. \"State capital\" refers to the city in which the government of a federal state has its seat. Bavaria is one of the 16 federal states of Germany, and there are several significant cities to choose from.",
@@ -372,7 +372,7 @@
   "BY08": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Mayor",
       "c": "Prime Minister",
       "d": "First Minister"
@@ -403,7 +403,7 @@
     "explanation": "The question refers to an important date in German and European history in the 20th century. Several historical events are put to choose from, which are far apart in time. In order to find the right answer, it is helpful to have a basic knowledge of the course of the Second World War, the post-war period in Germany, as well as significant political developments such as changes of government or the Cold War.",
     "options": {
       "a": "End of World War II in Europe",
-      "b": "Tod Adolf Hitlers",
+      "b": "Death of Adolf Hitler",
       "c": "Election of Konrad Adenauer as Federal Chancellor",
       "d": "Beginning of the construction of the Berlin Wall"
     },
@@ -417,7 +417,7 @@
       "c": "the prohibition of political parties",
       "d": "Freedom of the press"
     },
-    "question": "What was there during the time of National Socialism in Germany?"
+    "question": "What existed in Germany during the National Socialist era?"
   },
   "F003": {
     "explanation": "The question refers to basic economic forms that describe how production, distribution and state intervention are organised. After the Second World War, Germany developed its own economic model that combines elements of the market and the state. To find the right answer, it is important to know the terms of the different economic systems as well as their typical characteristics.",
@@ -437,7 +437,7 @@
       "c": "7 years",
       "d": "8 years"
     },
-    "question": "The European Parliament is regularly elected, namely: all ..."
+    "question": "The European Parliament is elected regularly, namely every …"
   },
   "F005": {
     "explanation": "After the end of the Second World War, the Federal Republic of Germany was created in 1949 as a new West German state. With the establishment of a democratic political system, the office of the Federal Chancellor was also introduced, which took over the leadership of the government. In the first decades of the Federal Republic, various politicians played an important role in reconstruction, integration with the West and in shaping German post-war policy. The question relates to the first incumbent of this central government office.",
@@ -495,9 +495,9 @@
       "a": "Child benefit",
       "b": "Housing allowance",
       "c": "Social assistance",
-      "d": "Social Security"
+      "d": "Social insurance"
     },
-    "question": "What do you pay automatically in Germany if you pay a fixed ?"
+    "question": "What do you automatically pay in Germany if you are permanently employed?"
   },
   "F011": {
     "explanation": "In Germany, trade unions play an important role in working life. They advocate for certain groups, negotiate with employers about wages, working hours and working conditions, and represent interests in politics and society. In order to be able to answer the question correctly, one should know which group of people is organized and supported by trade unions.",
@@ -517,14 +517,14 @@
       "c": "1932 to 1950",
       "d": "1918 to 1923"
     },
-    "question": "When were the National Socialists with Adolf Hitler in Germany in power?"
+    "question": "When were the National Socialists under Adolf Hitler in power in Germany?"
   },
   "F013": {
     "explanation": "In Germany, there are certain legal regulations that apply to children and adolescents. These regulations concern, among other things, education, rights and duties in everyday life as well as the responsibility of the state and parents. Some obligations are prescribed by law, others only apply to certain groups or situations. Against this background, the following question is intended to examine which obligation applies to most children in Germany.",
     "options": {
-      "a": "Schulpflicht",
-      "b": "Religious duty",
-      "c": "Confidentiality",
+      "a": "Compulsory schooling",
+      "b": "Compulsory religious practice",
+      "c": "Duty of confidentiality",
       "d": "Compulsory voting"
     },
     "question": "What applies to most children in Germany?"
@@ -532,7 +532,7 @@
   "F014": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "The term refers to the union of European states to the EU",
+      "a": "The term refers to the union of European states into the EU",
       "b": "This refers to American immigrants in Europe",
       "c": "This refers to European emigrants in the USA",
       "d": "The term refers to the stop of immigration to Europe"
@@ -587,23 +587,23 @@
       "c": "Employers and Employees",
       "d": "Employees only"
     },
-    "question": "Who pays for social security in Germany?"
+    "question": "Who pays for social insurance in Germany?"
   },
   "F020": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "of parents",
-      "b": "of schools",
-      "c": "of grandparents",
+      "a": "of the parents",
+      "b": "of the schools",
+      "c": "of the grandparents",
       "d": "of the State"
     },
-    "question": "In Germany, the education of children is above all a task …"
+    "question": "In Germany, raising children is above all the task …"
   },
   "F021": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "The National Socialists lose an election and solve the Reichstag",
-      "b": "Jewish shops and synagogues are National Socialists and their supporters destroyed",
+      "a": "The National Socialists lose an election and dissolve the Reichstag",
+      "b": "Jewish shops and synagogues are destroyed by National Socialists and their supporters",
       "c": "The attack on Poland marks the beginning of the Second World War",
       "d": "Hitler becomes Reich President and has all parties banned"
     },
@@ -617,13 +617,13 @@
       "c": "incorrect utility bill.",
       "d": "Problems with the neighbors."
     },
-    "question": "They go to the labour court in Germany at ..."
+    "question": "In Germany, you go to the labour court in the case of …"
   },
   "F023": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "A single father lives with his two children together.",
-      "b": "Husband and wife are divorced and live with new partners together",
+      "a": "A single father lives together with his two children.",
+      "b": "Husband and wife are divorced and live together with new partners",
       "c": "A man is married to two women at the same time",
       "d": "Two women live together"
     },
@@ -647,7 +647,7 @@
       "c": "all people",
       "d": "only religious people"
     },
-    "question": "Who is allowed to participate in the approximately 40 Jewish Maccabi sports clubs Become a member?"
+    "question": "Who may become a member of the approximately 40 Jewish Maccabi sports clubs?"
   },
   "F026": {
     "explanation": "The question relates to the European elections, which take place regularly in all Member States of the European Union. In doing so, citizens should understand which EU institution is determined by their vote. The answer options are given by various institutions and decisions at EU level in order to check which political body is actually directly elected by the voters.",
@@ -657,14 +657,14 @@
       "c": "the European Commission",
       "d": "the countries that are allowed to join the EU"
     },
-    "question": "Who will be elected in the European elections?"
+    "question": "Who is elected in the European elections?"
   },
   "F027": {
     "explanation": "The question refers to an important person in German history during the Nazi era. Claus Schenk Graf von Stauffenberg was an officer in the Wehrmacht during World War II. He became known above all for his actions in the political and military opposition to Adolf Hitler. In order to find the right answer, it is helpful to know the historical background of the resistance against the Nazi regime.",
     "options": {
       "a": "the assassination attempt on Hitler on July 20, 1944.",
       "b": "the development of the Wehrmacht.",
-      "c": "He won a gold medal at the 1936 Summer Olympics.",
+      "c": "a gold medal at the 1936 Olympic Games.",
       "d": "the construction of the Reichstag building."
     },
     "question": "Claus Schenk Graf von Stauffenberg became known for ..."
@@ -694,17 +694,17 @@
     "options": {
       "a": "the state",
       "b": "the relatives",
-      "c": "of parents",
-      "d": "of schools"
+      "c": "the parents",
+      "d": "the schools"
     },
-    "question": "Who in Germany is mainly responsible for the Raising children?"
+    "question": "Who in Germany is mainly responsible for raising children?"
   },
   "F031": {
     "explanation": "The question refers to the Nazi state in Germany between 1933 and 1945. During this time, the National Socialist regime established a dictatorship under Adolf Hitler. Political opponents were persecuted, fundamental rights were severely restricted, and the ideology of the National Socialists determined the state and society. The background knowledge about central features of this rule helps to understand the correct answer to the question.",
     "options": {
       "a": "of general freedom of religion",
-      "b": "the development of democracy",
-      "c": "freedom of expression",
+      "b": "of the development of democracy",
+      "c": "of freedom of expression",
       "d": "of state racism"
     },
     "question": "What characterized the Nazi state? A policy ..."
@@ -727,7 +727,7 @@
       "c": "She doesn't have to do anything, because she automatically receives parental allowance",
       "d": "She must submit an application to the parental allowance office"
     },
-    "question": "Mrs. Seger is having a child. What does she have to do to receive parental allowance ?"
+    "question": "Mrs. Seger is having a child. What does she have to do to receive parental allowance?"
   },
   "F034": {
     "explanation": "Important question for life in Germany",
@@ -737,7 +737,7 @@
       "c": "Press censorship",
       "d": "arbitrary arrests"
     },
-    "question": "What did not exist in Germany during the time of the National Socialism?"
+    "question": "What did not exist in Germany during the time of National Socialism?"
   },
   "F035": {
     "explanation": "Important question for life in Germany",
@@ -747,7 +747,7 @@
       "c": "Czech Republic",
       "d": "Norway"
     },
-    "question": "In which other country is there a large German-speaking Population?"
+    "question": "In which other country is there a large German-speaking population?"
   },
   "F036": {
     "explanation": "Important question for life in Germany",
@@ -757,7 +757,7 @@
       "c": "a dictatorship.",
       "d": "a monarchy."
     },
-    "question": "In 1933, the National Socialists with Adolf Hitler built a Germany ..."
+    "question": "In 1933, the National Socialists under Adolf Hitler established in Germany …"
   },
   "F037": {
     "explanation": "The question relates to the political and social system in Germany. It examines the understanding of which groups have their interests represented by organizations. Trade unions play an important role in working life, for example in collective bargaining, working conditions and co-determination. To find the right answer, you have to know whose interests trade unions traditionally represent.",
@@ -792,7 +792,7 @@
   "F040": {
     "explanation": "The question relates to German law and the handling of violence against children. In Germany, children have a legally enshrined right to a non-violent upbringing. The context of the question is intended to help understand the legal and societal consequences of adults inflicting physical violence on children, and whether this is considered a private matter or criminal behavior.",
     "options": {
-      "a": "is it only the family's business",
+      "a": "it is only the family's business",
       "b": "it's nobody's business",
       "c": "you can be punished for it",
       "d": "you can't be punished for it"
@@ -837,7 +837,7 @@
       "c": "USA, Soviet Union, Great Britain, France",
       "d": "Soviet Union, Great Britain, Poland, Sweden"
     },
-    "question": "Which countries were renamed in Germany after the Second World War? referred to as \"Allied Occupying Powers\"?"
+    "question": "Which countries were referred to in Germany as the \"Allied occupying powers\" after the Second World War?"
   },
   "F045": {
     "explanation": "Important question for life in Germany",
@@ -847,7 +847,7 @@
       "c": "the state",
       "d": "the parents/guardians"
     },
-    "question": "Who decides whether a child in Germany is in the Kindergarten goes?"
+    "question": "Who decides whether a child in Germany goes to kindergarten?"
   },
   "F046": {
     "explanation": "The European Parliament is one of the central institutions of the European Union and represents the citizens of the Member States. Like many EU institutions, the Parliament is not located in a single place, but has historically defined locations. The question relates to the city in which the official seat of the European Parliament is located.",
@@ -857,7 +857,7 @@
       "c": "Paris",
       "d": "London"
     },
-    "question": "Where is the seat of the European Parliament?"
+    "question": "Where is one of the seats of the European Parliament?"
   },
   "F047": {
     "explanation": "Important question for life in Germany",
@@ -877,7 +877,7 @@
       "c": "Order of Merit of the Federal Republic of Germany",
       "d": "Patriotic Order of Merit"
     },
-    "question": "What can you honour with in the Federal Republic of Germany political, economic, cultural, intellectual or social area has performed? With the ..."
+    "question": "How can you be honoured in the Federal Republic of Germany if you have achieved something outstanding in the political, economic, cultural, intellectual or social field? With the …"
   },
   "F049": {
     "explanation": "After the end of the Second World War, Germany was occupied by the victorious powers and divided into different zones. In the western occupation zones, political structures developed to build a new democratic state. In this historical context, a new state with its own constitution and government emerged. The question relates to the year in which this West German state was officially founded.",
@@ -892,10 +892,10 @@
   "F050": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "you can have several spouses at the same time .",
-      "b": "you may only work with one partner at the same time partner.",
-      "c": "a woman may not remarry if her husband died.",
-      "d": "you are not allowed to remarry once you are married was."
+      "a": "you can have several spouses at the same time.",
+      "b": "you may only be married to one partner at a time.",
+      "c": "a woman may not remarry if her husband has died.",
+      "d": "you may not remarry once you have been married."
     },
     "question": "In Germany ..."
   },
@@ -917,7 +917,7 @@
       "c": "Postpartum",
       "d": "Maternity leave"
     },
-    "question": "A woman is pregnant. She is shortly before and after birth of their child is particularly protected by the law. What is the name of this Protection?"
+    "question": "A woman is pregnant. Shortly before and after the birth of her child, she is specially protected by law. What is this protection called?"
   },
   "F053": {
     "explanation": "The question refers to basic geographical knowledge about Europe. Germany is located in Central Europe and borders several other countries. To choose the right answer, you should know which countries have a direct land or sea border with Germany. The answer options name various Nordic countries to choose from.",
@@ -947,7 +947,7 @@
       "c": "a journeyman's examination",
       "d": "a diploma"
     },
-    "question": "What school-leaving certificate do you normally need to take part in a University in Germany?"
+    "question": "What school-leaving qualification do you normally need to start studying at a university in Germany?"
   },
   "F056": {
     "explanation": "Important question for life in Germany",
@@ -967,7 +967,7 @@
       "c": "Freedom to travel to all EU countries",
       "d": "Friendship between England and Germany"
     },
-    "question": "The then French President Francois Mitterrand and the then German Chancellor Helmut Kohl in Verdun together with the dead of both world wars. What is the goal of the European Union becomes clear at this meeting?"
+    "question": "The then French President François Mitterrand and the then German Chancellor Helmut Kohl together commemorate the dead of both world wars in Verdun. Which goal of the European Union becomes clear at this meeting?"
   },
   "F058": {
     "explanation": "Important question for life in Germany",
@@ -977,27 +977,27 @@
       "c": "Frankfurt/Oder",
       "d": "Berlin"
     },
-    "question": "Which German city was divided into four Sectors divided?"
+    "question": "Which German city was divided into four sectors after the Second World War?"
   },
   "F059": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "The woman was often late for work.",
-      "b": "The woman has a child and her boss knows it.",
+      "b": "The woman is having a child and her boss knows it.",
       "c": "The woman has been ill for a long time and unable to work.",
       "d": "The woman does private things during working hours."
     },
-    "question": "A woman in Germany loses her job. What is not allowed be the reason for this dismissal?"
+    "question": "A woman in Germany loses her job. What must not be the reason for this dismissal?"
   },
   "F060": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "The spouses have been married for one year, then the Divorce possible.",
+      "a": "The spouses have been married for one year; then divorce is possible.",
       "b": "The divorce process takes one year.",
-      "c": "The spouses have been living separately for at least one year. own life. After that, divorce is possible.",
+      "c": "The spouses live their own lives separately for at least one year. After that, divorce is possible.",
       "d": "The right of visitation for the children is valid for one year."
     },
-    "question": "In Germany, married couples are allowed to divorce. Most of the time they must comply with the \"year of separation\". What does That?"
+    "question": "In Germany, married couples are allowed to divorce. In most cases, they must observe the \"year of separation\" first. What does that mean?"
   },
   "F061": {
     "explanation": "After the end of World War II in 1945, Germany was occupied by the Allies and divided into four occupation zones. Each zone was administered by a different victorious power: the USA, the Soviet Union, Great Britain and France. In many representations, these occupation zones are marked on maps with numbers or colors. The question refers to such a representation and wants to know which occupying power belongs to which numbered zone.",
@@ -1017,7 +1017,7 @@
       "c": "a permit from the police",
       "d": "a restaurant permit from the competent authority"
     },
-    "question": "A couple wants to open a restaurant in Germany. What is it absolutely necessary?"
+    "question": "A couple wants to open a restaurant in Germany. What do they absolutely need for this?"
   },
   "F063": {
     "explanation": "The following question refers to basic geographical knowledge about Europe. Germany is located in the central part of Europe and borders several other countries. To find the right answer, you should know which states share a direct land border with Germany and which are located in Europe but do not border Germany.",
@@ -1033,11 +1033,11 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "For Great Britain, the supply via the airlift was faster.",
-      "b": "For France, a supply of the West Berliners population by plane more cost-effectively.",
-      "c": "The Soviet Union interrupted all traffic on the Landwege.",
-      "d": "The American soldiers had Land transport Fear of robberies."
+      "b": "For France, supplying the West Berlin population by plane was cheaper.",
+      "c": "The Soviet Union cut off all traffic by land.",
+      "d": "The American soldiers were afraid of attacks during land transport."
     },
-    "question": "From June 1948 to May 1949, the citizens from West Berlin by an airlift. What circumstance was responsible for this?"
+    "question": "From June 1948 to May 1949, the citizens of West Berlin were supplied by an airlift. What circumstance was responsible for this?"
   },
   "F065": {
     "explanation": "The question refers to the legal framework in Germany for living together as a couple. The protection of minors, age limits and equal rights play a major role in this. Adults are allowed to live together regardless of gender or age difference. However, adult-minor relationships are subject to strict legal restrictions to protect young people. This contextual knowledge helps to legally classify the answer options.",
@@ -1074,17 +1074,17 @@
     "options": {
       "a": "He said a prayer at the Tomb of the Unknown Soldier",
       "b": "He showed his humility before the Warsaw Pact",
-      "c": "He has submitted to the former Allies",
+      "c": "He submitted to the former Allies",
       "d": "He asked Poland and Polish Jews for forgiveness"
     },
-    "question": "What did Willy Brandt want to do with his genuflection in 1970 in the former Jewish ghetto in Warsaw?"
+    "question": "What did Willy Brandt want to express with his genuflection in 1970 in the former Jewish ghetto in Warsaw?"
   },
   "F069": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "You work in the federal government.",
+      "a": "They work in the federal government.",
       "b": "They work in a hospital and earn money in the process.",
-      "c": "They work voluntarily and unpaid in associations and Associations.",
+      "c": "They work voluntarily and unpaid in clubs and associations.",
       "d": "They work as soldiers."
     },
     "question": "Many people in Germany work in their free time on a voluntary basis. What does this mean?"
@@ -1097,7 +1097,7 @@
       "c": "Teacher",
       "d": "Poll worker"
     },
-    "question": "What voluntary work do German citizens have to do? Citizens take over when they are asked to do so?"
+    "question": "Which honorary office must German citizens take on if they are asked to do so?"
   },
   "F071": {
     "explanation": "Important question for life in Germany",
@@ -1107,7 +1107,7 @@
       "c": "about 1150 years ago",
       "d": "about 1700 years ago"
     },
-    "question": "How many years ago was there a Jewish community for the first time. the territory of today's Germany?"
+    "question": "How many years ago was there a Jewish community for the first time on the territory of present-day Germany?"
   },
   "F072": {
     "explanation": "Important question for life in Germany",
@@ -1117,7 +1117,7 @@
       "c": "School Authority.",
       "d": "Health Department."
     },
-    "question": "In case of parenting problems, parents in Germany can get help received from ..."
+    "question": "In case of parenting problems, parents in Germany can get help from the …"
   },
   "F073": {
     "explanation": "Important question for life in Germany",
@@ -1127,7 +1127,7 @@
       "c": "50s",
       "d": "40s"
     },
-    "question": "When was the \"Economic miracle\"?"
+    "question": "When was the \"economic miracle\" in the Federal Republic of Germany?"
   },
   "F074": {
     "explanation": "Important question for life in Germany",
@@ -1137,47 +1137,47 @@
       "c": "Germany's accession to NATO",
       "d": "Germany's obligation to pay reparations"
     },
-    "question": "2007 marked the 50th anniversary of the \"Treaties of Rome\" was celebrated. What was the content of the contracts?"
+    "question": "In 2007, the 50th anniversary of the \"Treaties of Rome\" was celebrated. What was the content of the treaties?"
   },
   "F075": {
     "explanation": "In many German cities, small brass plaques can be found in the sidewalk in front of residential buildings. These stones bear names, dates of life and brief information about people who used to live there. The project was initiated by the artist Gunter Demnig and has a special historical significance. Anyone who \"stumbles\" over this should consciously remember certain chapters of German history and think about the fate of these people.",
     "options": {
-      "a": "to famous German politicians",
-      "b": "of traffic fatalities",
-      "c": "to well-known Jewish musicians",
-      "d": "to the victims of National Socialism"
+      "a": "famous German politicians",
+      "b": "traffic fatalities",
+      "c": "well-known Jewish musicians",
+      "d": "the victims of National Socialism"
     },
     "question": "What do the so-called \"Stolpersteine\" in Germany remind us of?"
   },
   "F076": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Nazi Germany against the Allies",
-      "b": "Europe against the USA",
-      "c": "Northern Germany against Southern Germany",
-      "d": "of the Warsaw Pact against the West"
+      "a": "Nazi Germany from the Allies",
+      "b": "Europe from the USA",
+      "c": "Northern Germany from Southern Germany",
+      "d": "the Warsaw Pact from the West"
     },
-    "question": "What did the phrase \"Iron Curtain\" stand for? For the Isolation.."
+    "question": "What did the phrase \"Iron Curtain\" stand for? For the sealing off of …"
   },
   "F077": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "of a private university",
+      "a": "a private university",
       "b": "an evening grammar school",
-      "c": "of a Hauptschule",
-      "d": "of a university."
+      "c": "a Hauptschule",
+      "d": "a university."
     },
-    "question": "An adult woman wants to graduate from high school in Germany . She can do that at ..."
+    "question": "An adult woman wants to obtain her Abitur later in Germany. She can do that at …"
   },
   "F078": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "9. November",
+      "a": "November 9",
       "b": "July 20",
       "c": "June 17",
-      "d": "1. May"
+      "d": "May 1"
     },
-    "question": "In 1953 there was an uprising in the GDR, which for a long time in the Federal Republic of Germany. When Was that?"
+    "question": "In 1953 there was an uprising in the GDR, which for a long time was commemorated by a public holiday in the Federal Republic of Germany. When was that?"
   },
   "F079": {
     "explanation": "Important question for life in Germany",
@@ -1185,27 +1185,27 @@
       "a": "Children learn everything that is important at work at school. After school, you don't have to continue learning.",
       "b": "Everyone has to stop working earlier because everything changes.",
       "c": "It doesn't matter what you learn.",
-      "d": "Adults have to keep going even after their training Learn."
+      "d": "Adults must keep learning even after their training."
     },
-    "question": "What you need to be able to do for work will change in the future very quickly. What can be done?"
+    "question": "What you need to be able to do for work will change very quickly in the future. What can you do?"
   },
   "F080": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "DDR",
+      "a": "GDR",
       "b": "Third Reich",
       "c": "Prussia",
       "d": "Federal Republic of Germany"
     },
-    "question": "Which German state had a black-red-gold flag with Hammer, compass and wreath of wheat?"
+    "question": "Which German state had a black-red-gold flag with hammer, compass and a wreath of grain?"
   },
   "F081": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "All persons entitled to vote must vote.",
-      "b": "You can accept money if you pay a certain amount of money for it. Candidates elects a specific candidate.",
-      "c": "The voter may not be influenced in the election or lead to a certain votes and have no disadvantages by choice.",
-      "d": "Only people who have never been in prison are allowed to ."
+      "b": "You may accept money if you vote for a certain candidate in return.",
+      "c": "Voters may neither be influenced nor forced to vote in a certain way, and must not suffer any disadvantage because of the election.",
+      "d": "Only people who have never been in prison are allowed to vote."
     },
     "question": "Elections in Germany are free. What does this mean?"
   },
@@ -1235,7 +1235,7 @@
       "a": "Unemployment insurance contributions",
       "b": "Contributions to pension and health insurance",
       "c": "Value added tax",
-      "d": "Payroll tax"
+      "d": "Wage tax"
     },
     "question": "Ms. Frost works as a permanent employee in an office. What does she not have to pay from her salary?"
   },
@@ -1252,19 +1252,19 @@
   "F086": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "is a woman.",
-      "b": "is Catholic.",
-      "c": "is a member of a political party.",
-      "d": "is well educated."
+      "a": "are a woman.",
+      "b": "are Catholic.",
+      "c": "are a member of a political party.",
+      "d": "are well educated."
     },
-    "question": "In Germany you have the best chances of getting a good paid job if you ..."
+    "question": "In Germany, you have the best chance of getting a well-paid job if you …"
   },
   "F087": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "all members of parliament who do not belong to the ruling party/ governing parties.",
+      "a": "all members of parliament who do not belong to the governing party/parties.",
       "b": "the governing parties.",
-      "c": "all parties that passed the 5% hurdle in the last election .",
+      "c": "all parties that passed the 5% hurdle in the last election.",
       "d": "the parliamentary group with the most deputies."
     },
     "question": "In parliament, the term \"opposition\" stands for ..."
@@ -1277,7 +1277,7 @@
       "c": "by the \"Treaties of Rome\"",
       "d": "by the \"London Treaties\""
     },
-    "question": "By which treaties did the Federal Republic of Germany conclude Germany with other states to the European economic community?"
+    "question": "Through which treaties did the Federal Republic of Germany join with other states to form the European Economic Community?"
   },
   "F089": {
     "explanation": "After the Second World War, Germany was divided into two states: the Federal Republic of Germany in the west and the German Democratic Republic in the east. Berlin was in the east, but was also divided. Many people left the GDR via West Berlin, which led to political tensions during the Cold War. In order to stop this exodus, the leadership of the GDR decided to secure the border within Berlin. The question relates to the timing of this historic event.",
@@ -1307,7 +1307,7 @@
       "c": "the works council",
       "d": "the operating group"
     },
-    "question": "Which organization in a company helps employees and Employees in case of problems with the employer/the Employer?"
+    "question": "Which organization in a company helps employees with problems with their employer?"
   },
   "F092": {
     "explanation": "The following question refers to German history and political terms from the 20th century. This is an abbreviation that was often used in connection with the division of Germany after the Second World War. In order to find the right answer, it is helpful to have basic knowledge about the former state division of Germany and its official names.",
@@ -1323,7 +1323,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "It checks whether the child attends a kindergarten.",
-      "b": "A child who is beaten or has to starve can be of the family.",
+      "b": "It can remove a child who is beaten or has to go hungry from the family.",
       "c": "It pays the child benefit to the parents.",
       "d": "It decides which school the child attends."
     },
@@ -1367,7 +1367,7 @@
       "c": "Pension calculation",
       "d": "Health insurance"
     },
-    "question": "The BIZ Career Information Centre at the Federal Agency for Work in Germany helps with the ..."
+    "question": "The BIZ Career Information Centre at the Federal Employment Agency in Germany helps with the …"
   },
   "F098": {
     "explanation": "The question relates to an important historical event in German history. The Berlin Wall separated East and West Berlin for decades during the Cold War. Its opening had major political and social consequences for Germany and Europe. In order to find the right answer, one should deal with the end of the division of Germany and the events surrounding the fall of the Wall.",
@@ -1387,7 +1387,7 @@
       "c": "salary payments",
       "d": "working hours"
     },
-    "question": "You would like to work with a company in Germany for your Terminate the employment relationship. What do you need to consider?"
+    "question": "You want to end your employment with a company in Germany. What do you have to bear in mind?"
   },
   "F100": {
     "explanation": "The question relates to the federal states of the Federal Republic of Germany. Germany is a federal state and consists of 16 federal states with their own governments and administrative structures. The following selection lists several well-known German states, but one option denotes an area that historically or geographically belongs to another state. On this basis, it is to be decided which answer is not a German federal state.",
@@ -1407,7 +1407,7 @@
       "c": "Poland",
       "d": "Morocco"
     },
-    "question": "From which country are most migrants came to Germany?"
+    "question": "From which country have most migrants come to Germany?"
   },
   "F102": {
     "explanation": "Important question for life in Germany",
@@ -1445,15 +1445,15 @@
       "a": "File an action for protection against dismissal",
       "b": "report the employer to the police",
       "c": "continue to work and be friendly to the boss",
-      "d": "an order for payment procedure against the employer Lead"
+      "d": "initiate a payment order procedure against the employer"
     },
-    "question": "What can I do in Germany if my my employer has wrongly dismissed?"
+    "question": "What can I do in Germany if my employer has wrongfully dismissed me?"
   },
   "F106": {
     "explanation": "In Germany, the political system is based on the principle of the separation of powers. State tasks are distributed to different areas in order to control power. Traditionally, a distinction is made between legislation, executive power and jurisdiction. In addition to these state powers, there is often talk of other social actors who have influence on politics and the public without being part of state power.",
     "options": {
       "a": "Government",
-      "b": "Case law",
+      "b": "Judiciary",
       "c": "Legislation",
       "d": "Press"
     },
@@ -1467,7 +1467,7 @@
       "c": "France, Romania, Somalia.",
       "d": "Vietnam, Poland, Mozambique"
     },
-    "question": "In the GDR, it was mainly migrants from ..."
+    "question": "In the GDR, the migrants living there came mainly from …"
   },
   "F108": {
     "explanation": "The following question comes from the field of civic education and tests basic knowledge of the German political system. It refers to the form of government and the basic principles laid down in the Basic Law of the Federal Republic of Germany. In order to find the right answer, one should know how Germany is politically organized and which values and structures characterize the state, for example democracy, federalism and social responsibility.",
@@ -1482,12 +1482,12 @@
   "F109": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "of a Hauptschule",
+      "a": "a Hauptschule",
       "b": "an evening grammar school",
-      "c": "of a university",
-      "d": "of a private university"
+      "c": "a university",
+      "d": "a private university"
     },
-    "question": "A man wants to graduate from high school in Germany at the age of 30 . Where can he do that? On ..."
+    "question": "A 30-year-old man wants to obtain his Abitur later in Germany. Where can he do that? At …"
   },
   "F110": {
     "explanation": "Important question for life in Germany",
@@ -1497,7 +1497,7 @@
       "c": "freedom of religion applies here.",
       "d": "people pay taxes."
     },
-    "question": "In Germany, people are allowed to openly do something against the government because?"
+    "question": "In Germany, people are allowed to openly say something against the government because …"
   },
   "F111": {
     "explanation": "Important question for life in Germany",
@@ -1527,17 +1527,17 @@
       "c": "Undeclared workers",
       "d": "Shift workers"
     },
-    "question": "Foreign workers who are employed in the 50s and 60s by the Federal Republic of Germany were recruited, were called ..."
+    "question": "Foreign workers who were recruited by the Federal Republic of Germany in the 1950s and 1960s were called …"
   },
   "F114": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Senator/Senatorin",
+      "a": "Senator",
       "b": "First Minister",
       "c": "Prime Minister",
-      "d": "Prime Minister"
+      "d": "Minister-President"
     },
-    "question": "How will the heads of government of most federal states in Germany?"
+    "question": "What are the heads of government of most federal states in Germany called?"
   },
   "F115": {
     "explanation": "Important question for life in Germany",
@@ -1547,7 +1547,7 @@
       "c": "are treated like adults.",
       "d": "are not punished."
     },
-    "question": "In Germany, young people from the age of 14 are criminally responsible. The means: young people who are 14 years and older and who are violate criminal laws, ..."
+    "question": "In Germany, young people aged 14 and over are criminally responsible. This means: young people who are 14 years or older and break criminal laws …"
   },
   "F116": {
     "explanation": "This question is about basic knowledge about the German political system. It examines what form of government the Federal Republic of Germany has and how the state is structured. Such questions often come up in politics lessons or naturalization tests to test the understanding of democracy, state organization and historical developments in Germany.",
@@ -1565,7 +1565,7 @@
       "a": "a lay judge",
       "b": "a public prosecutor",
       "c": "a lawyer",
-      "d": "one judge"
+      "d": "a judge"
     },
     "question": "Who advises people in Germany on legal issues and represents them in court?"
   },
@@ -1577,7 +1577,7 @@
       "c": "monitors compliance with the law.",
       "d": "drafts the laws"
     },
-    "question": "What is the main task of the German Federal President? German Federal President? She/he ..."
+    "question": "What is the main task of the German Federal President? He/she …"
   },
   "F119": {
     "explanation": "Important question for life in Germany",
@@ -1587,7 +1587,7 @@
       "c": "Turkey",
       "d": "Spain"
     },
-    "question": "From which country did the first guest workers and Guest workers to Germany?"
+    "question": "From which country did the first guest workers come to the Federal Republic of Germany?"
   },
   "F120": {
     "explanation": "In a religion or general knowledge test, basic terms about various world religions are asked. The question refers to the designation of the house of prayer in Judaism and compares it with houses of prayer of other religions.",
@@ -1617,17 +1617,17 @@
       "c": "Nation.",
       "d": "Cities."
     },
-    "question": "On October 3, Germany celebrates the Day of the Germans ..."
+    "question": "On October 3, Germany celebrates the Day of German …"
   },
   "F123": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "They can go to the police and report the daughter.",
-      "b": "You have the right to send the daughter to her parents' home .",
+      "b": "They have the right to bring their daughter back to the parental home.",
       "c": "They are looking for another man for their daughter.",
-      "d": "They must be aware of the decision of the adult daughter respect."
+      "d": "They must respect the decision of their adult daughter."
     },
-    "question": "A young woman in Germany, 22 years old, lives with her friend together. The woman's parents don't like it, because they don't like the friend. What can parents do? What to do?"
+    "question": "A young woman in Germany, 22 years old, lives with her boyfriend. The woman's parents don't like this because they don't like the boyfriend. What can the parents do?"
   },
   "F124": {
     "explanation": "Germany is a federal state consisting of 16 federal states. These federal states have different responsibilities and rights within the political system. In order to understand which tasks and institutions are regulated at the state level and which are at the federal level, it is important to know the basic structure of the German state structure. The question tests this knowledge.",
@@ -1647,14 +1647,14 @@
       "c": "gives legal advice to citizens",
       "d": "decides with judges on guilt and punishment"
     },
-    "question": "What does a juror do in Germany? He/she ..."
+    "question": "What does a lay judge do in Germany? He/she …"
   },
   "F126": {
     "explanation": "The question refers to state symbols and the heraldry of Germany. Many countries have a heraldic animal that symbolizes their history, values, or power. To choose the right option, basic knowledge of the German national coat of arms and its historical significance is helpful.",
     "options": {
       "a": "Bear",
       "b": "Eagle",
-      "c": "Leo",
+      "c": "Lion",
       "d": "Horse"
     },
     "question": "Which animal is the heraldic animal of the Federal Republic of Germany?"
@@ -1677,7 +1677,7 @@
       "c": "history lessons.",
       "d": "language classes."
     },
-    "question": "In Germany, parents up to the age of 14 can decide whether to attend school on?"
+    "question": "In Germany, parents can decide until their child turns 14 whether the child takes part at school in …"
   },
   "F129": {
     "explanation": "Important question for life in Germany",
@@ -1702,12 +1702,12 @@
   "F131": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "If she doesn't know German, she can't get a driver's license .",
-      "b": "She has to get her driver's license in the country where you speaks their language.",
-      "c": "She may be able to pass the theory exam in her Mother tongue. There are more than ten languages for Selection.",
+      "a": "If she doesn't know German, she can't get a driver's license.",
+      "b": "She has to get her driver's license in the country where her language is spoken.",
+      "c": "She may be able to take the theory test in her mother tongue. There are more than ten languages to choose from.",
       "d": "She must live in Germany for at least ten years before she can get her driver's license."
     },
-    "question": "A young woman wants to get her driver's license. She's scared before the exam because their mother tongue is not German. Which is correct?"
+    "question": "A young woman wants to get her driver's license. She is afraid of the test because her mother tongue is not German. Which is correct?"
   },
   "F132": {
     "explanation": "Important question for life in Germany",
@@ -1715,7 +1715,7 @@
       "a": "to limit bribery in politics",
       "b": "to stimulate economic competition",
       "c": "to prevent political demonstrations",
-      "d": "because it takes into account the different opinions of citizens and citizens"
+      "d": "because this way the different opinions of citizens are represented"
     },
     "question": "Why is there more than one party in a democracy?"
   },
@@ -1723,11 +1723,11 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "the church is responsible for the tax return.",
-      "b": "which is important for statistics in Germany.",
-      "c": "you have to pay more taxes if you don't belong to a church .",
-      "d": "there is a church tax that is paid to the income and wage tax."
+      "b": "it is important for statistics in Germany.",
+      "c": "you have to pay more taxes if you don't belong to a church.",
+      "d": "there is a church tax that is linked to income tax and wage tax."
     },
-    "question": "Why do you have to file a tax return in Germany write down whether you belong to a church or not? Because ..."
+    "question": "Why do you have to state on your tax return in Germany whether you belong to a church or not? Because …"
   },
   "F134": {
     "explanation": "Important question for life in Germany",
@@ -1745,7 +1745,7 @@
       "a": "judiciary.",
       "b": "executive power.",
       "c": "legislative power.",
-      "d": "planning violence."
+      "d": "planning power."
     },
     "question": "In Germany, a judge belongs to the ..."
   },
@@ -1767,14 +1767,14 @@
       "c": "monthly pocket money.",
       "d": "a holiday pass."
     },
-    "question": "In Germany, children from the age of three to entitlement to ..."
+    "question": "In Germany, children from the age of three until they start school are entitled to …"
   },
   "F138": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "The courts make the laws.",
       "b": "Only Germans have to follow the laws.",
-      "c": "All residents and the state must comply with keep the laws.",
+      "c": "All residents and the state must abide by the laws.",
       "d": "The state does not have to abide by the law."
     },
     "question": "Germany is a state governed by the rule of law. What does that mean?"
@@ -1792,12 +1792,12 @@
   "F140": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "the Federal Council",
+      "a": "the Bundesrat",
       "b": "the Federal Constitutional Court",
       "c": "the Federal Convention",
       "d": "the Federal Parliament"
     },
-    "question": "Who elects the Federal President in Germany Federal Presidents ?"
+    "question": "Who elects the Federal President in Germany?"
   },
   "F141": {
     "explanation": "Important question for life in Germany",
@@ -1807,12 +1807,12 @@
       "c": "Executive",
       "d": "Press"
     },
-    "question": "In Germany, state power is divided. For which State power, does a judge work? For the ..."
+    "question": "In Germany, state power is divided. For which branch of state power does a judge work? For the …"
   },
   "F142": {
     "explanation": "In Germany, important political decisions are made by various state bodies. These include institutions that ensure order and law, as well as bodies that set political guidelines or apply laws. In order to understand how new laws are created, it is important to know what the tasks of these bodies are and what role they play in the political system. The following question relates to which body is responsible for adopting new laws.",
     "options": {
-      "a": "the dishes",
+      "a": "the courts",
       "b": "the police",
       "c": "the government",
       "d": "Parliament"
@@ -1843,7 +1843,7 @@
     "explanation": "In Germany, there are various terms in the legal system for processes in court. Some words are used in everyday language, others are legal terms. In order to find the right answer, it is helpful to know what a court case is officially called and which of the terms tend to come from other areas such as administration, technology or documentation.",
     "options": {
       "a": "Protocol",
-      "b": "Process",
+      "b": "Trial",
       "c": "Program",
       "d": "Procedure"
     },
@@ -1867,12 +1867,12 @@
       "c": "Buddhism",
       "d": "Islam"
     },
-    "question": "What is the religion of European and German culture? ?"
+    "question": "Which religion has shaped European and German culture?"
   },
   "F148": {
     "explanation": "The question relates to Germany's political system. In the Federal Republic of Germany, there are various important state organs with different tasks, for example government, parliament and Bundesrat. To find the right answer, you need to know which office the head of state officially represents and, above all, takes on representative tasks.",
     "options": {
-      "a": "the President of the Swiss Confederation",
+      "a": "the Federal President",
       "b": "the President of the Bundestag",
       "c": "the Federal Chancellor",
       "d": "the President of the Bundesrat"
@@ -1897,7 +1897,7 @@
       "c": "Possession of weapons",
       "d": "Law of the Fist"
     },
-    "question": "Which law is one of the fundamental rights in Germany?"
+    "question": "Which right is one of the fundamental rights in Germany?"
   },
   "F151": {
     "explanation": "Important question for life in Germany",
@@ -1933,21 +1933,21 @@
     "explanation": "In Germany, there are clear legal rules that determine the circumstances under which a political party can be banned. These rules serve to protect the free democratic basic order and are intended to ensure that parties do not endanger democratic principles themselves. The following question refers to these legal bases and examines the understanding of which requirements must be met for a party ban.",
     "options": {
       "a": "when it fights against the constitution",
-      "b": "when their program suggests a new direction",
-      "c": "if their election campaign is too expensive",
-      "d": "when she expresses criticism of the head of state"
+      "b": "when its program proposes a new direction",
+      "c": "if its election campaign is too expensive",
+      "d": "when it criticises the head of state"
     },
     "question": "When can a party be banned in Germany?"
   },
   "F155": {
     "explanation": "The question relates to the political and legal system in Germany. This involves the tasks of various state institutions, such as the police, the Bundeswehr and parliament. In order to find the right answer, one should know what responsibilities these bodies have and how they contribute to security, order and legislation in the state. Knowledge from political or social studies lessons helps with understanding.",
     "options": {
-      "a": "to listen to the citizens",
+      "a": "to wiretap the citizens",
       "b": "to defend the country",
-      "c": "Monitor compliance with laws",
+      "c": "to monitor compliance with the laws",
       "d": "to pass the laws"
     },
-    "question": "What is the task of the police in Germany?"
+    "question": "What is one task of the police in Germany?"
   },
   "F156": {
     "explanation": "Important question for life in Germany",
@@ -1972,8 +1972,8 @@
   "F158": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "determines who sits in the Federal Council.",
-      "b": "proposes to the heads of government of the federal states .",
+      "a": "determines who sits in the Bundesrat.",
+      "b": "proposes the heads of government of the federal states.",
       "c": "controls the government.",
       "d": "decides who will become Federal Minister."
     },
@@ -1985,7 +1985,7 @@
       "a": "a member of a municipal council.",
       "b": "a person who has studied law",
       "c": "the deputy of the head of the city",
-      "d": "an honorary judge"
+      "d": "a lay judge"
     },
     "question": "A court lay judge in Germany is ..."
   },
@@ -2022,12 +2022,12 @@
   "F163": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Member of the State Parliament",
+      "a": "Members of the state parliament",
       "b": "Members of the European Parliament",
       "c": "the Federal President",
       "d": "Members of the Bundestag"
     },
-    "question": "Who can you not directly contact as a citizen in Germany? ?"
+    "question": "Whom can you, as a citizen in Germany, not elect directly?"
   },
   "F164": {
     "explanation": "Important question for life in Germany",
@@ -2037,23 +2037,23 @@
       "c": "Council of Elders",
       "d": "Association"
     },
-    "question": "What is the association of members of parliament called in Germany of a party in parliament?"
+    "question": "In Germany, what is the association of a party's members in parliament called?"
   },
   "F165": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "I become a member of a sports club and train my bike .",
-      "b": "I am participating in a citizens' initiative for the preservation of of the bus line or start an initiative yourself.",
+      "a": "I join a sports club and practise cycling.",
+      "b": "I take part in a citizens' initiative to preserve the bus line or start an initiative myself.",
       "c": "I write a letter to the forestry office of the municipality.",
-      "d": "I turn to the tax office because as a taxpayer / taxpayer has a right to the bus line."
+      "d": "I contact the tax office because, as a taxpayer, I have a right to the bus line."
     },
-    "question": "They want to abolish the bus line that always takes you to work . What can you do to maintain the bus line?"
+    "question": "They want to abolish the bus line you always take to work. What can you do to keep the bus line?"
   },
   "F166": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "Work",
-      "b": "Apartment",
+      "b": "Housing",
       "c": "Freedom of religion and conscience",
       "d": "Entertainment"
     },
@@ -2074,20 +2074,20 @@
     "options": {
       "a": "the government",
       "b": "the citizens' assembly",
-      "c": "the Federal Council",
-      "d": "the President of the Swiss Confederation"
+      "c": "the Bundesrat",
+      "d": "the Federal President"
     },
-    "question": "Which body is not one of the constitutional organs Germany?"
+    "question": "Which body is not one of the constitutional organs of Germany?"
   },
   "F169": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "the Bundestag.",
       "b": "the Federal Government.",
-      "c": "the Federal Council.",
+      "c": "the Bundesrat.",
       "d": "the Federal Convention."
     },
-    "question": "The German Länder are involved in the legislation of the Federal with through ..."
+    "question": "The German federal states participate in federal legislation through ..."
   },
   "F170": {
     "explanation": "The Basic Law is the constitution of the Federal Republic of Germany. It contains basic rules for the state as well as central fundamental rights of citizens, such as human dignity, freedom of expression and equality before the law. The following question is intended to examine which statement belongs to these fundamental rights and which statement is not laid down in the Basic Law. A basic understanding of the contents and goals of the Basic Law is helpful for this.",
@@ -2102,12 +2102,12 @@
   "F171": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "You must register the demonstration.",
-      "b": "Maik and Sybille have to found a new club because only Clubs are allowed to demonstrate",
-      "c": "They can't do anything, because demonstrations are in Germany banned in principle",
-      "d": "You don't have to do anything. In Germany, you are allowed to do so at any time demonstrate everywhere."
+      "a": "They must register the demonstration.",
+      "b": "Maik and Sybille have to found a new club because only clubs are allowed to demonstrate",
+      "c": "They can't do anything, because demonstrations are banned in principle in Germany",
+      "d": "They don't have to do anything. In Germany, you are allowed to demonstrate anywhere at any time."
     },
-    "question": "Maik and Sybille want to stay with friends at their German place of residence hold a demonstration on the street. What do they have to do to do beforehand?"
+    "question": "Maik and Sybille want to hold a street demonstration with friends in their German home town. What do they have to do beforehand?"
   },
   "F172": {
     "explanation": "In Germany, education is an important part of the political system. Due to the federal structure, responsibilities are divided between the federal government, the states and other actors. Especially in the school sector, there are clear legal regulations that determine who makes decisions about curricula, school types and organization. In order to find the right answer, you have to know how the German state is structured and which level takes on which tasks.",
@@ -2132,12 +2132,12 @@
   "F174": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "if this means that new parties are elected to the Federal Council .",
+      "a": "easier if it brings new parties into the Bundesrat.",
       "b": "easier if it is a rich federal state.",
       "c": "more difficult if the majority in the Bundestag changes.",
       "d": "more difficult if it means that the majority in the Bundesrat is changed."
     },
-    "question": "In Germany, a change of government in a federal state have an impact on federal politics. Governing will ..."
+    "question": "In Germany, a change of government in a federal state can have an impact on federal politics. Governing becomes ..."
   },
   "F175": {
     "explanation": "Important question for life in Germany",
@@ -2147,7 +2147,7 @@
       "c": "Protection of the family",
       "d": "Asylum"
     },
-    "question": "Which fundamental right applies in Germany only to Foreigners? The fundamental right to ..."
+    "question": "Which fundamental right applies in Germany only to foreigners? The fundamental right to ..."
   },
   "F176": {
     "explanation": "Imagine you move to a new apartment or another city within Germany. In addition to the move itself, there are also legal obligations that must be fulfilled. The state wants to know where people live in order to regulate administrative matters correctly. In this context, the question arises as to which authority you have to officially register your new address with.",
@@ -2164,10 +2164,10 @@
     "options": {
       "a": "Judiciary",
       "b": "Directive",
-      "c": "Legislative",
+      "c": "Legislature",
       "d": "Executive"
     },
-    "question": "What is not state authority in Germany?"
+    "question": "What is not a branch of state power in Germany?"
   },
   "F178": {
     "explanation": "In Germany, political parties are often referred to by abbreviations, such as CDU, SPD or CSU. In order to understand political news, ballot papers or historical texts, it is important to know what these abbreviations stand for. The question refers to the meaning of the abbreviation \"CSU\" and tests knowledge of the German party system and its designations, especially in connection with Christian parties.",
@@ -2192,9 +2192,9 @@
   "F180": {
     "explanation": "This question refers to the German Basic Law, the Constitution of the Federal Republic of Germany. It establishes fundamental rights and values, in particular the protection of human dignity and the type of punishment that can be permissed. To answer the question, it is necessary to know which forms of punishment and sanctions are permitted or expressly prohibited under the Basic Law. Knowledge of the articles on human rights and criminal law is helpful for this.",
     "options": {
-      "a": "the torture",
-      "b": "the fine",
-      "c": "the corporal punishment",
+      "a": "torture",
+      "b": "a fine",
+      "c": "corporal punishment",
       "d": "the death penalty"
     },
     "question": "What is compatible with the German Basic Law?"
@@ -2207,17 +2207,17 @@
       "c": "to the registry office",
       "d": "to the Employment Agency"
     },
-    "question": "Where do you have to go first in Germany when you get married ?"
+    "question": "Where do you have to go first in Germany if you want to get married?"
   },
   "F182": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "the party will receive more seats in parliament.",
-      "b": "greater is the risk of having to form a coalition.",
-      "c": "it can have fewer first votes.",
-      "d": "more direct candidates of the party enter parliament."
+      "a": "more seats the party receives in parliament.",
+      "b": "greater the risk of having to form a coalition.",
+      "c": "fewer first votes it can have.",
+      "d": "more of the party's direct candidates enter parliament."
     },
-    "question": "The more \"second votes\" a party receives in a Bundestag election the more ..."
+    "question": "The more \"second votes\" a party receives in a Bundestag election, the ..."
   },
   "F183": {
     "explanation": "The question refers to a picture of an important state building in Germany. On the basis of architectural features, the surroundings and well-known landmarks, it should be possible to identify which central constitutional body or political institution is represented. The answer options refer to important seats of government and institutions in various German cities. The aim is to correctly assign the depicted building.",
@@ -2235,19 +2235,19 @@
       "a": "to NATO",
       "b": "to the Western Powers",
       "c": "to the non-aligned states",
-      "d": "on the Warsaw Pact"
+      "d": "to the Warsaw Pact"
     },
     "question": "To whom did the GDR belong during the \"Cold War\"?"
   },
   "F185": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "No, because freedom of the press is a fundamental right. It can cannot be abolished",
-      "b": "No, because only the Federal Council can guarantee freedom of the press abolish.",
-      "c": "Yes, but for this to happen, two-thirds of the members of parliament in the Bundestag be in favor",
+      "a": "No, because freedom of the press is a fundamental right. It cannot be abolished",
+      "b": "No, because only the Bundesrat can abolish freedom of the press.",
+      "c": "Yes, but for that, two-thirds of the members of the Bundestag must be in favor",
       "d": "Yes, if more than half of the members of the Bundestag are in favor."
     },
-    "question": "A party in the German Bundestag wants freedom of the press abolish. Is that possible?"
+    "question": "A party in the German Bundestag wants to abolish freedom of the press. Is that possible?"
   },
   "F186": {
     "explanation": "Important question for life in Germany",
@@ -2264,10 +2264,10 @@
     "options": {
       "a": "at 10 p.m.",
       "b": "When the sun goes down",
-      "c": "at 0 o'clock, midnight",
+      "c": "at 0:00, midnight",
       "d": "when the neighbors go to sleep"
     },
-    "question": "When does the statutory night's rest begin in Germany?"
+    "question": "When do the statutory night-time quiet hours begin in Germany?"
   },
   "F188": {
     "explanation": "Important question for life in Germany",
@@ -2294,10 +2294,10 @@
     "options": {
       "a": "the government may lose its majority.",
       "b": "the Federal President must first give his/her consent.",
-      "c": "the voters of these members of parliament may still Vote once.",
-      "d": "they are no longer allowed to attend the sittings of the Parliament Participate"
+      "c": "the voters of these members of parliament may vote again.",
+      "d": "they are no longer allowed to take part in the sessions of parliament"
     },
-    "question": "When members of the German Bundestag change, ..."
+    "question": "When members of the German Bundestag change their parliamentary group, ..."
   },
   "F191": {
     "explanation": "Important question for life in Germany",
@@ -2305,9 +2305,9 @@
       "a": "Constitutional Treaty",
       "b": "Code of Law",
       "c": "Basic Law",
-      "d": "Bundesverfassung"
+      "d": "Federal Constitution"
     },
-    "question": "How will the Constitution of the Federal Republic of Germany be ?"
+    "question": "What is the constitution of the Federal Republic of Germany called?"
   },
   "F192": {
     "explanation": "Important question for life in Germany",
@@ -2315,9 +2315,9 @@
       "a": "I threaten the person.",
       "b": "I can't do anything.",
       "c": "I have to put up with this treatment.",
-      "d": "I can contact the head of the authority complain."
+      "d": "I can complain to the head of the authority."
     },
-    "question": "What should you do if you are informed by your contact person / Your contact person in a German authority be treated?"
+    "question": "What should you do if you are treated badly by your contact person at a German authority?"
   },
   "F193": {
     "explanation": "Important question for life in Germany",
@@ -2325,47 +2325,47 @@
       "a": "the President of the Bundestag",
       "b": "the President of the Federal Constitutional Court",
       "c": "the President of the Bundesrat",
-      "d": "the President of the Swiss Confederation"
+      "d": "the Federal President"
     },
-    "question": "Who appoints the ministers of the Federal government?"
+    "question": "Who appoints the ministers of the Federal Government in Germany?"
   },
   "F194": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "of CSU, Die LINKE and Bündnis 90/Die Grünen in a Government",
-      "b": "of the parliamentary groups of the CDU and SPD",
+      "a": "of CSU, Die LINKE and Bündnis 90/Die Grünen in a government",
+      "b": "of the CDU and SPD parliamentary groups in the Bundestag",
       "c": "of the CDU and CSU parliamentary groups in the Bundestag",
-      "d": "of SPD, FDP and Bündnis 90/Die Grünen in one government"
+      "d": "of SPD, FDP and Bündnis 90/Die Grünen in a government"
     },
-    "question": "What is called a \"traffic light coalition\" in Germany? The Collaboration ..."
+    "question": "What is called a \"traffic light coalition\" in Germany? The cooperation ..."
   },
   "F195": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "The GDR occupied the Federal Republic of Germany.",
-      "b": "The western federal states have joined the GDR.",
+      "b": "The western federal states joined the GDR.",
       "c": "The Federal Republic of Germany occupied the GDR.",
-      "d": "Today's five eastern federal states are the Federal Republic of Germany."
+      "d": "Today's five eastern federal states joined the Federal Republic of Germany."
     },
-    "question": "How did the Federal Republic of Germany and the GDR become a State?"
+    "question": "How did the Federal Republic of Germany and the GDR become one state?"
   },
   "F196": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "the address of the nearest public order office.",
-      "b": "Rules for the use of public.",
+      "b": "Rules for the use of public transport.",
       "c": "all tenants in the building.",
-      "d": "Rules that all residents adhere to ."
+      "d": "Rules that all residents must follow."
     },
-    "question": "In most apartment buildings in Germany there is a \"House rules\". What does such \"house rules\" say? They calls"
+    "question": "Most apartment buildings in Germany have \"house rules\". What do such \"house rules\" contain? They list"
   },
   "F197": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "can express my opinion in letters to the editor.",
-      "b": "insulted passers-by on the street.",
-      "c": "may only express my opinion as long as I am government.",
-      "d": "Nazi, Hamas or Islamic State symbols in public ."
+      "a": "can express my opinion on the internet.",
+      "b": "may insult passers-by on the street.",
+      "c": "may only express my opinion as long as I do not contradict the government.",
+      "d": "may wear Nazi, Hamas or Islamic State symbols in public."
     },
     "question": "Freedom of expression in Germany means that I ..."
   },
@@ -2377,37 +2377,37 @@
       "c": "a proposal of the USSR",
       "d": "a resolution of the Zionist Congress"
     },
-    "question": "On what legal basis was the State of Israel ?"
+    "question": "On what legal basis was the State of Israel founded?"
   },
   "F199": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "They pass on interim results to the media.",
-      "b": "They help old people to vote in the Voting booth.",
+      "b": "They help old people to vote in the voting booth.",
       "c": "They count the votes after the end of the election.",
       "d": "They write the election notifications before the election."
     },
-    "question": "What is the task of poll workers in Germany?"
+    "question": "What is one task of poll workers in Germany?"
   },
   "F200": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "file an objection.",
       "b": "throw away the notice.",
-      "c": "wait until another decision comes.",
+      "c": "wait until another notice comes.",
       "d": "do nothing."
     },
-    "question": "If you appeal against a false tax assessment in Germany want to defend yourself, you must ..."
+    "question": "If you want to challenge an incorrect tax assessment in Germany, you must ..."
   },
   "F201": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "on the European Defence Community.",
+      "a": "to the European Defence Community.",
       "b": "to the Warsaw Pact.",
       "c": "to the European Union.",
       "d": "to OPEC."
     },
-    "question": "With the accession of the GDR to the Federal Republic of Germany, the new federal states now also ..."
+    "question": "With the accession of the GDR to the Federal Republic of Germany, the new federal states now also belong ..."
   },
   "F202": {
     "explanation": "The Basic Law is the constitution of the Federal Republic of Germany and sets out the basic rights and duties of citizens. It protects the freedom of the individual and sets clear limits for state action. In this context, the question deals with which actions or conditions are expressly prohibited. The possible answers relate to different aspects such as work, freedom of occupation and duties towards the state.",
@@ -2424,8 +2424,8 @@
     "options": {
       "a": "Judiciary.",
       "b": "Directive.",
-      "c": "executive.",
-      "d": "Legislative."
+      "c": "Executive.",
+      "d": "Legislature."
     },
     "question": "In Germany, the Bundestag and the Bundesrat are part of the ..."
   },
@@ -2437,17 +2437,17 @@
       "c": "They count the votes after the end of the election.",
       "d": "They help children and old people to vote."
     },
-    "question": "In Germany, volunteer poll workers and Election workers at the elections. What is a task of Poll workers?"
+    "question": "In Germany, volunteer poll workers help at elections. What is one task of poll workers?"
   },
   "F205": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "I send the invoice back to the authority.",
-      "b": "I leave the bill behind.",
-      "c": "I file an objection with the authorities.",
+      "b": "I leave the bill lying there.",
+      "c": "I file an objection with the authority.",
       "d": "I go to the tax office with the invoice."
     },
-    "question": "What do you do if you receive a false invoice from a German authority?"
+    "question": "What do you do if you receive an incorrect bill from a German authority?"
   },
   "F206": {
     "explanation": "The question refers to the Cold War period, when Germany was divided into two states: the Federal Republic of Germany (FRG) in the west and the German Democratic Republic (GDR) in the east. Both belonged to different political and military alliances, each of which was shaped by the great powers of the USA and the Soviet Union. Knowledge of these alliances helps to understand the foreign policy orientation of the GDR.",
@@ -2457,7 +2457,7 @@
       "c": "in the Confederation of the Rhine",
       "d": "in the European Alliance"
     },
-    "question": "In which military alliance was the GDR a member?"
+    "question": "Which military alliance was the GDR a member of?"
   },
   "F207": {
     "explanation": "Important question for life in Germany",
@@ -2482,12 +2482,12 @@
   "F209": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "European elections.",
+      "a": "European election.",
       "b": "State election.",
       "c": "Bundestag election.",
-      "d": "Municipal elections."
+      "d": "Municipal election."
     },
-    "question": "When the parliament of a German federal state is elected, that's what you call ..."
+    "question": "When the parliament of a German federal state is elected, this is called ..."
   },
   "F210": {
     "explanation": "The question relates to German history in the 20th century, in particular to the period of German division during the Cold War. In East and West Germany, there were different political systems with their own state institutions. The term \"Stasi\" often appears in historical reports, films and discussions about surveillance, secret services and the GDR. The answer options are given by various organizations and institutions from different eras.",
@@ -2512,12 +2512,12 @@
   "F212": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Have been in the Federal Republic of Germany for at least 3 years lives.",
+      "a": "has lived in the Federal Republic of Germany for at least 3 years.",
       "b": "is a citizen of the Federal Republic of Germany and is at least 21 years old.",
       "c": "lives in the Federal Republic of Germany and wishes to vote.",
       "d": "is a citizen of the Federal Republic of Germany and is at least 18 years old."
     },
-    "question": "In a Bundestag election in Germany, everyone is allowed to vote, the ..."
+    "question": "In a Bundestag election in Germany, anyone may vote who ..."
   },
   "F213": {
     "explanation": "Important question for life in Germany",
@@ -2535,7 +2535,7 @@
       "a": "the tax office",
       "b": "the police",
       "c": "the ministries",
-      "d": "the dishes"
+      "d": "the courts"
     },
     "question": "What does not belong to the executive branch in Germany?"
   },
@@ -2567,7 +2567,7 @@
       "c": "extend the warranty",
       "d": "replace the device without being asked"
     },
-    "question": "You bought a television in Germany. At home unpack the TV, but it doesn't work. The TV is broken. What can you do?"
+    "question": "You bought a television in Germany. At home you unpack the TV, but it doesn't work. The TV is broken. What can you do?"
   },
   "F218": {
     "explanation": "Important question for life in Germany",
@@ -2577,7 +2577,7 @@
       "c": "the right to life",
       "d": "Freedom of expression"
     },
-    "question": "Which fundamental right is enshrined in Article 1 of the Basic Law of the Federal Republic of Germany guaranteed?"
+    "question": "Which fundamental right is guaranteed in Article 1 of the Basic Law of the Federal Republic of Germany?"
   },
   "F219": {
     "explanation": "The question relates to the state structure of the Federal Republic of Germany in the present. It requires basic knowledge of the political system, the federal organization and historical developments in Germany. There is a choice of possible answers that describe different forms of government or historical conditions, for example from the post-war period or from other countries. The aim is to examine how Germany is politically and administratively structured today.",
@@ -2612,7 +2612,7 @@
   "F222": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "You are only allowed to dress lightly in public .",
+      "a": "You may only move about in public lightly dressed.",
       "b": "You can choose your own place of residence.",
       "c": "You can change your profession.",
       "d": "You can choose another religion."
@@ -2634,10 +2634,10 @@
     "options": {
       "a": "to control the federal government.",
       "b": "to elect the Federal Chancellor.",
-      "c": "Draft laws.",
+      "c": "to draft laws.",
       "d": "to form the Federal Cabinet."
     },
-    "question": "It is not one of the tasks of the German Bundestag to ..."
+    "question": "It is not one of the tasks of the German Bundestag ..."
   },
   "F225": {
     "explanation": "Important question for life in Germany",
@@ -2657,7 +2657,7 @@
       "c": "tolerant.",
       "d": "based on the rule of law."
     },
-    "question": "A party in Germany is pursuing the goal of preventing a dictatorship . It is then ..."
+    "question": "A party in Germany is pursuing the goal of establishing a dictatorship. It is then ..."
   },
   "F227": {
     "explanation": "The question comes from the field of general knowledge and political education. It refers to the official state name of Germany as used in laws, international treaties and historical documents. In order to find the right answer, it is helpful to have a basic knowledge of the political structure and the form of government in Germany, as well as to know how the official name differs from colloquial terms.",
@@ -2677,7 +2677,7 @@
       "c": "Foreign policy",
       "d": "Economic policy"
     },
-    "question": "In Germany, what is above all a task of the Federal states?"
+    "question": "In Germany, what is above all a task of the federal states?"
   },
   "F229": {
     "explanation": "The question relates to the German social security system, which includes central benefits such as health, pension, unemployment and long-term care insurance. In order to maintain these social security systems, the state needs regular revenues. In political and economic lessons, the sources of this funding and the role played by citizens and employers are often discussed.",
@@ -2692,12 +2692,12 @@
   "F230": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "No one may sue persons if they are disadvantaged .",
-      "b": "No one may be discriminated against because of a disability, for example. .",
-      "c": "It is applicable to all law, disadvantaged groups annually To donate money.",
-      "d": "It is permissible to discriminate against other persons if sufficient there are personal reasons for doing so."
+      "a": "No one may sue people if they have been disadvantaged.",
+      "b": "No one may be disadvantaged because of a disability, for example.",
+      "c": "It is law for everyone to donate money to disadvantaged groups every year.",
+      "d": "It is permissible to disadvantage other people if there are sufficient personal reasons for doing so."
     },
-    "question": "What does the principle of Equal treatment?"
+    "question": "What does the principle of equal treatment mean in Germany?"
   },
   "F231": {
     "explanation": "In Germany, political elections take place according to fixed democratic principles. These rules are intended to ensure that all citizens eligible to vote can cast their votes on an equal footing and without pressure. The question tests knowledge about these electoral principles and whether it is understood which characteristics elections may have and which may not. The answer options describe different characteristics, only one of which applies.",
@@ -2714,8 +2714,8 @@
     "options": {
       "a": "because there are different schools in the federal states",
       "b": "because there are only state schools in Germany",
-      "c": "because it is his task according to the Basic Law",
-      "d": "because all pupils have a school-leaving certificate must have"
+      "c": "because it is its task according to the Basic Law",
+      "d": "because all pupils must have a school-leaving certificate"
     },
     "question": "Why does the state control the school system in Germany?"
   },
@@ -2737,7 +2737,7 @@
       "c": "the right to remain silent",
       "d": "the secrecy of correspondence"
     },
-    "question": "You have deliberately opened a letter in Germany that is addressed to another person. What do you not have Noticed?"
+    "question": "You have deliberately opened a letter in Germany that is addressed to another person. What have you not respected?"
   },
   "F235": {
     "explanation": "In Germany, social security refers to state measures that protect people from basic life risks, such as illness, unemployment or old age. There are different types of insurance for this. Some are part of the statutory social system, others serve the private protection of property or against claims for damages. The aim of the question is to identify which of the above-mentioned insurances contributes to the social security of the population.",
@@ -2752,9 +2752,9 @@
   "F236": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "voted for most men by a majority.",
-      "b": "get the most votes among blue-collar workers .",
-      "c": "received the most first votes for their chancellor candidate Chancellor candidate.",
+      "a": "the majority of men voted for.",
+      "b": "got the most votes among workers.",
+      "c": "received the most first votes for its candidate for chancellor.",
       "d": "gets the most votes."
     },
     "question": "Elections in Germany are won by the party that ..."
@@ -2767,7 +2767,7 @@
       "c": "City councillors",
       "d": "District administrators"
     },
-    "question": "The Federal Republic of Germany has adopted a three-stage Administrative structure. What is the name of the lowest political level?"
+    "question": "The Federal Republic of Germany has a three-tier administrative structure. What is the lowest political level called?"
   },
   "F238": {
     "explanation": "The following question refers to basic knowledge of national symbols of Germany. National flags have fixed colors that have grown historically and play an important role in identity, history, and state representation. To find the right answer, you should know what the flag of Germany looks like and what colors are officially used.",
@@ -2784,10 +2784,10 @@
     "options": {
       "a": "has no experience in this profession.",
       "b": "doesn't speak English.",
-      "c": "mother.",
+      "c": "is a mother.",
       "d": "has too high salary expectations."
     },
-    "question": "A woman who has a two-year-old child applies for a job in Germany by one job. What is an example of Discrimination? The only reason she doesn't get the job is because they ..."
+    "question": "A woman who has a two-year-old child applies for a job in Germany. What is an example of discrimination? She does not get the job only because she ..."
   },
   "F240": {
     "explanation": "In Germany, democratic elections are a fundamental part of the political system. All citizens entitled to vote have the right to cast their vote. It is a crucial element of civil rights that allows people to influence the political landscape. Although participation in elections is considered a civic duty, it is not mandatory. Therefore, the correct answer is that it is a right to participate in elections. In discussions about democracy and citizen participation, it is often emphasized how important this right is for the functioning of a democratic society.",
@@ -2802,7 +2802,7 @@
   "F241": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Central government.",
+      "a": "Centralised state.",
       "b": "Union of States.",
       "c": "Federal State.",
       "d": "Confederation of States."
@@ -2817,7 +2817,7 @@
       "c": "He/she conducts the business of government.",
       "d": "He/she selects the ministers."
     },
-    "question": "The German Federal President Gustav Heinemann gives Helmut Schmidt received the certificate of appointment as German Federal Chancellor. What is one of the tasks of the German Federal President?"
+    "question": "In 1974, German Federal President Gustav Heinemann hands Helmut Schmidt the certificate of appointment as German Federal Chancellor. What is one of the tasks of the German Federal President?"
   },
   "F243": {
     "explanation": "The phrase \"Chancellor of German Unity\" refers to the political leadership of the Federal Republic of Germany during the process of reunification of East and West Germany in 1990. During this time, important domestic and foreign policy decisions were necessary to establish state unity. The question asks which of the named chancellors is closely associated with this historic event.",
@@ -2834,16 +2834,16 @@
     "options": {
       "a": "has too high salary expectations.",
       "b": "has no experience.",
-      "c": "in a wheelchair.",
+      "c": "uses a wheelchair.",
       "d": "doesn't speak English."
     },
-    "question": "A man in a wheelchair has applied for a job as an accountant . What is an example of discrimination? He gets the only reason he did not get the job was because he ..."
+    "question": "A man in a wheelchair has applied for a job as an accountant. What is an example of discrimination? He does not get the job only because he ..."
   },
   "F245": {
     "explanation": "In Germany, there are various rights in connection with elections. These concern both the possibility of participating in an election and being allowed to stand as candidates. Many people hear terms such as \"active\" and \"passive suffrage\", but do not know exactly what is meant by them. To understand the difference, it is important to know what rights citizens have in Bundestag, state or local elections.",
     "options": {
       "a": "You have to go to the counting of the votes.",
-      "b": "You can choose.",
+      "b": "You can vote.",
       "c": "You can be elected.",
       "d": "You have to vote."
     },
@@ -2852,12 +2852,12 @@
   "F246": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "at Schloss Meseberg, the guest house of the Federal Government, in order to state guests.",
-      "b": "in Berlin, because the Federal Chancellery and the Bundestag.",
-      "c": "at Bellevue Palace, the official residence of the President of the Swiss Confederation Federal Presidents to receive state guests.",
-      "d": "in Bonn, because the Federal Chancellery and the Bundestag."
+      "a": "at Schloss Meseberg, the guest house of the Federal Government, to receive state guests.",
+      "b": "in Berlin, because the Federal Chancellery and the Bundestag are located there.",
+      "c": "at Bellevue Palace, the official residence of the Federal President, to receive state guests.",
+      "d": "in Bonn, because the Federal Chancellery and the Bundestag are located there."
     },
-    "question": "Where is the German Chancellor Chancellor most often? Most often, he/she is..."
+    "question": "Where does the German Federal Chancellor spend most of his/her time? Most often, he/she is ..."
   },
   "F247": {
     "explanation": "The question refers to the German national anthem and its historical background. She checks which sequence of words opens the anthem. It is important to know that the national anthem comes from the \"Deutschlandlied\" and only a certain verse is officially sung.",
@@ -2877,7 +2877,7 @@
       "c": "the federal eagle",
       "d": "the flag of the city of Berlin"
     },
-    "question": "Which symbol is to be found in the plenary hall of the German Bundestag? see?"
+    "question": "Which symbol can be seen in the plenary hall of the German Bundestag?"
   },
   "F249": {
     "explanation": "Important question for life in Germany",
@@ -2887,17 +2887,17 @@
       "c": "Free movement of persons",
       "d": "Freedom of expression"
     },
-    "question": "Two friends want to go to a public swimming pool in Germany. Both have dark skin and are therefore not allowed in. What is the right in this Situation violated? The right to ..."
+    "question": "Two friends want to go to a public swimming pool in Germany. Both have dark skin and are therefore not allowed in. Which right is violated in this situation? The right to ..."
   },
   "F250": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "active right to vote.",
-      "b": "active election campaign.",
+      "b": "active campaigning.",
       "c": "active election campaign.",
       "d": "active election process."
     },
-    "question": "If you vote in a Bundestag election in Germany that means ..."
+    "question": "If you are allowed to vote in a Bundestag election in Germany, this is called ..."
   },
   "F251": {
     "explanation": "Important question for life in Germany",
@@ -2907,14 +2907,14 @@
       "c": "Friedrich Merz",
       "d": "Ursula von der Leyen"
     },
-    "question": "What is the name of the current Chancellor Chancellor of Germany?"
+    "question": "What is the name of the current Federal Chancellor of Germany?"
   },
   "F252": {
     "explanation": "The question relates to the German insurance system. There are different types of insurance in Germany, for example private and public insurance. Some insurance policies are designed to cover personal risks, while others are part of state social security. In order to find the right answer, it is important to know which insurances are regulated by law and what tasks they have, especially in connection with illness, care and social security.",
     "options": {
       "a": "Household contents insurance",
       "b": "Liability and fire insurance",
-      "c": "Social Security",
+      "c": "Social insurance",
       "d": "Accident insurance"
     },
     "question": "To which insurance does long-term care insurance belong?"
@@ -2927,17 +2927,17 @@
       "c": "1933 to 1945",
       "d": "1919 to 1927"
     },
-    "question": "In what period did the German Democratic Republic exist? (GDR)?"
+    "question": "In what period did the German Democratic Republic (GDR) exist?"
   },
   "F254": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "he has no experience in the profession.",
       "b": "he has dark skin.",
-      "c": "his knowledge of German is too low.",
+      "c": "his knowledge of German is insufficient.",
       "d": "he has too high salary expectations."
     },
-    "question": "A man with dark skin applies for a job as a Waiter in a restaurant in Germany. What is an example for discrimination? The only reason he doesn't get the job is because ..."
+    "question": "A man with dark skin applies for a job as a waiter in a restaurant in Germany. What is an example of discrimination? He does not get the job only because ..."
   },
   "F255": {
     "explanation": "Important question for life in Germany",
@@ -2947,24 +2947,24 @@
       "c": "5%",
       "d": "6%"
     },
-    "question": "What percentage of second votes must parties receive at least to be elected to the German Bundestag?"
+    "question": "What minimum percentage of second votes must parties receive to be elected to the German Bundestag?"
   },
   "F256": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "It provides all residents with free Newspapers.",
-      "b": "He produces cars and buses.",
-      "c": "He builds roads and schools.",
-      "d": "He sells food and clothing."
+      "a": "It provides all residents with free newspapers.",
+      "b": "It produces cars and buses.",
+      "c": "It builds roads and schools.",
+      "d": "It sells food and clothing."
     },
-    "question": "The German state has many tasks. Which task belongs To this?"
+    "question": "The German state has many tasks. Which task is one of them?"
   },
   "F257": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "CDU/CSU and AfD.",
       "b": "Die Linke and Bündnis 90/Die Grünen.",
-      "c": "Alliance 90/The Greens and SPD.",
+      "c": "Bündnis 90/Die Grünen and SPD.",
       "d": "Die Linke and CDU/CSU."
     },
     "question": "The two largest parliamentary groups in the German Bundestag are currently ..."
@@ -2987,17 +2987,17 @@
       "c": "6",
       "d": "7"
     },
-    "question": "How many federal states came to the reunification in 1990? Federal Republic of Germany?"
+    "question": "How many federal states joined the Federal Republic of Germany at reunification in 1990?"
   },
   "F260": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "It promotes athletes.",
-      "b": "He supports museums.",
-      "c": "He pays child benefit.",
+      "b": "It supports museums.",
+      "c": "It pays child benefit.",
       "d": "It pays for vacation trips for all nationals."
     },
-    "question": "The German state has many tasks. Which task belongs not to that?"
+    "question": "The German state has many tasks. Which task is not one of them?"
   },
   "F261": {
     "explanation": "The following question comes from the field of political education and aims to test basic knowledge about anti-Semitism. It helps to identify which actions or statements are considered discriminatory against Jews and which are not. It is important to distinguish between cultural participation, sporting competition, political criticism and clearly anti-Semitic attitudes or denials of historical facts.",
@@ -3047,7 +3047,7 @@
       "c": "1971",
       "d": "1990"
     },
-    "question": "The Federal Republic of Germany has closed the borders of today since ..."
+    "question": "The Federal Republic of Germany has had its present borders since ..."
   },
   "F266": {
     "explanation": "The question relates to Germany's political system. In the Federal Republic of Germany, there are different state offices with clear tasks. The head of state is not the head of government, but primarily assumes representative and formal functions. The answer options contain well-known German politicians from different offices and periods, so that up-to-date political knowledge is required.",
@@ -3062,27 +3062,27 @@
   "F267": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Each person can decide whether to vote without coercion and who she wants to vote for.",
+      "a": "Every person can decide without coercion whether they want to vote and whom they want to vote for.",
       "b": "I am free to decide where I want to vote.",
-      "c": "All convicted offenders are not allowed to .",
-      "d": "If I want to vote, my employer/employer must Employer give me time off"
+      "c": "No convicted offenders are allowed to vote.",
+      "d": "If I want to vote, my employer must give me time off"
     },
     "question": "Elections in Germany are free. What does this mean?"
   },
   "F268": {
     "explanation": "The question relates to fundamental principles of the German state order. Political education explains where state power in a democracy comes from. Concepts such as the Basic Law, democratic elections and the role of citizens are central to this. The term \"popular sovereignty\" plays an important role in understanding how political decisions are legitimized and which institutions or individuals are the bearers of state power.",
     "options": {
-      "a": "Prussian king.",
-      "b": "Federal Constitutional Court.",
-      "c": "Volke.",
-      "d": "Bundestag."
+      "a": "the Prussian king.",
+      "b": "the Federal Constitutional Court.",
+      "c": "the people.",
+      "d": "the Bundestag."
     },
     "question": "What does \"popular sovereignty\" mean? All state power proceeds from ..."
   },
   "F269": {
     "explanation": "The following question refers to traditional customs in Germany. Easter is an important Christian festival that celebrates the spring and resurrection of Jesus Christ. During this period, there are various typical traditions that can vary depending on the region. The answer options describe various actions, only one of which is actually one of the well-known Easter customs in Germany.",
     "options": {
-      "a": "Shoot missiles into the air",
+      "a": "shoot rockets into the air",
       "b": "to decorate a Christmas tree",
       "c": "Putting pumpkins in front of the door",
       "d": "Paint eggs"
@@ -3092,12 +3092,12 @@
   "F270": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "to the adoption of the Basic Law",
-      "b": "to the victims of National Socialism",
-      "c": "at the end of the Second World War",
-      "d": "to the reunification of Germany"
+      "a": "the adoption of the Basic Law",
+      "b": "the victims of National Socialism (day of the liberation of the Auschwitz extermination camp)",
+      "c": "the end of the Second World War",
+      "d": "the reunification of Germany"
     },
-    "question": "January 27 is an official day of remembrance in Germany. What does this day remind us of?"
+    "question": "January 27 is an official day of remembrance in Germany. What does this day commemorate?"
   },
   "F271": {
     "explanation": "The question refers to German politics and parties. There are several important political parties in Germany, which are often referred to by abbreviations. In order to understand political news, elections or historical developments, it is important to know what these abbreviations stand for. The following question tests this basic knowledge.",
@@ -3177,17 +3177,17 @@
       "c": "NATO eastward expansion",
       "d": "German reunification"
     },
-    "question": "How will the accession of the GDR to the Federal Republic of Germany be Year 1990 commonly called?"
+    "question": "What is the accession of the GDR to the Federal Republic of Germany in 1990 commonly called?"
   },
   "F279": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Underlying asset.",
+      "a": "Base value.",
       "b": "5% hurdle.",
       "c": "Directive.",
       "d": "Admission limit."
     },
-    "question": "A party wants to enter the German Bundestag. However, it must have a minimum share of votes. That means ..."
+    "question": "A party wants to enter the German Bundestag. However, it must have a minimum share of votes. This is called ..."
   },
   "F280": {
     "explanation": "The question refers to basic knowledge of the German political system. There are various parties in German politics, which are often referred to by abbreviations. In order to understand political news, elections or historical developments, it is important to know what these abbreviations stand for. The following question tests this basic knowledge.",
@@ -3207,17 +3207,17 @@
       "c": "Thanksgiving.",
       "d": "the Day of Repentance and Prayer."
     },
-    "question": "In Germany, the last four weeks before Christmas ..."
+    "question": "In Germany, the last four weeks before Christmas are called ..."
   },
   "F282": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "publicly criticize Israel's policies",
-      "b": "hanging an Israeli flag on the Private property",
+      "b": "hanging an Israeli flag on private property",
       "c": "the public call for the destruction of Israel",
       "d": "a discussion about Israel's policy"
     },
-    "question": "What actions relating to the State of Israel are Germany banned?"
+    "question": "Which actions relating to the State of Israel are banned in Germany?"
   },
   "F283": {
     "explanation": "The question refers to the German party system and common political abbreviations. In Germany, there are several parties that are often referred to only by their initials, for example in news, election programs or in lessons. In order to better understand political texts and discussions, it is important to know what these abbreviations stand for.",
@@ -3237,7 +3237,7 @@
       "c": "Secure, open, voluntary.",
       "d": "open, safe, free."
     },
-    "question": "What is the principle of elections in Germany? Elections in Germany are ..."
+    "question": "What principle do elections in Germany follow? Elections in Germany are ..."
   },
   "F285": {
     "explanation": "Important question for life in Germany",
@@ -3252,7 +3252,7 @@
   "F286": {
     "explanation": "In Germany, the Bundestag is elected according to a personalized proportional representation system. Parties, vote shares and legal regulations play an important role in determining which parties actually receive seats in parliament. In order to prevent too much fragmentation of parliament, there are certain hurdles and electoral principles that determine who is represented. Against this background, the question refers to a well-known provision of German electoral law.",
     "options": {
-      "a": "Attendance control in the Bundestag for votes",
+      "a": "Attendance check in the Bundestag for votes",
       "b": "Minimum share of votes to get into parliament",
       "c": "Attendance check in the Bundesrat for votes",
       "d": "Voting regulation in the Bundestag for small parties"
@@ -3263,7 +3263,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "the people",
-      "b": "the Federal Council",
+      "b": "the Bundesrat",
       "c": "the Bundestag",
       "d": "the Federal Convention"
     },
@@ -3282,7 +3282,7 @@
   "F289": {
     "explanation": "In Germany, there are several important constitutional bodies with different tasks. The Federal Government consists of the Federal Cabinet, in which ministers prepare and implement key political decisions. In addition, there are other offices such as the Federal President, the Bundesrat and the Bundestag, each of which has its own roles in the political system. To answer the question, it is important to know what function the leadership of the Federal Cabinet includes.",
     "options": {
-      "a": "the President of the Swiss Confederation",
+      "a": "the Federal President",
       "b": "the President of the Bundesrat",
       "c": "the Federal Chancellor",
       "d": "the President of the Bundestag"
@@ -3294,10 +3294,10 @@
     "options": {
       "a": "to maintain existing laws in the country.",
       "b": "to give more power to the poor.",
-      "c": "force citizens to make their voices heard .",
-      "d": "according to the will of the majority of voters, the change of government ."
+      "c": "to force citizens to cast their votes.",
+      "d": "to enable a change of government according to the will of the majority of voters."
     },
-    "question": "In a democracy, one function is of regular elections, …"
+    "question": "In a democracy, one function of regular elections is ..."
   },
   "F291": {
     "explanation": "Important question for life in Germany",
@@ -3307,27 +3307,27 @@
       "c": "the people",
       "d": "the Bundestag"
     },
-    "question": "Who elects the German Chancellor Federal Chancellor?"
+    "question": "Who elects the German Federal Chancellor?"
   },
   "F292": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "a notification from the Federal Assembly",
+      "a": "a notification from the Federal Convention",
       "b": "a notification from the parish office",
       "c": "a voter's notification from the municipality",
-      "d": "a voting permit from the Federal President/the President of the Swiss Confederation"
+      "d": "a voting permit from the Federal President"
     },
-    "question": "What do citizens entitled to vote get in Germany facing an election?"
+    "question": "What do citizens entitled to vote in Germany receive before an election?"
   },
   "F293": {
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "many small parties make it difficult to form a government.",
-      "b": "the small parties do not have enough money to support the politicians.",
-      "c": "the programmes of many small parties, many have things in common.",
-      "d": "the citizens of many small parties Lose orientation."
+      "b": "the small parties do not have enough money to pay the politicians.",
+      "c": "the programmes of many small parties have a lot in common.",
+      "d": "citizens can lose their bearings when there are many small parties."
     },
-    "question": "Why is there the 5% hurdle in the electoral law of the Federal Republic of Germany? Germany? It exists because..."
+    "question": "Why is there a 5% hurdle in the electoral law of the Federal Republic of Germany? It exists because ..."
   },
   "F294": {
     "explanation": "Important question for life in Germany",
@@ -3347,7 +3347,7 @@
       "c": "the Minister-President of a federal state.",
       "d": "the Federal Chancellor."
     },
-    "question": "In Germany, elections are held by the people ..."
+    "question": "In Germany, the people elect ..."
   },
   "F296": {
     "explanation": "In Bundestag elections in Germany, voters receive a ballot paper with a first and second vote. In order for the ballot paper to be valid, certain rules must be observed, such as clear marking, only permitted markings and no additions or comments. In the following question, several exemplary ballot papers are shown. The aim is to assess which of them is considered valid according to the legal requirements.",
@@ -3365,9 +3365,9 @@
       "a": "You can cast your vote by postal vote.",
       "b": "You can cast your vote by telephone on election day.",
       "c": "Children from the age of 14 are allowed to vote.",
-      "d": "The husband votes for his wife."
+      "d": "The husband also votes on behalf of his wife."
     },
-    "question": "What happens in federal and state elections in Germany allowed?"
+    "question": "What is allowed in Bundestag and state elections in Germany?"
   },
   "F298": {
     "explanation": "The question relates to the foreign policy integration of the Federal Republic of Germany after the Second World War. It examines knowledge of international organizations and military alliances that emerged in the second half of the 20th century. It is important to know when the Federal Republic of Germany was founded and which international associations already existed at that time or emerged later. This makes it possible to assess which organisations Germany has been involved in from the outset.",
@@ -3383,21 +3383,21 @@
     "explanation": "The question relates to the German labour market and aims to check which form of employment occurs most frequently there. It is typical for a knowledge or orientation test on the economy, work or society in Germany. In order to be able to choose the correct answer, you should have basic knowledge of employment, employment, self-employment and voluntary work in Germany.",
     "options": {
       "a": "employed by a company or authority.",
-      "b": "self-employed with his own company.",
-      "c": "in small family businesses.",
-      "d": "volunteer for a federal state."
+      "b": "self-employed with their own company.",
+      "c": "employed in small family businesses.",
+      "d": "working as volunteers for a federal state."
     },
     "question": "In Germany, most of the employed are ..."
   },
   "F300": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "All people can enter Germany without identity checks Entry",
-      "b": "Germans can enter many European countries without passport control Travel",
+      "a": "All people can enter Germany without identity checks",
+      "b": "Germans can travel to many European countries without passport control",
       "c": "Germans can pay with the euro in any country",
       "d": "Germans can travel to any country without passport control"
     },
-    "question": "Germany is a member of the Schengen Agreement. What Does that mean?"
+    "question": "Germany is a member of the Schengen Agreement. What does that mean?"
   },
   "HB01": {
     "explanation": "The question refers to the knowledge of German national coats of arms. In the task, several numbered coats of arms are presented, one of which shows the official coat of arms of the Free Hanseatic City of Bremen. To find the right answer, you should know what the Bremen coat of arms looks like and what historical symbols it contains. Then compare this knowledge with the options 1 to 4 shown and select the appropriate number.",
@@ -3427,7 +3427,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Bremen elected?"
+    "question": "For how many years is the state parliament in Bremen elected?"
   },
   "HB04": {
     "explanation": "Important question for life in Germany",
@@ -3437,13 +3437,13 @@
       "c": "18",
       "d": "20"
     },
-    "question": "From what age is it allowed to participate in the elections for the Citizenship (state parliament)?"
+    "question": "From what age can you vote in Bremen in elections to the Bürgerschaft (state parliament)?"
   },
   "HB05": {
     "explanation": "The question refers to the national flags of the German federal states. Each state in Germany has its own flag with characteristic colors that have historical and cultural meanings. In order to find the right answer, it is helpful to have basic knowledge about the symbols and colors of the city-state of Bremen as well as their historical origins.",
     "options": {
       "a": "green-white-red",
-      "b": "black-yellow",
+      "b": "black-gold",
       "c": "red and white",
       "d": "blue-white-red"
     },
@@ -3457,7 +3457,7 @@
       "c": "at the Consumer Advice Centre",
       "d": "at the State Agency for Civic Education"
     },
-    "question": "Where can you find out about political topics in Bremen? ?"
+    "question": "Where can you find out about political issues in Bremen?"
   },
   "HB07": {
     "explanation": "There are different types of federal states in the German state structure. Some federal states consist of several cities and regions, others are special cases. A so-called city-state is a federal state that essentially consists of a single large city and does not include any other independent regions. In order to find the right answer, you should know which German states have this special form.",
@@ -3473,7 +3473,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "President of the Senate",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Governing Mayor",
       "d": "First Mayor"
     },
@@ -3517,7 +3517,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Hesse be elected?"
+    "question": "For how many years is the state parliament in Hesse elected?"
   },
   "HE03": {
     "explanation": "The question relates to the administrative structure of Germany. Germany is divided into federal states, which in turn consist of rural districts and independent cities. Hesse is one of these federal states. In order to find the right answer, you have to know which of the districts mentioned is actually in Hesse and which belong to other federal states.",
@@ -3557,7 +3557,7 @@
       "c": "at the churches",
       "d": "at the public order office of the municipality"
     },
-    "question": "Where can you find out about political issues in Hesse ?"
+    "question": "Where can you find out about political issues in Hesse?"
   },
   "HE07": {
     "explanation": "Important question for life in Germany",
@@ -3573,7 +3573,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "Mayor",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Prime Minister",
       "d": "First Minister"
     },
@@ -3627,7 +3627,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Hamburg elected?"
+    "question": "For how many years is the state parliament in Hamburg elected?"
   },
   "HH04": {
     "explanation": "Important question for life in Germany",
@@ -3637,7 +3637,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "From what age is it allowed to vote in local elections in Hamburg (election of the district assemblies)?"
+    "question": "From what age can you vote in local elections in Hamburg (election of the district assemblies)?"
   },
   "HH05": {
     "explanation": "The following question refers to the German federal states and their official symbols. Each state has its own flag with certain colors that are historically and culturally significant. To find the right answer, basic knowledge about the flags of German cities or countries is helpful, especially about the city of Hamburg.",
@@ -3657,7 +3657,7 @@
       "c": "at the public order office of the municipality",
       "d": "at the churches"
     },
-    "question": "Where can you find out about political topics in Hamburg ?"
+    "question": "Where can you find out about political issues in Hamburg?"
   },
   "HH07": {
     "explanation": "The following question refers to the political system of Germany. Germany consists of several federal states, some of which are so-called city states. A city-state is a federal state that consists of only one city. Which of the options mentioned is such a city-state?",
@@ -3727,7 +3727,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Mecklenburg-Western Pomerania elected?"
+    "question": "For how many years is the state parliament in Mecklenburg-Western Pomerania elected?"
   },
   "MV04": {
     "explanation": "Important question for life in Germany",
@@ -3737,7 +3737,7 @@
       "c": "18",
       "d": "20"
     },
-    "question": "From what age is it allowed in Mecklenburg-Vorpommern to Vote for local elections?"
+    "question": "From what age can you vote in local elections in Mecklenburg-Western Pomerania?"
   },
   "MV05": {
     "explanation": "The question refers to the knowledge of German federal states and their official symbols. Mecklenburg-Western Pomerania is a state in northeastern Germany with its own state flag. To find the right answer, you should know what colors this flag wears. Such questions often appear in geography, politics or general knowledge quizzes, especially in connection with German states and their state characteristics.",
@@ -3757,7 +3757,7 @@
       "c": "at the State Agency for Civic Education",
       "d": "at the churches"
     },
-    "question": "Where can you find out about political Inform topics?"
+    "question": "Where can you find out about political issues in Mecklenburg-Western Pomerania?"
   },
   "MV07": {
     "explanation": "The question refers to the political and geographical knowledge about the federal states of Germany. Each federal state has its own state capital, in which the government and parliament are located. Mecklenburg-Western Pomerania is located in the northeast of Germany. The answer options name well-known cities from this state.",
@@ -3773,21 +3773,21 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "Mayor",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Prime Minister",
-      "d": "First Mayor"
+      "d": "First Minister"
     },
     "question": "What do you call the head of government in Mecklenburg-Western Pomerania?"
   },
   "MV09": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Senator for Finance",
+      "a": "Minister of Finance",
       "b": "Foreign Minister",
       "c": "Minister of the Interior",
       "d": "Minister of Justice"
     },
-    "question": "Which minister has Not Mecklenburg-Western Pomerania?"
+    "question": "Which minister does Mecklenburg-Western Pomerania not have?"
   },
   "MV10": {
     "explanation": "The question refers to a quiz or an exam on the geography of Germany. The federal states are numbered, for example on a map or in an illustration. These numbers are used to identify which number is assigned to the state of Mecklenburg-Western Pomerania.",
@@ -3817,7 +3817,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Lower Saxony be elected?"
+    "question": "For how many years is the state parliament in Lower Saxony elected?"
   },
   "NI03": {
     "explanation": "Important question for life in Germany",
@@ -3827,7 +3827,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Lower Saxony ?"
+    "question": "From what age can you vote in local elections in Lower Saxony?"
   },
   "NI04": {
     "explanation": "The question relates to the administrative structure of Germany. Germany is divided into federal states, which in turn consist of rural districts and independent cities. Not every district belongs to the same federal state. To find the right answer, you have to know which of the areas mentioned is in the state of Lower Saxony.",
@@ -3847,7 +3847,7 @@
       "c": "at the public order office of the municipality",
       "d": "at the churches"
     },
-    "question": "Where can you find out about political issues in Lower Saxony? ?"
+    "question": "Where can you find out about political issues in Lower Saxony?"
   },
   "NI06": {
     "explanation": "The question refers to knowledge about German states and their official symbols. Country flags are important identification features and usually consist of certain colors that have historical or political significance. Here it is to be recognized which color combination belongs to the flag of the state of Lower Saxony.",
@@ -3882,7 +3882,7 @@
   "NI09": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Prime Minister",
       "c": "Mayor",
       "d": "First Minister"
@@ -3927,7 +3927,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in North Rhine-Westphalia elected?"
+    "question": "For how many years is the state parliament in North Rhine-Westphalia elected?"
   },
   "NW04": {
     "explanation": "Important question for life in Germany",
@@ -3937,7 +3937,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age is it allowed in North Rhine-Westphalia to Vote for local elections?"
+    "question": "From what age can you vote in local elections in North Rhine-Westphalia?"
   },
   "NW05": {
     "explanation": "The question refers to the general knowledge about the German federal states. Each federal state has its own national flag with characteristic colors. To find the right answer, you should know what the flag of North Rhine-Westphalia looks like, a state in the west of Germany with the state capital Düsseldorf.",
@@ -3957,7 +3957,7 @@
       "c": "at the State Agency for Civic Education",
       "d": "at the public order office of the municipality"
     },
-    "question": "Where can you find out about political issues in North Rhine-Westphalia? Inform topics?"
+    "question": "Where can you find out about political issues in North Rhine-Westphalia?"
   },
   "NW07": {
     "explanation": "The following question refers to a federal state in Germany. North Rhine-Westphalia is one of the most populous federal states and is located in the west of the country. It has many large cities with historical, political, and economic significance. Each state capital is the seat of the state government and plays a central role in the administration. The answer options name well-known cities from North Rhine-Westphalia, of which only one is the official state capital.",
@@ -3982,7 +3982,7 @@
   "NW09": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Mayor",
       "c": "First Minister",
       "d": "Prime Minister"
@@ -3997,7 +3997,7 @@
       "c": "Foreign Minister",
       "d": "Minister of Justice"
     },
-    "question": "Which minister does North Rhine-Westphalia have? Isn't it?"
+    "question": "Which minister does North Rhine-Westphalia not have?"
   },
   "RP01": {
     "explanation": "The question refers to the German federal states and their official coats of arms. Each federal state has its own coat of arms with certain symbols that have historical or regional significance. In the task, several illustrations of coats of arms with the numbers 1 to 4 are shown. The aim is to recognize the coat of arms assigned to the state of Rhineland-Palatinate and to select the correct number.",
@@ -4027,7 +4027,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Rhineland-Palatinate elected?"
+    "question": "For how many years is the state parliament in Rhineland-Palatinate elected?"
   },
   "RP04": {
     "explanation": "The question refers to the German federal states and their national emblems. Rhineland-Palatinate is one of these federal states and has its own state flag with certain colors. To find the right answer, it helps to have a basic knowledge of German national flags or general knowledge of state symbols in Germany.",
@@ -4057,7 +4057,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age is it allowed in Rhineland-Palatinate to Vote for local elections?"
+    "question": "From what age can you vote in local elections in Rhineland-Palatinate?"
   },
   "RP07": {
     "explanation": "Important question for life in Germany",
@@ -4067,7 +4067,7 @@
       "c": "at the State Agency for Civic Education",
       "d": "at the public order office of the municipality"
     },
-    "question": "Where can you find out about political topics in Rhineland-Palatinate? ?"
+    "question": "Where can you find out about political issues in Rhineland-Palatinate?"
   },
   "RP08": {
     "explanation": "In this task, reference is made to an overview or map of the German federal states, in which each federal state is marked with a number. Based on this numbering, participants should be able to identify which number is assigned to the state of Rhineland-Palatinate and select the correct option.",
@@ -4082,7 +4082,7 @@
   "RP09": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Mayor",
       "c": "First Minister",
       "d": "Prime Minister"
@@ -4097,7 +4097,7 @@
       "c": "Minister of Justice",
       "d": "Minister of Finance"
     },
-    "question": "Which minister does Rhineland-Palatinate have? Isn't it?"
+    "question": "Which minister does Rhineland-Palatinate not have?"
   },
   "SH01": {
     "explanation": "This question is about the recognition of state coats of arms in Germany. You will be shown several numbered images of coats of arms. Your task is to identify the coat of arms, which belongs to the state of Schleswig-Holstein, based on typical symbols and colors. Schleswig-Holstein has a characteristic coat of arms with historical elements that indicate its history and location. Select the number that correctly represents this emblem.",
@@ -4127,7 +4127,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Schleswig-Holstein elected?"
+    "question": "For how many years is the state parliament in Schleswig-Holstein elected?"
   },
   "SH04": {
     "explanation": "Important question for life in Germany",
@@ -4137,7 +4137,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age is it allowed to Vote for local elections?"
+    "question": "From what age can you vote in local elections in Schleswig-Holstein?"
   },
   "SH05": {
     "explanation": "The following question refers to a German state in the north of the country. In order to answer them correctly, basic knowledge of German national flags is helpful. Each country flag has certain colors, which often have historical or cultural significance. The question checks whether you know which colors officially belong to the flag of Schleswig-Holstein.",
@@ -4157,7 +4157,7 @@
       "c": "at the churches",
       "d": "at the Consumer Advice Centre"
     },
-    "question": "Where can you find out about political issues in Schleswig-Holstein? Inform topics?"
+    "question": "Where can you find out about political issues in Schleswig-Holstein?"
   },
   "SH07": {
     "explanation": "Germany consists of different federal states, and each has its own state capital, in which the government and administration have their seat. Schleswig-Holstein is located in the north of Germany between the North Sea and the Baltic Sea. The following question tests the basic geographical knowledge of which city is the political capital of this state.",
@@ -4182,7 +4182,7 @@
   "SH09": {
     "explanation": "Important question for life in Germany",
     "options": {
-      "a": "Prime Minister",
+      "a": "Minister-President",
       "b": "Mayor",
       "c": "First Minister",
       "d": "Prime Minister"
@@ -4197,7 +4197,7 @@
       "c": "Minister of Justice",
       "d": "Minister of Finance"
     },
-    "question": "Which minister does Schleswig-Holstein have? Isn't it?"
+    "question": "Which minister does Schleswig-Holstein not have?"
   },
   "SL01": {
     "explanation": "The question refers to the coats of arms of the German federal states. The viewer is shown several numbered coats of arms (1–4). The task is to assign the correct coat of arms to the state of Saarland. To do this, you should know the typical heraldic symbols of the Saarland or compare them with the other federal states.",
@@ -4217,7 +4217,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Saarland? ?"
+    "question": "From what age can you vote in local elections in Saarland?"
   },
   "SL03": {
     "explanation": "The state parliament of the Saarland is the parliament of the federal state of Saarland. He is elected by the citizens in general elections and takes on important tasks such as legislation and control of the state government. The question refers to the duration of an electoral period, i.e. how many years the members of parliament remain in office before new elections are held.",
@@ -4227,7 +4227,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the Saarland state parliament be elected?"
+    "question": "For how many years is the Saarland state parliament elected?"
   },
   "SL04": {
     "explanation": "The question relates to the administrative structure of Germany. Germany is divided into federal states, which in turn have districts and independent cities. We are looking for a district that belongs to the state of Saarland. The answer options contain names of districts from different regions of Germany, so it is important to know which districts belong to which state.",
@@ -4257,7 +4257,7 @@
       "c": "at the churches",
       "d": "at the Consumer Advice Centre"
     },
-    "question": "Where can you find out about political issues in Saarland? ?"
+    "question": "Where can you find out about political issues in Saarland?"
   },
   "SL07": {
     "explanation": "The question refers to basic geographical knowledge about Germany. Saarland is one of the 16 federal states of the Federal Republic of Germany and is located in the southwest of the state. The state capital of Saarland is being sought. There are several well-known cities from Saarland to choose from, of which only one fulfils this function.",
@@ -4285,7 +4285,7 @@
       "a": "Mayor",
       "b": "First Minister",
       "c": "Prime Minister",
-      "d": "Prime Minister"
+      "d": "Minister-President"
     },
     "question": "What do you call the head of government of the Saarland?"
   },
@@ -4327,7 +4327,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Saxony be elected?"
+    "question": "For how many years is the state parliament in Saxony elected?"
   },
   "SN04": {
     "explanation": "Important question for life in Germany",
@@ -4337,7 +4337,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Saxony ?"
+    "question": "From what age can you vote in local elections in Saxony?"
   },
   "SN05": {
     "explanation": "The question refers to the knowledge of German federal states and their symbols. The focus is on the Free State of Saxony and its state flag. Several colour combinations are used to identify which colours officially belong to the flag of Saxony. Such questions are typical of general knowledge, geography or political education.",
@@ -4357,7 +4357,7 @@
       "c": "at the churches",
       "d": "at the State Agency for Civic Education"
     },
-    "question": "Where can you find out about political issues in Saxony? ?"
+    "question": "Where can you find out about political issues in Saxony?"
   },
   "SN07": {
     "explanation": "This question refers to the political and geographical knowledge about the federal states in Germany. Each federal state has its own state capital, in which the government and administration are located. Using the example of the Free State of Saxony, it will be examined whether it is known which city will take on this central function.",
@@ -4383,7 +4383,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "Mayor",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Prime Minister",
       "d": "First Minister"
     },
@@ -4427,7 +4427,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Saxony-Anhalt elected?"
+    "question": "For how many years is the state parliament in Saxony-Anhalt elected?"
   },
   "ST04": {
     "explanation": "Important question for life in Germany",
@@ -4437,15 +4437,15 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Saxony-Anhalt ?"
+    "question": "From what age can you vote in local elections in Saxony-Anhalt?"
   },
   "ST05": {
     "explanation": "In Germany, each state has its own national flag with fixed colors and symbols. The question refers to Saxony-Anhalt, a federal state in central Germany. To find the right answer, you need to know the official colors of the country's flag and compare them with the color variants offered.",
     "options": {
       "a": "yellow-black",
       "b": "green-white-red",
-      "c": "white-blue",
-      "d": "blue-white-red"
+      "c": "blue-white-red",
+      "d": "white-red"
     },
     "question": "What colours does the state flag of Saxony-Anhalt have?"
   },
@@ -4457,14 +4457,14 @@
       "c": "at the public order office of the municipality",
       "d": "at the Consumer Advice Centre"
     },
-    "question": "Where can you find out about political issues in Saxony-Anhalt? ?"
+    "question": "Where can you find out about political issues in Saxony-Anhalt?"
   },
   "ST07": {
     "explanation": "This question comes from a geography or general knowledge quiz about the federal states of Germany. It tests knowledge of the political and administrative capitals of each country. Saxony-Anhalt is one of the 16 federal states, and the task is to choose the right state capital from several well-known cities.",
     "options": {
       "a": "Magdeburg",
       "b": "Wittenberg",
-      "c": "Hall",
+      "c": "Halle",
       "d": "Dessau"
     },
     "question": "The state capital of Saxony-Anhalt is called ..."
@@ -4484,7 +4484,7 @@
     "options": {
       "a": "Prime Minister",
       "b": "Mayor",
-      "c": "Prime Minister",
+      "c": "Minister-President",
       "d": "First Minister"
     },
     "question": "What do you call the head of government in Saxony-Anhalt?"
@@ -4527,7 +4527,7 @@
       "c": "5",
       "d": "6"
     },
-    "question": "For how many years will the state parliament in Thuringia be elected?"
+    "question": "For how many years is the state parliament in Thuringia elected?"
   },
   "TH04": {
     "explanation": "Important question for life in Germany",
@@ -4537,7 +4537,7 @@
       "c": "16",
       "d": "20"
     },
-    "question": "From what age can you vote in local elections in Thuringia ?"
+    "question": "From what age can you vote in local elections in Thuringia?"
   },
   "TH05": {
     "explanation": "As part of a quiz about the German federal states, the focus is on their symbols and identity. The national flag, which often has historical and cultural significance, plays an important role in this. The following question tests your knowledge of the colors of the flag of the state of Thuringia and offers several answer options to choose from.",
@@ -4557,7 +4557,7 @@
       "c": "at the Consumer Advice Centre",
       "d": "at the State Agency for Civic Education"
     },
-    "question": "Where can you find out about political topics in Thuringia? ?"
+    "question": "Where can you find out about political issues in Thuringia?"
   },
   "TH07": {
     "explanation": "Germany consists of 16 federal states, each of which has its own state capital. Thuringia is located in the middle of Germany and has several important cities with historical and cultural significance. The question aims to identify the city in which the state government of Thuringia is based.",
@@ -4583,7 +4583,7 @@
     "explanation": "Important question for life in Germany",
     "options": {
       "a": "First Minister",
-      "b": "Prime Minister",
+      "b": "Minister-President",
       "c": "Mayor",
       "d": "Prime Minister"
     },
