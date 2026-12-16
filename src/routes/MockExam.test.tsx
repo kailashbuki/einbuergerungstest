@@ -328,7 +328,7 @@ describe('MockExam — the app around it is out of reach', () => {
 describe('MockExam — looks like the rest of the app', () => {
   it('makes Next the primary action and gives Submit exam the accent colour', async () => {
     await startExam();
-    expect(screen.getByRole('button', { name: 'Next' })).toHaveClass('bg-accent');
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveClass('bg-accent-fill');
     const submit = screen.getByRole('button', { name: 'Submit exam' });
     expect(submit).toHaveClass('text-accent');
     expect(submit).not.toHaveClass('text-fg');

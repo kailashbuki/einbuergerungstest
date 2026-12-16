@@ -140,9 +140,11 @@ export function StorageCard() {
   );
 
   return (
-    <div className="space-y-4">
+    // One grouped list, a row per topic with hairlines between, like every
+    // other group in Settings.
+    <div className="divide-y divide-line rounded-xl bg-surface-raised" data-testid="storage-card">
       {/* Storage persistence */}
-      <div className="rounded-xl bg-surface-raised p-4">
+      <div className="p-4">
         <p className="text-base text-fg">{t('set.storage.title')}</p>
         <p className="mt-1 text-sm text-fg-muted">
           {persisted === 'granted' && t('set.storage.persisted')}
@@ -156,15 +158,18 @@ export function StorageCard() {
         )}
       </div>
 
-      {/* Export / import */}
-      <div className="rounded-xl bg-surface-raised p-4">
+      {/* Export */}
+      <div className="p-4">
         <p className="text-base text-fg">{t('set.export')}</p>
         <p className="mt-1 text-sm text-fg-muted">{t('set.export.desc')}</p>
         <Button variant="secondary" className="mt-3" onClick={handleExport}>
           {t('set.export')}
         </Button>
+      </div>
 
-        <div className="mt-4 border-t border-line pt-4">
+      {/* Import */}
+      <div className="p-4">
+        <div>
           <p className="text-base text-fg">{t('set.import')}</p>
           <p className="mt-1 text-sm text-fg-muted">{t('set.import.desc')}</p>
           <input
@@ -201,7 +206,7 @@ export function StorageCard() {
       </div>
 
       {/* Snapshots */}
-      <div className="rounded-xl bg-surface-raised p-4">
+      <div className="p-4">
         <p className="text-base text-fg">{t('set.snapshots.title')}</p>
         <p className="mt-1 text-sm text-fg-muted">{t('set.snapshots.desc')}</p>
 

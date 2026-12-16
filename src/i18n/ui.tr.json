@@ -390,7 +390,6 @@
   "dash.hero.lastMock": "Son deneme: {score}/{total}",
   "dash.seen": "{total} sorudan {count} görüldü",
   "session.title.due": "Tekrar",
-  "drill.size.short": "alıştırma başı",
   "dash.outlook.veryLikely": "Geçmen çok olası",
   "dash.outlook.likely": "Geçmen olası",
   "dash.outlook.tossUp": "Sonuç belirsiz",
@@ -402,5 +401,6 @@
   "mock.strip.unanswered": "Soru {number}, yanıtlanmadı",
   "mock.drillWrong": "Yanlış yaptığın {count} soruyu çalış",
   "mock.filter.empty.wrong": "Bu sınavda yanlış cevap yok.",
-  "mock.filter.empty.skipped": "Her soruyu yanıtladın."
+  "mock.filter.empty.skipped": "Her soruyu yanıtladın.",
+  "set.section.reset": "Sıfırlama"
 }

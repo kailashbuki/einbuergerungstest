@@ -5,8 +5,11 @@
 //   2. The open world — by default the one holding the recommended level — as
 //      a grouped list of its levels, then every other world as one row under
 //      "Other topics"; tapping one opens it instead.
-//   Above both: tabs (Topics, Missed, Flagged, New). Below every tab: the
-//   questions-per-drill size used by every practice link. The tab lives in the
+//   3. Practise: the questions-per-drill size, as one row with a segmented
+//      control, over the whole-deck drill. The size is remembered on this
+//      device (see `useDrillSize`) and used by every practice link on every
+//      tab, so it needs no control of its own anywhere else.
+//   Above all of it: tabs (Topics, Missed, Flagged, New). The tab lives in the
 //   URL hash and the open world in the history entry's state, so Back from a
 //   level or a drill lands on the same view.
 //
@@ -19,13 +22,14 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
 import { masteryOf } from '@/lib/mastery';
-import { buildNemesis, DEFAULT_DRILL_SIZE, dueForReview } from '@/lib/scheduler';
-import { SET_ICONS, SetRow, SizeRail, drillHref } from '@/components/practice';
+import { buildNemesis, dueForReview } from '@/lib/scheduler';
+import { SET_ICONS, SetRow, SizeRow, drillHref, useDrillSize } from '@/components/practice';
+import { PageColumn, PageTitle } from '@/components/ui/Page';
 import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
@@ -48,7 +52,7 @@ export default function WorldMap() {
   const state = useActiveState();
   const progress = useProgress();
   const sessions = useSessions();
-  const [size, setSize] = useState<number>(DEFAULT_DRILL_SIZE);
+  const [size, setSize] = useDrillSize();
   // The tab is the URL hash; the old `/drill` URL arrives with `#practice`.
   const location = useLocation();
   const navigate = useNavigate();
@@ -73,12 +77,10 @@ export default function WorldMap() {
   // that would look wrong (and be wrong) for a returning user with progress.
   if (!hydrated) {
     return (
-      <div className="p-4">
-        <h1 className="text-2xl font-semibold text-fg">{t('worlds.title')}</h1>
-        <div className="mt-4">
-          <WorldMapSkeleton />
-        </div>
-      </div>
+      <PageColumn className="space-y-5">
+        <PageTitle title={t('worlds.title')} />
+        <WorldMapSkeleton />
+      </PageColumn>
     );
   }
 
@@ -87,10 +89,9 @@ export default function WorldMap() {
   // anyway rather than crash on a state that has no curriculum.
   if (state === null) {
     return (
-      <div className="p-4">
-        <h1 className="text-2xl font-semibold text-fg">{t('worlds.title')}</h1>
-        <p className="mt-2 text-fg-muted">{t('common.loading')}</p>
-      </div>
+      <PageColumn>
+        <PageTitle title={t('worlds.title')} subtitle={t('common.loading')} />
+      </PageColumn>
     );
   }
 
@@ -149,22 +150,21 @@ export default function WorldMap() {
   };
 
   return (
-    // The end padding keeps every list clear of the size rail.
-    <div className="space-y-5 pb-4 pe-[3.25rem] ps-3 pt-5">
-      {/* Shared by every practice link on every tab. */}
-      <SizeRail size={size} onChange={setSize} />
-      <header>
-        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('worlds.title')}</h1>
-        <p className="text-[15px] text-fg-muted">
-          <span className="whitespace-nowrap">
-            {t('worlds.subtitle', { cleared: clearedCount, total: totalLevels, count: totalLevels })}
-          </span>
-          {' · '}
-          <span className="whitespace-nowrap" data-testid="learn-seen">
-            {t('learn.seen', { count: seen, total: deck.length })}
-          </span>
-        </p>
-      </header>
+    <PageColumn className="space-y-5">
+      <PageTitle
+        title={t('worlds.title')}
+        subtitle={
+          <>
+            <span className="whitespace-nowrap">
+              {t('worlds.subtitle', { cleared: clearedCount, total: totalLevels, count: totalLevels })}
+            </span>{' '}
+            <span className="whitespace-nowrap" data-testid="learn-seen">
+              {'· '}
+              {t('learn.seen', { count: seen, total: deck.length })}
+            </span>
+          </>
+        }
+      />
 
       {/* One view at a time: the topic path, or one of the weak-spot sets. */}
       <div role="tablist" aria-label={t('learn.tabs')} className="flex rounded-[10px] bg-line p-0.5">
@@ -220,7 +220,9 @@ export default function WorldMap() {
               ))}
             </Group>
 
-            <Group title={t('learn.everything')}>
+            {/* The one place to choose the size; every practice link on every tab uses it. */}
+            <Group title={t('learn.everything')} testId="practise">
+              <SizeRow size={size} onChange={setSize} />
               <SetRow
                 testId="set-all"
                 to={drillHref('all', size)}
@@ -274,7 +276,7 @@ export default function WorldMap() {
           </Group>
         )}
       </div>
-    </div>
+    </PageColumn>
   );
 }
 

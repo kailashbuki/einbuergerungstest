@@ -106,6 +106,13 @@ describe('the sync panel when Firebase is configured', () => {
     expect(screen.queryByText(/Sync is not set up for this copy of the app/)).not.toBeInTheDocument();
   });
 
+  it('gives sign-in the same secondary emphasis as in onboarding: optional, never the main action', async () => {
+    renderCard();
+    const button = await screen.findByRole('button', { name: /sign in/i });
+    expect(button).toHaveClass('border-line');
+    expect(button).not.toHaveClass('bg-accent-fill');
+  });
+
   it('reaches a real adapter: signing in shows the account and a sync control', async () => {
     const user = userEvent.setup();
     renderCard();

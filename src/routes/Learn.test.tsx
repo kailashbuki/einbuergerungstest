@@ -15,6 +15,8 @@ import { LevelTile } from '@/components/LevelTile';
 import type { QuestionProgress } from '@/types';
 
 async function freshStore(): Promise<void> {
+  // The remembered drill size is a device-local preference.
+  localStorage.clear();
   await closeDb();
   await deleteDb();
   useAppStore.setState({ hydrated: false, progress: {}, sessions: [], mocks: [], practiceDays: {}, badges: {}, xp: 0 });
@@ -285,15 +287,21 @@ describe('Learn — weak spots', () => {
     expect(tab(/^Topics/)).toHaveAttribute('tabindex', '-1');
   });
 
-  it('carries the chosen size across tabs', () => {
+  it('carries the chosen size to the other tabs, which have no size control of their own', () => {
     useAppStore.setState({ progress: { [activeDeck('BW')[0]!.id]: entry({ seen: 1, wrong: 1 }) } });
     renderLearn();
     fireEvent.click(screen.getByRole('radio', { name: '20' }));
     fireEvent.click(tab(/^Missed/));
-    expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByRole('radiogroup', { name: 'Questions per session' })).toBeNull();
     expect(within(screen.getByTestId('set-missed')).getByRole('link')).toHaveAttribute(
       'href',
       '/drill/run?scope=missed&size=20',
+    );
+    expect(within(screen.getByTestId('set-nemesis')).queryByRole('link')).toBeNull();
+    fireEvent.click(tab(/^New/));
+    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=new&size=20',
     );
   });
 
@@ -376,19 +384,99 @@ describe('Learn — one Topics list', () => {
     expect(worldButton(worlds[4]!.id)).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('puts the size on one rail shared by every tab, outside the panel', () => {
+  it('puts the size on one row at the top of the Practise list, on the Topics tab only', () => {
     renderLearn();
-    expect(screen.getAllByRole('radiogroup', { name: 'Questions per practice session' })).toHaveLength(1);
-    const rail = screen.getByTestId('size-rail');
-    expect(rail).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per practice session' }));
-    expect(screen.getByRole('tabpanel')).not.toContainElement(rail);
-    fireEvent.click(screen.getByRole('tab', { name: /^Flagged/ }));
-    expect(screen.getAllByTestId('size-rail')).toHaveLength(1);
+    expect(screen.getAllByRole('radiogroup', { name: 'Questions per session' })).toHaveLength(1);
+    const practise = screen.getByTestId('practise');
+    const row = screen.getByTestId('size-row');
+    expect(within(practise).getAllByRole('listitem')[0]).toBe(row);
+    expect(row).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per session' }));
     expect(
-      within(rail)
+      within(row)
         .getAllByRole('radio')
         .map((r) => r.textContent),
     ).toEqual(['10', '20', '33']);
+    expect(screen.queryByTestId('size-rail')).toBeNull();
+    for (const name of [/^Missed/, /^Flagged/, /^New/]) {
+      fireEvent.click(screen.getByRole('tab', { name }));
+      expect(screen.queryByTestId('size-row')).toBeNull();
+      expect(screen.queryByRole('radiogroup', { name: 'Questions per session' })).toBeNull();
+    }
+  });
+
+  it('starts at the default size and remembers a choice on this device, across visits', () => {
+    renderLearn();
+    expect(screen.getByRole('radio', { name: '10' })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(screen.getByRole('radio', { name: '33' }));
+    expect(localStorage.getItem('ebt.drillSize')).toBe('33');
+    cleanup();
+    renderLearn();
+    expect(screen.getByRole('radio', { name: '33' })).toHaveAttribute('aria-checked', 'true');
+    expect(within(screen.getByTestId('set-all')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=all&size=33',
+    );
+    // A world other than the one open by default.
+    const world = worldsOf('BW')[3]!;
+    fireEvent.click(worldButton(world.id));
+    expect(screen.getByTestId('practise-world')).toHaveAttribute(
+      'href',
+      `/drill/run?scope=world&world=${encodeURIComponent(world.id)}&size=33`,
+    );
+    // Not part of the saved (and synced) settings.
+    expect(JSON.stringify(useAppStore.getState().settings)).not.toContain('33');
+  });
+
+  it('ignores a stored size that is not one of the choices', () => {
+    localStorage.setItem('ebt.drillSize', '7');
+    renderLearn();
+    expect(screen.getByRole('radio', { name: '10' })).toHaveAttribute('aria-checked', 'true');
+    expect(within(screen.getByTestId('set-all')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=all&size=10',
+    );
+  });
+
+  it('is a radio group with one Tab stop; arrows move the choice, mirrored right-to-left', () => {
+    renderLearn();
+    const radio = (n: string) => screen.getByRole('radio', { name: n });
+    expect(screen.getAllByRole('radio').filter((r) => r.tabIndex === 0)).toEqual([radio('10')]);
+    fireEvent.keyDown(radio('10'), { key: 'ArrowRight' });
+    expect(radio('20')).toHaveAttribute('aria-checked', 'true');
+    expect(radio('20')).toHaveFocus();
+    expect(radio('20')).toHaveAttribute('tabindex', '0');
+    expect(radio('10')).toHaveAttribute('tabindex', '-1');
+    fireEvent.keyDown(radio('20'), { key: 'End' });
+    expect(radio('33')).toHaveAttribute('aria-checked', 'true');
+    // Wraps around.
+    fireEvent.keyDown(radio('33'), { key: 'ArrowRight' });
+    expect(radio('10')).toHaveAttribute('aria-checked', 'true');
+    fireEvent.keyDown(radio('10'), { key: 'ArrowLeft' });
+    expect(radio('33')).toHaveAttribute('aria-checked', 'true');
+    fireEvent.keyDown(radio('33'), { key: 'Home' });
+    expect(radio('10')).toHaveAttribute('aria-checked', 'true');
+    // Under RTL the next segment is to the left.
+    document.documentElement.dir = 'rtl';
+    try {
+      fireEvent.keyDown(radio('10'), { key: 'ArrowLeft' });
+      expect(radio('20')).toHaveAttribute('aria-checked', 'true');
+      fireEvent.keyDown(radio('20'), { key: 'ArrowRight' });
+      expect(radio('10')).toHaveAttribute('aria-checked', 'true');
+      fireEvent.keyDown(radio('10'), { key: 'ArrowLeft' });
+    } finally {
+      document.documentElement.dir = '';
+    }
+    expect(localStorage.getItem('ebt.drillSize')).toBe('20');
+  });
+
+  it('keeps each part of a world row whole, with its dot, so no line ends on "·"', () => {
+    renderLearn();
+    const total = within(screen.getAllByTestId('world-row')[0]!).getByTestId('world-total');
+    const parts = [...total.children];
+    expect(parts).toHaveLength(2);
+    for (const part of parts) expect(part).toHaveClass('whitespace-nowrap');
+    expect(parts[1]!.textContent).toMatch(/^· /);
+    expect(screen.getByTestId('learn-seen').textContent).toMatch(/^· /);
   });
 });
 

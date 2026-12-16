@@ -79,16 +79,20 @@ export function WorldItem({
       >
         <span className="min-w-0 flex-1">
           <span className={`block text-[15px] text-fg ${expanded ? 'font-semibold' : ''}`}>{worldName(t, world)}</span>
+          {/* Each part stays whole and carries its dot, as on a level row: a line
+              only breaks between parts, never after a dangling "·". */}
           <span className="block text-[13px] tabular-nums text-fg-muted" data-testid="world-total">
-            {t('worlds.levelCount', { count: summary.questionCount })}
-            {' · '}
-            {all
-              ? t('worlds.star.cleared')
-              : t('worlds.subtitle', {
-                  cleared: summary.clearedCount,
-                  total: world.levels.length,
-                  count: world.levels.length,
-                })}
+            <span className="whitespace-nowrap">{t('worlds.levelCount', { count: summary.questionCount })}</span>{' '}
+            <span className="whitespace-nowrap">
+              {'· '}
+              {all
+                ? t('worlds.star.cleared')
+                : t('worlds.subtitle', {
+                    cleared: summary.clearedCount,
+                    total: world.levels.length,
+                    count: world.levels.length,
+                  })}
+            </span>
           </span>
         </span>
         <span className="w-12 shrink-0" data-testid="world-ladder">

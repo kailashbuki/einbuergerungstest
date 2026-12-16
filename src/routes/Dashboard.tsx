@@ -29,6 +29,7 @@ import { ActionButton, minutesFor, reviewActionProps } from '@/components/Primar
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
 import { levelName, worldName } from '@/i18n/curriculumNames';
+import { PageColumn, PageTitle } from '@/components/ui/Page';
 import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
@@ -79,7 +80,7 @@ function Group({
 }
 
 /** The large title and the line under it, shared by every state of the page. */
-function PageTitle({
+function DashTitle({
   title,
   subtitle,
   outlook,
@@ -88,14 +89,7 @@ function PageTitle({
   readonly subtitle?: ReactNode;
   readonly outlook?: string;
 }) {
-  return (
-    <header className="px-1">
-      <h1 className="text-[34px] font-bold leading-tight text-fg" data-outlook={outlook}>
-        {title}
-      </h1>
-      {subtitle !== undefined ? <p className="text-[15px] text-fg-muted">{subtitle}</p> : null}
-    </header>
-  );
+  return <PageTitle title={title} subtitle={subtitle} titleProps={{ 'data-outlook': outlook }} />;
 }
 
 /** A quiet link for a group header, with a 44px hit area that overhangs it. */
@@ -310,8 +304,8 @@ function MockHistory({
 function DashboardSkeleton() {
   const { t } = useT();
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5" aria-busy="true">
-      <PageTitle title={t('nav.dashboard')} />
+    <PageColumn className="space-y-4" aria-busy="true">
+      <DashTitle title={t('nav.dashboard')} />
       <p className="sr-only">{t('common.loading')}</p>
       {/* Deliberately no numbers: showing a returning user "0 / 33" for one
           frame, before IndexedDB has been read, would be a real bug. The
@@ -320,7 +314,7 @@ function DashboardSkeleton() {
       <div className="h-[50px] animate-pulse rounded-xl bg-accent-soft" />
       <div className="h-[180px] animate-pulse rounded-xl bg-surface-raised" />
       <div className="h-[60px] animate-pulse rounded-xl bg-surface-raised" />
-    </div>
+    </PageColumn>
   );
 }
 
@@ -336,8 +330,8 @@ function Welcome({
   const { t, formatNumber } = useT();
   const props = useActionProps(action);
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
-      <PageTitle title={t('dash.empty.eyebrow')} subtitle={<bdi>{stateName}</bdi>} />
+    <PageColumn className="space-y-4">
+      <DashTitle title={t('dash.empty.eyebrow')} subtitle={<bdi>{stateName}</bdi>} />
       <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-4">
         <h2 id="dash-welcome" className="text-[22px] font-bold leading-snug text-fg">
           {t('dash.empty.title', { mark: formatNumber(PASS_MARK), total: formatNumber(OUT_OF) })}
@@ -362,7 +356,7 @@ function Welcome({
           ))}
         </ol>
       </Group>
-    </div>
+    </PageColumn>
   );
 }
 
@@ -426,29 +420,33 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   // `OnboardingGate` normally prevents this; never render a meaningless meter.
   if (state === null || derived === null) {
     return (
-      <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('nav.dashboard')}</h1>
-        <p className="text-sm text-fg-muted">{t('dash.readiness.empty')}</p>
+      <PageColumn className="space-y-3">
+        <DashTitle title={t('nav.dashboard')} subtitle={t('dash.readiness.empty')} />
         <Link
           to="/settings"
-          className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
+          className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl bg-accent-fill px-4 py-2 text-sm font-medium text-accent-fill-fg"
         >
           {t('nav.settings')}
         </Link>
-      </div>
+      </PageColumn>
     );
   }
 
-  // Nothing answered: `readinessScore` would say 8.25/33 (a blind guess), and
-  // presenting that as a prediction would be a lie. One welcome, one action.
-  if (derived.answered === 0) {
+  // Nothing ever practised: `readinessScore` would say 8.25/33 (a blind
+  // guess), and presenting that as a prediction would be a lie. One welcome,
+  // one action. Any history at all keeps the normal dashboard, though: after a
+  // switch to a Bundesland whose questions were never answered, the streak and
+  // the mock attempts are still the user's own.
+  // (`streakDays` already counts the day of every mock attempt.)
+  const hasHistory = derived.answered > 0 || sessions.length > 0 || Object.keys(streakDays).length > 0;
+  if (!hasHistory) {
     return <Welcome stateName={stateName} action={derived.action} deckSize={deck.length} />;
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
+    <PageColumn className="space-y-4">
       {/* The title answers "would I pass?" in words; the card under it gives the score behind it. */}
-      <PageTitle
+      <DashTitle
         title={t(`dash.outlook.${outlookFor(derived.readiness.passChance)}`)}
         outlook={outlookFor(derived.readiness.passChance)}
         subtitle={
@@ -478,6 +476,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <StreakStrip practiceDays={streakDays} today={now} />
 
       <MockHistory mocks={mocks} ownMocks={ownMocks} state={state} />
-    </div>
+    </PageColumn>
   );
 }

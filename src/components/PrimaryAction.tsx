@@ -25,7 +25,7 @@ export function PrimaryAction({ to, label, detail }: PrimaryActionProps) {
   return (
     <Link
       to={to}
-      className="flex min-h-touch items-center justify-between gap-3 rounded-xl bg-accent px-4 py-3 text-accent-fg"
+      className="flex min-h-touch items-center justify-between gap-3 rounded-xl bg-accent-fill px-4 py-3 text-accent-fill-fg"
     >
       <span className="min-w-0">
         <span className="block text-base font-semibold">{label}</span>
@@ -58,7 +58,7 @@ export function ActionButton({ to, label, detail }: PrimaryActionProps) {
       <Link
         to={to}
         aria-describedby={id}
-        className="flex min-h-[50px] items-center justify-center rounded-xl bg-accent px-4 py-3 text-center text-[17px] font-semibold text-accent-fg"
+        className="flex min-h-[50px] items-center justify-center rounded-xl bg-accent-fill px-4 py-3 text-center text-[17px] font-semibold text-accent-fill-fg"
       >
         {label}
       </Link>

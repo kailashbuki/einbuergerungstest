@@ -280,7 +280,7 @@
   "set.translationLanguage.off.hint": "German only",
   "drill.scope.nemesis": "Nemesis",
   "drill.scope.flagged": "Flagged",
-  "drill.size.label": "Questions per practice session",
+  "drill.size.label": "Questions per session",
   "drill.set.nemesis.desc": "Missed 3 or more times",
   "drill.set.nemesis.none": "None yet: nothing missed 3 times",
   "drill.set.flagged.desc": "Questions you marked",
@@ -401,7 +401,6 @@
   "dash.streak.best.one": "Best: {count} day",
   "worlds.subtitle.one": "{cleared} of {total} level cleared",
   "session.title.due": "Review",
-  "drill.size.short": "per session",
   "dash.outlook.veryLikely": "Very likely to pass",
   "dash.outlook.likely": "Likely to pass",
   "dash.outlook.tossUp": "Could go either way",
@@ -414,5 +413,6 @@
   "mock.drillWrong": "Practise the {count} you got wrong",
   "mock.drillWrong.one": "Practise the one you got wrong",
   "mock.filter.empty.wrong": "No wrong answers in this exam.",
-  "mock.filter.empty.skipped": "You answered every question."
+  "mock.filter.empty.skipped": "You answered every question.",
+  "set.section.reset": "Reset"
 }

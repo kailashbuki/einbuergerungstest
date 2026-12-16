@@ -388,7 +388,6 @@
   "dash.hero.lastMock": "Последний пробный: {score} из {total}",
   "dash.seen": "просмотрено {count} из {total}",
   "session.title.due": "Повторение",
-  "drill.size.short": "за раз",
   "dash.outlook.veryLikely": "Почти наверняка сдашь",
   "dash.outlook.likely": "Скорее всего сдашь",
   "dash.outlook.tossUp": "Шансы примерно равны",
@@ -411,5 +410,6 @@
   "session.empty.ids": "Ни одного из этих вопросов больше нет в вашем наборе.",
   "session.empty.other": "Здесь нет вопросов для тренировки.",
   "session.levelNotFound.title": "Уровень не найден",
-  "session.levelNotFound.desc": "Такого уровня нет, или ссылка устарела."
+  "session.levelNotFound.desc": "Такого уровня нет, или ссылка устарела.",
+  "set.section.reset": "Сброс"
 }

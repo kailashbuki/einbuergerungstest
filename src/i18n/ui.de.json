@@ -390,7 +390,6 @@
   "dash.streak.best.one": "Rekord: {count} Tag",
   "worlds.subtitle.one": "{cleared} von {total} Level geschafft",
   "session.title.due": "Wiederholen",
-  "drill.size.short": "pro Training",
   "dash.outlook.veryLikely": "Bestehen sehr wahrscheinlich",
   "dash.outlook.likely": "Bestehen wahrscheinlich",
   "dash.outlook.tossUp": "Könnte knapp werden",
@@ -413,5 +412,6 @@
   "session.empty.ids": "Keine dieser Fragen ist mehr in deinem Fragenkatalog.",
   "session.empty.other": "Hier gibt es keine Fragen zum Üben.",
   "session.levelNotFound.title": "Level nicht gefunden",
-  "session.levelNotFound.desc": "Dieses Level gibt es nicht, oder der Link ist veraltet."
+  "session.levelNotFound.desc": "Dieses Level gibt es nicht, oder der Link ist veraltet.",
+  "set.section.reset": "Zurücksetzen"
 }

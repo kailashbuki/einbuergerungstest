@@ -415,7 +415,6 @@
   "dash.hero.lastMock": "آخر امتحان تجريبي: {score} من {total}",
   "dash.seen": "شوهد {count} من {total}",
   "session.title.due": "مراجعة",
-  "drill.size.short": "لكل تدريب",
   "dash.outlook.veryLikely": "النجاح شبه مؤكد",
   "dash.outlook.likely": "النجاح مرجّح",
   "dash.outlook.tossUp": "النتيجة غير محسومة",
@@ -427,5 +426,6 @@
   "mock.strip.unanswered": "السؤال {number}، بدون إجابة",
   "mock.drillWrong": "تدرّب على الأسئلة التي أخطأت فيها ({count})",
   "mock.filter.empty.wrong": "لا توجد إجابات خاطئة في هذا الاختبار.",
-  "mock.filter.empty.skipped": "لقد أجبت عن كل الأسئلة."
+  "mock.filter.empty.skipped": "لقد أجبت عن كل الأسئلة.",
+  "set.section.reset": "إعادة الضبط"
 }

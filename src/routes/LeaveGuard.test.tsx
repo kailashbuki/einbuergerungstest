@@ -1,4 +1,4 @@
-// The app name always goes home; mid-session or mid-exam it asks first. Uses a
+// The Dashboard tab always goes home; mid-session or mid-exam it asks first. Uses a
 // data router like the app's own, since that is what makes the guard work.
 import 'fake-indexeddb/auto';
 
@@ -55,9 +55,9 @@ function renderApp(path: string) {
 
 const level = allLevels('BW')[0]!;
 const questions = level.questionIds.map((id) => questionById(id)).filter((q): q is Question => q !== undefined);
-const home = () => screen.getByRole('link', { name: 'Einbürgerungstest' });
-// A session screen has no app header; the bottom nav is the way out.
+// There is no app header: the bottom nav's Dashboard tab is the way home.
 const dashboardTab = () => screen.getByRole('link', { name: 'Dashboard' });
+const home = dashboardTab;
 
 async function answerFirst(): Promise<void> {
   const q = questions[0]!;
@@ -65,7 +65,7 @@ async function answerFirst(): Promise<void> {
   fireEvent.click(screen.getByText(q.options[q.solution]));
 }
 
-describe('the app name in the header', () => {
+describe('the way home', () => {
   it('goes to the dashboard from any other screen', async () => {
     const router = renderApp('/worlds');
     fireEvent.click(home());
@@ -76,7 +76,6 @@ describe('the app name in the header', () => {
   it('asks first in the middle of a session, and staying keeps the session', async () => {
     const router = renderApp(`/level/${level.id}`);
     await answerFirst();
-    expect(screen.queryByRole('link', { name: 'Einbürgerungstest' })).toBeNull();
     fireEvent.click(dashboardTab());
     expect(await screen.findByRole('alertdialog', { name: 'Leave this session?' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Keep going' }));

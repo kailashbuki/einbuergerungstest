@@ -383,7 +383,6 @@
   "dash.hero.lastMock": "पिछली मॉक परीक्षा: {total} में से {score}",
   "dash.seen": "{total} में से {count} देखे",
   "session.title.due": "दोहराएँ",
-  "drill.size.short": "प्रति अभ्यास",
   "dash.outlook.veryLikely": "पास होना लगभग तय",
   "dash.outlook.likely": "पास होने की संभावना",
   "dash.outlook.tossUp": "कुछ भी हो सकता है",
@@ -406,5 +405,6 @@
   "session.empty.ids": "इनमें से कोई भी सवाल अब आपके सवालों के सेट में नहीं है।",
   "session.empty.other": "यहाँ अभ्यास के लिए कोई सवाल नहीं है।",
   "session.levelNotFound.title": "लेवल नहीं मिला",
-  "session.levelNotFound.desc": "यह लेवल मौजूद नहीं है, या लिंक पुराना है।"
+  "session.levelNotFound.desc": "यह लेवल मौजूद नहीं है, या लिंक पुराना है।",
+  "set.section.reset": "रीसेट"
 }

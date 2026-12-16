@@ -38,7 +38,7 @@ describe('Button tone', () => {
   it('keeps primary on the accent pair whatever the tone', () => {
     render(<Button tone="danger">Go</Button>);
     const button = screen.getByRole('button', { name: 'Go' });
-    expect(button).toHaveClass('text-accent-fg');
+    expect(button).toHaveClass('text-accent-fill-fg');
     expect(button).not.toHaveClass('text-wrong');
   });
 });

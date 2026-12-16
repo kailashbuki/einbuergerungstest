@@ -390,7 +390,6 @@
   "dash.streak.best.one": "Record : {count} jour",
   "worlds.subtitle.one": "{cleared} sur {total} niveau réussi",
   "session.title.due": "Révision",
-  "drill.size.short": "par entraînement",
   "dash.outlook.veryLikely": "Réussite très probable",
   "dash.outlook.likely": "Réussite probable",
   "dash.outlook.tossUp": "Ça se jouera à peu de chose",
@@ -413,5 +412,6 @@
   "session.empty.ids": "Aucune de ces questions ne fait plus partie de ta série.",
   "session.empty.other": "Il n’y a aucune question à travailler ici.",
   "session.levelNotFound.title": "Niveau introuvable",
-  "session.levelNotFound.desc": "Ce niveau n’existe pas, ou le lien n’est plus à jour."
+  "session.levelNotFound.desc": "Ce niveau n’existe pas, ou le lien n’est plus à jour.",
+  "set.section.reset": "Réinitialiser"
 }

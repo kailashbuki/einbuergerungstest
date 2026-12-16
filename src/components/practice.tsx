@@ -9,16 +9,43 @@
 //   /drill/run?scope=due|new|missed|nemesis|flagged|all&size=<n>
 //   /drill/run?scope=world&world=<world id>&size=<n>
 //
-// The size choice is per visit (component state), never a stored setting:
-// persisting it would add a field to the saved document.
+// The size choice is a device-local UI preference in localStorage
+// (`ebt.drillSize`), never a field of the saved (and synced) settings document.
 
-import type { ReactNode } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { DEFAULT_DRILL_SIZE } from '@/lib/scheduler';
 
 /** 33 is the real exam's length. */
 export const DRILL_SIZES = [DEFAULT_DRILL_SIZE, 20, 33] as const;
+
+/** localStorage key of the remembered questions-per-drill choice. */
+export const DRILL_SIZE_KEY = 'ebt.drillSize';
+
+function storedDrillSize(): number {
+  try {
+    const n = Number(localStorage.getItem(DRILL_SIZE_KEY));
+    return (DRILL_SIZES as readonly number[]).includes(n) ? n : DEFAULT_DRILL_SIZE;
+  } catch {
+    // Storage blocked (private mode, a sandboxed frame): the default it is.
+    return DEFAULT_DRILL_SIZE;
+  }
+}
+
+/** The questions-per-drill choice, remembered on this device across visits. */
+export function useDrillSize(): readonly [number, (size: number) => void] {
+  const [size, setSize] = useState<number>(storedDrillSize);
+  const choose = useCallback((next: number) => {
+    setSize(next);
+    try {
+      localStorage.setItem(DRILL_SIZE_KEY, String(next));
+    } catch {
+      // Not remembered, but still applied for this visit.
+    }
+  }, []);
+  return [size, choose] as const;
+}
 
 export function drillHref(scope: string, size: number, extra: Readonly<Record<string, string>> = {}): string {
   const params = new URLSearchParams({ scope, ...extra });
@@ -68,7 +95,8 @@ export const SET_ICONS = {
   nemesis: 'M10 6v5M10 14h.01M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0',
   flagged: 'M5 17V3.5M5 3.5h9l-1.6 3.25L14 10H5',
   new: 'M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.4 1.4M13.6 13.6 15 15M5 15l1.4-1.4M13.6 6.4 15 5',
-  all: 'M4 7h12M4 13h12',
+  // Two arrows chasing round: go through the lot.
+  all: 'M16 10a6 6 0 0 1-10.4 4.1M4 10a6 6 0 0 1 10.4-4.1M14.5 3v3h-3M5.5 17v-3h3',
 } as const;
 
 export interface SetRowProps {
@@ -110,39 +138,66 @@ export function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) 
   );
 }
 
-/** 10 / 20 / 33, applied to every practice link on the screen: one list row with a small segmented control. */
 /**
- * Questions per drill, as a slim rail on the end edge of the Learn screen. It
- * stays put while the list scrolls, so the size is always in reach and never
- * takes a row of its own.
+ * "Questions per session  10│20│33": one row of a grouped list, the label at the
+ * start and a compact segmented control at the end. A radio group with one Tab
+ * stop; the arrow keys move the choice (mirrored under RTL), Home and End jump.
+ * Each segment is 44px wide with a 44px tall hit area.
  */
-export function SizeRail({ size, onChange }: { readonly size: number; readonly onChange: (size: number) => void }) {
+export function SizeRow({ size, onChange }: { readonly size: number; readonly onChange: (size: number) => void }) {
   const { t, formatNumber } = useT();
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const labelId = 'drill-size-label';
+  const at = Math.max(0, (DRILL_SIZES as readonly number[]).indexOf(size));
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>): void => {
+    const rtl =
+      getComputedStyle(event.currentTarget).direction === 'rtl' ||
+      event.currentTarget.closest('[dir]')?.getAttribute('dir') === 'rtl';
+    const n = DRILL_SIZES.length;
+    const step = (
+      {
+        ArrowRight: rtl ? -1 : 1,
+        ArrowLeft: rtl ? 1 : -1,
+        ArrowDown: 1,
+        ArrowUp: -1,
+      } as Record<string, number | undefined>
+    )[event.key];
+    const next =
+      event.key === 'Home' ? 0 : event.key === 'End' ? n - 1 : step === undefined ? null : (at + step + n) % n;
+    if (next === null) return;
+    event.preventDefault();
+    onChange(DRILL_SIZES[next]!);
+    refs.current[next]?.focus();
+  };
+
   return (
-    <div
-      data-testid="size-rail"
-      className="fixed end-1.5 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl bg-surface-raised px-0.5 py-1 shadow-[0_4px_18px_rgb(0_0_0/0.12)] ring-1 ring-line dark:ring-white/10"
-    >
-      <span aria-hidden="true" className="w-10 py-0.5 text-center text-[9.5px] leading-tight text-fg-muted">
-        {t('drill.size.short')}
+    <li data-testid="size-row" className="flex min-h-touch items-center justify-between gap-3 py-1.5">
+      <span id={labelId} className="min-w-0 text-[15px] text-fg">
+        {t('drill.size.label')}
       </span>
-      <div role="radiogroup" aria-label={t('drill.size.label')} className="flex flex-col gap-1">
-        {DRILL_SIZES.map((s) => (
+      <div role="radiogroup" aria-labelledby={labelId} className="flex shrink-0 gap-0.5 rounded-lg bg-line/70 p-0.5">
+        {DRILL_SIZES.map((s, i) => (
           <button
             key={s}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
             type="button"
             role="radio"
             aria-checked={size === s}
+            tabIndex={i === at ? 0 : -1}
             onClick={() => onChange(s)}
+            onKeyDown={onKeyDown}
             className={[
-              'flex h-11 w-10 items-center justify-center rounded-xl text-sm tabular-nums transition-colors',
-              size === s ? 'bg-accent font-semibold text-accent-fg' : 'font-medium text-fg hover:bg-surface',
+              "relative h-8 w-11 rounded-md text-[13px] tabular-nums transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
+              size === s ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
             {formatNumber(s)}
           </button>
         ))}
       </div>
-    </div>
+    </li>
   );
 }

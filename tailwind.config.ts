@@ -13,6 +13,8 @@ export default {
         line: 'rgb(var(--color-line) / <alpha-value>)',
         accent: 'rgb(var(--color-accent) / <alpha-value>)',
         'accent-fg': 'rgb(var(--color-accent-fg) / <alpha-value>)',
+        'accent-fill': 'rgb(var(--color-accent-fill) / <alpha-value>)',
+        'accent-fill-fg': 'rgb(var(--color-accent-fill-fg) / <alpha-value>)',
         'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
         correct: 'rgb(var(--color-correct) / <alpha-value>)',
         wrong: 'rgb(var(--color-wrong) / <alpha-value>)',

@@ -1,18 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
+import { PageColumn, PageTitle } from '@/components/ui/Page';
 
+/** A made-up path: the same column and large title as every tab screen, and one way home. */
 export default function NotFound() {
   const { t } = useT();
   return (
-    <div className="flex flex-col items-center gap-4 p-8 text-center">
-      <h1 className="text-2xl font-semibold">{t('err.notFound.title')}</h1>
-      <p className="text-fg-muted">{t('err.notFound.desc')}</p>
+    <PageColumn className="space-y-4" data-testid="not-found">
+      <PageTitle title={t('err.notFound.title')} subtitle={t('err.notFound.desc')} />
       <Link
         to="/"
-        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl bg-accent px-5 py-3 font-medium text-accent-fg hover:opacity-90"
+        className="flex min-h-[50px] items-center justify-center rounded-xl bg-accent-fill px-4 py-3 text-center text-[17px] font-semibold text-accent-fill-fg"
       >
         {t('err.notFound.home')}
       </Link>
-    </div>
+    </PageColumn>
   );
 }

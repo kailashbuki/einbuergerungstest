@@ -388,7 +388,6 @@
   "dash.hero.lastMock": "Останній пробний: {score} з {total}",
   "dash.seen": "переглянуто {count} з {total}",
   "session.title.due": "Повторення",
-  "drill.size.short": "за раз",
   "dash.outlook.veryLikely": "Майже напевно складеш",
   "dash.outlook.likely": "Найімовірніше складеш",
   "dash.outlook.tossUp": "Шанси приблизно рівні",
@@ -411,5 +410,6 @@
   "session.empty.ids": "Жодного з цих питань більше немає у вашому наборі.",
   "session.empty.other": "Тут немає питань для тренування.",
   "session.levelNotFound.title": "Рівень не знайдено",
-  "session.levelNotFound.desc": "Такого рівня немає, або посилання застаріло."
+  "session.levelNotFound.desc": "Такого рівня немає, або посилання застаріло.",
+  "set.section.reset": "Скидання"
 }
