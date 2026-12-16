@@ -26,6 +26,7 @@ import {
   resetState,
   saveSettings,
   setLastSyncAt,
+  updateQuestionProgress,
 } from './index';
 import { defaultProgressDoc, defaultQuestionProgress, DEFAULT_EASE, stateKeyRange } from './schema';
 import { isPersisted, requestPersistentStorage, storageEstimate } from './persist';
@@ -158,10 +159,7 @@ describe('writes', () => {
   });
 
   it('writes many progress records in one go', async () => {
-    await putQuestionProgressBulk(
-      { F001: progress({ seen: 2 }), BW03: progress({ seen: 5 }) },
-      T0,
-    );
+    await putQuestionProgressBulk({ F001: progress({ seen: 2 }), BW03: progress({ seen: 5 }) }, T0);
     const doc = await loadProgressDoc();
     expect(Object.keys(doc.progress).sort()).toEqual(['BW03', 'F001']);
   });
@@ -333,6 +331,41 @@ describe('mergeIntoProgressDoc', () => {
     }, T0 + 1);
     await concurrent;
     expect((await loadProgressDoc()).progress.F001?.seen).toBe(9);
+  });
+});
+
+describe('updateQuestionProgress', () => {
+  it('hands the update the stored record and stores what it returns', async () => {
+    await putQuestionProgress('F001', progress({ seen: 4 }), T0);
+    let seenByUpdate: number | undefined;
+    const next = await updateQuestionProgress(
+      'F001',
+      (stored) => {
+        seenByUpdate = stored?.seen;
+        return progress({ seen: (stored?.seen ?? 0) + 1 });
+      },
+      T0 + 1,
+    );
+    expect(seenByUpdate).toBe(4);
+    expect(next.seen).toBe(5);
+    expect((await getQuestionProgress('F001'))?.seen).toBe(5);
+    expect((await getDbInfo()).updatedAt).toBe(T0 + 1);
+  });
+
+  it('passes null for a question never answered', async () => {
+    let received: QuestionProgress | null | undefined;
+    await updateQuestionProgress('F002', (stored) => {
+      received = stored;
+      return progress();
+    });
+    expect(received).toBeNull();
+  });
+
+  it('two concurrent updates both count: neither builds on a stale read', async () => {
+    await putQuestionProgress('F001', progress({ seen: 1 }), T0);
+    const bump = (stored: QuestionProgress | null) => progress({ seen: (stored?.seen ?? 0) + 1 });
+    await Promise.all([updateQuestionProgress('F001', bump), updateQuestionProgress('F001', bump)]);
+    expect((await getQuestionProgress('F001'))?.seen).toBe(3);
   });
 });
 
