@@ -31,6 +31,22 @@ const IDENTICAL_ALLOWLIST_VALUES = new Set(['OK', 'XP', 'Einbürgerungstest']);
 /** A value that is purely a placeholder (optionally with trailing punctuation like `%`) carries no translatable text. */
 const PLACEHOLDER_ONLY_VALUE = /^\{\w+\}[%.,:;]?$/;
 
+/**
+ * `key.<category>` is a plural variant of `key` (see `useT`): picked by `Intl.PluralRules` when the call
+ * passes a numeric `count`, with the base key as the fallback (and the `other` form). Variants are
+ * per-locale — Turkish needs none, Arabic needs four — so they are linted per locale, not for parity.
+ */
+const PLURAL_SUFFIX = /^(.*)\.(zero|one|two|few|many|other)$/;
+
+/** Categories a locale actually reaches for the counts this app shows (1–1000); `other` is the base key. */
+function requiredPluralCategories(locale: string): Set<string> {
+  const rules = new Intl.PluralRules(locale);
+  const required = new Set<string>();
+  for (let n = 1; n <= 1000; n++) required.add(rules.select(n));
+  required.delete('other');
+  return required;
+}
+
 let hardFailure = false;
 const summaryRows: string[][] = [];
 
@@ -81,11 +97,15 @@ function lintUiLocales(): void {
     return;
   }
   const en = enRaw;
-  const enKeys = new Set(Object.keys(en));
+  const isVariant = (key: string, table: Record<string, string>): boolean => {
+    const m = PLURAL_SUFFIX.exec(key);
+    return m !== null && m[1] !== undefined && (m[1] in en || m[1] in table);
+  };
+  const enKeys = new Set(Object.keys(en).filter((k) => !isVariant(k, en)));
 
   for (const locale of UI_LOCALES) {
     const filePath = path.join(UI_DIR, `ui.${locale}.json`);
-    const row = [locale, '-', '-', '-', '-', '-'];
+    const row = [locale, '-', '-', '-', '-', '-', '-'];
 
     if (!fs.existsSync(filePath)) {
       fail(`src/i18n/ui.${locale}.json does not exist`);
@@ -110,7 +130,7 @@ function lintUiLocales(): void {
       continue;
     }
     const messages = parsed;
-    const keys = new Set(Object.keys(messages));
+    const keys = new Set(Object.keys(messages).filter((k) => !isVariant(k, messages)));
 
     // 1. Key-set parity.
     const missing = setDiff(enKeys, keys);
@@ -152,6 +172,45 @@ function lintUiLocales(): void {
       }
     }
 
+    // 3b. Plural variants: a known base, a category this locale has, the base's placeholders, and
+    //     either none or every category the locale needs.
+    let pluralIssues = 0;
+    const allowedCategories = new Set(new Intl.PluralRules(locale).resolvedOptions().pluralCategories);
+    const required = requiredPluralCategories(locale);
+    const variantsByBase = new Map<string, Set<string>>();
+    for (const key of Object.keys(messages)) {
+      if (!isVariant(key, messages)) continue;
+      const [, base = '', category = ''] = PLURAL_SUFFIX.exec(key) ?? [];
+      const enBase = en[base];
+      if (enBase === undefined) {
+        fail(`ui.${locale}.json["${key}"] is a plural variant of "${base}", which ui.en.json does not have`);
+        pluralIssues++;
+        continue;
+      }
+      if (!allowedCategories.has(category as Intl.LDMLPluralRule)) {
+        fail(`ui.${locale}.json["${key}"]: "${category}" is not a plural category of ${locale}`);
+        pluralIssues++;
+      }
+      const baseTokens = extractPlaceholders(enBase);
+      const tokens = extractPlaceholders(messages[key] ?? '');
+      const unknown = setDiff(tokens, baseTokens);
+      // A variant may spell its number out ("يومان", "the one you missed"), so only {count} may go.
+      const dropped = setDiff(baseTokens, tokens).filter((t) => t !== 'count');
+      if (unknown.length > 0 || dropped.length > 0) {
+        fail(`ui.${locale}.json["${key}"] placeholders differ from "${base}": ${[...unknown.map((t) => `+{${t}}`), ...dropped.map((t) => `-{${t}}`)].join(' ')}`);
+        pluralIssues++;
+      }
+      if (!variantsByBase.has(base)) variantsByBase.set(base, new Set());
+      variantsByBase.get(base)?.add(category);
+    }
+    for (const [base, present] of variantsByBase) {
+      const missingCategories = [...required].filter((c) => !present.has(c));
+      if (missingCategories.length > 0) {
+        fail(`ui.${locale}.json["${base}"] has plural variants but lacks ${missingCategories.map((c) => `.${c}`).join(', ')} (needed for ${locale})`);
+        pluralIssues++;
+      }
+    }
+
     // 4. Leftover-English detection (skip the English file itself).
     let identicalCount = 0;
     let comparableCount = 0;
@@ -187,10 +246,11 @@ function lintUiLocales(): void {
     row[3] = emptyCount === 0 ? 'OK' : `${emptyCount} empty`;
     row[4] = placeholderIssues === 0 ? 'OK' : `${placeholderIssues} issues`;
     row[5] = locale === 'en' ? '—' : `${identicalCount}/${comparableCount}`;
+    row[6] = pluralIssues === 0 ? `${variantsByBase.size} OK` : `${pluralIssues} issues`;
     summaryRows.push(row);
   }
 
-  printTable(['locale', 'keys', 'key-parity', 'empty', 'placeholders', 'identical-to-en'], summaryRows);
+  printTable(['locale', 'keys', 'key-parity', 'empty', 'placeholders', 'identical-to-en', 'plurals'], summaryRows);
   summaryRows.length = 0;
 }
 

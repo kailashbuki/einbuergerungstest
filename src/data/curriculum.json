@@ -151,7 +151,7 @@
         {
           "id": "federal-system-bund-laender-gemeinden",
           "label": "6.2",
-          "name": "Bund, Länder and Gemeinden",
+          "name": "Federation, states and municipalities",
           "questionIds": ["F219", "F237", "F160", "F152", "F130", "F169", "F174", "F172", "F228", "F256", "F260"]
         }
       ]

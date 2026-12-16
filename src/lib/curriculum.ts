@@ -24,9 +24,9 @@
 // *generated* per state from a single template, so all 16 Bundesländer work
 // without 16× the curation effort.
 //
-// Known limitation: world and level names are English content strings and are
-// not yet in the i18n tables — only the chrome around them is translated. When
-// they are localised, the JSON should keep these names as the fallback key.
+// World and level `name`s here are the English fallback only. What the UI
+// shows comes from the i18n tables (`curriculum.world.<id>`,
+// `curriculum.level.<id>`) via `src/i18n/curriculumNames.ts`.
 
 import curriculumData from '@/data/curriculum.json';
 import { isCategoryId } from '@/data/categories';

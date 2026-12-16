@@ -25,6 +25,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { rightBreakdown } from '@/components/LevelTile';
 import { useT } from '@/i18n/useT';
+import { levelName, worldName } from '@/i18n/curriculumNames';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
 import { allLevels, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
@@ -197,7 +198,7 @@ function buildDrillQueue({
 /* ────────────────────────────── the component ───────────────────────────── */
 
 export default function Session(): ReactNode {
-  const { t } = useT();
+  const { t, formatPercent } = useT();
   const navigate = useNavigate();
   const { levelId } = useParams<{ levelId?: string }>();
   const [search] = useSearchParams();
@@ -217,7 +218,7 @@ export default function Session(): ReactNode {
   const title = useMemo(() => {
     if (level !== undefined && activeState !== null) {
       const world = worldOfLevel(activeState, level.id);
-      return world?.heimat === true ? world.name : level.name;
+      return world?.heimat === true ? world.name : levelName(t, level);
     }
     switch (scope) {
       case 'due':
@@ -232,7 +233,7 @@ export default function Session(): ReactNode {
         return t('drill.scope.flagged');
       case 'world': {
         const world = activeState !== null && worldParam !== null ? worldById(activeState, worldParam) : undefined;
-        return world?.name ?? t('drill.title');
+        return world !== undefined ? worldName(t, world) : t('drill.title');
       }
       case 'category':
         return category !== null ? t(`category.${category}`) : t('drill.title');
@@ -247,10 +248,11 @@ export default function Session(): ReactNode {
   const levelNameOf = useMemo(() => {
     const map = new Map<QuestionId, string>();
     if (activeState !== null) {
-      for (const l of allLevels(activeState)) for (const id of l.questionIds) if (!map.has(id)) map.set(id, l.name);
+      for (const l of allLevels(activeState))
+        for (const id of l.questionIds) if (!map.has(id)) map.set(id, levelName(t, l));
     }
     return map;
-  }, [activeState]);
+  }, [activeState, t]);
 
   // The session bar is sticky; the pinned question sits right under it.
   const [pinTop, setPinTop] = useState<number | null>(null);
@@ -560,7 +562,7 @@ export default function Session(): ReactNode {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
-          aria-label={t('a11y.progressBar', { percent })}
+          aria-label={t('a11y.progressBar', { percent: formatPercent(percent / 100) })}
           className="flex gap-[3px]"
           data-testid="session-steps"
         >
@@ -734,7 +736,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
         {/* aria-live so the result is announced when it replaces the question. */}
         <div aria-live="polite" className="mt-1 space-y-1">
           <p className="text-base text-fg">{t('done.score', { correct, total })}</p>
-          <p className="text-sm text-fg-muted">{t('done.accuracy', { percent: Math.round(accuracy * 100) })}</p>
+          <p className="text-sm text-fg-muted">{t('done.accuracy', { percent: formatPercent(accuracy) })}</p>
           <p className="text-sm text-accent">{t('done.xpEarned', { count: xp })}</p>
         </div>
       </header>
@@ -750,7 +752,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
             {rightBreakdown(t, levelCounts, level.questionIds.length)}
           </p>
           <p className="text-sm text-fg-muted">
-            {cleared ? t('done.cleared') : t('done.notCleared', { percent: Math.round(CLEAR_THRESHOLD * 100) })}
+            {cleared ? t('done.cleared') : t('done.notCleared', { percent: formatPercent(CLEAR_THRESHOLD) })}
           </p>
         </section>
       ) : (

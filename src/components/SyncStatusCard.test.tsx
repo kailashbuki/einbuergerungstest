@@ -220,7 +220,7 @@ describe('a session that ends elsewhere', () => {
     endSessionExternally();
 
     expect(await screen.findByTestId('sync-session-ended')).toHaveTextContent(
-      /removed this app's access to your Google account/i,
+      /removed this app’s access to your Google account/i,
     );
     await waitFor(() => expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument());
     expect(screen.queryByText(/me@example\.com/)).toBeNull();

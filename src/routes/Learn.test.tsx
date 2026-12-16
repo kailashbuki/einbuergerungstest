@@ -24,8 +24,18 @@ async function freshStore(): Promise<void> {
 
 function entry(over: Partial<QuestionProgress>): QuestionProgress {
   return {
-    seen: 0, correct: 0, wrong: 0, consecutiveCorrect: 0, hintsUsed: 0, lastSeen: 0,
-    ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 0, ...over,
+    seen: 0,
+    correct: 0,
+    wrong: 0,
+    consecutiveCorrect: 0,
+    hintsUsed: 0,
+    lastSeen: 0,
+    ease: 2.5,
+    dueAt: 0,
+    flagged: false,
+    note: '',
+    updatedAt: 0,
+    ...over,
   };
 }
 
@@ -41,7 +51,10 @@ function seed(count: number, due: number): void {
   });
 }
 
-function renderLearn(path: string | { pathname: string; hash?: string; state?: unknown } = '/worlds') {
+function renderLearn(
+  path: string | { pathname: string; hash?: string; state?: unknown } = '/worlds',
+  locale: 'en' | 'de' = 'en',
+) {
   const router = createMemoryRouter(
     [
       { path: '/worlds', element: <WorldMap /> },
@@ -51,7 +64,7 @@ function renderLearn(path: string | { pathname: string; hash?: string; state?: u
     { initialEntries: [path] },
   );
   render(
-    <I18nProvider initialLocale="en">
+    <I18nProvider initialLocale={locale}>
       <RouterProvider router={router} />
     </I18nProvider>,
   );
@@ -111,7 +124,9 @@ describe('Learn — practise a world', () => {
   it('drops the new-only row once a world has nothing new left', async () => {
     const world = worldsOf('BW')[0]!;
     const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
-    useAppStore.setState({ progress: Object.fromEntries(ids.map((id) => [id, entry({ seen: 1, correct: 1, consecutiveCorrect: 1 })])) });
+    useAppStore.setState({
+      progress: Object.fromEntries(ids.map((id) => [id, entry({ seen: 1, correct: 1, consecutiveCorrect: 1 })])),
+    });
     renderLearn({ pathname: '/worlds', state: { world: world.id } });
     expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', world.id);
     expect(screen.queryByTestId('practise-world-new')).toBeNull();
@@ -168,9 +183,15 @@ describe('Learn — weak spots', () => {
     expect(within(missed).getByText('2')).toBeInTheDocument();
     expect(within(missed).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
     fireEvent.click(tab(/^Flagged/));
-    expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=flagged&size=10');
+    expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=flagged&size=10',
+    );
     fireEvent.click(tab(/^New/));
-    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=new&size=10');
+    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=new&size=10',
+    );
     // Only one view at a time.
     expect(screen.queryByTestId('set-missed')).toBeNull();
     expect(screen.queryAllByTestId('practise-world')).toHaveLength(0);
@@ -215,7 +236,10 @@ describe('Learn — weak spots', () => {
     const links = practiceLinks().filter((a) => !a.getAttribute('href')?.includes('scope=due'));
     expect(links.length).toBeGreaterThanOrEqual(3);
     for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
-    expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
+    expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute(
+      'href',
+      '/drill/run?scope=due&size=10',
+    );
   });
 
   it('counts a nemesis that was answered right last time on the Missed tab', () => {
@@ -263,7 +287,10 @@ describe('Learn — weak spots', () => {
     fireEvent.click(screen.getByRole('radio', { name: '20' }));
     fireEvent.click(tab(/^Missed/));
     expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
-    expect(within(screen.getByTestId('set-missed')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=20');
+    expect(within(screen.getByTestId('set-missed')).getByRole('link')).toHaveAttribute(
+      'href',
+      '/drill/run?scope=missed&size=20',
+    );
   });
 
   it('offers the real exam length as a size', () => {
@@ -304,13 +331,17 @@ describe('Learn — one Topics list', () => {
     const first = worlds[0]!;
     useAppStore.setState({
       progress: Object.fromEntries(
-        first.levels.flatMap((l) => l.questionIds).map((id) => [id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2 })]),
+        first.levels
+          .flatMap((l) => l.questionIds)
+          .map((id) => [id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2 })]),
       ),
     });
     renderLearn();
     const size = new Set(first.levels.flatMap((l) => l.questionIds)).size;
     expect(within(worldRow(first.id)).getByTestId('world-total')).toHaveTextContent(`${size} questions · Cleared`);
-    expect(within(worldRow(first.id)).getByTestId('world-ladder').querySelector('[data-step="mastered"]')).not.toBeNull();
+    expect(
+      within(worldRow(first.id)).getByTestId('world-ladder').querySelector('[data-step="mastered"]'),
+    ).not.toBeNull();
     const n = worlds[2]!.levels.length;
     expect(within(worldRow(worlds[2]!.id)).getByTestId('world-total')).toHaveTextContent(
       `· 0 of ${n} ${n === 1 ? 'level' : 'levels'} cleared`,
@@ -343,13 +374,17 @@ describe('Learn — one Topics list', () => {
 
   it('puts the size on one rail shared by every tab, outside the panel', () => {
     renderLearn();
-    expect(screen.getAllByRole('radiogroup', { name: 'Questions per drill' })).toHaveLength(1);
+    expect(screen.getAllByRole('radiogroup', { name: 'Questions per practice session' })).toHaveLength(1);
     const rail = screen.getByTestId('size-rail');
-    expect(rail).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per drill' }));
+    expect(rail).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per practice session' }));
     expect(screen.getByRole('tabpanel')).not.toContainElement(rail);
     fireEvent.click(screen.getByRole('tab', { name: /^Flagged/ }));
     expect(screen.getAllByTestId('size-rail')).toHaveLength(1);
-    expect(within(rail).getAllByRole('radio').map((r) => r.textContent)).toEqual(['10', '20', '33']);
+    expect(
+      within(rail)
+        .getAllByRole('radio')
+        .map((r) => r.textContent),
+    ).toEqual(['10', '20', '33']);
   });
 });
 
@@ -413,5 +448,18 @@ describe('Level tile — honest "cleared"', () => {
     expect(screen.getByTestId('level-right')).toHaveTextContent(`3 right once · Passed · ${total - 3} to review`);
     // Passed long ago is not the same as solid now: the ring stays teal.
     expect(screen.getByTestId('level-ring')).toHaveClass('stroke-accent');
+  });
+});
+
+describe('Learn — names in the interface language', () => {
+  it('names worlds and levels in German in the German UI, and Heimat after the state', async () => {
+    renderLearn('/worlds', 'de');
+    expect(await screen.findByText('Verfassung')).toBeInTheDocument();
+    expect(screen.getByText('Föderalismus')).toBeInTheDocument();
+    expect(screen.queryByText('Constitution')).toBeNull();
+    expect(screen.getAllByText('Baden-Württemberg').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByText('Föderalismus'));
+    expect(await screen.findByText('Bund, Länder und Gemeinden')).toBeInTheDocument();
+    expect(screen.queryByText('Federation, states and municipalities')).toBeNull();
   });
 });

@@ -9,14 +9,35 @@ export type TParams = Readonly<Record<string, string | number>>;
 
 const warnedMissingKeys = new Set<string>();
 
-/** Interpolates `{placeholder}` tokens. Numbers are formatted with `Intl.NumberFormat` for `bcp47`. */
-function interpolate(template: string, bcp47: string, params?: TParams): string {
+const FSI = '\u2068';
+const PDI = '\u2069';
+/** A strong left-to-right letter: Latin (incl. accented), Greek, Cyrillic. Enough to spot a German place name or an email. */
+const STRONG_LTR = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]/;
+
+/**
+ * Wraps `value` in FIRST STRONG ISOLATE … POP DIRECTIONAL ISOLATE when it holds left-to-right text, so a
+ * Latin value inside a right-to-left sentence keeps its own order: without it "Baden-Württemberg." in an
+ * Arabic sentence renders with the full stop and the hyphenated halves in the wrong places. Values with no
+ * strong LTR letter (numbers, Arabic text, sentinels) are returned unchanged.
+ */
+export function isolateBidi(value: string): string {
+  if (!STRONG_LTR.test(value)) return value;
+  if (value.startsWith(FSI) && value.endsWith(PDI)) return value;
+  return `${FSI}${value}${PDI}`;
+}
+
+/**
+ * Interpolates `{placeholder}` tokens. Numbers are formatted with `Intl.NumberFormat` for `bcp47`. In a
+ * right-to-left UI (`rtl`), string values are bidi-isolated with {@link isolateBidi}.
+ */
+export function interpolate(template: string, bcp47: string, params?: TParams, rtl = false): string {
   if (!params) return template;
   return template.replace(/\{(\w+)\}/g, (match, name: string) => {
     if (!(name in params)) return match;
     const value = params[name];
     if (value === undefined) return match;
-    return typeof value === 'number' ? new Intl.NumberFormat(bcp47).format(value) : value;
+    if (typeof value === 'number') return new Intl.NumberFormat(bcp47).format(value);
+    return rtl ? isolateBidi(value) : value;
   });
 }
 
@@ -107,6 +128,7 @@ export function useT(): UseTResult {
   const messages = ctx?.messages ?? EN_MESSAGES;
   const ready = ctx?.ready ?? true;
   const bcp47 = LOCALE_INFO[uiLocale].bcp47;
+  const rtl = LOCALE_INFO[uiLocale].dir === 'rtl';
 
   const t = useCallback(
     (key: string, params?: TParams) => {
@@ -114,11 +136,11 @@ export function useT(): UseTResult {
       const count = params?.count;
       if (typeof count === 'number') {
         const variant = messages[`${key}.${new Intl.PluralRules(bcp47).select(count)}`];
-        if (variant !== undefined && variant.trim() !== '') return interpolate(variant, bcp47, params);
+        if (variant !== undefined && variant.trim() !== '') return interpolate(variant, bcp47, params, rtl);
       }
-      return interpolate(resolveMessage(key, messages, bcp47), bcp47, params);
+      return interpolate(resolveMessage(key, messages, bcp47), bcp47, params, rtl);
     },
-    [messages, bcp47],
+    [messages, bcp47, rtl],
   );
 
   const formatNumber = useCallback(
@@ -132,7 +154,8 @@ export function useT(): UseTResult {
   );
 
   const formatDate = useCallback(
-    (value: number | Date, options?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(bcp47, options).format(value),
+    (value: number | Date, options?: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(bcp47, options).format(value),
     [bcp47],
   );
 

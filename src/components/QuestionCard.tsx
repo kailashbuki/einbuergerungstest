@@ -371,7 +371,7 @@ export function QuestionCard({
           {!bare && !flagInHeader ? <FlagButton questionId={question.id} /> : null}
         </div>
         {/* The German text is always visible; a translation is an aid underneath. */}
-        <h2 lang="de" className="text-start text-[22px] font-bold leading-snug text-fg">
+        <h2 lang="de" dir="ltr" className="text-start text-[22px] font-bold leading-snug text-fg">
           {question.question}
         </h2>
         {translationOpen && translationAvailable ? (
