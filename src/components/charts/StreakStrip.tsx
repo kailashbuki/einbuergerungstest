@@ -10,7 +10,7 @@
 // survives greyscale and CVD, and every mark shows its weekday initial.
 //
 // A11Y. One `role="img"` with a summary label instead of seven announced marks;
-// the same three facts are visible as text.
+// the streak and best run are visible as text, today is the ringed mark.
 
 import { useT } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -114,20 +114,26 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
 
   return (
     <section aria-labelledby="dash-streak">
-      <div className="flex min-h-touch items-end justify-between gap-3 px-4 pb-1">
-        <h2 id="dash-streak" className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">
-          {t('dash.streak.title')}
-        </h2>
-        <p className="shrink-0 text-xs tabular-nums text-fg-muted">{t('dash.streak.best', { count: best })}</p>
-      </div>
-      <div className="rounded-xl bg-surface-raised p-4">
-        <p className="text-sm">
-          <span className="font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
-          <span className="text-fg-muted"> · </span>
-          <span className={practisedToday ? 'text-accent' : 'text-fg-muted'}>{todayText}</span>
+      <h2 id="dash-streak" className="px-4 pb-1.5 pt-1 text-[13px] font-medium uppercase tracking-wide text-fg-muted">
+        {t('dash.streak.title')}
+      </h2>
+      <div className="flex min-h-touch items-center gap-3 rounded-xl bg-surface-raised px-4 py-3">
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
+        >
+          <FlameIcon />
+        </span>
+        <p className="min-w-0 flex-1 leading-tight">
+          <span className="block text-[15px] font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
+          <span className="block text-xs text-fg-muted">{t('dash.streak.best', { count: best })}</span>
         </p>
 
-        <ol role="img" aria-label={t('a11y.chartDescription', { description: summary })} className="mt-3 flex gap-2">
+        <ol
+          role="img"
+          aria-label={t('a11y.chartDescription', { description: summary })}
+          className="flex shrink-0 gap-[3px]"
+        >
           {days.map((date, i) => {
             const practised = practiceDays[dayKey(date.getTime())] === true;
             const isToday = i === VISIBLE_DAYS - 1;
@@ -135,10 +141,11 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
               <li key={dayKey(date.getTime())} aria-hidden="true">
                 <span
                   data-practised={practised ? 'true' : 'false'}
+                  data-today={isToday ? 'true' : undefined}
                   className={[
-                    'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
+                    'flex h-[22px] w-[22px] items-center justify-center rounded-full text-[10px] font-semibold',
                     practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
-                    isToday ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface-raised' : '',
+                    isToday ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface-raised' : '',
                   ].join(' ')}
                 >
                   {formatDate(date, { weekday: 'narrow' })}
@@ -149,5 +156,23 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
         </ol>
       </div>
     </section>
+  );
+}
+
+function FlameIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className="h-[18px] w-[18px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.5 3-5.4 3.6-8.9C12 8 13 10 13 12c1-.5 1.8-1.6 2-3 1.8 1.6 3 3.8 3 6.3C18 18.6 15.6 21 12 21z" />
+    </svg>
   );
 }

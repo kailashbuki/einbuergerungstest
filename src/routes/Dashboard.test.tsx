@@ -253,22 +253,36 @@ describe('Dashboard with seeded progress', () => {
     expect(bar).toHaveAttribute('aria-valuemax', String(expected.outOf));
     const scoreText = new Intl.NumberFormat(EN, { maximumFractionDigits: 1 }).format(expected.score);
     expect(screen.getByText(scoreText)).toBeInTheDocument();
-    expect(screen.getAllByText(new RegExp(`Pass mark: ${expected.passMark}`)).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`${expected.passMark} needed`);
   });
 
-  it('titles the page Today, with the date and the Bundesland under it', () => {
+  it('titles the page Today, with the weekday, the Bundesland and how many have been seen', () => {
     renderDashboard();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Today');
     const sub = screen.getByRole('heading', { level: 1 }).nextElementSibling!;
-    expect(sub).toHaveTextContent(/^Thursday, September 24 · Baden-Württemberg$/);
+    // Seeded: 50 federal and all 10 Bundesland questions answered.
+    expect(sub).toHaveTextContent(/^Thursday · Baden-Württemberg · 60 of 310 seen$/);
     expect(sub.querySelector('bdi')).toHaveTextContent('Baden-Württemberg');
+  });
+
+  it('puts the action under the score as one full-width button, its detail as a caption', () => {
+    renderDashboard();
+    const action = screen.getByRole('link', { name: 'Review due questions' });
+    expect(action).toHaveTextContent(/^Review due questions$/);
+    expect(action.className).toContain('min-h-[50px]');
+    expect(action).toHaveAccessibleDescription(/now/);
+    const hero = screen.getByRole('region', { name: 'Predicted score' });
+    expect(hero.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('colours a passed attempt green and a failed one red in the history', () => {
     renderDashboard();
     const history = screen.getByRole('region', { name: 'Mock exam history' });
     fireEvent.click(within(history).getByRole('button', { name: 'All 4 attempts' }));
-    const row = (id: string) => within(history).getAllByRole('link').find((a) => a.getAttribute('href') === `/review/${id}`)!;
+    const row = (id: string) =>
+      within(history)
+        .getAllByRole('link')
+        .find((a) => a.getAttribute('href') === `/review/${id}`)!;
     expect(within(row('m2')).getByText('Passed')).toHaveClass('text-correct');
     expect(within(row('m1')).getByText('Not passed')).toHaveClass('text-wrong');
     expect(within(row('m1')).getByText(/2026/)).toBeInTheDocument();
@@ -278,15 +292,15 @@ describe('Dashboard with seeded progress', () => {
     const sessions = estimatedSessionsToReady(STATE, progress);
     renderDashboard();
     expect(sessions).not.toBeNull();
-    expect(screen.getByText(`about ${sessions} sessions`)).toBeInTheDocument();
+    expect(screen.getByText(`About ${sessions} sessions to exam-ready`)).toBeInTheDocument();
   });
 
   it('shows the latest mock from this Bundesland next to the prediction, not a later one from elsewhere', () => {
     renderDashboard();
     const card = screen.getByRole('region', { name: 'Predicted score' });
     // m3 (Bayern) is newer, but m2 is the latest comparable attempt.
-    expect(within(card).getByText('26 of 33')).toBeInTheDocument();
-    expect(within(card).queryByText('20 of 33')).toBeNull();
+    expect(within(card).getByTestId('readiness-last-mock')).toHaveTextContent('Last mock: 26 of 33 · Passed');
+    expect(within(card).queryByText(/20 of 33/)).toBeNull();
   });
 
   it('offers one drill of due reviews first, with the backlog stated', () => {
@@ -294,7 +308,9 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     const action = screen.getByRole('link', { name: /Review due questions/ });
     expect(action).toHaveAttribute('href', '/drill/run?scope=due&size=10');
-    expect(action).toHaveTextContent(`${DEFAULT_DRILL_SIZE} now · ${60 - DEFAULT_DRILL_SIZE} more waiting after this`);
+    expect(action).toHaveAccessibleDescription(
+      `${DEFAULT_DRILL_SIZE} now · ${60 - DEFAULT_DRILL_SIZE} more waiting after this`,
+    );
   });
 
   it('continues with the recommended level when nothing is due', () => {
@@ -304,7 +320,8 @@ describe('Dashboard with seeded progress', () => {
     expect(action.getAttribute('href')).toMatch(/^\/level\//);
     // Named by topic, with its world underneath, not by a "level 8.1" number.
     expect(action.textContent).not.toMatch(/level \d/);
-    expect(worldsOf(STATE).some((w) => action.textContent?.endsWith(w.name))).toBe(true);
+    const caption = document.getElementById(action.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
+    expect(worldsOf(STATE).some((w) => caption === w.name)).toBe(true);
     expect(screen.queryByRole('link', { name: /Review due questions/ })).toBeNull();
   });
 
@@ -327,22 +344,24 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.queryByText(/more exam points if mastered/)).toBeNull();
   });
 
-  it('states mastered out of total for the federal and the Bundesland questions separately', () => {
-    // Seeded: 40 federal mastered. Two state questions are dropped so the state
-    // count (8) cannot coincide with any slice of the federal one.
+  it('counts the whole deck on one row per ladder step, and links the two worth working on', () => {
+    // Seeded: 40 federal + 10 Bundesland mastered, 10 missed. Two state
+    // questions are dropped so no count coincides with another.
     const withoutTwo = { ...progress };
     for (const q of stateQuestions(STATE).slice(0, 2)) delete withoutTwo[q.id];
     useAppStore.setState({ progress: withoutTwo });
     renderDashboard();
     const mastery = screen.getByRole('region', { name: 'Your 310 questions' });
-    expect(within(mastery).getByText('Federal questions')).toBeInTheDocument();
-    expect(within(mastery).getByText('40 of 300 mastered')).toBeInTheDocument();
-    expect(within(mastery).getByText('Baden-Württemberg questions')).toBeInTheDocument();
-    expect(within(mastery).getByText('8 of 10 mastered')).toBeInTheDocument();
-    // Seen = answered at least once: 50 federal + 8 Bundesland.
-    expect(within(mastery).getByText('58 of 310 questions seen')).toBeInTheDocument();
-    expect(within(mastery).getByText('Right twice in a row, without hints')).toBeInTheDocument();
+    const row = (step: string) => mastery.querySelector<HTMLElement>(`li[data-step="${step}"]`)!.textContent;
+    expect(row('mastered')).toMatch(/^Mastered.*48$/);
+    expect(row('familiar')).toMatch(/^Right once.*0$/);
+    expect(row('learning')).toMatch(/^Missed.*10$/);
+    expect(row('new')).toMatch(/^Not tried.*252$/);
+    expect(within(mastery).getByRole('link', { name: /^Missed/ })).toHaveAttribute('href', '/worlds#missed');
+    expect(within(mastery).getByRole('link', { name: /^Not tried/ })).toHaveAttribute('href', '/worlds#new');
     expect(within(mastery).getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/worlds');
+    // Seen = answered at least once: 50 federal + 8 Bundesland.
+    expect(screen.getByRole('heading', { level: 1 }).nextElementSibling).toHaveTextContent('58 of 310 seen');
   });
 
   it('labels the mock taken in another Bundesland and keeps it out of the trend', () => {
@@ -355,7 +374,7 @@ describe('Dashboard with seeded progress', () => {
     const description = screen
       .queryAllByText(/^Chart: /)
       .map((el) => el.textContent ?? '')
-      .find((text) => text.includes('of 33') && !text.includes('Pass mark'));
+      .find((text) => text.includes('of 33') && !text.includes('needed'));
     expect(description).toContain('14 of 33');
     expect(description).toContain('26 of 33');
     expect(description).not.toContain('20 of 33');
@@ -365,7 +384,10 @@ describe('Dashboard with seeded progress', () => {
   it('lists the three most recent attempts and discloses the rest', () => {
     renderDashboard();
     const history = screen.getByRole('region', { name: 'Mock exam history' });
-    const reviewLinks = () => within(history).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/review/'));
+    const reviewLinks = () =>
+      within(history)
+        .getAllByRole('link')
+        .filter((a) => a.getAttribute('href')?.startsWith('/review/'));
     expect(reviewLinks().map((a) => a.getAttribute('href'))).toEqual(['/review/m3', '/review/m2', '/review/m4']);
     fireEvent.click(within(history).getByRole('button', { name: 'All 4 attempts' }));
     expect(reviewLinks()).toHaveLength(4);
@@ -380,10 +402,9 @@ describe('Dashboard with seeded progress', () => {
       .filter((label) => label.startsWith('Chart: '));
     const all = [...written, ...labelled];
 
-    // readiness, two mastery bars, streak, mock trend.
-    expect(all.length).toBeGreaterThanOrEqual(5);
-    expect(all.some((text) => text.includes('Pass mark'))).toBe(true);
-    expect(all.some((text) => text.includes('Mastered:'))).toBe(true);
+    // readiness, streak, mock trend. The question rows are text, not a chart.
+    expect(all.length).toBeGreaterThanOrEqual(3);
+    expect(all.some((text) => text.includes(`${PASS_MARK} needed`))).toBe(true);
     expect(all.some((text) => text.includes('Practised today'))).toBe(true);
     expect(container.querySelectorAll('svg[aria-hidden="true"]').length).toBeGreaterThan(0);
   });

@@ -1,11 +1,12 @@
-// The home screen. Its first card answers two questions in one place — "am I
-// ready?" and "what do I do now?" — and everything below is ordered by how
-// directly it helps with the second.
+// The home screen, as grouped lists under a large "Today" title. The top
+// answers "am I ready?" and "what do I do now?", and everything below is
+// ordered by how directly it helps with the second.
 //
-//   1. Readiness: predicted score, sessions to ready, last mock, one action.
-//   2. Your questions: the shared question ladder, federal and Bundesland.
-//   3. Streak.
-//   4. Mock exams.
+//   1. Readiness: predicted score as a ring, would it pass, sessions to go.
+//   2. The one action, as a full-width button.
+//   3. Your questions: one row per ladder step, across the whole deck.
+//   4. Streak.
+//   5. Mock exams.
 //
 // Practising one world or a weak-spot set is Learn's job, not this screen's.
 //
@@ -21,13 +22,13 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
-import { MasteryOverview, ReadinessCard, StreakStrip, practisedDays, type MasteryGroup } from '@/components/charts';
+import { MasteryOverview, ReadinessCard, StreakStrip, practisedDays } from '@/components/charts';
 import { worldOfLevel } from '@/lib/curriculum';
 import { MockAttemptRow } from '@/components/MockAttemptRow';
-import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
+import { ActionButton, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
-import { activeDeck, federalQuestions, stateQuestions } from '@/lib/deck';
+import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
@@ -44,40 +45,49 @@ const MOCK_CHART_HEIGHT = 120;
 const MIN_POINTS_FOR_TREND = 2;
 /* ───────────────────────────── small pieces ───────────────────────────── */
 
-function Card({
+/** A grouped list: the title sits above the white block, as in iOS settings. */
+function Group({
   id,
   title,
-  subtitle,
   aside,
   children,
 }: {
   readonly id: string;
   readonly title: string;
-  readonly subtitle?: string;
   readonly aside?: ReactNode;
   readonly children: ReactNode;
 }) {
   return (
-    // A grouped list: the title sits above the white block, as in iOS settings.
     <section aria-labelledby={id}>
-      <div className="flex min-h-touch items-center justify-between gap-3 px-4">
+      <div className="flex min-h-[36px] items-end justify-between gap-3 px-4 pb-1.5">
         <h2 id={id} className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">
           {title}
         </h2>
         {aside}
       </div>
-      <div className="rounded-xl bg-surface-raised p-4">
-        {subtitle !== undefined && <p className="mb-3 text-sm text-fg-muted">{subtitle}</p>}
-        {children}
-      </div>
+      {children}
     </section>
   );
 }
 
-/** A 44px quiet link for a card header or footer. */
+/** The large title and the line under it, shared by every state of the page. */
+function PageTitle({ subtitle }: { readonly subtitle?: ReactNode }) {
+  const { t } = useT();
+  return (
+    <header className="px-1">
+      <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
+      {subtitle !== undefined ? <p className="text-[15px] text-fg-muted">{subtitle}</p> : null}
+    </header>
+  );
+}
+
+/** A quiet link for a group header, with a 44px hit area that overhangs it. */
 function QuietLink({ to, children }: { readonly to: string; readonly children: ReactNode }) {
   return (
-    <Link to={to} className="-me-2 inline-flex min-h-touch items-center rounded-lg px-2 text-sm font-medium text-accent">
+    <Link
+      to={to}
+      className="relative -me-2 inline-flex items-center rounded-lg px-2 text-[13px] font-medium text-accent after:absolute after:-inset-y-3 after:inset-x-0 after:content-['']"
+    >
       {children}
     </Link>
   );
@@ -160,7 +170,9 @@ function MockChartTooltip({
 function MockTrend({ points }: { readonly points: readonly MockPoint[] }) {
   const { t, formatNumber, formatList } = useT();
   const description = formatList(
-    points.map((p) => `${p.dateLabel}: ${t('common.of', { current: formatNumber(p.correct), total: formatNumber(OUT_OF) })}`),
+    points.map(
+      (p) => `${p.dateLabel}: ${t('common.of', { current: formatNumber(p.correct), total: formatNumber(OUT_OF) })}`,
+    ),
   );
 
   return (
@@ -236,29 +248,41 @@ function MockHistory({
   const shown = showAll ? recent : recent.slice(0, MOCK_PREVIEW);
 
   return (
-    <Card id="dash-history" title={t('dash.history.title')} aside={<QuietLink to="/mock">{t('mock.start')}</QuietLink>}>
-      {recent.length === 0 ? (
-        <p className="text-sm text-fg-muted">{t('dash.history.empty')}</p>
-      ) : (
-        <>
-          {points.length >= MIN_POINTS_FOR_TREND ? <MockTrend points={points} /> : null}
-          <ul className="mt-2 divide-y divide-line">
-            {shown.map((m) => (
-              <MockAttemptRow key={m.id} mock={m} state={state} />
-            ))}
-          </ul>
-          {!showAll && recent.length > MOCK_PREVIEW ? (
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="mt-1 inline-flex min-h-touch items-center text-sm font-medium text-accent"
-            >
-              {t('dash.history.all', { count: recent.length })}
-            </button>
-          ) : null}
-        </>
-      )}
-    </Card>
+    <Group
+      id="dash-history"
+      title={t('dash.history.title')}
+      aside={<QuietLink to="/mock">{t('mock.start')}</QuietLink>}
+    >
+      <div className="rounded-xl bg-surface-raised px-4">
+        {recent.length === 0 ? (
+          <p className="py-3 text-[15px] text-fg-muted">{t('dash.history.empty')}</p>
+        ) : (
+          <>
+            {points.length >= MIN_POINTS_FOR_TREND ? (
+              <div className="border-b border-line pb-2 pt-3">
+                <MockTrend points={points} />
+              </div>
+            ) : null}
+            <ul className="divide-y divide-line">
+              {shown.map((m) => (
+                <MockAttemptRow key={m.id} mock={m} state={state} />
+              ))}
+              {!showAll && recent.length > MOCK_PREVIEW ? (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setShowAll(true)}
+                    className="flex min-h-touch w-full items-center text-[15px] font-medium text-accent"
+                  >
+                    {t('dash.history.all', { count: recent.length })}
+                  </button>
+                </li>
+              ) : null}
+            </ul>
+          </>
+        )}
+      </div>
+    </Group>
   );
 }
 
@@ -267,46 +291,58 @@ function MockHistory({
 function DashboardSkeleton() {
   const { t } = useT();
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4" aria-busy="true">
-      <h1 className="sr-only">{t('dash.today')}</h1>
+    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5" aria-busy="true">
+      <PageTitle />
       <p className="sr-only">{t('common.loading')}</p>
       {/* Deliberately no numbers: showing a returning user "0 / 33" for one
-          frame, before IndexedDB has been read, would be a real bug. */}
-      <div className="h-72 animate-pulse rounded-2xl bg-surface-raised" />
-      <div className="h-56 animate-pulse rounded-2xl bg-surface-raised" />
-      <div className="h-64 animate-pulse rounded-2xl bg-surface-raised" />
+          frame, before IndexedDB has been read, would be a real bug. The
+          blocks have the shape of the groups they stand in for. */}
+      <div className="h-[116px] animate-pulse rounded-xl bg-surface-raised" />
+      <div className="h-[50px] animate-pulse rounded-xl bg-accent-soft" />
+      <div className="h-[180px] animate-pulse rounded-xl bg-surface-raised" />
+      <div className="h-[60px] animate-pulse rounded-xl bg-surface-raised" />
     </div>
   );
 }
 
-function Welcome({ stateName, action, deckSize }: { readonly stateName: string; readonly action: NextAction; readonly deckSize: number }) {
+function Welcome({
+  stateName,
+  action,
+  deckSize,
+}: {
+  readonly stateName: string;
+  readonly action: NextAction;
+  readonly deckSize: number;
+}) {
   const { t, formatNumber } = useT();
   const props = useActionProps(action);
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-      <h1 className="sr-only">{t('dash.today')}</h1>
-      <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">{t('dash.empty.eyebrow')}</p>
-        <h2 id="dash-welcome" className="mt-1 text-2xl font-semibold text-fg">
+    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
+      <PageTitle subtitle={t('dash.empty.eyebrow')} />
+      <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-4">
+        <h2 id="dash-welcome" className="text-[22px] font-bold leading-snug text-fg">
           {t('dash.empty.title', { mark: formatNumber(PASS_MARK), total: formatNumber(OUT_OF) })}
         </h2>
-        <p className="mt-2 text-sm text-fg-muted">
+        <p className="mt-1.5 text-[15px] text-fg-muted">
           {t('dash.empty.body', { total: formatNumber(OUT_OF), state: stateName })}
         </p>
-        <div className="mt-4">
-          <PrimaryAction {...props} />
-        </div>
       </section>
-      <section aria-labelledby="dash-how" className="rounded-2xl border border-line p-4">
-        <h2 id="dash-how" className="text-sm font-semibold text-fg">
-          {t('dash.empty.howTitle')}
-        </h2>
-        <ol className="mt-2 list-inside list-decimal space-y-2 text-sm text-fg-muted marker:font-medium marker:text-fg">
-          <li>{t('dash.empty.step1', { count: deckSize })}</li>
-          <li>{t('dash.empty.step2')}</li>
-          <li>{t('dash.empty.step3')}</li>
+      <ActionButton {...props} />
+      <Group id="dash-how" title={t('dash.empty.howTitle')}>
+        <ol className="divide-y divide-line rounded-xl bg-surface-raised px-4">
+          {[t('dash.empty.step1', { count: deckSize }), t('dash.empty.step2'), t('dash.empty.step3')].map((step, i) => (
+            <li key={step} className="flex min-h-touch items-center gap-3 py-2.5 text-[15px] text-fg">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[13px] font-semibold text-accent"
+              >
+                {formatNumber(i + 1)}
+              </span>
+              <span className="min-w-0">{step}</span>
+            </li>
+          ))}
         </ol>
-      </section>
+      </Group>
     </div>
   );
 }
@@ -362,17 +398,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   const stateName = state === null ? '' : STATES_BY_CODE[state].name;
 
-  const masteryGroups = useMemo<readonly MasteryGroup[]>(() => {
-    if (state === null) return [];
-    return [
-      { key: 'federal', label: t('dash.mastery.federal'), counts: masteryCounts(federalQuestions(), progress) },
-      {
-        key: 'state',
-        label: t('dash.mastery.stateGroup', { state: stateName }),
-        counts: masteryCounts(stateQuestions(state), progress),
-      },
-    ];
-  }, [state, progress, stateName, t]);
+  const counts = useMemo(() => masteryCounts(deck, progress), [deck, progress]);
 
   const actionProps = useActionProps(derived?.action ?? { kind: 'mock' });
 
@@ -402,33 +428,31 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
-      <header>
-        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
-        <p className="text-[15px] text-fg-muted">
-          {formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' })} · <bdi>{stateName}</bdi>
-        </p>
-      </header>
+      <PageTitle
+        subtitle={
+          <>
+            {formatDate(now, { weekday: 'long' })} · <bdi>{stateName}</bdi> ·{' '}
+            {/* Seen = answered at least once: everything but the "not tried" step. */}
+            {t('dash.seen', { count: formatNumber(derived.answered), total: formatNumber(deck.length) })}
+          </>
+        }
+      />
 
       <ReadinessCard
         readiness={derived.readiness}
         sessionsToReady={derived.sessionsToReady}
         lastMock={ownMocks[ownMocks.length - 1]}
-        deckSize={deck.length}
-        action={<PrimaryAction {...actionProps} />}
       />
 
-      <Card
+      <ActionButton {...actionProps} />
+
+      <Group
         id="dash-mastery"
         title={t('dash.mastery.title', { total: formatNumber(deck.length) })}
-        // Seen = answered at least once: everything but the "not tried" step.
-        subtitle={t('learn.seen', {
-          count: formatNumber(deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length),
-          total: formatNumber(deck.length),
-        })}
         aside={<QuietLink to="/worlds">{t('nav.worlds')}</QuietLink>}
       >
-        <MasteryOverview groups={masteryGroups} />
-      </Card>
+        <MasteryOverview counts={counts} />
+      </Group>
 
       <StreakStrip practiceDays={streakDays} today={now} />
 

@@ -6,8 +6,17 @@ import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak, practisedDays } from './index';
-import type { MasteryGroup } from './index';
+import {
+  LadderBar,
+  LadderFigures,
+  MasteryOverview,
+  ReadinessCard,
+  StreakStrip,
+  bestStreak,
+  currentStreak,
+  practisedDays,
+} from './index';
+
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
 import { PASS_MARK, readinessScore, type Readiness } from '@/lib/readiness';
@@ -33,7 +42,6 @@ function chartDescriptions(): readonly string[] {
         .filter((label) => label.startsWith('Chart: ')),
     );
 }
-
 /* ───────────────────────────── ReadinessCard ───────────────────────────── */
 
 describe('ReadinessCard', () => {
@@ -51,57 +59,59 @@ describe('ReadinessCard', () => {
   });
 
   function renderCard(over: Partial<Parameters<typeof ReadinessCard>[0]> = {}) {
-    return renderChart(
-      <ReadinessCard
-        readiness={borderline}
-        sessionsToReady={4}
-        lastMock={mock(25)}
-        deckSize={310}
-        action={<a href="/x">Go</a>}
-        {...over}
-      />,
-    );
+    return renderChart(<ReadinessCard readiness={borderline} sessionsToReady={4} lastMock={mock(25)} {...over} />);
   }
 
   it('shows the score to one decimal, never rounded up across the pass mark', () => {
     renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
     expect(screen.getByText('16.6')).toBeInTheDocument();
     expect(screen.queryByText('17')).toBeNull();
-    expect(screen.getByText('Not ready yet')).toBeInTheDocument();
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent('Not ready yet · 17 needed');
   });
 
-  it('carries the pass mark as a visible reference, not a colour change', () => {
+  it('says "Would pass" only in the ready bands, and names the band otherwise', () => {
+    const { unmount } = renderCard({ readiness: { ...borderline, score: 23, band: 'ready' } });
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`Would pass · ${PASS_MARK} needed`);
+    expect(screen.getByTestId('readiness-pill').className).toContain('text-correct');
+    unmount();
     renderCard();
-    expect(screen.getAllByText(new RegExp(`Pass mark: ${PASS_MARK}`)).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`Borderline · ${PASS_MARK} needed`);
+    expect(screen.queryByText(/Would pass/)).toBeNull();
+    expect(screen.getByTestId('readiness-pill').className).not.toContain('text-correct');
   });
 
-  it('puts the last mock next to the prediction and says why they differ', () => {
+  it('fills the ring by the score’s share of 33, and draws no arc at zero', () => {
+    const { unmount } = renderCard();
+    const C = 2 * Math.PI * 37.5;
+    expect(screen.getByTestId('readiness-arc').getAttribute('stroke-dasharray')).toBe(
+      `${((C * 19.4) / 33).toFixed(1)} ${C.toFixed(1)}`,
+    );
+    expect(screen.getByTestId('readiness-ring')).toHaveAttribute('aria-hidden', 'true');
+    unmount();
+    renderCard({ readiness: { ...borderline, score: 0, band: 'notReady' } });
+    expect(screen.queryByTestId('readiness-arc')).toBeNull();
+  });
+
+  it('puts the last mock under the prediction, with whether it passed', () => {
     renderCard();
-    expect(screen.getByText('Last mock exam')).toBeInTheDocument();
-    expect(screen.getByText('25 of 33')).toBeInTheDocument();
-    expect(screen.getByText('Passed')).toBeInTheDocument();
-    expect(screen.getByText(/covers all 310 questions.*one random draw of 33/)).toBeInTheDocument();
+    expect(screen.getByTestId('readiness-last-mock')).toHaveTextContent('Last mock: 25 of 33 · Passed');
+    expect(screen.getByText('· Passed')).toHaveClass('text-correct');
   });
 
-  it('says so plainly when no mock has been taken', () => {
+  it('leaves the last-mock line out when no mock has been taken', () => {
     renderCard({ lastMock: undefined });
-    expect(screen.getByText('Not taken yet')).toBeInTheDocument();
+    expect(screen.queryByTestId('readiness-last-mock')).toBeNull();
   });
 
-  it('states the sessions to go, or that the user is ready', () => {
+  it('states the sessions to go', () => {
     renderCard();
-    expect(screen.getByText('about 4 sessions')).toBeInTheDocument();
+    expect(screen.getByText('About 4 sessions to exam-ready')).toBeInTheDocument();
   });
 
   it('does not claim "ready" when the estimate is missing below the ready bands', () => {
     renderCard({ sessionsToReady: null });
     expect(screen.queryByText('You are ready now.')).toBeNull();
     expect(screen.getByText('Not enough data yet')).toBeInTheDocument();
-  });
-
-  it('renders the action it is given', () => {
-    renderCard();
-    expect(screen.getByRole('link', { name: 'Go' })).toBeInTheDocument();
   });
 
   it('exposes a progressbar and a text alternative carrying the same conclusion', () => {
@@ -111,7 +121,7 @@ describe('ReadinessCard', () => {
     expect(bar).toHaveAttribute('aria-valuenow', '19.4');
     const [description] = chartDescriptions();
     expect(description).toContain('19.4 of 33');
-    expect(description).toContain(`Pass mark: ${PASS_MARK}`);
+    expect(description).toContain(`${PASS_MARK} needed`);
     expect(description).toContain('Borderline');
   });
 });
@@ -119,87 +129,51 @@ describe('ReadinessCard', () => {
 /* ───────────────────────────── MasteryOverview ───────────────────────────── */
 
 describe('MasteryOverview', () => {
-  const groups: readonly MasteryGroup[] = [
-    { key: 'federal', label: 'Federal questions', counts: { mastered: 90, familiar: 60, learning: 63, new: 87 } },
-    { key: 'state', label: 'Berlin questions', counts: { mastered: 3, familiar: 2, learning: 2, new: 3 } },
-  ];
+  const counts = { mastered: 93, familiar: 62, learning: 65, new: 90 };
+  const rows = (container: HTMLElement) =>
+    [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.dataset['step']);
 
-  it('heads each group with how many of its questions are mastered', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    expect(screen.getByText('Federal questions')).toBeInTheDocument();
-    expect(screen.getByText('90 of 300 mastered')).toBeInTheDocument();
-    expect(screen.getByText('Berlin questions')).toBeInTheDocument();
-    expect(screen.getByText('3 of 10 mastered')).toBeInTheDocument();
+  it('lists the four steps, strongest first, each with its count', () => {
+    const { container } = renderChart(<MasteryOverview counts={counts} />);
+    expect(rows(container)).toEqual(['mastered', 'familiar', 'learning', 'new']);
+    const text = [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.textContent);
+    expect(text[0]).toMatch(/^Mastered.*93$/);
+    expect(text[1]).toMatch(/^Right once.*62$/);
+    expect(text[2]).toMatch(/^Missed.*65$/);
+    expect(text[3]).toMatch(/^Not tried.*90$/);
   });
 
-  it('names every ladder step, defines it and counts it across all groups', () => {
-    const { container } = renderChart(<MasteryOverview groups={groups} />);
-    const rows = [...container.querySelectorAll<HTMLElement>('dl > div')].map((el) => [
-      el.dataset['step'],
-      el.querySelector('dt')?.textContent,
-      [...el.querySelectorAll('dd')].map((dd) => dd.textContent),
-    ]);
-    expect(rows).toEqual([
-      ['mastered', 'Mastered', ['Right twice in a row, without hints', '93']],
-      ['familiar', 'Right once', ['Right the last time, not mastered yet', '62']],
-      ['learning', 'Missed', ['Wrong the last time', '65›']],
-      ['new', 'Not tried', ['Never answered', '90›']],
-    ]);
-  });
-
-  it('links the missed and not-tried counts to one drill of each, and says it is one drill, not all', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    expect(screen.getByRole('link', { name: 'Drill 10 of the 65 missed questions' })).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
-    expect(screen.getByRole('link', { name: 'Drill 10 of the 90 questions not tried yet' })).toHaveAttribute('href', '/drill/run?scope=new&size=10');
-    expect(screen.getAllByRole('link')).toHaveLength(2);
-  });
-
-  it('gives every legend row the same compact height, linked or not', () => {
-    const { container } = renderChart(<MasteryOverview groups={groups} />);
-    const rows = [...container.querySelectorAll('dl > div')];
-    for (const row of rows) {
-      expect(row.className).toContain('min-h-7');
-      expect(row.className).not.toContain('min-h-touch');
-    }
-    // A linked count keeps a full touch target without growing its row.
-    const links = container.querySelectorAll('dl a');
-    expect(links.length).toBeGreaterThan(0);
-    for (const a of links) expect(a.className).toMatch(/after:-inset-y-2\.5/);
-  });
-
-  it('names the whole set when it fits in one drill', () => {
-    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 4, new: 0 } }]} />);
-    expect(screen.getByRole('link', { name: 'Drill the 4 missed questions' })).toBeInTheDocument();
+  it('links Missed and Not tried to their Learn tabs, and nothing else', () => {
+    renderChart(<MasteryOverview counts={counts} />);
+    const links = screen.getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/worlds#missed', '/worlds#new']);
+    expect(links[0]).toHaveAccessibleName(/^Missed/);
   });
 
   it('does not link a step with nothing in it', () => {
-    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 10, familiar: 0, learning: 0, new: 0 } }]} />);
+    renderChart(<MasteryOverview counts={{ mastered: 10, familiar: 0, learning: 0, new: 0 }} />);
     expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 
-  it('sizes each ladder segment by its share of that group, strongest first, leaving not-tried as the empty track', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    const federal = screen.getByTestId('mastery-group-federal');
-    const segments = [...federal.querySelectorAll<HTMLElement>('[data-step]')];
-    expect(segments.map((el) => el.dataset['step'])).toEqual(['mastered', 'familiar', 'learning']);
-    const pct = (el: HTMLElement) => parseFloat(el.style.inlineSize);
-    expect(pct(segments[0]!)).toBeCloseTo(30, 6);
-    expect(pct(segments[1]!)).toBeCloseTo(20, 6);
-    expect(pct(segments[2]!)).toBeCloseTo(21, 6);
+  it('sizes each bar by the step’s share of the whole deck', () => {
+    renderChart(<MasteryOverview counts={counts} />);
+    const pct = (step: string) => parseFloat(screen.getByTestId(`share-${step}`).style.inlineSize);
+    expect(pct('mastered')).toBeCloseTo(30, 1);
+    expect(pct('familiar')).toBeCloseTo(20, 1);
+    expect(pct('learning')).toBeCloseTo(21, 1);
+    expect(pct('new')).toBeCloseTo(29, 1);
   });
 
-  it('draws no segment for a group nobody has started', () => {
-    renderChart(<MasteryOverview groups={[{ key: 'x', label: 'X', counts: { mastered: 0, familiar: 0, learning: 0, new: 10 } }]} />);
-    expect(screen.getByTestId('mastery-group-x').querySelectorAll('[data-step]')).toHaveLength(0);
+  it('draws no bar for an empty step', () => {
+    renderChart(<MasteryOverview counts={{ mastered: 0, familiar: 0, learning: 0, new: 10 }} />);
+    expect(screen.queryByTestId('share-mastered')).toBeNull();
+    expect(screen.getByTestId('share-new')).toBeInTheDocument();
   });
 
-  it('exposes a text alternative per group', () => {
-    renderChart(<MasteryOverview groups={groups} />);
-    const descriptions = chartDescriptions();
-    expect(descriptions).toHaveLength(2);
-    expect(descriptions[0]).toContain('Federal questions');
-    expect(descriptions[0]).toContain('Mastered: 90');
-    expect(descriptions[1]).toContain('Not tried: 3');
+  it('says what each step means for a screen reader', () => {
+    renderChart(<MasteryOverview counts={counts} />);
+    expect(screen.getByText(/Right twice in a row, without hints/)).toHaveClass('sr-only');
+    expect(screen.getByText(/Never answered/)).toHaveClass('sr-only');
   });
 });
 
@@ -211,7 +185,9 @@ describe('LadderBar and LadderFigures', () => {
   });
 
   it('puts the tick where it is told to, clamped to the bar', () => {
-    const { rerender } = renderChart(<LadderBar counts={{ mastered: 1, familiar: 0, learning: 0, new: 1 }} tick={0.7} />);
+    const { rerender } = renderChart(
+      <LadderBar counts={{ mastered: 1, familiar: 0, learning: 0, new: 1 }} tick={0.7} />,
+    );
     expect(screen.getByTestId('ladder-tick').style.insetInlineStart).toBe('70%');
     rerender(
       <I18nProvider initialLocale="en">
@@ -287,17 +263,20 @@ describe('StreakStrip', () => {
     [dayKey(today - 23 * day)]: true,
   };
 
-  it('states the streak, the best run and today in words', () => {
+  it('states the streak and the best run in words, on one row', () => {
     renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
     expect(screen.getByText('3 days')).toBeInTheDocument();
     expect(screen.getByText('Best: 4 days')).toBeInTheDocument();
-    expect(screen.getByText('Practised today')).toBeInTheDocument();
   });
 
-  it('says so when today has not been practised yet', () => {
+  it('says in the summary when today has not been practised yet, and rings today', () => {
     renderChart(<StreakStrip practiceDays={{}} today={today} />);
-    expect(screen.getByText('Not practised today')).toBeInTheDocument();
     expect(screen.getByText('0 days')).toBeInTheDocument();
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('Not practised today');
+    const marks = [...screen.getByRole('img').querySelectorAll<HTMLElement>('[data-practised]')];
+    expect(marks.map((el) => el.dataset['today'] ?? null)).toEqual([null, null, null, null, null, null, 'true']);
+    expect(marks[6]!.className).toContain('ring-2');
+    expect(marks[5]!.className).not.toContain('ring-2');
   });
 
   it('shows exactly the last seven days, oldest first, with today last', () => {
