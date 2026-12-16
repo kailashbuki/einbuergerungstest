@@ -407,5 +407,6 @@
   "worlds.levelCount": "{count} soru",
   "learn.practiseWorldNew": "Yalnızca yeni sorular",
   "learn.seen": "{total} sorudan {count} tanesi görüldü",
-  "worlds.level.tryRest": "geçmek için denenmemiş {count} soruyu dene"
+  "worlds.level.tryRest": "geçmek için denenmemiş {count} soruyu dene",
+  "learn.practice.overlap": "Bir soru birden fazla listede olabilir; toplamda bir kez sayılır."
 }

@@ -158,7 +158,9 @@ describe('Learn — weak spots', () => {
     expect(within(missed).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
     expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=flagged&size=10');
     // 2 missed + 0 nemesis + 1 flagged.
-    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('3')).toBeInTheDocument();
+    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('3 questions')).toBeInTheDocument();
+    // No overlap, so the rows add up to the header and need no note.
+    expect(screen.queryByTestId('weak-spots-overlap')).toBeNull();
   });
 
   it('keeps an empty set visible with what would fill it, but not as a link', () => {
@@ -190,7 +192,15 @@ describe('Learn — weak spots', () => {
     expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
     expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
     expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
-    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('1 questions')).toBeInTheDocument();
+    // 1 + 1 + 1 rows under a header of 1: say why they do not add up.
+    expect(screen.getByTestId('weak-spots-overlap')).toHaveTextContent('the total counts it once');
+  });
+
+  it('keeps the whole-deck set apart from the weak spots it is not', () => {
+    renderLearn();
+    const weakList = screen.getByTestId('set-missed').closest('ul');
+    expect(weakList).not.toContainElement(screen.getByTestId('set-all'));
   });
 
   it('offers the real exam length as a size', () => {

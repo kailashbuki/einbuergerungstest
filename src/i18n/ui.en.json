@@ -407,5 +407,6 @@
   "worlds.levelCount": "{count} questions",
   "learn.practiseWorldNew": "New questions only",
   "learn.seen": "{count} of {total} questions seen",
-  "worlds.level.tryRest": "try the {count} not tried to clear"
+  "worlds.level.tryRest": "try the {count} not tried to clear",
+  "learn.practice.overlap": "A question can be in more than one list; the total counts it once."
 }

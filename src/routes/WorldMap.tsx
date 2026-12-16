@@ -134,7 +134,9 @@ export default function WorldMap() {
         className="rounded-2xl border border-line bg-surface-raised px-4 py-1">
         <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 py-2 [&::-webkit-details-marker]:hidden">
           <span className="text-base font-semibold text-fg">{t('learn.practice.title')}</span>
-          <span className="shrink-0 text-sm tabular-nums text-fg-muted">{weakSpots}</span>
+          <span className="shrink-0 text-sm tabular-nums text-fg-muted">
+            {t('worlds.levelCount', { count: weakSpots })}
+          </span>
         </summary>
         <div className="pb-2">
           <SizePicker size={size} onChange={setSize} />
@@ -163,6 +165,15 @@ export default function WorldMap() {
               count={flagged}
               icon={SET_ICONS.flagged}
             />
+          </ul>
+          {/* The header counts each question once; the rows above can share questions. */}
+          {missed + nemesis + flagged > weakSpots ? (
+            <p className="pb-1 text-xs text-fg-muted" data-testid="weak-spots-overlap">
+              {t('learn.practice.overlap')}
+            </p>
+          ) : null}
+          {/* Not a weak spot: the whole deck, weakest first. */}
+          <ul className="border-t border-line">
             <SetRow
               testId="set-all"
               to={drillHref('all', size)}

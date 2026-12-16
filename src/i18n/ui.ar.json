@@ -407,5 +407,6 @@
   "worlds.levelCount": "{count} سؤال",
   "learn.practiseWorldNew": "الأسئلة الجديدة فقط",
   "learn.seen": "الأسئلة التي رأيتها: {count} من {total}",
-  "worlds.level.tryRest": "جرّب الأسئلة المتبقية ({count}) لاجتيازه"
+  "worlds.level.tryRest": "جرّب الأسئلة المتبقية ({count}) لاجتيازه",
+  "learn.practice.overlap": "قد يظهر السؤال في أكثر من قائمة؛ ويُحسب مرة واحدة في المجموع."
 }

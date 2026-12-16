@@ -407,5 +407,6 @@
   "worlds.levelCount": "Вопросов: {count}",
   "learn.practiseWorldNew": "Только новые вопросы",
   "learn.seen": "Просмотрено вопросов: {count} из {total}",
-  "worlds.level.tryRest": "попробуй оставшиеся {count}, чтобы пройти"
+  "worlds.level.tryRest": "попробуй оставшиеся {count}, чтобы пройти",
+  "learn.practice.overlap": "Вопрос может быть в нескольких списках; в общем числе он учитывается один раз."
 }
