@@ -423,5 +423,6 @@
   "mock.quit": "Leave exam",
   "mock.quit.title": "Leave without submitting?",
   "mock.quit.body": "Your answers in this attempt are discarded and it is not recorded. Your learning progress stays as it is.",
-  "mock.quit.confirm": "Leave exam"
+  "mock.quit.confirm": "Leave exam",
+  "learn.otherTopics": "Other topics"
 }

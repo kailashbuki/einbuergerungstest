@@ -423,5 +423,6 @@
   "mock.quit": "مغادرة الامتحان",
   "mock.quit.title": "المغادرة دون التسليم؟",
   "mock.quit.body": "ستُحذف إجاباتك في هذه المحاولة ولن تُسجَّل. يبقى تقدّمك في التعلّم كما هو.",
-  "mock.quit.confirm": "مغادرة"
+  "mock.quit.confirm": "مغادرة",
+  "learn.otherTopics": "مواضيع أخرى"
 }

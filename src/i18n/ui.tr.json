@@ -423,5 +423,6 @@
   "mock.quit": "Sınavdan çık",
   "mock.quit.title": "Teslim etmeden çıkılsın mı?",
   "mock.quit.body": "Bu denemedeki cevapların silinir ve deneme kaydedilmez. Öğrenme ilerlemen olduğu gibi kalır.",
-  "mock.quit.confirm": "Çık"
+  "mock.quit.confirm": "Çık",
+  "learn.otherTopics": "Diğer konular"
 }

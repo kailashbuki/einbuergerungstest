@@ -423,5 +423,6 @@
   "mock.quit": "Prüfung verlassen",
   "mock.quit.title": "Ohne Abgabe verlassen?",
   "mock.quit.body": "Deine Antworten in diesem Versuch werden verworfen und nicht gespeichert. Dein Lernfortschritt bleibt erhalten.",
-  "mock.quit.confirm": "Verlassen"
+  "mock.quit.confirm": "Verlassen",
+  "learn.otherTopics": "Weitere Themen"
 }
