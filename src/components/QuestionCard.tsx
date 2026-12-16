@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { FlagButton } from '@/components/FlagButton';
@@ -141,6 +141,31 @@ export interface QuestionCardProps {
  * options are not merely visually hidden — they are absent from the DOM, so
  * neither a screen reader nor a curious tab press can leak them.
  */
+/** True while `ref` sits at its sticky offset, i.e. the page has scrolled past it. */
+function useIsStuck(ref: RefObject<HTMLElement | null>): boolean {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (el === null) return;
+    const check = () => {
+      const top = parseFloat(getComputedStyle(el).top);
+      // The element's own resting spot is below its offset; once scrolled up to
+      // the offset it stops there, and its natural flow position (the parent's
+      // top) has moved above it.
+      const parentTop = el.parentElement?.getBoundingClientRect().top ?? 0;
+      setStuck(Number.isFinite(top) && parentTop < top - 1);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [ref]);
+  return stuck;
+}
+
 export function QuestionCard({
   question,
   hintsUsed = 0,
@@ -182,6 +207,11 @@ export function QuestionCard({
     translations === null ? undefined : translations[question.id];
   const [translationOpenFor, setTranslationOpenFor] = useState<string | null>(null);
   const translationOpen = settings.alwaysShowTranslation || translationOpenFor === question.id;
+
+  // Whether the pinned question has reached the header, so it can take an edge
+  // and cap its height only then (unstuck, it reads as part of the page).
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const stuck = useIsStuck(stickyRef);
   const panel = isPanelQuestion(question);
 
   /* ─────────────────────────────── hints ────────────────────────────────── */
@@ -328,10 +358,36 @@ export function QuestionCard({
 
       {/* ── scrollable upper area ── */}
       <div className="flex-1 space-y-3">
-        {/* The German text is always visible; a translation is an aid alongside it. */}
-        <h2 lang="de" className="text-start text-xl font-semibold leading-snug text-fg">
-          {question.question}
-        </h2>
+        {/* The German text is always visible; a translation is an aid alongside it.
+            Both stay pinned under the app header while the hint, the answers and
+            the explanation scroll by. */}
+        <div
+          ref={stickyRef}
+          data-testid="question-sticky"
+          data-stuck={stuck ? 'true' : undefined}
+          className={[
+            // 69px: the Layout header (44px touch row + py-3 + 1px border).
+            'sticky top-[69px] z-30 -mx-4 space-y-2 bg-surface px-4 py-2',
+            stuck ? 'max-h-[45dvh] overflow-y-auto border-b border-line shadow-sm' : '',
+          ].join(' ')}
+        >
+          <h2 lang="de" className="text-start text-xl font-semibold leading-snug text-fg">
+            {question.question}
+          </h2>
+          {translationOpen && locale !== null && translation !== undefined ? (
+            <section
+              className="rounded-2xl border border-line bg-surface-raised p-3"
+              aria-label={t('a11y.translationBlock', { language: LOCALE_INFO[locale].endonym })}
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
+                {t('q.translationLabel')}
+              </p>
+              <TranslationBlock locale={locale} className="mt-1 text-base leading-relaxed text-fg">
+                {translation.question}
+              </TranslationBlock>
+            </section>
+          ) : null}
+        </div>
 
         {question.image !== undefined ? (
           <img
@@ -353,19 +409,6 @@ export function QuestionCard({
               >
                 {translationOpen ? t('q.hideTranslation') : t('q.showTranslation')}
               </Button>
-            ) : null}
-            {translationOpen ? (
-              <section
-                className="mt-1 rounded-2xl border border-line bg-surface-raised p-3"
-                aria-label={t('a11y.translationBlock', { language: LOCALE_INFO[locale].endonym })}
-              >
-                <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                  {t('q.translationLabel')}
-                </p>
-                <TranslationBlock locale={locale} className="mt-1 text-base leading-relaxed text-fg">
-                  {translation.question}
-                </TranslationBlock>
-              </section>
             ) : null}
           </div>
         ) : null}

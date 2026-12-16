@@ -185,6 +185,24 @@ describe('localization: UI direction is independent of translation direction', (
     expect(screen.queryByRole('button', { name: 'Show translation' })).not.toBeInTheDocument();
   });
 
+  it('pins the question and its open translation, but not the answers, in one sticky block', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ translation: 'ar', alwaysShowTranslation: true, recallFirst: false });
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+
+    const pinned = await screen.findByTestId('question-sticky');
+    expect(pinned.className).toMatch(/\bsticky\b/);
+    expect(pinned).toContainElement(screen.getByRole('heading', { name: prose.question }));
+    await waitFor(() => expect(pinned.querySelector('[data-translation-locale="ar"]')).not.toBeNull());
+    // The answers scroll underneath; pinning them would leave nothing to scroll.
+    for (const key of OPTION_KEYS) {
+      expect(pinned).not.toContainElement(screen.getByText(prose.options[key]).closest('button'));
+    }
+    // At rest it reads as part of the page: no edge until scrolled to the header.
+    expect(pinned).not.toHaveAttribute('data-stuck');
+  });
+
   it('renders no translation block at all when translation is off', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
