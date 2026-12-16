@@ -1,5 +1,5 @@
 import { lazy, Suspense, useContext, useEffect, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
 import { BASE_PATH } from '@/config/paths';
 import { I18nContext, I18nProvider, useT } from '@/i18n/useT';
 import { detectUiLocale } from '@/i18n/index';
@@ -34,12 +34,17 @@ function withSuspense(node: ReactNode): ReactNode {
  * While `hydrated` is false we must render neither the app nor a redirect:
  * settings have not been read from IndexedDB yet, so a returning user would be
  * bounced into onboarding for a frame and lose their place.
+ *
+ * Exported for its test.
  */
-function OnboardingGate({ children }: { readonly children: ReactNode }): ReactNode {
+export function OnboardingGate({ children }: { readonly children: ReactNode }): ReactNode {
   const hydrated = useHydrated();
   const needsOnboarding = useNeedsOnboarding();
+  const { pathname, search, hash } = useLocation();
   if (!hydrated) return <RouteFallback />;
-  if (needsOnboarding) return <Navigate to="/onboarding" replace />;
+  // The address asked for (a deep link such as /mock) rides along, so the
+  // wizard can finish there instead of dropping it.
+  if (needsOnboarding) return <Navigate to="/onboarding" replace state={{ from: `${pathname}${search}${hash}` }} />;
   return children;
 }
 

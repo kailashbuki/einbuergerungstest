@@ -2,9 +2,9 @@
 // which writes to it. This must be the first import in the file.
 import 'fake-indexeddb/auto';
 
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RouterProvider, createMemoryRouter } from 'react-router-dom';
+import { Outlet, RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Onboarding from './Onboarding';
 import { detectTranslationLocale, detectUiLocale } from '@/i18n/index';
@@ -67,14 +67,18 @@ beforeEach(async () => {
  */
 type MemoryRouter = ReturnType<typeof createMemoryRouter>;
 
-function renderWizard(): MemoryRouter {
+function renderWizard(
+  initial: string | { pathname: string; state?: unknown } = '/onboarding',
+  before: readonly string[] = [],
+): MemoryRouter {
   const router = createMemoryRouter(
     [
       { path: '/onboarding', element: <Onboarding /> },
       { path: '/level/:levelId', element: <div>level</div> },
+      { path: '/mock', element: <div>mock</div> },
       { path: '/', element: <div>dashboard</div> },
     ],
-    { initialEntries: ['/onboarding'] },
+    { initialEntries: [...before, initial] },
   );
 
   render(
@@ -278,5 +282,139 @@ describe('Onboarding — the whole wizard', () => {
 
     await user.click(off);
     await waitFor(() => expect(useAppStore.getState().settings.translation).toBe('off'));
+  });
+});
+
+describe('Onboarding — history and where it ends', () => {
+  const stepText = () => screen.getByTestId('onb-step').textContent;
+
+  it('makes each step a history entry, so the browser Back goes to the previous step', async () => {
+    const router = renderWizard('/onboarding', ['/elsewhere']);
+    await user.click(await bavaria());
+    await tapPrimary();
+    await uiLanguageGroup();
+    expect(stepText()).toBe('Step 2 of 3');
+    await tapPrimary();
+    await translationGroup();
+
+    await act(() => router.navigate(-1));
+    expect(await uiLanguageGroup()).toBeInTheDocument();
+    expect(stepText()).toBe('Step 2 of 3');
+    await act(() => router.navigate(-1));
+    expect(await bavaria()).toBeInTheDocument();
+    expect(stepText()).toBe('Step 1 of 3');
+    expect(router.state.location.pathname).toBe('/onboarding');
+    // Forward again, too.
+    await act(() => router.navigate(1));
+    expect(await uiLanguageGroup()).toBeInTheDocument();
+  });
+
+  it('has the on-screen Back walk the same history', async () => {
+    const router = renderWizard();
+    await user.click(await bavaria());
+    await tapPrimary();
+    await tapPrimary();
+    await translationGroup();
+    await user.click(screen.getByTestId('onb-back'));
+    expect(await uiLanguageGroup()).toBeInTheDocument();
+    expect(router.state.historyAction).toBe('POP');
+    // Forward lands on step 3 again rather than on a duplicate entry.
+    await act(() => router.navigate(1));
+    expect(await translationGroup()).toBeInTheDocument();
+  });
+
+  it('never opens past step 1 without a Bundesland', async () => {
+    renderWizard({ pathname: '/onboarding', state: { step: 3 } });
+    expect(await bavaria()).toBeInTheDocument();
+    expect(stepText()).toBe('Step 1 of 3');
+  });
+
+  it('finishes at the deep link the gate interrupted, not the first level', async () => {
+    const router = renderWizard({ pathname: '/onboarding', state: { from: '/mock' } });
+    await user.click(await bavaria());
+    await tapPrimary();
+    await tapPrimary();
+    await tapPrimary();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/mock'));
+  });
+
+  it('ignores a destination that is the home screen or not an in-app path', async () => {
+    const router = renderWizard({ pathname: '/onboarding', state: { from: '//evil.example/x' } });
+    await user.click(await bavaria());
+    await tapPrimary();
+    await tapPrimary();
+    await tapPrimary();
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/level\/.+/));
+  });
+
+  it('after finishing, Back does not reopen the wizard', async () => {
+    const router = renderWizard();
+    await user.click(await bavaria());
+    await tapPrimary();
+    await tapPrimary();
+    await tapPrimary();
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/level\/.+/));
+    await act(() => router.navigate(-1));
+    await waitFor(() => expect(router.state.location.pathname).not.toBe('/onboarding'));
+  });
+
+  it('has the same plain footnote on every step, the required reason on step 1 included', async () => {
+    renderWizard();
+    await bavaria();
+    const blocked = screen.getByTestId('onb-footnote');
+    expect(blocked).toHaveTextContent('Choose a Bundesland to continue.');
+    expect(primary()).toHaveAttribute('aria-describedby', blocked.id);
+    expect(screen.getByRole('contentinfo')).toContainElement(blocked);
+    const shape = blocked.className;
+    await user.click(await bavaria());
+    // Choosing writes through the store, which is async.
+    await waitFor(() => expect(screen.getByTestId('onb-footnote')).toHaveTextContent(/Nothing here is permanent/));
+    await tapPrimary();
+    await uiLanguageGroup();
+    expect(screen.getByTestId('onb-footnote').className).toBe(shape);
+  });
+
+  it('moves focus to each step heading without a visible focus ring class', async () => {
+    renderWizard();
+    const heading = await screen.findByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(heading).toHaveAttribute('tabindex', '-1');
+    expect(heading.className).not.toMatch(/outline/);
+  });
+});
+
+describe('Onboarding gate', () => {
+  it('sends a first-time visitor of a deep link through the wizard and then on to it', async () => {
+    const { OnboardingGate } = await import('@/App');
+    const router = createMemoryRouter(
+      [
+        { path: '/onboarding', element: <Onboarding /> },
+        {
+          path: '/',
+          element: (
+            <OnboardingGate>
+              <Outlet />
+            </OnboardingGate>
+          ),
+          children: [{ path: 'mock', element: <div>mock</div> }],
+        },
+      ],
+      { initialEntries: ['/mock?from=link'] },
+    );
+    render(
+      <I18nProvider initialLocale="en">
+        <RouterProvider router={router} />
+      </I18nProvider>,
+    );
+    await act(() => useAppStore.getState().hydrate());
+    await waitFor(() => expect(router.state.location.pathname).toBe('/onboarding'));
+    expect(router.state.location.state).toEqual({ from: '/mock?from=link' });
+    await user.click(await bavaria());
+    await tapPrimary();
+    await tapPrimary();
+    await tapPrimary();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/mock'));
+    expect(router.state.location.search).toBe('?from=link');
+    expect(await screen.findByText('mock')).toBeInTheDocument();
   });
 });

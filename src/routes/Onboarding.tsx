@@ -26,23 +26,29 @@
 //     never by state), but `onboarded: true` is written ONLY by the final CTA,
 //     so the gate cannot let anyone escape mid-wizard.
 //
+//  5. Each step is its own history entry (the step number rides in the entry's
+//     state), so the browser's or Android's Back goes to the previous step
+//     instead of out of the app. The address the gate sent the user away from
+//     (a deep link such as /mock) rides along too, and finishing goes there.
+//
 // Layout: mobile-first at 375px, the forward action pinned to the bottom thumb
 // zone, own safe-area padding (this route renders outside `Layout`, so there is
 // no header or bottom nav to inherit it from). Logical properties only, so the
 // whole screen mirrors under `dir="rtl"` with no RTL-specific overrides.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { StatePicker } from '@/components/StatePicker';
 import { Button } from '@/components/ui/Button';
+import { PAGE_COLUMN } from '@/components/ui/Page';
 import type { StateCode } from '@/data/states';
 import { detectTranslationLocale, detectUiLocale } from '@/i18n/index';
 import { useT } from '@/i18n/useT';
 import { allLevels, curriculumFor } from '@/lib/curriculum';
 import { isFirebaseConfigured } from '@/lib/firebase';
 import { getSyncAdapter, syncNow } from '@/lib/sync/driver';
-import { useAppStore, useHydrated, useSettings } from '@/store';
+import { useAppStore, useHydrated, useNeedsOnboarding, useSettings } from '@/store';
 import type { SyncAccount, TranslationSetting, UiLocale } from '@/types';
 
 /** 1 = Bundesland (required), 2 = interface language, 3 = question translations, 4 = sync (only when configured). */
@@ -53,8 +59,25 @@ const SYNC_STEP: Step = 4;
 const HEADING_ID = 'onb-heading';
 const REQUIRED_ID = 'onb-state-required';
 
+/** What a wizard history entry carries: its step, and where the user was headed. */
+interface OnboardingEntry {
+  readonly step?: unknown;
+  readonly from?: unknown;
+}
+
 /**
- * Where the CTA lands: the first level of the first world of the chosen state's
+ * The deep link the onboarding gate interrupted, if any: an in-app path (with
+ * its search and hash) other than the home screen and the wizard itself.
+ */
+function returnPath(from: unknown): string | null {
+  if (typeof from !== 'string' || !from.startsWith('/') || from.startsWith('//')) return null;
+  const pathname = from.split(/[?#]/)[0]!;
+  if (pathname === '/' || pathname === '/onboarding') return null;
+  return from;
+}
+
+/**
+ * Where the CTA lands without a deep link: the first level of the first world of the chosen state's
  * curriculum. Falls back to the dashboard rather than throwing — a broken
  * curriculum must not strand a user who has already done everything asked of
  * them.
@@ -74,13 +97,16 @@ function firstLevelPath(state: StateCode): string {
 export default function Onboarding() {
   const { t } = useT();
   const navigate = useNavigate();
+  const location = useLocation();
   const hydrated = useHydrated();
+  const needsOnboarding = useNeedsOnboarding();
   const settings = useSettings();
   const hydrate = useAppStore((s) => s.hydrate);
   const patchSettings = useAppStore((s) => s.patchSettings);
   const switchState = useAppStore((s) => s.switchState);
 
-  const [step, setStep] = useState<Step>(1);
+  const entry = (location.state ?? {}) as OnboardingEntry;
+  const from = entry.from;
   const [finishing, setFinishing] = useState(false);
   const [account, setAccount] = useState<SyncAccount | null>(null);
   const [signingIn, setSigningIn] = useState(false);
@@ -92,6 +118,17 @@ export default function Onboarding() {
   // while the wizard is open.
   const syncAvailable = isFirebaseConfigured();
   const totalSteps = syncAvailable ? 4 : 3;
+
+  // The step is the history entry's. Never past the last step, and never past
+  // step 1 without a Bundesland (say, a reload after resetting everything).
+  const askedStep = typeof entry.step === 'number' && Number.isInteger(entry.step) ? entry.step : 1;
+  const step = (settings.state === null ? 1 : Math.min(Math.max(1, askedStep), totalSteps)) as Step;
+  const toStep = useCallback(
+    (next: Step) => {
+      navigate('.', { state: { step: next, from } satisfies OnboardingEntry });
+    },
+    [navigate, from],
+  );
 
   // Idempotent: `App` already calls this on boot, but the wizard must also work
   // when it is the very first thing mounted (deep link, or a unit test).
@@ -119,9 +156,10 @@ export default function Onboarding() {
   // Each step replaces the whole screen, so move focus to the new heading:
   // screen readers announce it and keyboard users don't get dropped at the top
   // of the document.
+  // (Also once the settings have loaded: the first heading only exists then.)
   useEffect(() => {
     headingRef.current?.focus();
-  }, [step]);
+  }, [step, hydrated]);
 
   const chooseState = useCallback(
     (state: StateCode) => {
@@ -201,26 +239,31 @@ export default function Onboarding() {
     setFinishing(true);
     try {
       await patchSettings({ state, onboarded: true });
-      navigate(firstLevelPath(state), { replace: true });
+      navigate(returnPath(from) ?? firstLevelPath(state), { replace: true });
     } catch (err) {
       // The write failed, so `onboarded` is still false and the gate would send
       // the user right back. Stay put and let them tap again.
       console.error('[onboarding] could not save the first-run settings', err);
       setFinishing(false);
     }
-  }, [settings.state, finishing, patchSettings, navigate]);
+  }, [settings.state, finishing, patchSettings, navigate, from]);
 
+  // The on-screen Back is the browser's Back: one history, one meaning. A step
+  // opened without its earlier entries (a reload, say) goes to the step before
+  // it instead of leaving the app.
   const goBack = useCallback(() => {
-    setStep((current) => (Math.max(1, current - 1) as Step));
-  }, []);
+    if (step <= 1) return;
+    if (location.key !== 'default' && askedStep === step) navigate(-1);
+    else navigate('.', { replace: true, state: { step: step - 1, from } satisfies OnboardingEntry });
+  }, [step, askedStep, location.key, navigate, from]);
 
   const goNext = useCallback(() => {
     if (step >= totalSteps) {
       void finish();
       return;
     }
-    setStep((step + 1) as Step);
-  }, [step, totalSteps, finish]);
+    toStep((step + 1) as Step);
+  }, [step, totalSteps, finish, toStep]);
 
   // Skipping the last step has nowhere left to go, so it lands on the same
   // terminal action as the CTA. There is still exactly one *call to action*;
@@ -231,8 +274,8 @@ export default function Onboarding() {
       void finish();
       return;
     }
-    setStep((step + 1) as Step);
-  }, [step, totalSteps, finish]);
+    toStep((step + 1) as Step);
+  }, [step, totalSteps, finish, toStep]);
 
   // Settings have not been read from IndexedDB yet; rendering pickers now would
   // show defaults that are about to be replaced.
@@ -244,35 +287,36 @@ export default function Onboarding() {
     );
   }
 
+  // Done already (Back from where the wizard finished lands on one of its
+  // entries): there is nothing left to ask, so go on into the app.
+  if (!needsOnboarding && !finishing) return <Navigate to={returnPath(from) ?? '/'} replace />;
+
   const stateChosen = settings.state !== null;
   const isLastStep = step >= totalSteps;
   const blocked = step === 1 && !stateChosen;
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-fg">
-      <header className="border-b border-line px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
-        <p data-testid="onb-step" className="text-sm font-medium text-fg-muted">
-          {t('onb.step', { current: step, total: totalSteps })}
-        </p>
-        {/* Decorative: the sentence above already says where we are. A block in
+      <header className="border-b border-line pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
+        <div className={PAGE_COLUMN}>
+          <p data-testid="onb-step" className="text-sm font-medium text-fg-muted">
+            {t('onb.step', { current: step, total: totalSteps })}
+          </p>
+          {/* Decorative: the sentence above already says where we are. A block in
             normal flow fills from the inline start, so it mirrors under RTL. */}
-        <div aria-hidden="true" className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line">
-          <div
-            className="h-full rounded-full bg-accent transition-[width] duration-300"
-            style={{ width: `${(step / totalSteps) * 100}%` }}
-          />
+          <div aria-hidden="true" className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line">
+            <div
+              className="h-full rounded-full bg-accent transition-[width] duration-300"
+              style={{ width: `${(step / totalSteps) * 100}%` }}
+            />
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 px-4 py-5">
+      <main className={`${PAGE_COLUMN} flex-1 py-5`}>
         {step === 1 && (
           <section aria-labelledby={HEADING_ID}>
-            <h1
-              id={HEADING_ID}
-              ref={headingRef}
-              tabIndex={-1}
-              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
+            <h1 id={HEADING_ID} ref={headingRef} tabIndex={-1} className="text-[28px] font-bold leading-tight text-fg">
               {t('onb.welcome.title')}
             </h1>
             <p className="mt-2 text-fg-muted">{t('onb.welcome.body')}</p>
@@ -283,26 +327,12 @@ export default function Onboarding() {
             {/* No `searchable`: all 16 fit on one first-run screen, and a filter
                 box would be one more thing to understand before starting. */}
             <StatePicker className="mt-4" value={settings.state} onChange={chooseState} />
-
-            {!stateChosen && (
-              <p
-                id={REQUIRED_ID}
-                className="mt-4 rounded-xl bg-surface-raised p-3 text-sm text-fg-muted"
-              >
-                {t('onb.state.required')}
-              </p>
-            )}
           </section>
         )}
 
         {step === 2 && (
           <section aria-labelledby={HEADING_ID}>
-            <h1
-              id={HEADING_ID}
-              ref={headingRef}
-              tabIndex={-1}
-              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
+            <h1 id={HEADING_ID} ref={headingRef} tabIndex={-1} className="text-[28px] font-bold leading-tight text-fg">
               {t('onb.ui.title')}
             </h1>
             <p className="mt-2 text-fg-muted">{t('onb.ui.desc')}</p>
@@ -312,12 +342,7 @@ export default function Onboarding() {
 
         {step === 3 && (
           <section aria-labelledby={HEADING_ID}>
-            <h1
-              id={HEADING_ID}
-              ref={headingRef}
-              tabIndex={-1}
-              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
+            <h1 id={HEADING_ID} ref={headingRef} tabIndex={-1} className="text-[28px] font-bold leading-tight text-fg">
               {t('onb.translation.title')}
             </h1>
             <p className="mt-2 text-fg-muted">{t('onb.translation.desc')}</p>
@@ -334,12 +359,7 @@ export default function Onboarding() {
 
         {syncAvailable && step === SYNC_STEP && (
           <section aria-labelledby={HEADING_ID}>
-            <h1
-              id={HEADING_ID}
-              ref={headingRef}
-              tabIndex={-1}
-              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
+            <h1 id={HEADING_ID} ref={headingRef} tabIndex={-1} className="text-[28px] font-bold leading-tight text-fg">
               {t('onb.sync.title')}
             </h1>
             <p className="mt-2 text-fg-muted">{t('onb.sync.desc')}</p>
@@ -391,31 +411,44 @@ export default function Onboarding() {
         )}
       </main>
 
-      <footer className="border-t border-line bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-        {/* On every step: none of this is permanent. */}
-        <p className="mb-3 text-xs text-fg-muted">{t('onb.notPermanent')}</p>
+      {/* The same footer on every step: pinned to the thumb zone, a line of
+          plain small print over the buttons. On step 1, before a Bundesland is
+          chosen, that line says what the button is waiting for. */}
+      <footer className="sticky bottom-0 border-t border-line bg-surface/95 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur">
+        <div className={PAGE_COLUMN}>
+          {blocked ? (
+            <p id={REQUIRED_ID} className="mb-3 text-xs text-fg-muted" data-testid="onb-footnote">
+              {t('onb.state.required')}
+            </p>
+          ) : (
+            // On every other step: none of this is permanent.
+            <p className="mb-3 text-xs text-fg-muted" data-testid="onb-footnote">
+              {t('onb.notPermanent')}
+            </p>
+          )}
 
-        <div className="flex items-center gap-2">
-          {step > 1 && (
-            <Button variant="ghost" data-testid="onb-back" onClick={goBack}>
-              {t('onb.back')}
+          <div className="flex items-center gap-2">
+            {step > 1 && (
+              <Button variant="ghost" data-testid="onb-back" onClick={goBack}>
+                {t('onb.back')}
+              </Button>
+            )}
+            {step > 1 && (
+              <Button variant="secondary" data-testid="onb-skip" onClick={skip}>
+                {t('onb.skip')}
+              </Button>
+            )}
+            <Button
+              variant="primary"
+              className="flex-1"
+              data-testid="onb-primary"
+              onClick={goNext}
+              disabled={blocked || finishing}
+              aria-describedby={blocked ? REQUIRED_ID : undefined}
+            >
+              {isLastStep ? t('onb.cta') : t('onb.next')}
             </Button>
-          )}
-          {step > 1 && (
-            <Button variant="secondary" data-testid="onb-skip" onClick={skip}>
-              {t('onb.skip')}
-            </Button>
-          )}
-          <Button
-            variant="primary"
-            className="flex-1"
-            data-testid="onb-primary"
-            onClick={goNext}
-            disabled={blocked || finishing}
-            aria-describedby={blocked ? REQUIRED_ID : undefined}
-          >
-            {isLastStep ? t('onb.cta') : t('onb.next')}
-          </Button>
+          </div>
         </div>
       </footer>
     </div>
