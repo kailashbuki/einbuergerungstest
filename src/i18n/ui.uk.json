@@ -430,5 +430,8 @@
   "dash.hero.needed": "потрібно {mark}",
   "dash.hero.sessions": "Ще близько {count} занять до готовності",
   "dash.hero.lastMock": "Останній пробний: {score} з {total}",
-  "dash.seen": "переглянуто {count} з {total}"
+  "dash.seen": "переглянуто {count} з {total}",
+  "dash.streak.days.one": "{count} дн.",
+  "dash.streak.best.one": "Рекорд: {count} дн.",
+  "worlds.subtitle.one": "{cleared} з {total} рівня пройдено"
 }

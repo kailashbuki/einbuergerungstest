@@ -430,5 +430,8 @@
   "dash.hero.needed": "нужно {mark}",
   "dash.hero.sessions": "Ещё около {count} занятий до готовности",
   "dash.hero.lastMock": "Последний пробный: {score} из {total}",
-  "dash.seen": "просмотрено {count} из {total}"
+  "dash.seen": "просмотрено {count} из {total}",
+  "dash.streak.days.one": "Дней: {count}",
+  "dash.streak.best.one": "Лучший результат: {count} дн.",
+  "worlds.subtitle.one": "Пройдено уровней: {cleared} из {total}"
 }

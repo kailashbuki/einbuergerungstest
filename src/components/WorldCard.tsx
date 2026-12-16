@@ -76,7 +76,7 @@ export const WorldSection = forwardRef<HTMLHeadingElement, WorldSectionProps>(fu
         <span className="sr-only">
           {' '}
           {t('worlds.levelCount', { count: summary.questionCount })},{' '}
-          {t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length })}
+          {t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length, count: world.levels.length })}
         </span>
       </h2>
       <ul className="divide-y divide-line rounded-xl bg-surface-raised ps-4 pe-3">
@@ -145,7 +145,7 @@ export function WorldRow({ world, summary, onOpen }: WorldRowProps) {
             {' · '}
             {all
               ? t('worlds.star.cleared')
-              : t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length })}
+              : t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length, count: world.levels.length })}
           </span>
         </span>
         <span className="w-16 shrink-0" data-testid="world-ladder">

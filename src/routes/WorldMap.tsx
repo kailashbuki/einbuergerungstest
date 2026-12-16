@@ -159,7 +159,7 @@ export default function WorldMap() {
         <h1 className="text-[34px] font-bold leading-tight text-fg">{t('worlds.title')}</h1>
         <p className="text-[15px] text-fg-muted">
           <span className="whitespace-nowrap">
-            {t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}
+            {t('worlds.subtitle', { cleared: clearedCount, total: totalLevels, count: totalLevels })}
           </span>
           {' · '}
           <span className="whitespace-nowrap" data-testid="learn-seen">

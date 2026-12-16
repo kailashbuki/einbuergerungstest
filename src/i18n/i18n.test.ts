@@ -93,3 +93,18 @@ describe('missing-key fallback', () => {
     expect(captured.trim().length).toBeGreaterThan(0);
   });
 });
+
+describe('plural variants', () => {
+  it('uses key.one for a count of one and the base key otherwise', async () => {
+    const { renderHook } = await import('@testing-library/react');
+    const { createElement } = await import('react');
+    const { I18nProvider, useT } = await import('./useT');
+    const wrapper = ({ children }: { children: import('react').ReactNode }) =>
+      createElement(I18nProvider, { initialLocale: 'en', children });
+    const { result } = renderHook(() => useT(), { wrapper });
+    expect(result.current.t('dash.streak.days', { count: 1 })).toBe('1 day');
+    expect(result.current.t('dash.streak.days', { count: 2 })).toBe('2 days');
+    expect(result.current.t('dash.streak.days', { count: 0 })).toBe('0 days');
+    expect(result.current.t('worlds.subtitle', { cleared: 0, total: 1, count: 1 })).toBe('0 of 1 level cleared');
+  });
+});

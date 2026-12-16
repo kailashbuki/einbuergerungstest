@@ -109,7 +109,15 @@ export function useT(): UseTResult {
   const bcp47 = LOCALE_INFO[uiLocale].bcp47;
 
   const t = useCallback(
-    (key: string, params?: TParams) => interpolate(resolveMessage(key, messages, bcp47), bcp47, params),
+    (key: string, params?: TParams) => {
+      // A numeric `count` picks a plural variant (`key.one`, …) when this table has one.
+      const count = params?.count;
+      if (typeof count === 'number') {
+        const variant = messages[`${key}.${new Intl.PluralRules(bcp47).select(count)}`];
+        if (variant !== undefined && variant.trim() !== '') return interpolate(variant, bcp47, params);
+      }
+      return interpolate(resolveMessage(key, messages, bcp47), bcp47, params);
+    },
     [messages, bcp47],
   );
 

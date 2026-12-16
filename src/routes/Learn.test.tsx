@@ -310,7 +310,7 @@ describe('Learn — open world and other topics', () => {
     const other = within(screen.getByTestId('other-topics'))
       .getAllByTestId('world-row')
       .find((r) => r.getAttribute('data-world') === worlds[2]!.id)!;
-    expect(within(other).getByTestId('world-total')).toHaveTextContent(`· 0 of ${worlds[2]!.levels.length} levels cleared`);
+    expect(within(other).getByTestId('world-total')).toHaveTextContent(`· 0 of ${worlds[2]!.levels.length} ${worlds[2]!.levels.length === 1 ? 'level' : 'levels'} cleared`);
   });
 
   it('opens a tapped world in place of the current one, moves focus to it, and keeps it across a tab change', () => {

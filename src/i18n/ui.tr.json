@@ -430,5 +430,8 @@
   "dash.hero.needed": "{mark} gerekli",
   "dash.hero.sessions": "Sınava hazır olmak için yaklaşık {count} oturum",
   "dash.hero.lastMock": "Son deneme: {score}/{total}",
-  "dash.seen": "{total} sorudan {count} görüldü"
+  "dash.seen": "{total} sorudan {count} görüldü",
+  "dash.streak.days.one": "{count} gün",
+  "dash.streak.best.one": "En iyi: {count} gün",
+  "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı"
 }

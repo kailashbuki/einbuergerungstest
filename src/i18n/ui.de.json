@@ -430,5 +430,8 @@
   "dash.hero.needed": "{mark} nötig",
   "dash.hero.sessions": "Noch etwa {count} Runden bis prüfungsreif",
   "dash.hero.lastMock": "Letzte Probeprüfung: {score} von {total}",
-  "dash.seen": "{count} von {total} gesehen"
+  "dash.seen": "{count} von {total} gesehen",
+  "dash.streak.days.one": "{count} Tag",
+  "dash.streak.best.one": "Beste: {count} Tag",
+  "worlds.subtitle.one": "{cleared} von {total} Level geschafft"
 }

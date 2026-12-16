@@ -430,5 +430,8 @@
   "dash.hero.needed": "{mark} needed",
   "dash.hero.sessions": "About {count} sessions to exam-ready",
   "dash.hero.lastMock": "Last mock: {score} of {total}",
-  "dash.seen": "{count} of {total} seen"
+  "dash.seen": "{count} of {total} seen",
+  "dash.streak.days.one": "{count} day",
+  "dash.streak.best.one": "Best: {count} day",
+  "worlds.subtitle.one": "{cleared} of {total} level cleared"
 }

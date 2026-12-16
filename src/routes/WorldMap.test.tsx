@@ -176,7 +176,10 @@ describe('WorldMap', () => {
     const totals = screen.getAllByTestId('world-total').map((el) => el.textContent);
     // The open world's header carries the bare number, the rows a sentence.
     expect(totals[0]).toBe('48');
-    expect(totals.slice(1)).toEqual(sizes.slice(1).map((n, i) => `${n} questions · 0 of ${worldsOf('BW')[i + 1]!.levels.length} levels cleared`));
+    expect(totals.slice(1)).toEqual(sizes.slice(1).map((n, i) => {
+        const levels = worldsOf('BW')[i + 1]!.levels.length;
+        return `${n} questions · 0 of ${levels} ${levels === 1 ? 'level' : 'levels'} cleared`;
+      }));
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {

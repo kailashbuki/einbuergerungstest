@@ -430,5 +430,8 @@
   "dash.hero.needed": "{mark} ज़रूरी",
   "dash.hero.sessions": "परीक्षा के लिए तैयार होने में लगभग {count} सत्र",
   "dash.hero.lastMock": "पिछली मॉक परीक्षा: {total} में से {score}",
-  "dash.seen": "{total} में से {count} देखे"
+  "dash.seen": "{total} में से {count} देखे",
+  "dash.streak.days.one": "{count} दिन",
+  "dash.streak.best.one": "सर्वश्रेष्ठ: {count} दिन",
+  "worlds.subtitle.one": "{total} में से {cleared} लेवल पूरे"
 }

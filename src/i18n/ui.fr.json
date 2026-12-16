@@ -430,5 +430,8 @@
   "dash.hero.needed": "{mark} requises",
   "dash.hero.sessions": "Encore environ {count} séances avant d’être prêt",
   "dash.hero.lastMock": "Dernier examen blanc : {score} sur {total}",
-  "dash.seen": "{count} sur {total} vues"
+  "dash.seen": "{count} sur {total} vues",
+  "dash.streak.days.one": "{count} jour",
+  "dash.streak.best.one": "Record : {count} jour",
+  "worlds.subtitle.one": "{cleared} sur {total} niveau réussi"
 }
