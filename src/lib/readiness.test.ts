@@ -83,6 +83,8 @@ describe('questionProbability', () => {
     expect(retention(60_000, DAY_MS)).toBe(1); // stability is at least a day
     expect(retention(DAY_MS, 3 * DAY_MS)).toBeCloseTo((1 + (19 / 81) * 3) ** -0.5 / 0.9, 10);
     expect(retention(10 * DAY_MS, 20 * DAY_MS)).toBeCloseTo(retention(DAY_MS, 2 * DAY_MS), 10);
+    // A clock that cannot be read ages nothing, rather than turning the score into NaN.
+    expect(retention(DAY_MS, Number.NaN)).toBe(1);
   });
 
   it('pulls a mastered-but-historically-shaky question down', () => {
