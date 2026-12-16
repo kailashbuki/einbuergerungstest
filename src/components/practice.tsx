@@ -111,14 +111,22 @@ export function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) 
 }
 
 /** 10 / 20 / 33, applied to every practice link on the screen: one list row with a small segmented control. */
-export function SizePicker({ size, onChange }: { readonly size: number; readonly onChange: (size: number) => void }) {
+/**
+ * Questions per drill, as a slim rail on the end edge of the Learn screen. It
+ * stays put while the list scrolls, so the size is always in reach and never
+ * takes a row of its own.
+ */
+export function SizeRail({ size, onChange }: { readonly size: number; readonly onChange: (size: number) => void }) {
   const { t, formatNumber } = useT();
   return (
-    <div className="flex min-h-touch items-center justify-between gap-3">
-      <p id="drill-size" className="text-[15px] text-fg">
-        {t('drill.size.label')}
-      </p>
-      <div role="radiogroup" aria-labelledby="drill-size" className="flex rounded-lg bg-line p-0.5">
+    <div
+      data-testid="size-rail"
+      className="fixed end-1.5 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl bg-surface-raised px-0.5 py-1 shadow-[0_4px_18px_rgb(0_0_0/0.12)] ring-1 ring-line dark:ring-white/10"
+    >
+      <span aria-hidden="true" className="w-10 py-0.5 text-center text-[9.5px] leading-tight text-fg-muted">
+        {t('drill.size.short')}
+      </span>
+      <div role="radiogroup" aria-label={t('drill.size.label')} className="flex flex-col gap-1">
         {DRILL_SIZES.map((s) => (
           <button
             key={s}
@@ -126,14 +134,12 @@ export function SizePicker({ size, onChange }: { readonly size: number; readonly
             role="radio"
             aria-checked={size === s}
             onClick={() => onChange(s)}
-            // 44px tall to tap, drawn as a 28px segment.
-            className="-my-2 flex min-h-touch min-w-[2.75rem] items-center justify-center text-[13px] tabular-nums"
+            className={[
+              'flex h-11 w-10 items-center justify-center rounded-xl text-sm tabular-nums transition-colors',
+              size === s ? 'bg-accent font-semibold text-accent-fg' : 'font-medium text-fg hover:bg-surface',
+            ].join(' ')}
           >
-            <span
-              className={`flex h-7 w-full items-center justify-center rounded-md px-2 ${size === s ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'text-fg-muted'}`}
-            >
-              {formatNumber(s)}
-            </span>
+            {formatNumber(s)}
           </button>
         ))}
       </div>

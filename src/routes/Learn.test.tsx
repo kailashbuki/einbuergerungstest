@@ -341,14 +341,15 @@ describe('Learn — one Topics list', () => {
     expect(worldButton(worlds[4]!.id)).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('puts the size picker below every tab, once', () => {
+  it('puts the size on one rail shared by every tab, outside the panel', () => {
     renderLearn();
     expect(screen.getAllByRole('radiogroup', { name: 'Questions per drill' })).toHaveLength(1);
+    const rail = screen.getByTestId('size-rail');
+    expect(rail).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per drill' }));
+    expect(screen.getByRole('tabpanel')).not.toContainElement(rail);
     fireEvent.click(screen.getByRole('tab', { name: /^Flagged/ }));
-    expect(screen.getAllByRole('radiogroup', { name: 'Questions per drill' })).toHaveLength(1);
-    // Last in the panel.
-    const panel = screen.getByRole('tabpanel');
-    expect(panel.lastElementChild).toContainElement(screen.getByRole('radiogroup'));
+    expect(screen.getAllByTestId('size-rail')).toHaveLength(1);
+    expect(within(rail).getAllByRole('radio').map((r) => r.textContent)).toEqual(['10', '20', '33']);
   });
 });
 

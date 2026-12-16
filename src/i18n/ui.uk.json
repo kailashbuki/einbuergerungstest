@@ -433,5 +433,6 @@
   "dash.streak.days.one": "{count} дн.",
   "dash.streak.best.one": "Рекорд: {count} дн.",
   "worlds.subtitle.one": "{cleared} з {total} рівня пройдено",
-  "session.title.due": "Повторення"
+  "session.title.due": "Повторення",
+  "drill.size.short": "за раз"
 }

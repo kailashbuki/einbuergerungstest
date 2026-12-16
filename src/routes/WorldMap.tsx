@@ -25,7 +25,7 @@ import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
 import { masteryOf } from '@/lib/mastery';
 import { buildNemesis, DEFAULT_DRILL_SIZE, dueForReview } from '@/lib/scheduler';
-import { SET_ICONS, SetRow, SizePicker, drillHref } from '@/components/practice';
+import { SET_ICONS, SetRow, SizeRail, drillHref } from '@/components/practice';
 import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
@@ -148,7 +148,10 @@ export default function WorldMap() {
   };
 
   return (
-    <div className="space-y-5 px-4 pb-4 pt-5">
+    // The end padding keeps every list clear of the size rail.
+    <div className="space-y-5 pb-4 pe-[3.25rem] ps-3 pt-5">
+      {/* Shared by every practice link on every tab. */}
+      <SizeRail size={size} onChange={setSize} />
       <header>
         <h1 className="text-[34px] font-bold leading-tight text-fg">{t('worlds.title')}</h1>
         <p className="text-[15px] text-fg-muted">
@@ -269,13 +272,6 @@ export default function WorldMap() {
             )}
           </Group>
         )}
-
-        {/* Shared by every practice link on every tab. */}
-        <ul className="rounded-xl bg-surface-raised px-4">
-          <li>
-            <SizePicker size={size} onChange={setSize} />
-          </li>
-        </ul>
       </div>
     </div>
   );

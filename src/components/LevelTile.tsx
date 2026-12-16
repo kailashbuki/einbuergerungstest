@@ -134,7 +134,7 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
         </span>
 
         {/* Too short for a clearing tick: the status line says what clearing takes. */}
-        <span className="w-16 shrink-0" data-testid="level-ladder">
+        <span className="w-12 shrink-0" data-testid="level-ladder">
           <LadderBar counts={counts} size="sm" />
         </span>
         <Chevron />

@@ -433,5 +433,6 @@
   "dash.streak.days.one": "{count} day",
   "dash.streak.best.one": "Best: {count} day",
   "worlds.subtitle.one": "{cleared} of {total} level cleared",
-  "session.title.due": "Review"
+  "session.title.due": "Review",
+  "drill.size.short": "per drill"
 }

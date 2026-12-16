@@ -433,5 +433,6 @@
   "dash.streak.days.one": "{count} दिन",
   "dash.streak.best.one": "सर्वश्रेष्ठ: {count} दिन",
   "worlds.subtitle.one": "{total} में से {cleared} लेवल पूरे",
-  "session.title.due": "दोहराएँ"
+  "session.title.due": "दोहराएँ",
+  "drill.size.short": "प्रति अभ्यास"
 }

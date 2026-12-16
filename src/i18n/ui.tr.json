@@ -433,5 +433,6 @@
   "dash.streak.days.one": "{count} gün",
   "dash.streak.best.one": "En iyi: {count} gün",
   "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı",
-  "session.title.due": "Tekrar"
+  "session.title.due": "Tekrar",
+  "drill.size.short": "tur başı"
 }

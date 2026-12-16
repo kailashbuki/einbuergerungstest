@@ -90,7 +90,7 @@ export function WorldItem({
                 })}
           </span>
         </span>
-        <span className="w-16 shrink-0" data-testid="world-ladder">
+        <span className="w-12 shrink-0" data-testid="world-ladder">
           <LadderBar counts={summary.counts} size="sm" />
         </span>
         <svg
