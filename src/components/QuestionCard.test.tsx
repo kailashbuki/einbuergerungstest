@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement, useState, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -11,7 +11,14 @@ import { closeDb, deleteDb } from '@/lib/db';
 import { federalQuestions } from '@/lib/deck';
 import { useAppStore } from '@/store';
 import { eliminatedOptions } from '@/store/session';
-import { OPTION_KEYS, type Question, type Settings, type TranslationLocale, type UiLocale } from '@/types';
+import {
+  OPTION_KEYS,
+  type OptionKey,
+  type Question,
+  type Settings,
+  type TranslationLocale,
+  type UiLocale,
+} from '@/types';
 
 /** A genuinely empty browser per test: fresh Zustand singleton, fresh IndexedDB. */
 async function freshStore(patch: Partial<Settings> = {}): Promise<void> {
@@ -215,7 +222,7 @@ describe('localization: UI direction is independent of translation direction', (
 });
 
 describe('hint ladder', () => {
-  it('shows the question\'s own hint at step 1, and its translation only while the translation is open', async () => {
+  it("shows the question's own hint at step 1, and its translation only while the translation is open", async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ translation: 'ar', alwaysShowTranslation: false, recallFirst: false });
@@ -227,7 +234,7 @@ describe('hint ladder', () => {
     expect(screen.queryByText(/This is a .* question/)).not.toBeInTheDocument();
 
     const show = await screen.findByRole('button', { name: /: Show translation$/ });
-    const hintSection = (): HTMLElement => screen.getByTestId('hint-text').parentElement as HTMLElement;
+    const hintSection = (): HTMLElement => screen.getByTestId('hint-step-1');
     expect(hintSection().querySelector('[data-translation-locale]')).toBeNull();
     await user.click(show);
     // The shipped Arabic table may or may not have a hint for this question; the
@@ -260,14 +267,7 @@ describe('hint ladder', () => {
     const view = render(
       createElement(I18nProvider, {
         initialLocale: 'en',
-        children: (
-          <QuestionCard
-            question={prose}
-            hintsUsed={2}
-            onHint={() => undefined}
-            onAnswer={() => undefined}
-          />
-        ),
+        children: <QuestionCard question={prose} hintsUsed={2} onHint={() => undefined} onAnswer={() => undefined} />,
       }),
     );
 
@@ -287,14 +287,7 @@ describe('hint ladder', () => {
       view.rerender(
         createElement(I18nProvider, {
           initialLocale: 'en',
-          children: (
-            <QuestionCard
-              question={prose}
-              hintsUsed={2}
-              onHint={() => undefined}
-              onAnswer={() => undefined}
-            />
-          ),
+          children: <QuestionCard question={prose} hintsUsed={2} onHint={() => undefined} onAnswer={() => undefined} />,
         }),
       );
       expect(struckLetters()).toEqual(first);
@@ -425,11 +418,113 @@ describe('drill tools', () => {
     const user = userEvent.setup();
     function Stateful(): ReactNode {
       const [used, setUsed] = useState(2);
-      return <QuestionCard question={prose!} hintsUsed={used} onHint={() => setUsed((n) => n + 1)} onAnswer={() => undefined} />;
+      return (
+        <QuestionCard
+          question={prose!}
+          hintsUsed={used}
+          onHint={() => setUsed((n) => n + 1)}
+          onAnswer={() => undefined}
+        />
+      );
     }
     renderCard(<Stateful />);
     await user.click(screen.getByRole('button', { name: 'Show hint 3 of 3' }));
     expect(screen.queryByRole('button', { name: /Show hint/ })).toBeNull();
     expect(screen.getByRole('region', { name: 'Hint' })).toHaveFocus();
+  });
+
+  it('keeps the hint to one compact block: warning and button first, then the hint and the next step', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const withHint: Question = { ...prose, hint: 'Denk an die Länder.' };
+    const user = userEvent.setup();
+    function Stateful(): ReactNode {
+      const [used, setUsed] = useState(0);
+      return (
+        <QuestionCard
+          question={withHint}
+          hintsUsed={used}
+          onHint={() => setUsed((n) => n + 1)}
+          onAnswer={() => undefined}
+        />
+      );
+    }
+    renderCard(<Stateful />);
+    await user.click(screen.getByRole('button', { name: 'Hint' }));
+    const panel = screen.getByRole('region', { name: 'Hint' });
+    expect(within(panel).getByText(/will not count as mastered/)).toBeInTheDocument();
+    await user.click(within(panel).getByRole('button', { name: 'Show hint 1 of 3' }));
+    expect(within(panel).queryByText(/will not count as mastered/)).toBeNull();
+    expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint\s*Denk an die Länder\.$/);
+    expect(within(panel).getByRole('button', { name: 'Show hint 2 of 3' })).toBeInTheDocument();
+  });
+});
+
+describe('after answering', () => {
+  async function answeredCard(translation: 'off' | 'fr'): Promise<{ wrong: OptionKey; others: OptionKey[] }> {
+    await freshStore({ recallFirst: false, translation, alwaysShowTranslation: translation !== 'off' });
+    const wrong = OPTION_KEYS.find((k) => k !== prose!.solution)!;
+    renderCard(<QuestionCard question={prose!} answered chosen={wrong} onAnswer={() => undefined} />);
+    return { wrong, others: OPTION_KEYS.filter((k) => k !== wrong && k !== prose!.solution) };
+  }
+  const row = (key: OptionKey): HTMLElement => document.querySelector(`[data-option="${key}"]`) as HTMLElement;
+
+  it('dims the other options and drops their translation; "your answer" rides on the translation line', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    const { wrong, others } = await answeredCard('fr');
+    await waitFor(() => expect(row(prose.solution).querySelector('[data-translation-locale="fr"]')).not.toBeNull());
+    for (const key of others) {
+      expect(row(key)).toHaveAttribute('data-visual', 'muted');
+      expect(row(key).querySelector('[data-translation-locale]')).toBeNull();
+    }
+    const sub = within(row(wrong)).getByTestId('answer-sub');
+    expect(sub.querySelector('[data-translation-locale="fr"]')).not.toBeNull();
+    expect(sub).toHaveTextContent(/· your answer$/);
+  });
+
+  it('puts "your answer" on its own line without a translation', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    const { wrong } = await answeredCard('off');
+    expect(within(row(wrong)).getByTestId('answer-sub')).toHaveTextContent(/^your answer$/);
+  });
+
+  it('speaks the verdict from a live region that was there before the answer, and shows none on screen', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const wrong = OPTION_KEYS.find((k) => k !== prose.solution)!;
+    const view = render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: <QuestionCard question={prose} onAnswer={() => undefined} />,
+      }),
+    );
+    const live = screen.getByTestId('verdict');
+    expect(live).toHaveAttribute('aria-live', 'polite');
+    expect(live).toBeEmptyDOMElement();
+    view.rerender(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: <QuestionCard question={prose} answered chosen={wrong} onAnswer={() => undefined} />,
+      }),
+    );
+    expect(screen.getByTestId('verdict')).toBe(live);
+    expect(live).toHaveTextContent(`Not quite. The correct answer is ${prose.solution.toUpperCase()}.`);
+    expect(live).toHaveClass('sr-only');
+    expect(within(screen.getByTestId('feedback')).queryByText(/Not quite/)).toBeNull();
+  });
+
+  it('shows the topic after the number, and leaves the flag to the session bar when asked', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    renderCard(
+      <QuestionCard question={prose} topic="Bundestag und Bundesrat" flagInHeader onAnswer={() => undefined} />,
+    );
+    expect(screen.getByTestId('question-meta')).toHaveTextContent(`Question ${prose.number} · Bundestag und Bundesrat`);
+    expect(screen.queryByRole('button', { name: 'Flag this question' })).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement, StrictMode } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -95,9 +95,7 @@ function firstLevel(): Level {
 }
 
 function questionsOf(level: Level): readonly Question[] {
-  return level.questionIds
-    .map((id) => questionById(id))
-    .filter((q): q is Question => q !== undefined);
+  return level.questionIds.map((id) => questionById(id)).filter((q): q is Question => q !== undefined);
 }
 
 /** Clicks the option button holding the correct answer for the question on screen. */
@@ -108,7 +106,7 @@ async function answerCurrent(
 ): Promise<void> {
   const key = correct
     ? question.solution
-    : (['a', 'b', 'c', 'd'] as const).find((k) => k !== question.solution) ?? 'a';
+    : ((['a', 'b', 'c', 'd'] as const).find((k) => k !== question.solution) ?? 'a');
   await user.click(screen.getByText(question.options[key]));
 }
 
@@ -193,9 +191,7 @@ describe('quitting mid-session', () => {
     expect(screen.getByText(/End this session\?/i)).toBeInTheDocument();
     const dialog = screen.getByRole('alertdialog');
     await user.click(
-      [...dialog.querySelectorAll('button')].find(
-        (b) => (b.textContent ?? '').trim() === 'End session',
-      ) ?? dialog,
+      [...dialog.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'End session') ?? dialog,
     );
 
     await waitFor(() => {
@@ -247,9 +243,7 @@ describe('quitting mid-session', () => {
     await user.click(screen.getByRole('button', { name: 'End session' }));
     const dialog = screen.getByRole('alertdialog');
     await user.click(
-      [...dialog.querySelectorAll('button')].find(
-        (b) => (b.textContent ?? '').trim() === 'End session',
-      ) ?? dialog,
+      [...dialog.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'End session') ?? dialog,
     );
 
     // An empty session would only pollute the history and drag the accuracy
@@ -384,7 +378,22 @@ describe('the "new questions" drill', () => {
       progress: Object.fromEntries(
         deck
           .filter((q) => !unseen.has(q.id))
-          .map((q) => [q.id, { seen: 1, correct: 1, wrong: 0, consecutiveCorrect: 1, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 }]),
+          .map((q) => [
+            q.id,
+            {
+              seen: 1,
+              correct: 1,
+              wrong: 0,
+              consecutiveCorrect: 1,
+              hintsUsed: 0,
+              lastSeen: 1,
+              ease: 2.5,
+              dueAt: 0,
+              flagged: false,
+              note: '',
+              updatedAt: 1,
+            },
+          ]),
       ),
     });
     render(
@@ -409,13 +418,27 @@ describe('the "new questions" drill', () => {
 describe('the "missed" drill', () => {
   it('serves exactly the questions whose last answer was wrong', async () => {
     const deck = (await import('@/lib/deck')).activeDeck('BW');
-    const base = { seen: 1, correct: 0, wrong: 0, consecutiveCorrect: 0, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 };
+    const base = {
+      seen: 1,
+      correct: 0,
+      wrong: 0,
+      consecutiveCorrect: 0,
+      hintsUsed: 0,
+      lastSeen: 1,
+      ease: 2.5,
+      dueAt: 0,
+      flagged: false,
+      note: '',
+      updatedAt: 1,
+    };
     // Four missed, plus right-once and mastered ones that must stay out.
     const missed = new Set(deck.slice(10, 14).map((q) => q.id));
     useAppStore.setState({
       progress: {
         ...Object.fromEntries(deck.slice(0, 10).map((q) => [q.id, { ...base, correct: 1, consecutiveCorrect: 1 }])),
-        ...Object.fromEntries(deck.slice(20, 30).map((q) => [q.id, { ...base, seen: 2, correct: 2, consecutiveCorrect: 2 }])),
+        ...Object.fromEntries(
+          deck.slice(20, 30).map((q) => [q.id, { ...base, seen: 2, correct: 2, consecutiveCorrect: 2 }]),
+        ),
         ...Object.fromEntries([...missed].map((id) => [id, { ...base, wrong: 1 }])),
       },
     });
@@ -466,7 +489,19 @@ describe('the "world" drill', () => {
     const { worldsOf } = await import('@/lib/curriculum');
     const world = worldsOf('BW')[0]!;
     const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
-    const base = { seen: 1, correct: 1, wrong: 0, consecutiveCorrect: 1, hintsUsed: 0, lastSeen: 1, ease: 2.5, dueAt: 0, flagged: false, note: '', updatedAt: 1 };
+    const base = {
+      seen: 1,
+      correct: 1,
+      wrong: 0,
+      consecutiveCorrect: 1,
+      hintsUsed: 0,
+      lastSeen: 1,
+      ease: 2.5,
+      dueAt: 0,
+      flagged: false,
+      note: '',
+      updatedAt: 1,
+    };
     // Everything in the world answered except the last three.
     const unseen = new Set(ids.slice(-3));
     useAppStore.setState({ progress: Object.fromEntries(ids.filter((id) => !unseen.has(id)).map((id) => [id, base])) });
@@ -496,5 +531,100 @@ describe('no locked levels', () => {
     await screen.findByText(questionsOf(second!)[0]!.question);
     expect(screen.queryByRole('button', { name: 'Enter anyway' })).toBeNull();
     expect(screen.queryByText('Locked')).toBeNull();
+  });
+});
+
+describe('the session bar', () => {
+  function renderDrill(path: string): void {
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+              <Route path="/level/:levelId" element={<Session />} />
+              <Route path="/worlds" element={<p>worlds</p>} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+  }
+
+  const entry = (over: Record<string, number | boolean | string>) => ({
+    seen: 1,
+    correct: 0,
+    wrong: 0,
+    consecutiveCorrect: 0,
+    hintsUsed: 0,
+    lastSeen: 1,
+    ease: 2.5,
+    dueAt: 0,
+    flagged: false,
+    note: '',
+    updatedAt: 1,
+    ...over,
+  });
+
+  it('names the level, goes back to Learn through the end-session question, and flags the question', async () => {
+    const level = firstLevel();
+    const question = questionsOf(level)[0]!;
+    const user = userEvent.setup();
+    renderDrill(`/level/${level.id}`);
+    await screen.findByText(question.question);
+
+    const bar = screen.getByTestId('session-bar');
+    expect(within(bar).getByRole('heading', { level: 1 })).toHaveTextContent(level.name);
+    // The pinned question sits under the bar: its measured height (0 in jsdom) is handed down.
+    expect(bar.parentElement!.style.getPropertyValue('--pin-top')).toBe('0px');
+    expect(screen.getByTestId('question-sticky').className).toContain('top-[var(--pin-top,0px)]');
+    const back = within(bar).getByRole('button', { name: 'End session' });
+    expect(back).toHaveTextContent('Learn');
+
+    // The flag lives in the bar now, once, and flags the question on screen.
+    expect(screen.getAllByRole('button', { name: 'Flag this question' })).toHaveLength(1);
+    await user.click(within(bar).getByRole('button', { name: 'Flag this question' }));
+    await waitFor(() => expect(useAppStore.getState().progress[question.id]?.flagged).toBe(true));
+
+    // The meta line: number and the level the question belongs to.
+    expect(screen.getByTestId('question-meta')).toHaveTextContent(`Question ${question.number} · ${level.name}`);
+
+    await user.click(back);
+    expect(screen.getByRole('alertdialog', { name: 'End session' })).toBeInTheDocument();
+  });
+
+  it('titles a drill by what it is drawn from', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    useAppStore.setState({ progress: { [deck[0]!.id]: entry({ wrong: 1 }) } });
+    renderDrill('/drill/run?scope=missed&size=10');
+    const bar = await screen.findByTestId('session-bar');
+    expect(within(bar).getByRole('heading', { level: 1 })).toHaveTextContent('Missed last time');
+  });
+
+  it('titles the due review "Review"', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    useAppStore.setState({ progress: { [deck[0]!.id]: entry({ correct: 1, consecutiveCorrect: 1 }) } });
+    renderDrill('/drill/run?scope=due&size=10');
+    const bar = await screen.findByTestId('session-bar');
+    expect(within(bar).getByRole('heading', { level: 1 })).toHaveTextContent(/^Review$/);
+  });
+
+  it('steps through right, missed and current, and counts them', async () => {
+    const level = firstLevel();
+    const [q1, q2] = questionsOf(level);
+    const user = userEvent.setup();
+    renderDrill(`/level/${level.id}`);
+    await screen.findByText(q1!.question);
+    await answerCurrent(user, q1!, true);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByText(q2!.question);
+    await answerCurrent(user, q2!, false);
+    const steps = [...screen.getByTestId('session-steps').querySelectorAll('[data-step]')].map((el) =>
+      el.getAttribute('data-step'),
+    );
+    expect(steps.slice(0, 3)).toEqual(['right', 'missed', 'todo']);
+    expect(screen.getByTestId('session-tally')).toHaveTextContent('1 right');
+    expect(screen.getByTestId('session-tally')).toHaveTextContent('1 missed');
   });
 });

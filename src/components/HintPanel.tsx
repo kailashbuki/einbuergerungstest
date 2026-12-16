@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Button } from '@/components/ui/Button';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { useT } from '@/i18n/useT';
 import { MAX_HINTS, eliminatedOptions } from '@/store/session';
@@ -54,84 +53,93 @@ export function HintPanel({
     refocus.current = false;
   }, [exhausted]);
 
+  const next = (
+    <button
+      type="button"
+      onClick={() => {
+        // The last hint removes this button; keep focus in the panel, not on the page.
+        if (hintsUsed + 1 >= MAX_HINTS) refocus.current = true;
+        onHint();
+      }}
+      disabled={disabled}
+      className="-my-2 inline-flex min-h-touch items-center font-semibold text-accent disabled:opacity-50"
+    >
+      {t('hint.reveal', { current: hintsUsed + 1, total: MAX_HINTS })}
+    </button>
+  );
+
   return (
     <section
       ref={sectionRef}
       tabIndex={-1}
       aria-label={t('hint.button')}
-      className="rounded-xl bg-accent-soft p-3 focus:outline-none"
+      className="flex items-start gap-2 rounded-[10px] bg-accent-soft px-3 py-2.5 text-sm leading-snug text-fg focus:outline-none"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-accent">
-          {hintsUsed > 0 ? t('hint.counter', { current: hintsUsed, total: MAX_HINTS }) : t('hint.button')}
-        </p>
-        {!exhausted ? (
-          <Button
-            variant="secondary"
-            onClick={() => {
-              // The last hint removes this button; keep focus in the panel, not on the page.
-              if (hintsUsed + 1 >= MAX_HINTS) refocus.current = true;
-              onHint();
-            }}
-            disabled={disabled}
-            className="min-h-0 px-3 py-1.5 text-sm"
-          >
-            {t('hint.reveal', { current: hintsUsed + 1, total: MAX_HINTS })}
-          </Button>
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+        className="mt-px h-4 w-4 shrink-0 text-accent"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />
+      </svg>
+
+      <div className="min-w-0 flex-1 space-y-1.5">
+        {/* The warning has to precede the first hint: after the tap the damage is done. */}
+        {hintsUsed === 0 ? (
+          <p>
+            <span className="text-fg-muted">{t('hint.noMastery')}</span> {next}
+          </p>
         ) : null}
-      </div>
 
-      {/* The warning has to precede the first hint: after the tap the damage is done. */}
-      {hintsUsed === 0 ? <p className="mt-1 text-sm text-fg-muted">{t('hint.noMastery')}</p> : null}
-
-      {/* aria-live so each newly revealed step is announced without moving focus. */}
-      <div aria-live="polite" className="space-y-2 [&:not(:empty)]:mt-1">
-        {hintsUsed >= 1 ? (
-          <div>
-            <p className="text-sm font-semibold text-fg">{t('hint.1.title')}</p>
-            {/* The question's own hint; the topic name only for a question without one. */}
-            {question.hint !== undefined ? (
-              <>
-                <p lang="de" data-testid="hint-text" className="text-sm text-fg">
-                  {question.hint}
-                </p>
-                {translatedHint !== null && translationLocale !== null ? (
-                  <TranslationBlock locale={translationLocale} className="mt-1 text-sm text-fg-muted">
-                    {translatedHint}
-                  </TranslationBlock>
-                ) : null}
-              </>
-            ) : (
-              <p className="text-sm text-fg-muted">
-                {t('hint.1.category', { category: t(`category.${question.category}`) })}
+        {/* aria-live, and present before it fills, so each step is announced without moving focus. */}
+        <div aria-live="polite" className="space-y-1.5">
+          {hintsUsed >= 1 ? (
+            <div data-testid="hint-step-1">
+              <p>
+                <b className="me-1 font-semibold text-accent">{t('hint.button')}</b>
+                {/* The question's own hint; the topic name only for a question without one. */}
+                {question.hint !== undefined ? (
+                  <span lang="de" data-testid="hint-text">
+                    {question.hint}
+                  </span>
+                ) : (
+                  <span>{t('hint.1.category', { category: t(`category.${question.category}`) })}</span>
+                )}
               </p>
-            )}
-          </div>
-        ) : null}
+              {question.hint !== undefined && translatedHint !== null && translationLocale !== null ? (
+                <TranslationBlock locale={translationLocale} className="mt-0.5 text-fg-muted">
+                  {translatedHint}
+                </TranslationBlock>
+              ) : null}
+            </div>
+          ) : null}
 
-        {hintsUsed >= 2 ? (
-          <div>
-            <p className="text-sm font-semibold text-fg">{t('hint.2.title')}</p>
-            <p className="text-sm text-fg-muted">
+          {hintsUsed >= 2 ? (
+            <p>
+              <b className="me-1 font-semibold text-accent">{t('hint.counter', { current: 2, total: MAX_HINTS })}</b>
               {t('hint.2.done')}{' '}
               <span data-testid="hint-eliminated">{struck.map((key) => key.toUpperCase()).join(', ')}</span>
             </p>
-          </div>
-        ) : null}
+          ) : null}
 
-        {hintsUsed >= MAX_HINTS ? (
-          <div>
-            <p className="text-sm font-semibold text-fg">{t('hint.3.title')}</p>
-            <p className="text-sm text-fg-muted">
+          {hintsUsed >= MAX_HINTS ? (
+            <p>
+              <b className="me-1 font-semibold text-accent">{t('hint.counter', { current: 3, total: MAX_HINTS })}</b>
               {t('fb.wrong.correctIs', { letter: question.solution.toUpperCase() })}
             </p>
-          </div>
-        ) : null}
-      </div>
+          ) : null}
+        </div>
 
-      {lifetimeHints > 0 ? (
-        <p className="mt-2 text-xs text-fg-muted">{t('hint.used', { count: lifetimeHints })}</p>
-      ) : null}
+        {hintsUsed > 0 && !exhausted ? <p>{next}</p> : null}
+
+        {lifetimeHints > 0 ? <p className="text-xs text-fg-muted">{t('hint.used', { count: lifetimeHints })}</p> : null}
+      </div>
     </section>
   );
 }

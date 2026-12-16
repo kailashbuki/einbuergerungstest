@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
-import { FeedbackPanel } from '@/components/FeedbackPanel';
+import { FeedbackPanel, verdictText } from '@/components/FeedbackPanel';
 import { FlagButton } from '@/components/FlagButton';
 import { HintPanel } from '@/components/HintPanel';
 import { NoteEditor, NoteGlyph } from '@/components/NoteEditor';
@@ -121,6 +121,10 @@ export interface QuestionCardProps {
    * inflate the predicted score.
    */
   readonly bare?: boolean;
+  /** The level or topic the question belongs to, after its number in the meta line. */
+  readonly topic?: string | undefined;
+  /** The session bar carries the flag; the card then leaves it out. */
+  readonly flagInHeader?: boolean;
 }
 
 /**
@@ -179,6 +183,8 @@ export function QuestionCard({
   requeueState = 'unavailable',
   onRequeue,
   bare = false,
+  topic,
+  flagInHeader = false,
 }: QuestionCardProps): ReactNode {
   const { t } = useT();
   const settings = useSettings();
@@ -340,20 +346,29 @@ export function QuestionCard({
 
   return (
     <article className="flex min-h-full flex-col gap-3">
-      {/* ── the question, pinned under the app header while the rest scrolls ── */}
+      {/* The verdict, spoken only: the answer rows show it. Present from the
+          start, so it is announced when it fills. */}
+      <p aria-live="polite" className="sr-only" data-testid="verdict">
+        {answered && !bare ? verdictText(t, question, chosen === question.solution) : ''}
+      </p>
+
+      {/* ── the question, pinned under the session bar while the rest scrolls ── */}
       <div
         ref={stickyRef}
         data-testid="question-sticky"
         data-stuck={stuck ? 'true' : undefined}
         className={[
-          // 69px: the Layout header (44px touch row + py-3 + 1px border).
-          'sticky top-[69px] z-30 -mx-4 bg-surface px-4 pb-1 pt-1',
+          // --pin-top: the session bar's height, set by the session.
+          'sticky top-[var(--pin-top,0px)] z-20 -mx-4 bg-surface px-4 pb-1 pt-1',
           stuck ? 'max-h-[45dvh] overflow-y-auto border-b border-line shadow-sm' : '',
         ].join(' ')}
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-fg-muted">{t('q.number', { number: question.number })}</span>
-          {!bare ? <FlagButton questionId={question.id} /> : null}
+        <div className="flex min-h-[28px] items-center justify-between gap-2">
+          <span className="min-w-0 truncate text-[13px] text-fg-muted" data-testid="question-meta">
+            {t('q.number', { number: question.number })}
+            {topic !== undefined && topic.length > 0 ? ` · ${topic}` : ''}
+          </span>
+          {!bare && !flagInHeader ? <FlagButton questionId={question.id} /> : null}
         </div>
         {/* The German text is always visible; a translation is an aid underneath. */}
         <h2 lang="de" className="text-start text-[22px] font-bold leading-snug text-fg">
@@ -501,8 +516,8 @@ export function QuestionCard({
           open={noteOpen}
           onOpenChange={(open) => {
             setNoteOpenFor(open ? question.id : null);
-            // The editor's buttons vanish on close; focus goes back to the Note tool.
-            if (!open) requestAnimationFrame(() => noteToolRef.current?.focus());
+            // The editor's buttons vanish on close; focus goes back to the Note tool. Without scrolling: the tool may sit under the pinned question, and the view should stay put.
+            if (!open) requestAnimationFrame(() => noteToolRef.current?.focus({ preventScroll: true }));
           }}
         />
       ) : null}
@@ -523,7 +538,7 @@ export function QuestionCard({
             </button>
           ) : null}
           {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
-          <Button autoFocus data-next="" onClick={onNext} className="min-h-[50px] flex-1 font-semibold">
+          <Button autoFocus data-next="" onClick={onNext} className="min-h-[50px] flex-1 scroll-mb-28 font-semibold">
             {nextLabel ?? t('q.next')}
           </Button>
         </div>

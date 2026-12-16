@@ -30,6 +30,9 @@ export function Layout() {
   const active = (to: string, also: readonly string[]): boolean =>
     (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)) ||
     also.some((p) => pathname.startsWith(p));
+  // A level or drill brings its own bar (back to Learn, title, flag), so the
+  // app header steps aside and the question gets the room.
+  const sessionScreen = pathname.startsWith('/level/') || pathname === '/drill/run';
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-fg">
@@ -37,29 +40,31 @@ export function Layout() {
         {t('nav.skipToContent')}
       </a>
 
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
-        {/* Always home. Mid-session or mid-exam, the screen's own leave guard asks first. */}
-        <Link
-          to="/"
-          data-testid="home-link"
-          className="-mx-2 inline-flex min-h-touch items-center rounded-lg px-2 text-lg font-semibold text-fg"
-        >
-          {t('app.name')}
-        </Link>
-        {/* One-tap settings access from every screen, as a real link (not a button posing as one). */}
-        <NavLink
-          to="/settings"
-          aria-label={t('nav.settings')}
-          className={({ isActive }) =>
-            [
-              'inline-flex min-h-touch min-w-touch items-center justify-center rounded-full transition-colors hover:bg-surface-raised',
-              isActive ? 'text-accent' : 'text-fg',
-            ].join(' ')
-          }
-        >
-          <SettingsIcon className="h-6 w-6" />
-        </NavLink>
-      </header>
+      {sessionScreen ? null : (
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
+          {/* Always home. Mid-session or mid-exam, the screen's own leave guard asks first. */}
+          <Link
+            to="/"
+            data-testid="home-link"
+            className="-mx-2 inline-flex min-h-touch items-center rounded-lg px-2 text-lg font-semibold text-fg"
+          >
+            {t('app.name')}
+          </Link>
+          {/* One-tap settings access from every screen, as a real link (not a button posing as one). */}
+          <NavLink
+            to="/settings"
+            aria-label={t('nav.settings')}
+            className={({ isActive }) =>
+              [
+                'inline-flex min-h-touch min-w-touch items-center justify-center rounded-full transition-colors hover:bg-surface-raised',
+                isActive ? 'text-accent' : 'text-fg',
+              ].join(' ')
+            }
+          >
+            <SettingsIcon className="h-6 w-6" />
+          </NavLink>
+        </header>
+      )}
 
       <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
         <Outlet />

@@ -16,9 +16,10 @@
 //     `SessionResult` containing exactly the answers that were given — never the
 //     unanswered remainder, and never nothing at all.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FeynmanCard } from '@/components/FeynmanCard';
+import { FlagButton } from '@/components/FlagButton';
 import { QuestionCard, useQuestionTranslations } from '@/components/QuestionCard';
 import { Button } from '@/components/ui/Button';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
@@ -26,23 +27,12 @@ import { rightBreakdown } from '@/components/LevelTile';
 import { useT } from '@/i18n/useT';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
-import { levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
+import { allLevels, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
 import type { StateCode } from '@/data/states';
-import {
-  CLEAR_THRESHOLD,
-  isLevelCleared,
-  masteryCountsOf,
-  masteryOf,
-} from '@/lib/mastery';
+import { CLEAR_THRESHOLD, isLevelCleared, masteryCountsOf, masteryOf } from '@/lib/mastery';
 import { LadderBar } from '@/components/charts/LadderBar';
 import type { ProgressMap } from '@/lib/progressModel';
-import {
-  DEFAULT_DRILL_SIZE,
-  buildDrill,
-  buildNemesis,
-  dueForReview,
-  seededRng,
-} from '@/lib/scheduler';
+import { DEFAULT_DRILL_SIZE, buildDrill, buildNemesis, dueForReview, seededRng } from '@/lib/scheduler';
 import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
 import {
   canRequeue,
@@ -221,17 +211,65 @@ export default function Session(): ReactNode {
   const level: Level | undefined =
     levelId !== undefined && activeState !== null ? levelById(activeState, levelId) : undefined;
 
-  const title = useMemo(() => {
-    if (level === undefined || activeState === null) return t('drill.title');
-    const world = worldOfLevel(activeState, level.id);
-    return world?.heimat === true ? world.name : level.name;
-  }, [level, activeState, t]);
-
-  /* ─────────────────────────── queue construction ────────────────────────── */
-
   const scope = parseScope(search.get('scope'));
   const category = parseCategory(search.get('category'));
   const worldParam = search.get('world');
+
+  // The bar's title: the level, or what the drill is drawn from.
+  const title = useMemo(() => {
+    if (level !== undefined && activeState !== null) {
+      const world = worldOfLevel(activeState, level.id);
+      return world?.heimat === true ? world.name : level.name;
+    }
+    switch (scope) {
+      case 'due':
+        return t('session.title.due');
+      case 'new':
+        return t('drill.set.new');
+      case 'missed':
+        return t('drill.set.missed');
+      case 'nemesis':
+        return t('drill.scope.nemesis');
+      case 'flagged':
+        return t('drill.scope.flagged');
+      case 'world': {
+        const world = activeState !== null && worldParam !== null ? worldById(activeState, worldParam) : undefined;
+        return world?.name ?? t('drill.title');
+      }
+      case 'category':
+        return category !== null ? t(`category.${category}`) : t('drill.title');
+      case 'all':
+        return t('drill.set.all');
+      default:
+        return t('drill.title');
+    }
+  }, [level, activeState, scope, worldParam, category, t]);
+
+  // Which level each question belongs to, for the card's meta line.
+  const levelNameOf = useMemo(() => {
+    const map = new Map<QuestionId, string>();
+    if (activeState !== null) {
+      for (const l of allLevels(activeState)) for (const id of l.questionIds) if (!map.has(id)) map.set(id, l.name);
+    }
+    return map;
+  }, [activeState]);
+
+  // The session bar is sticky; the pinned question sits right under it.
+  const [pinTop, setPinTop] = useState<number | null>(null);
+  const barObserver = useRef<ResizeObserver | null>(null);
+  const barRef = useCallback((el: HTMLElement | null) => {
+    barObserver.current?.disconnect();
+    barObserver.current = null;
+    if (el === null) return;
+    const measure = (): void => setPinTop(Math.round(el.getBoundingClientRect().height));
+    measure();
+    if (typeof ResizeObserver !== 'undefined') {
+      barObserver.current = new ResizeObserver(measure);
+      barObserver.current.observe(el);
+    }
+  }, []);
+
+  /* ─────────────────────────── queue construction ────────────────────────── */
   const size = parseSize(search.get('size'));
   const idsParam = search.get('ids');
   const [replay, setReplay] = useState(0);
@@ -239,9 +277,16 @@ export default function Session(): ReactNode {
   // One string that changes exactly when a *different* session is being asked
   // for. It deliberately excludes `progress`: the queue must not reshuffle
   // itself under the user as they answer.
-  const sessionKey = [mode, levelId ?? '', scope, category ?? '', worldParam ?? '', String(size), idsParam ?? '', String(replay)].join(
-    '|',
-  );
+  const sessionKey = [
+    mode,
+    levelId ?? '',
+    scope,
+    category ?? '',
+    worldParam ?? '',
+    String(size),
+    idsParam ?? '',
+    String(replay),
+  ].join('|');
 
   const start = useSessionStore((s) => s.start);
   const reset = useSessionStore((s) => s.reset);
@@ -352,9 +397,7 @@ export default function Session(): ReactNode {
   /* ──────────────────────────── interaction ─────────────────────────────── */
 
   const slot = slots[index];
-  const question: Question | undefined =
-    slot === undefined ? undefined : questionById(slot.questionId);
-
+  const question: Question | undefined = slot === undefined ? undefined : questionById(slot.questionId);
 
   const onAnswer = useCallback((key: OptionKey) => {
     const sessionState = useSessionStore.getState();
@@ -484,25 +527,52 @@ export default function Session(): ReactNode {
   const missedSoFar = slots.filter((s) => s.answered && !s.correct).length;
 
   return (
-    // 9.5rem ≈ the app header plus the floating nav, so the card's own `mt-auto`
-    // Next row lands just above the nav rather than behind it.
-    <div className="flex min-h-[calc(100dvh-9.5rem)] flex-col gap-3 px-4 pb-2 pt-3">
-      <header className="-mt-1 space-y-2">
-        <div className="flex items-center gap-2">
-          <IconTextButton label={t('session.quit')} onClick={() => setConfirmQuit(true)}>
-            <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
-          </IconTextButton>
+    // 5.5rem ≈ the floating nav, so the card's own `mt-auto` Next row lands just
+    // above it rather than behind it. The app header is hidden on this screen.
+    <div
+      className="flex min-h-[calc(100dvh-5.5rem)] flex-col gap-3 px-4 pb-2"
+      style={pinTop === null ? undefined : ({ '--pin-top': `${pinTop}px` } as CSSProperties)}
+    >
+      <header
+        ref={barRef}
+        data-testid="session-bar"
+        className="sticky top-0 z-30 -mx-4 space-y-2 bg-surface px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]"
+      >
+        <div className="flex items-center gap-1">
+          {/* Back to Learn, through the same "end session?" question as before. */}
+          <button
+            type="button"
+            onClick={() => setConfirmQuit(true)}
+            aria-label={t('session.quit')}
+            className="-ms-2 inline-flex min-h-touch shrink-0 items-center rounded-lg pe-2 text-[17px] text-accent"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+              className="h-6 w-6 rtl:-scale-x-100"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            <span aria-hidden="true">{t('nav.worlds')}</span>
+          </button>
           <h1 className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold text-fg">{title}</h1>
-          {/* While paused the centred Resume below is the only resume control:
-              two buttons with the same accessible name would be ambiguous to a
-              screen reader and pointless to everyone else. */}
-          {!paused ? (
-            <IconTextButton label={t('session.pause')} onClick={onPauseToggle}>
-              <path d="M9 6v12M15 6v12" />
-            </IconTextButton>
-          ) : (
-            <span className="h-11 w-11" aria-hidden="true" />
-          )}
+          <span className="flex shrink-0 items-center">
+            {/* While paused the centred Resume below is the only resume control:
+                two buttons with the same accessible name would be ambiguous to a
+                screen reader and pointless to everyone else. */}
+            {!paused ? (
+              <IconTextButton label={t('session.pause')} onClick={onPauseToggle}>
+                <path d="M9 6v12M15 6v12" />
+              </IconTextButton>
+            ) : null}
+            {!paused && !showReversal ? <FlagButton questionId={question.id} /> : null}
+          </span>
         </div>
 
         {/* One step per question: green right, red missed, teal where you are. */}
@@ -551,11 +621,7 @@ export default function Session(): ReactNode {
       />
 
       {confirmQuit ? (
-        <section
-          role="alertdialog"
-          aria-label={t('session.quit')}
-          className="rounded-xl bg-surface-raised p-3"
-        >
+        <section role="alertdialog" aria-label={t('session.quit')} className="rounded-xl bg-surface-raised p-3">
           <p className="text-fg">{t('session.quit.confirm')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Button onClick={doQuit} className="px-4 py-2 text-sm">
@@ -609,6 +675,8 @@ export default function Session(): ReactNode {
               : 'unavailable'
           }
           onRequeue={onRequeue}
+          topic={levelNameOf.get(question.id)}
+          flagInHeader
         />
       )}
     </div>
@@ -634,7 +702,17 @@ function IconTextButton({
       aria-label={label}
       className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-muted hover:bg-surface-raised"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+        className="h-5 w-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {children}
       </svg>
     </button>
@@ -677,11 +755,8 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
 
   const levelCounts = level !== undefined ? masteryCountsOf(level.questionIds, progress) : null;
   const cleared =
-    level !== undefined
-      ? isLevelCleared(level.questionIds, progress, answers)
-      : accuracy >= CLEAR_THRESHOLD;
-  const upcoming =
-    level !== undefined && activeState !== null ? nextLevel(activeState, level.id) : undefined;
+    level !== undefined ? isLevelCleared(level.questionIds, progress, answers) : accuracy >= CLEAR_THRESHOLD;
+  const upcoming = level !== undefined && activeState !== null ? nextLevel(activeState, level.id) : undefined;
 
   return (
     <div className="flex flex-col gap-4 p-4">
@@ -690,9 +765,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
         {/* aria-live so the result is announced when it replaces the question. */}
         <div aria-live="polite" className="mt-1 space-y-1">
           <p className="text-base text-fg">{t('done.score', { correct, total })}</p>
-          <p className="text-sm text-fg-muted">
-            {t('done.accuracy', { percent: Math.round(accuracy * 100) })}
-          </p>
+          <p className="text-sm text-fg-muted">{t('done.accuracy', { percent: Math.round(accuracy * 100) })}</p>
           <p className="text-sm text-accent">{t('done.xpEarned', { count: xp })}</p>
         </div>
       </header>
@@ -708,9 +781,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
             {rightBreakdown(t, levelCounts, level.questionIds.length)}
           </p>
           <p className="text-sm text-fg-muted">
-            {cleared
-              ? t('done.cleared')
-              : t('done.notCleared', { percent: Math.round(CLEAR_THRESHOLD * 100) })}
+            {cleared ? t('done.cleared') : t('done.notCleared', { percent: Math.round(CLEAR_THRESHOLD * 100) })}
           </p>
         </section>
       ) : (

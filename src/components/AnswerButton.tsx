@@ -68,6 +68,13 @@ export function AnswerButton({
 }: AnswerButtonProps): ReactNode {
   const { t } = useT();
   const letter = optionKey.toUpperCase();
+  // Once answered, an option that is neither right nor chosen is dimmed and
+  // loses its translation: the eye goes to the two that matter.
+  const sub =
+    visual !== 'muted' && translated !== null && translationLocale !== null
+      ? { text: translated, locale: translationLocale }
+      : null;
+  const showTranslation = sub !== null;
   const label = t('q.optionLabel', { letter });
 
   const statusLabel =
@@ -101,19 +108,28 @@ export function AnswerButton({
           BADGE_CLASSES[visual],
         ].join(' ')}
       >
-        {visual === 'correct' ? <Mark path="M5 12.5l4.5 4.5L19 7.5" /> : visual === 'wrong' ? <Mark path="M6.5 6.5l11 11M17.5 6.5l-11 11" /> : letter}
+        {visual === 'correct' ? (
+          <Mark path="M5 12.5l4.5 4.5L19 7.5" />
+        ) : visual === 'wrong' ? (
+          <Mark path="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+        ) : (
+          letter
+        )}
       </span>
       <span className="sr-only">{label}</span>
       <span className="min-w-0 flex-1">
         <span className="block">{text}</span>
-        {translated !== null && translationLocale !== null ? (
-          <TranslationBlock locale={translationLocale} className="mt-0.5 block text-sm text-fg-muted">
-            {translated}
-          </TranslationBlock>
-        ) : null}
-        {visual === 'wrong' ? (
-          <span aria-hidden="true" className="mt-0.5 block text-sm text-fg-muted">
-            {t('q.yourAnswer')}
+        {/* "the party members · your answer": the marker shares the translation's
+            line, or takes one of its own when there is no translation. */}
+        {showTranslation || visual === 'wrong' ? (
+          <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-sm text-fg-muted" data-testid="answer-sub">
+            {sub !== null ? <TranslationBlock locale={sub.locale}>{sub.text}</TranslationBlock> : null}
+            {visual === 'wrong' ? (
+              <span aria-hidden="true">
+                {showTranslation ? '· ' : ''}
+                {t('q.yourAnswer')}
+              </span>
+            ) : null}
           </span>
         ) : null}
       </span>
@@ -124,7 +140,17 @@ export function AnswerButton({
 
 function Mark({ path }: { readonly path: string }): ReactNode {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d={path} />
     </svg>
   );

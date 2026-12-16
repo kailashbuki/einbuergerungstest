@@ -56,6 +56,8 @@ function renderApp(path: string) {
 const level = allLevels('BW')[0]!;
 const questions = level.questionIds.map((id) => questionById(id)).filter((q): q is Question => q !== undefined);
 const home = () => screen.getByRole('link', { name: 'Einbürgerungstest' });
+// A session screen has no app header; the bottom nav is the way out.
+const dashboardTab = () => screen.getByRole('link', { name: 'Dashboard' });
 
 async function answerFirst(): Promise<void> {
   const q = questions[0]!;
@@ -74,7 +76,8 @@ describe('the app name in the header', () => {
   it('asks first in the middle of a session, and staying keeps the session', async () => {
     const router = renderApp(`/level/${level.id}`);
     await answerFirst();
-    fireEvent.click(home());
+    expect(screen.queryByRole('link', { name: 'Einbürgerungstest' })).toBeNull();
+    fireEvent.click(dashboardTab());
     expect(await screen.findByRole('alertdialog', { name: 'Leave this session?' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Keep going' }));
     expect(screen.queryByTestId('leave-confirm')).toBeNull();
@@ -85,7 +88,7 @@ describe('the app name in the header', () => {
   it('on leaving, goes home and records what was answered, like ending the session', async () => {
     const router = renderApp(`/level/${level.id}`);
     await answerFirst();
-    fireEvent.click(home());
+    fireEvent.click(dashboardTab());
     fireEvent.click(await screen.findByRole('button', { name: 'Leave' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/'));
     await waitFor(() => expect(useAppStore.getState().sessions).toHaveLength(1));
