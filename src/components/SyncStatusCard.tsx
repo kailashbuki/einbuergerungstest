@@ -269,7 +269,7 @@ export function SyncStatusCard() {
             </Button>
           )
         ) : (
-          <Button variant="primary" onClick={() => void handleSignIn()} disabled={busy}>
+          <Button variant="secondary" onClick={() => void handleSignIn()} disabled={busy}>
             {t('sync.signIn')}
           </Button>
         )}
@@ -302,12 +302,7 @@ export function SyncStatusCard() {
               <p className="mt-1 text-xs text-fg-muted">{t('sync.signOut.wipe.desc')}</p>
             </div>
           </div>
-          <Button
-            variant="ghost"
-            className="mt-3"
-            onClick={() => setConfirmingSignOut(false)}
-            disabled={busy}
-          >
+          <Button variant="ghost" className="mt-3" onClick={() => setConfirmingSignOut(false)} disabled={busy}>
             {t('common.cancel')}
           </Button>
         </div>

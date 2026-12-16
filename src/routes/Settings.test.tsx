@@ -133,9 +133,7 @@ describe('Settings', () => {
     expect(useAppStore.getState().progress['F001']).toEqual(fedBefore);
 
     // The carry-over note names the previous state, so users are not afraid to switch.
-    await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Baden-Württemberg'),
-    );
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Baden-Württemberg'));
   });
 
   it('resetCurrentState requires confirmation and only clears the active state', async () => {
@@ -200,5 +198,51 @@ describe('Settings', () => {
     const source = await screen.findByTestId('about-source');
     expect(source).toHaveTextContent(/Gesamtfragenkatalog Leben in Deutschland/);
     expect(source).toHaveTextContent(/binding/i);
+  });
+
+  it('puts every group under its own header, translations and the resets included', async () => {
+    renderSettings();
+    await screen.findByTestId('about-disclaimer');
+    const sections = screen.getAllByTestId('settings-section');
+    const headers = sections.map((s) => within(s).getByRole('heading', { level: 2 }).textContent);
+    expect(headers).toEqual([
+      'Language',
+      'Question translations',
+      'Bundesland',
+      'Practice',
+      'Appearance',
+      'Your data',
+      'Sync across devices',
+      'About',
+      'Reset',
+    ]);
+    // Each is a region named by its header.
+    for (const s of sections) expect(s).toHaveAccessibleName();
+    // The translation list sits under its own header, not under the interface language's.
+    const translations = screen.getByRole('region', { name: 'Question translations' });
+    expect(within(translations).getByRole('radiogroup', { name: 'Question translations' })).toBeInTheDocument();
+    expect(within(translations).getByRole('switch', { name: 'Always show translation' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Reset' })).getAllByText('Reset everything').length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('shows storage, export, import and snapshots as rows of one group', async () => {
+    renderSettings();
+    const card = await screen.findByTestId('storage-card');
+    expect(card).toHaveClass('divide-y');
+    expect(card.children).toHaveLength(4);
+    for (const label of ['Export progress', 'Import progress']) {
+      expect(within(card).getAllByText(label).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('uses the shared page column and the large title inset', async () => {
+    const { container } = renderSettings();
+    await screen.findByTestId('about-disclaimer');
+    const column = container.firstElementChild!;
+    expect(column.className).toContain('max-w-[640px]');
+    expect(column.className).toContain('px-4');
+    expect(screen.getByRole('heading', { level: 1 }).className).toContain('text-[34px]');
   });
 });

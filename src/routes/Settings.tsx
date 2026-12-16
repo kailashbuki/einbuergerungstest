@@ -1,5 +1,6 @@
-// The Settings screen: language, Bundesland, practice, appearance, data
-// (export/import/snapshots), sync, and the two scoped resets.
+// The Settings screen: language, question translations, Bundesland, practice,
+// appearance, data (storage/export/import/snapshots), sync, about, and the
+// scoped resets. Every group sits under its own small caps header.
 //
 // No save button, ever. Every control writes through `patchSettings` /
 // `switchState` immediately — see `@/store`, the only write path to
@@ -19,17 +20,22 @@ import { Toggle } from '@/components/Toggle';
 import { SyncStatusCard } from '@/components/SyncStatusCard';
 import { StorageCard } from '@/components/StorageCard';
 import { DangerZone } from '@/components/DangerZone';
+import { PageColumn, PageTitle } from '@/components/ui/Page';
 import type { Settings as SettingsType, ThemeSetting, TranslationSetting, UiLocale } from '@/types';
 
 function patch(p: Partial<SettingsType>): void {
   void useAppStore.getState().patchSettings(p);
 }
 
+/** Every group has its small caps header, as in a native settings list. */
 function Section({ titleKey, children }: { readonly titleKey: string; readonly children: ReactNode }) {
   const { t } = useT();
+  const id = useId();
   return (
-    <section className="px-4 pt-6">
-      <h2 className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted">{t(titleKey)}</h2>
+    <section aria-labelledby={id} className="pt-6" data-testid="settings-section">
+      <h2 id={id} className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted">
+        {t(titleKey)}
+      </h2>
       {children}
     </section>
   );
@@ -153,8 +159,8 @@ export default function Settings() {
   const mockTranslationsId = useId();
 
   return (
-    <div className="pb-8">
-      <h1 className="px-4 pt-5 text-[34px] font-bold leading-tight text-fg">{t('set.title')}</h1>
+    <PageColumn>
+      <PageTitle title={t('set.title')} />
 
       <Section titleKey="set.section.language">
         <LanguagePicker
@@ -163,9 +169,10 @@ export default function Settings() {
           onChange={(locale: UiLocale) => patch({ uiLocale: locale })}
         />
         <Note>{t('set.interfaceLanguage.desc')}</Note>
+      </Section>
 
+      <Section titleKey="set.translationLanguage">
         <LanguagePicker
-          className="mt-5"
           kind="translation"
           value={settings.translation}
           onChange={(setting: TranslationSetting) => patch({ translation: setting })}
@@ -273,9 +280,9 @@ export default function Settings() {
         </div>
       </Section>
 
-      <section className="px-4 pt-6">
+      <Section titleKey="set.section.reset">
         <DangerZone />
-      </section>
-    </div>
+      </Section>
+    </PageColumn>
   );
 }
