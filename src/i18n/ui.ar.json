@@ -140,7 +140,7 @@
   "mock.passed": "ناجح",
   "mock.failed": "غير ناجح",
   "mock.result": "{correct} من {total} إجابة صحيحة",
-  "mock.needed": "كنت تحتاج إلى {count}.",
+  "mock.needed": "يلزم {pass} للنجاح · ينقص {count}",
   "mock.yourAnswer": "إجابتك",
   "mock.correctAnswer": "الإجابة الصحيحة",
   "mock.noAnswer": "لم تُقدَّم إجابة",
@@ -148,7 +148,6 @@
   "mock.filter.all": "الكل",
   "mock.filter.wrong": "الخاطئة فقط",
   "mock.filter.skipped": "المتخطاة",
-  "mock.translationsUnlocked": "الترجمات متاحة في هذه المراجعة.",
   "set.title": "الإعدادات",
   "set.section.language": "اللغة",
   "set.interfaceLanguage": "لغة الواجهة",
@@ -411,5 +410,11 @@
   "dash.outlook.tossUp": "النتيجة غير محسومة",
   "dash.outlook.unlikely": "النجاح غير مرجّح",
   "dash.outlook.notYet": "لست جاهزًا بعد",
-  "dash.hero.right": "نحو {score} من {total} صحيحة"
+  "dash.hero.right": "نحو {score} من {total} صحيحة",
+  "mock.questionOf": "السؤال {current} من {total}",
+  "mock.strip.answered": "السؤال {number}، تمت الإجابة",
+  "mock.strip.unanswered": "السؤال {number}، بدون إجابة",
+  "mock.drillWrong": "تدرّب على الأسئلة التي أخطأت فيها ({count})",
+  "mock.filter.empty.wrong": "لا توجد إجابات خاطئة في هذا الاختبار.",
+  "mock.filter.empty.skipped": "لقد أجبت عن كل الأسئلة."
 }

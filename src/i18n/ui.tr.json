@@ -130,7 +130,7 @@
   "mock.passed": "Geçtin",
   "mock.failed": "Geçemedin",
   "mock.result": "{total} üzerinden {correct} doğru",
-  "mock.needed": "{count} doğru gerekiyordu.",
+  "mock.needed": "Geçmek için {pass} gerekli · {count} eksik",
   "mock.yourAnswer": "Cevabın",
   "mock.correctAnswer": "Doğru cevap",
   "mock.noAnswer": "Cevap verilmedi",
@@ -138,7 +138,6 @@
   "mock.filter.all": "Tümü",
   "mock.filter.wrong": "Sadece yanlışlar",
   "mock.filter.skipped": "Atlanan",
-  "mock.translationsUnlocked": "Bu incelemede çeviriler kullanılabilir.",
   "set.title": "Ayarlar",
   "set.section.language": "Dil",
   "set.interfaceLanguage": "Arayüz dili",
@@ -386,5 +385,11 @@
   "dash.outlook.tossUp": "Sonuç belirsiz",
   "dash.outlook.unlikely": "Geçmen pek olası değil",
   "dash.outlook.notYet": "Henüz hazır değilsin",
-  "dash.hero.right": "{total} sorudan yaklaşık {score} doğru"
+  "dash.hero.right": "{total} sorudan yaklaşık {score} doğru",
+  "mock.questionOf": "Soru {current} / {total}",
+  "mock.strip.answered": "Soru {number}, yanıtlandı",
+  "mock.strip.unanswered": "Soru {number}, yanıtlanmadı",
+  "mock.drillWrong": "Yanlış yaptığın {count} soruyu çalış",
+  "mock.filter.empty.wrong": "Bu sınavda yanlış cevap yok.",
+  "mock.filter.empty.skipped": "Her soruyu yanıtladın."
 }

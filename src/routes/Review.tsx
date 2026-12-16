@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/Button';
 import { useMocks, useSettings } from '@/store';
 import { questionById } from '@/lib/deck';
 import { MOCK_PASS_MARK } from '@/lib/mockExam';
-import type { AnswerRecord, MockResult, OptionKey, Question, QuestionTranslations } from '@/types';
+import type { AnswerRecord, MockResult, OptionKey, Question, QuestionId, QuestionTranslations } from '@/types';
 
 type Filter = 'all' | 'wrong' | 'skipped';
 
@@ -83,9 +83,20 @@ function AnswerRow({ answer, question, translationLocale, translations }: Answer
             {answer.correct ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
           </svg>
         </span>
-        <p lang="de" className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-fg">
-          {question.question}
-        </p>
+        <div className="min-w-0 flex-1">
+          <p lang="de" dir="ltr" className="text-start text-[15px] font-semibold leading-snug text-fg">
+            {question.question}
+          </p>
+          {/* As in the drill: the translation is muted text under the German, not a box. */}
+          {translationLocale !== null && translation !== undefined && (
+            <TranslationBlock locale={translationLocale} className="mt-0.5 text-sm leading-snug text-fg-muted">
+              <span className="sr-only">
+                {t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}
+              </span>
+              <p>{translation.question}</p>
+            </TranslationBlock>
+          )}
+        </div>
       </div>
 
       {question.image !== undefined && (
@@ -96,37 +107,50 @@ function AnswerRow({ answer, question, translationLocale, translations }: Answer
         />
       )}
 
-      {translationLocale !== null && translation !== undefined && (
-        <TranslationBlock locale={translationLocale} className="mt-2 rounded-lg bg-surface p-3 text-sm">
-          <span className="sr-only">
-            {t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}
-          </span>
-          <p>{translation.question}</p>
-        </TranslationBlock>
-      )}
-
       <dl className="mt-3 space-y-1 text-sm">
         <div className="flex flex-wrap items-baseline gap-1">
           <dt className="text-fg-muted">{t('mock.yourAnswer')}:</dt>
-          <dd className={answer.correct ? 'text-correct' : 'text-wrong'}>{chosenLabel(answer.chosen)}</dd>
+          <dd
+            lang={answer.chosen === null ? undefined : 'de'}
+            dir={answer.chosen === null ? undefined : 'ltr'}
+            className={answer.correct ? 'text-correct' : 'text-wrong'}
+          >
+            {chosenLabel(answer.chosen)}
+          </dd>
         </div>
         {!answer.correct && (
           <div className="flex flex-wrap items-baseline gap-1">
             <dt className="text-fg-muted">{t('mock.correctAnswer')}:</dt>
-            <dd className="text-correct">{question.options[question.solution]}</dd>
+            <dd lang="de" dir="ltr" className="text-correct">
+              {question.options[question.solution]}
+            </dd>
           </div>
         )}
       </dl>
 
-      {question.explanation.length > 0 && <p className="mt-2 text-sm text-fg-muted">{question.explanation}</p>}
+      {question.explanation.length > 0 && (
+        <p lang="de" dir="ltr" className="mt-2 text-start text-sm text-fg">
+          {question.explanation}
+        </p>
+      )}
 
       {translationLocale !== null && translation !== undefined && translation.explanation.length > 0 && (
-        <TranslationBlock locale={translationLocale} className="mt-1 text-sm text-fg-muted">
+        <TranslationBlock locale={translationLocale} className="mt-0.5 text-sm text-fg-muted">
           {translation.explanation}
         </TranslationBlock>
       )}
     </li>
   );
+}
+
+/** Every question not answered correctly — wrong or skipped — in paper order. */
+export function missedQuestionIds(result: Pick<MockResult, 'answers'>): readonly QuestionId[] {
+  return result.answers.filter((a) => !a.correct).map((a) => a.questionId);
+}
+
+/** The drill of exactly those questions: `Session`'s `scope=ids` takes a comma-separated list. */
+export function drillHref(ids: readonly QuestionId[]): string {
+  return `/drill/run?${new URLSearchParams({ scope: 'ids', ids: ids.join(',') }).toString()}`;
 }
 
 function findResult(mocks: readonly MockResult[], mockId: string | undefined): MockResult | undefined {
@@ -182,6 +206,12 @@ export default function Review() {
   }
 
   const neededMore = Math.max(0, MOCK_PASS_MARK - result.correct);
+  const missedIds = missedQuestionIds(result);
+  const counts: Readonly<Record<Filter, number>> = {
+    all: result.answers.length,
+    wrong: result.answers.filter((a) => matchesFilter(a, 'wrong')).length,
+    skipped: result.answers.filter((a) => matchesFilter(a, 'skipped')).length,
+  };
 
   return (
     <div className="mx-auto max-w-md px-4 pb-4 pt-5">
@@ -199,13 +229,22 @@ export default function Review() {
         >
           {result.passed ? t('mock.passed') : t('mock.failed')}
         </p>
-        {!result.passed && <p className="text-sm text-fg-muted">{t('mock.needed', { count: neededMore })}</p>}
+        {!result.passed && (
+          <p className="mt-1 text-sm text-fg-muted">{t('mock.needed', { pass: MOCK_PASS_MARK, count: neededMore })}</p>
+        )}
         <p className="mt-2 text-sm text-fg-muted">
           {t('mock.duration', { duration: formatDuration(result.durationMs, t) })}
         </p>
       </div>
 
-      {translationLocale !== null && <p className="mt-3 text-sm text-fg-muted">{t('mock.translationsUnlocked')}</p>}
+      {missedIds.length > 0 && (
+        <Link
+          to={drillHref(missedIds)}
+          className="mt-3 inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-accent px-5 py-3 text-base font-semibold text-accent-fg hover:opacity-90 active:opacity-80"
+        >
+          {t('mock.drillWrong', { count: missedIds.length })}
+        </Link>
+      )}
 
       <div className="mt-4 flex gap-0.5 rounded-xl bg-line/70 p-0.5" role="group" aria-label={t('mock.review.title')}>
         {FILTERS.map(({ key, labelKey }) => (
@@ -219,10 +258,16 @@ export default function Review() {
               filter === key ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
-            {t(labelKey)}
+            {t(labelKey)} <span className="tabular-nums text-fg-muted">{counts[key]}</span>
           </button>
         ))}
       </div>
+
+      {filteredAnswers.length === 0 && filter !== 'all' ? (
+        <p className="mt-4 rounded-xl bg-surface-raised p-4 text-center text-[15px] text-fg-muted" role="status">
+          {t(filter === 'wrong' ? 'mock.filter.empty.wrong' : 'mock.filter.empty.skipped')}
+        </p>
+      ) : null}
 
       <ul className="mt-4 space-y-3">
         {filteredAnswers.map((answer) => {

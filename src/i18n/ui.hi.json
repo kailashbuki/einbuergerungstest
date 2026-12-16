@@ -133,7 +133,7 @@
   "mock.passed": "पास",
   "mock.failed": "फ़ेल",
   "mock.result": "{total} में से {correct} सही",
-  "mock.needed": "पास होने के लिए {count} सही जवाब चाहिए थे।",
+  "mock.needed": "पास होने के लिए {pass} सही चाहिए · {count} कम",
   "mock.yourAnswer": "आपका जवाब",
   "mock.correctAnswer": "सही जवाब",
   "mock.noAnswer": "कोई जवाब नहीं दिया गया",
@@ -141,7 +141,6 @@
   "mock.filter.all": "सभी",
   "mock.filter.wrong": "सिर्फ़ गलत",
   "mock.filter.skipped": "छोड़े गए",
-  "mock.translationsUnlocked": "इस रिव्यू में अनुवाद उपलब्ध हैं।",
   "set.title": "सेटिंग्स",
   "set.section.language": "भाषा",
   "set.interfaceLanguage": "इंटरफ़ेस की भाषा",
@@ -390,5 +389,11 @@
   "dash.outlook.tossUp": "कुछ भी हो सकता है",
   "dash.outlook.unlikely": "पास होना मुश्किल",
   "dash.outlook.notYet": "अभी तैयार नहीं",
-  "dash.hero.right": "{total} में से लगभग {score} सही"
+  "dash.hero.right": "{total} में से लगभग {score} सही",
+  "mock.questionOf": "सवाल {current} / {total}",
+  "mock.strip.answered": "सवाल {number}, जवाब दिया गया",
+  "mock.strip.unanswered": "सवाल {number}, जवाब नहीं दिया गया",
+  "mock.drillWrong": "गलत हुए {count} सवालों का अभ्यास करें",
+  "mock.filter.empty.wrong": "इस परीक्षा में कोई गलत जवाब नहीं है।",
+  "mock.filter.empty.skipped": "आपने हर सवाल का जवाब दिया।"
 }

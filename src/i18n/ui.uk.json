@@ -136,7 +136,7 @@
   "mock.passed": "Пройдено",
   "mock.failed": "Не пройдено",
   "mock.result": "{correct} з {total} правильно",
-  "mock.needed": "Тобі було потрібно {count}.",
+  "mock.needed": "Для складання потрібно {pass} · бракує {count}",
   "mock.yourAnswer": "Твоя відповідь",
   "mock.correctAnswer": "Правильна відповідь",
   "mock.noAnswer": "Відповіді немає",
@@ -144,7 +144,6 @@
   "mock.filter.all": "Усі",
   "mock.filter.wrong": "Лише помилки",
   "mock.filter.skipped": "Пропущені",
-  "mock.translationsUnlocked": "У цьому огляді доступні переклади.",
   "set.title": "Налаштування",
   "set.section.language": "Мова",
   "set.interfaceLanguage": "Мова інтерфейсу",
@@ -395,5 +394,11 @@
   "dash.outlook.tossUp": "Шанси приблизно рівні",
   "dash.outlook.unlikely": "Найімовірніше не складеш",
   "dash.outlook.notYet": "Поки зарано",
-  "dash.hero.right": "Приблизно {score} з {total} правильно"
+  "dash.hero.right": "Приблизно {score} з {total} правильно",
+  "mock.questionOf": "Питання {current} з {total}",
+  "mock.strip.answered": "Питання {number}, є відповідь",
+  "mock.strip.unanswered": "Питання {number}, без відповіді",
+  "mock.drillWrong": "Повторити питання з помилками ({count})",
+  "mock.filter.empty.wrong": "У цьому іспиті немає неправильних відповідей.",
+  "mock.filter.empty.skipped": "Ви відповіли на всі питання."
 }

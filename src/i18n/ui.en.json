@@ -134,7 +134,7 @@
   "mock.passed": "Passed",
   "mock.failed": "Not passed",
   "mock.result": "{correct} of {total} correct",
-  "mock.needed": "You needed {count}.",
+  "mock.needed": "{pass} needed to pass · {count} short",
   "mock.yourAnswer": "Your answer",
   "mock.correctAnswer": "Correct answer",
   "mock.noAnswer": "No answer given",
@@ -142,7 +142,6 @@
   "mock.filter.all": "All",
   "mock.filter.wrong": "Wrong only",
   "mock.filter.skipped": "Skipped",
-  "mock.translationsUnlocked": "Translations are available in this review.",
   "set.title": "Settings",
   "set.section.language": "Language",
   "set.interfaceLanguage": "Interface language",
@@ -397,5 +396,11 @@
   "dash.outlook.tossUp": "Could go either way",
   "dash.outlook.unlikely": "Unlikely to pass",
   "dash.outlook.notYet": "Not ready yet",
-  "dash.hero.right": "About {score} of {total} right"
+  "dash.hero.right": "About {score} of {total} right",
+  "mock.questionOf": "Question {current} of {total}",
+  "mock.strip.answered": "Question {number}, answered",
+  "mock.strip.unanswered": "Question {number}, not answered",
+  "mock.drillWrong": "Drill the {count} you got wrong",
+  "mock.filter.empty.wrong": "No wrong answers in this exam.",
+  "mock.filter.empty.skipped": "You answered every question."
 }

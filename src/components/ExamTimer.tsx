@@ -19,11 +19,13 @@
 // only speaks at milestones: every 5 minutes while more than 5 minutes
 // remain, then every single minute inside the last 5 — roughly how a human
 // proctor would call out time. `aria-live="polite"` is used for all of that,
-// so it never interrupts. The one moment that *must* interrupt — time
+// so it never interrupts. Between milestones the current value can still be
+// read on demand, in words, inside the `role="timer"` element (not live by
+// default, so it never speaks by itself). The one moment that *must* interrupt — time
 // actually running out, which triggers auto-submit — gets its own one-shot
 // `role="alert"` (`aria-live="assertive"`) region instead.
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useT } from '@/i18n/useT';
 
 export interface ExamTimerProps {
@@ -45,6 +47,7 @@ function clampToZero(ms: number): number {
 export function ExamTimer({ startedAt, durationMs, onExpire }: ExamTimerProps) {
   const { t, formatNumber } = useT();
   const endAt = startedAt + durationMs;
+  const labelId = useId();
 
   const [remainingMs, setRemainingMs] = useState<number>(() => clampToZero(endAt - Date.now()));
   const [politeMessage, setPoliteMessage] = useState<string>('');
@@ -93,14 +96,23 @@ export function ExamTimer({ startedAt, durationMs, onExpire }: ExamTimerProps) {
   const urgent = remainingMs > 0 && remainingMs <= 5 * 60_000;
 
   return (
-    <div className="flex flex-col items-end gap-0.5" role="timer" aria-label={t('mock.timeLeft')}>
-      <span className="text-xs uppercase tracking-wide text-fg-muted">{t('mock.timeLeft')}</span>
-      <span
-        aria-hidden="true"
-        className={['text-lg font-semibold tabular-nums', urgent ? 'text-wrong' : 'text-fg'].join(' ')}
-      >
-        {clock}
-      </span>
+    <div className="flex flex-col items-end gap-0.5">
+      {/* The value is there to be read on demand, in words; `role="timer"` is not a live
+          region by default, so this never speaks unprompted. */}
+      <div className="flex flex-col items-end gap-0.5" role="timer" aria-labelledby={labelId}>
+        <span id={labelId} className="whitespace-nowrap text-xs uppercase tracking-wide text-fg-muted">
+          {t('mock.timeLeft')}
+        </span>
+        <span
+          aria-hidden="true"
+          className={['text-lg font-semibold tabular-nums', urgent ? 'text-wrong' : 'text-fg'].join(' ')}
+        >
+          {clock}
+        </span>
+        <span className="sr-only" data-testid="timer-value">
+          {t('a11y.timer', { minutes, seconds })}
+        </span>
+      </div>
       {/* Milestone-only, polite: see file header for why this is not a per-second announcer. */}
       <span className="sr-only" role="status" aria-live="polite">
         {politeMessage}

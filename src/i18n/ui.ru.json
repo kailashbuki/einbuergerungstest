@@ -136,7 +136,7 @@
   "mock.passed": "Сдано",
   "mock.failed": "Не сдано",
   "mock.result": "{correct} из {total} правильно",
-  "mock.needed": "Нужно было: {count}.",
+  "mock.needed": "Для сдачи нужно {pass} · не хватило {count}",
   "mock.yourAnswer": "Твой ответ",
   "mock.correctAnswer": "Правильный ответ",
   "mock.noAnswer": "Ответ не дан",
@@ -144,7 +144,6 @@
   "mock.filter.all": "Все",
   "mock.filter.wrong": "Только неверные",
   "mock.filter.skipped": "Пропущенные",
-  "mock.translationsUnlocked": "В этом разборе доступны переводы.",
   "set.title": "Настройки",
   "set.section.language": "Язык",
   "set.interfaceLanguage": "Язык интерфейса",
@@ -395,5 +394,11 @@
   "dash.outlook.tossUp": "Шансы примерно равны",
   "dash.outlook.unlikely": "Скорее всего не сдашь",
   "dash.outlook.notYet": "Пока рано",
-  "dash.hero.right": "Примерно {score} из {total} верно"
+  "dash.hero.right": "Примерно {score} из {total} верно",
+  "mock.questionOf": "Вопрос {current} из {total}",
+  "mock.strip.answered": "Вопрос {number}, есть ответ",
+  "mock.strip.unanswered": "Вопрос {number}, без ответа",
+  "mock.drillWrong": "Повторить вопросы с ошибками ({count})",
+  "mock.filter.empty.wrong": "В этом экзамене нет неверных ответов.",
+  "mock.filter.empty.skipped": "Вы ответили на все вопросы."
 }
