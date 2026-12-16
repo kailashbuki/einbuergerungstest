@@ -217,6 +217,48 @@ describe('Dashboard with zero progress', () => {
     expect(screen.queryByText('Mock exam history')).toBeNull();
   });
 
+  it('keeps the normal dashboard, streak and mocks included, when only another Bundesland’s questions were answered', () => {
+    // Practised in Bayern only (its 10 questions, a mock), then switched to BW:
+    // nothing in this deck was answered, but the history is the user's own.
+    const bayern = stateQuestions('BY').map((q) => q.id);
+    useAppStore.setState({
+      progress: { [bayern[0]!]: progressEntry({ seen: 1, correct: 1, consecutiveCorrect: 1, dueAt: NOW + DAY }) },
+      practiceDays: { [dayKey(NOW)]: true },
+      mocks: [mock('by-1', 20, NOW - DAY, 'BY')],
+    });
+    renderDashboard();
+    expect(screen.queryByText('Let’s get you to 17 of 33.')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent(/^Welcome$/);
+    expect(screen.getByRole('region', { name: 'Mock exam history' })).toBeInTheDocument();
+    expect(screen.getByText('Practice streak')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['a practice day', { practiceDays: { [dayKey(NOW)]: true } }],
+    ['a mock attempt', { mocks: [mock('m-1', 20, NOW - DAY, 'BY')] }],
+    [
+      'a finished session',
+      {
+        sessions: [
+          {
+            id: 's-1',
+            mode: 'learn',
+            state: 'BY',
+            startedAt: NOW - DAY,
+            finishedAt: NOW - DAY,
+            answers: [],
+            correct: 0,
+            total: 0,
+          },
+        ],
+      },
+    ],
+  ] as const)('counts %s alone as history', (_label, slice) => {
+    useAppStore.setState(slice);
+    renderDashboard();
+    expect(screen.queryByText('Let’s get you to 17 of 33.')).toBeNull();
+  });
+
   it('gives exactly one next action: the first level', () => {
     renderDashboard();
     const first = allLevels(STATE)[0]!;
