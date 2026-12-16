@@ -19,7 +19,6 @@ import { Toggle } from '@/components/Toggle';
 import { SyncStatusCard } from '@/components/SyncStatusCard';
 import { StorageCard } from '@/components/StorageCard';
 import { DangerZone } from '@/components/DangerZone';
-import { Button } from '@/components/ui/Button';
 import type { Settings as SettingsType, ThemeSetting, TranslationSetting, UiLocale } from '@/types';
 
 function patch(p: Partial<SettingsType>): void {
@@ -29,11 +28,23 @@ function patch(p: Partial<SettingsType>): void {
 function Section({ titleKey, children }: { readonly titleKey: string; readonly children: ReactNode }) {
   const { t } = useT();
   return (
-    <section className="border-b border-line px-4 py-5 last:border-b-0">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-muted">{t(titleKey)}</h2>
+    <section className="px-4 pt-6">
+      <h2 className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted">{t(titleKey)}</h2>
       {children}
     </section>
   );
+}
+
+/** White rows on the grey page, hairlines between them. */
+function Group({ children, className = '' }: { readonly children: ReactNode; readonly className?: string }) {
+  return (
+    <div className={`divide-y divide-line overflow-hidden rounded-xl bg-surface-raised ${className}`}>{children}</div>
+  );
+}
+
+/** The small print under a group, as in a native settings list. */
+function Note({ children }: { readonly children: ReactNode }) {
+  return <p className="px-4 pt-1.5 text-[13px] text-fg-muted">{children}</p>;
 }
 
 const THEME_OPTIONS: readonly { readonly key: ThemeSetting; readonly labelKey: string }[] = [
@@ -45,7 +56,7 @@ const THEME_OPTIONS: readonly { readonly key: ThemeSetting; readonly labelKey: s
 function ThemeControl({ value }: { readonly value: ThemeSetting }) {
   const { t } = useT();
   return (
-    <div role="radiogroup" aria-label={t('set.theme')} className="grid grid-cols-3 gap-2">
+    <div role="radiogroup" aria-label={t('set.theme')} className="grid grid-cols-3 gap-0.5 rounded-xl bg-line/70 p-0.5">
       {THEME_OPTIONS.map((opt) => {
         const selected = opt.key === value;
         return (
@@ -56,10 +67,8 @@ function ThemeControl({ value }: { readonly value: ThemeSetting }) {
             aria-checked={selected}
             onClick={() => patch({ theme: opt.key })}
             className={[
-              'min-h-touch rounded-xl border px-3 py-2 text-sm font-medium transition-colors',
-              selected
-                ? 'border-accent bg-accent-soft text-accent'
-                : 'border-line bg-surface-raised text-fg hover:border-accent/50',
+              'min-h-touch rounded-lg px-3 py-1.5 text-[13px] transition-colors',
+              selected ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
             {t(opt.labelKey)}
@@ -94,9 +103,9 @@ function StateSection() {
 
   return (
     <Section titleKey="set.section.state">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 rounded-xl bg-surface-raised px-4 py-2.5">
         <div className="min-w-0">
-          <p className="text-sm text-fg-muted">{t('state.current')}</p>
+          <p className="text-[13px] text-fg-muted">{t('state.current')}</p>
           {/* Wraps rather than truncates: sharing a 375px row with the change
               button leaves too little width for the longer names, and this line
               is the only confirmation of which Bundesland is selected —
@@ -106,14 +115,19 @@ function StateSection() {
         </div>
         {/* flex-none so the growing label above never squeezes the button. */}
         <div className="flex-none">
-          <Button variant="secondary" aria-expanded={changing} onClick={() => setChanging((v) => !v)}>
+          <button
+            type="button"
+            aria-expanded={changing}
+            onClick={() => setChanging((v) => !v)}
+            className="-me-2 inline-flex min-h-touch items-center rounded-lg px-2 text-[15px] font-medium text-accent"
+          >
             {t('state.change')}
-          </Button>
+          </button>
         </div>
       </div>
 
       {switchNote !== null && (
-        <p role="status" className="mt-3 text-sm text-fg-muted">
+        <p role="status" className="px-4 pt-1.5 text-[13px] text-fg-muted">
           {switchNote}
         </p>
       )}
@@ -140,24 +154,25 @@ export default function Settings() {
 
   return (
     <div className="pb-8">
-      <h1 className="px-4 pt-4 text-2xl font-semibold text-fg">{t('set.title')}</h1>
+      <h1 className="px-4 pt-5 text-[34px] font-bold leading-tight text-fg">{t('set.title')}</h1>
 
       <Section titleKey="set.section.language">
-        <p className="mb-2 text-sm text-fg-muted">{t('set.interfaceLanguage.desc')}</p>
         <LanguagePicker
           kind="ui"
           value={settings.uiLocale}
           onChange={(locale: UiLocale) => patch({ uiLocale: locale })}
         />
+        <Note>{t('set.interfaceLanguage.desc')}</Note>
 
-        <p className="mb-2 mt-5 text-sm text-fg-muted">{t('set.translationLanguage.desc')}</p>
         <LanguagePicker
+          className="mt-5"
           kind="translation"
           value={settings.translation}
           onChange={(setting: TranslationSetting) => patch({ translation: setting })}
         />
+        <Note>{t('set.translationLanguage.desc')}</Note>
 
-        <div className="mt-2">
+        <Group className="mt-5">
           <SettingRow
             label={t('set.alwaysShowTranslation')}
             description={t('set.alwaysShowTranslation.desc')}
@@ -184,52 +199,54 @@ export default function Settings() {
               />
             }
           />
-        </div>
+        </Group>
       </Section>
 
       <StateSection />
 
       <Section titleKey="set.section.practice">
-        <SettingRow
-          label={t('set.recallFirst')}
-          description={t('set.recallFirst.desc')}
-          htmlFor={recallFirstId}
-          control={
-            <Toggle
-              id={recallFirstId}
-              checked={settings.recallFirst}
-              onChange={(v) => patch({ recallFirst: v })}
-              label={t('set.recallFirst')}
-            />
-          }
-        />
-        <SettingRow
-          label={t('set.tts')}
-          description={ttsAvailable ? t('set.tts.desc') : t('set.tts.unavailable')}
-          htmlFor={ttsId}
-          control={
-            <Toggle
-              id={ttsId}
-              checked={settings.tts}
-              disabled={!ttsAvailable}
-              onChange={(v) => patch({ tts: v })}
-              label={t('set.tts')}
-            />
-          }
-        />
-        <SettingRow
-          label={t('set.ttsAutoplay')}
-          htmlFor={ttsAutoplayId}
-          control={
-            <Toggle
-              id={ttsAutoplayId}
-              checked={settings.ttsAutoplay}
-              disabled={!ttsAvailable || !settings.tts}
-              onChange={(v) => patch({ ttsAutoplay: v })}
-              label={t('set.ttsAutoplay')}
-            />
-          }
-        />
+        <Group>
+          <SettingRow
+            label={t('set.recallFirst')}
+            description={t('set.recallFirst.desc')}
+            htmlFor={recallFirstId}
+            control={
+              <Toggle
+                id={recallFirstId}
+                checked={settings.recallFirst}
+                onChange={(v) => patch({ recallFirst: v })}
+                label={t('set.recallFirst')}
+              />
+            }
+          />
+          <SettingRow
+            label={t('set.tts')}
+            description={ttsAvailable ? t('set.tts.desc') : t('set.tts.unavailable')}
+            htmlFor={ttsId}
+            control={
+              <Toggle
+                id={ttsId}
+                checked={settings.tts}
+                disabled={!ttsAvailable}
+                onChange={(v) => patch({ tts: v })}
+                label={t('set.tts')}
+              />
+            }
+          />
+          <SettingRow
+            label={t('set.ttsAutoplay')}
+            htmlFor={ttsAutoplayId}
+            control={
+              <Toggle
+                id={ttsAutoplayId}
+                checked={settings.ttsAutoplay}
+                disabled={!ttsAvailable || !settings.tts}
+                onChange={(v) => patch({ ttsAutoplay: v })}
+                label={t('set.ttsAutoplay')}
+              />
+            }
+          />
+        </Group>
       </Section>
 
       <Section titleKey="set.section.appearance">
@@ -250,15 +267,13 @@ export default function Settings() {
           that place. `NOTICE` at the repo root carries the same statements in
           full, but nobody reading the app sees the repo. */}
       <Section titleKey="set.section.about">
-        <p className="text-sm text-fg-muted" data-testid="about-disclaimer">
-          {t('about.disclaimer')}
-        </p>
-        <p className="mt-2 text-sm text-fg-muted" data-testid="about-source">
-          {t('about.source')}
-        </p>
+        <div className="space-y-2 rounded-xl bg-surface-raised p-4 text-sm text-fg-muted">
+          <p data-testid="about-disclaimer">{t('about.disclaimer')}</p>
+          <p data-testid="about-source">{t('about.source')}</p>
+        </div>
       </Section>
 
-      <section className="px-4 py-5">
+      <section className="px-4 pt-6">
         <DangerZone />
       </section>
     </div>

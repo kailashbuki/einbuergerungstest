@@ -256,7 +256,7 @@ export default function Onboarding() {
         </p>
         {/* Decorative: the sentence above already says where we are. A block in
             normal flow fills from the inline start, so it mirrors under RTL. */}
-        <div aria-hidden="true" className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-raised">
+        <div aria-hidden="true" className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
             style={{ width: `${(step / totalSteps) * 100}%` }}
@@ -271,7 +271,7 @@ export default function Onboarding() {
               id={HEADING_ID}
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t('onb.welcome.title')}
             </h1>
@@ -287,7 +287,7 @@ export default function Onboarding() {
             {!stateChosen && (
               <p
                 id={REQUIRED_ID}
-                className="mt-4 rounded-xl border border-line bg-surface-raised p-3 text-sm text-fg-muted"
+                className="mt-4 rounded-xl bg-surface-raised p-3 text-sm text-fg-muted"
               >
                 {t('onb.state.required')}
               </p>
@@ -301,7 +301,7 @@ export default function Onboarding() {
               id={HEADING_ID}
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t('onb.ui.title')}
             </h1>
@@ -316,7 +316,7 @@ export default function Onboarding() {
               id={HEADING_ID}
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t('onb.translation.title')}
             </h1>
@@ -338,7 +338,7 @@ export default function Onboarding() {
               id={HEADING_ID}
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="text-[28px] font-bold leading-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t('onb.sync.title')}
             </h1>
@@ -373,7 +373,7 @@ export default function Onboarding() {
                  would be missed. */
               <p
                 role="status"
-                className="mt-4 rounded-xl border border-line bg-surface-raised p-3 text-sm text-fg"
+                className="mt-4 rounded-xl bg-surface-raised p-3 text-sm text-fg"
                 data-testid="onb-signedin"
               >
                 {t('onb.sync.signedIn', {

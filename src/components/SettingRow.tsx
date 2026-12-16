@@ -16,7 +16,7 @@ export interface SettingRowProps {
 
 export function SettingRow({ label, description, htmlFor, control }: SettingRowProps) {
   return (
-    <div className="flex min-h-touch items-center gap-3 border-b border-line py-3 last:border-b-0">
+    <div className="flex min-h-touch items-center gap-3 px-4 py-3">
       <div className="min-w-0 flex-1">
         {htmlFor !== undefined ? (
           <label htmlFor={htmlFor} className="block text-base text-fg">

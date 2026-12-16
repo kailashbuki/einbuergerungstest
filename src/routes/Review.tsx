@@ -33,7 +33,10 @@ function matchesFilter(answer: AnswerRecord, filter: Filter): boolean {
 }
 
 /** `mock.duration` wants a rendered string, not a raw ms value; composes the two `time.*` keys the table already has rather than inventing a new one. */
-function formatDuration(ms: number, t: (key: string, params?: Readonly<Record<string, string | number>>) => string): string {
+function formatDuration(
+  ms: number,
+  t: (key: string, params?: Readonly<Record<string, string | number>>) => string,
+): string {
   const totalSeconds = Math.max(0, Math.round(ms / 1000));
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -58,20 +61,46 @@ function AnswerRow({ answer, question, translationLocale, translations }: Answer
   };
 
   return (
-    <li className="rounded-xl border border-line bg-surface-raised p-4">
-      <p className="font-medium text-fg">{question.question}</p>
+    <li className="rounded-xl bg-surface-raised p-4">
+      <div className="flex items-start gap-3">
+        {/* Right or wrong at a glance; the answer lines below say it in words. */}
+        <span
+          aria-hidden="true"
+          className={[
+            'mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full text-accent-fg',
+            answer.correct ? 'bg-correct' : 'bg-wrong',
+          ].join(' ')}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {answer.correct ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
+          </svg>
+        </span>
+        <p lang="de" className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-fg">
+          {question.question}
+        </p>
+      </div>
 
       {question.image !== undefined && (
         <img
           src={asset(question.image)}
           alt={t('q.imageAlt', { number: question.number })}
-          className="mt-2 max-w-full rounded-lg border border-line"
+          className="mt-2 max-w-full rounded-lg"
         />
       )}
 
       {translationLocale !== null && translation !== undefined && (
         <TranslationBlock locale={translationLocale} className="mt-2 rounded-lg bg-surface p-3 text-sm">
-          <span className="sr-only">{t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}</span>
+          <span className="sr-only">
+            {t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}
+          </span>
           <p>{translation.question}</p>
         </TranslationBlock>
       )}
@@ -89,9 +118,7 @@ function AnswerRow({ answer, question, translationLocale, translations }: Answer
         )}
       </dl>
 
-      {question.explanation.length > 0 && (
-        <p className="mt-2 text-sm text-fg-muted">{question.explanation}</p>
-      )}
+      {question.explanation.length > 0 && <p className="mt-2 text-sm text-fg-muted">{question.explanation}</p>}
 
       {translationLocale !== null && translation !== undefined && translation.explanation.length > 0 && (
         <TranslationBlock locale={translationLocale} className="mt-1 text-sm text-fg-muted">
@@ -157,23 +184,30 @@ export default function Review() {
   const neededMore = Math.max(0, MOCK_PASS_MARK - result.correct);
 
   return (
-    <div className="mx-auto max-w-md p-4">
-      <h1 className="text-2xl font-semibold text-fg">{t('mock.review.title')}</h1>
+    <div className="mx-auto max-w-md px-4 pb-4 pt-5">
+      <h1 className="text-[34px] font-bold leading-tight text-fg">{t('mock.review.title')}</h1>
 
-      <div className="mt-3 rounded-xl border border-line bg-surface-raised p-4">
-        <p className={['text-lg font-semibold', result.passed ? 'text-correct' : 'text-wrong'].join(' ')}>
+      <div className="mt-3 rounded-xl bg-surface-raised p-4">
+        <p className="text-[22px] font-bold text-fg">
+          {t('mock.result', { correct: result.correct, total: result.total })}
+        </p>
+        <p
+          className={[
+            'mt-1 inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold',
+            result.passed ? 'bg-correct/10 text-correct' : 'bg-wrong/10 text-wrong',
+          ].join(' ')}
+        >
           {result.passed ? t('mock.passed') : t('mock.failed')}
         </p>
-        <p className="mt-1 text-fg">{t('mock.result', { correct: result.correct, total: result.total })}</p>
         {!result.passed && <p className="text-sm text-fg-muted">{t('mock.needed', { count: neededMore })}</p>}
-        <p className="mt-1 text-sm text-fg-muted">{t('mock.duration', { duration: formatDuration(result.durationMs, t) })}</p>
+        <p className="mt-2 text-sm text-fg-muted">
+          {t('mock.duration', { duration: formatDuration(result.durationMs, t) })}
+        </p>
       </div>
 
-      {translationLocale !== null && (
-        <p className="mt-3 text-sm text-fg-muted">{t('mock.translationsUnlocked')}</p>
-      )}
+      {translationLocale !== null && <p className="mt-3 text-sm text-fg-muted">{t('mock.translationsUnlocked')}</p>}
 
-      <div className="mt-4 flex gap-2" role="group" aria-label={t('mock.review.title')}>
+      <div className="mt-4 flex gap-0.5 rounded-xl bg-line/70 p-0.5" role="group" aria-label={t('mock.review.title')}>
         {FILTERS.map(({ key, labelKey }) => (
           <button
             key={key}
@@ -181,8 +215,8 @@ export default function Review() {
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
             className={[
-              'min-h-touch min-w-touch rounded-full border px-4 text-sm font-medium transition-colors',
-              filter === key ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface-raised text-fg',
+              'min-h-touch flex-1 rounded-lg px-2 text-[13px] transition-colors',
+              filter === key ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
             {t(labelKey)}

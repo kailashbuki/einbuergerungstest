@@ -130,14 +130,14 @@ export function DangerZone() {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-wrong/40 bg-surface-raised p-4">
+    <div className="space-y-4 rounded-xl bg-surface-raised p-4">
       {activeState !== null && (
         <div className="border-b border-line pb-4">
           <p className="text-base text-fg">{t('state.reset.state', { state: stateName })}</p>
           <p className="mt-1 text-sm text-fg-muted">{t('state.reset.state.desc')}</p>
 
           {pending === 'state' ? (
-            <div role="alertdialog" aria-label={t('state.reset.state', { state: stateName })} className="mt-3 rounded-lg border border-wrong/50 bg-surface p-3">
+            <div role="alertdialog" aria-label={t('state.reset.state', { state: stateName })} className="mt-3 rounded-lg bg-wrong/10 p-3">
               <p className="text-sm text-fg">{t('state.reset.state.desc')}</p>
               <div className="mt-3 flex gap-2">
                 <Button variant="secondary" onClick={() => setPending(null)} disabled={busy}>
@@ -149,7 +149,7 @@ export function DangerZone() {
               </div>
             </div>
           ) : (
-            <Button variant="secondary" className="mt-3" onClick={() => setPending('state')}>
+            <Button variant="secondary" className="mt-3 font-semibold !text-wrong" onClick={() => setPending('state')}>
               {t('state.reset.state', { state: stateName })}
             </Button>
           )}
@@ -161,7 +161,7 @@ export function DangerZone() {
         <p className="mt-1 text-sm text-fg-muted">{t('set.reset.desc')}</p>
 
         {pending === 'all' ? (
-          <div role="alertdialog" aria-label={t('state.reset.all')} className="mt-3 rounded-lg border border-wrong/50 bg-surface p-3">
+          <div role="alertdialog" aria-label={t('state.reset.all')} className="mt-3 rounded-lg bg-wrong/10 p-3">
             <p className="text-sm text-fg">{t('set.reset.confirm')}</p>
             {/* The merge has no tombstones, so a deletion cannot win against
                 another signed-in device that still holds a full copy: it will
@@ -178,7 +178,7 @@ export function DangerZone() {
             </div>
           </div>
         ) : (
-          <Button variant="secondary" className="mt-3" onClick={() => setPending('all')}>
+          <Button variant="secondary" className="mt-3 font-semibold !text-wrong" onClick={() => setPending('all')}>
             {t('state.reset.all')}
           </Button>
         )}
@@ -196,7 +196,7 @@ export function DangerZone() {
             <div
               role="alertdialog"
               aria-label={t('set.deleteAccount')}
-              className="mt-3 rounded-lg border border-wrong/50 bg-surface p-3"
+              className="mt-3 rounded-lg bg-wrong/10 p-3"
             >
               <p className="text-sm text-fg">{t('set.deleteAccount.confirm')}</p>
               {/* Google will almost always ask again, because a session restored
@@ -217,7 +217,7 @@ export function DangerZone() {
               </div>
             </div>
           ) : (
-            <Button variant="secondary" className="mt-3" onClick={() => setPending('account')}>
+            <Button variant="secondary" className="mt-3 font-semibold !text-wrong" onClick={() => setPending('account')}>
               {t('set.deleteAccount')}
             </Button>
           )}

@@ -54,7 +54,7 @@ export function StatePicker({ value, onChange, searchable = false, className }: 
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('state.search')}
           aria-label={t('state.search')}
-          className="mb-3 w-full rounded-xl border border-line bg-surface-raised px-3 py-2 text-fg placeholder:text-fg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="mb-3 w-full rounded-xl border border-transparent bg-surface-raised px-3 py-2 text-fg placeholder:text-fg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
       )}
 
@@ -71,10 +71,8 @@ export function StatePicker({ value, onChange, searchable = false, className }: 
                 aria-checked={selected}
                 onClick={() => onChange(state.code)}
                 className={[
-                  'flex min-h-touch w-full items-center gap-2 rounded-xl border p-2 text-start transition-colors',
-                  selected
-                    ? 'border-accent bg-accent-soft ring-2 ring-accent'
-                    : 'border-line bg-surface-raised hover:border-accent/50',
+                  'flex min-h-touch w-full items-center gap-2 rounded-xl p-2 text-start transition-colors',
+                  selected ? 'bg-accent-soft ring-2 ring-inset ring-accent' : 'bg-surface-raised hover:bg-accent-soft/50',
                 ].join(' ')}
               >
                 <span

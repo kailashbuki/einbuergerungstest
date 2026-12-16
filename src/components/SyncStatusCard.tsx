@@ -227,7 +227,7 @@ export function SyncStatusCard() {
 
   if (!configured) {
     return (
-      <div className="rounded-xl border border-line bg-surface-raised p-4">
+      <div className="rounded-xl bg-surface-raised p-4">
         <p className="text-sm text-fg-muted">{t('sync.notConfigured')}</p>
       </div>
     );
@@ -238,7 +238,7 @@ export function SyncStatusCard() {
   const toneClass = TONE_CLASS[description.tone];
 
   return (
-    <div className="rounded-xl border border-line bg-surface-raised p-4" aria-labelledby={headingId}>
+    <div className="rounded-xl bg-surface-raised p-4" aria-labelledby={headingId}>
       <h3 id={headingId} className="sr-only">
         {t('set.section.sync')}
       </h3>
@@ -284,7 +284,7 @@ export function SyncStatusCard() {
         <div
           role="alertdialog"
           aria-label={t('sync.signOut.choice')}
-          className="mt-3 rounded-lg border border-line bg-surface p-3"
+          className="mt-3 rounded-lg bg-surface p-3"
           data-testid="sync-signout-choice"
         >
           <p className="text-sm text-fg">{t('sync.signOut.choice')}</p>

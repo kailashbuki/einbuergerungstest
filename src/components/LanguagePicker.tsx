@@ -61,8 +61,8 @@ function Row({
         aria-checked={selected}
         onClick={onSelect}
         className={[
-          'flex min-h-touch w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-start transition-colors',
-          selected ? 'border-accent bg-accent-soft ring-2 ring-accent' : 'border-line bg-surface-raised hover:border-accent/50',
+          'flex min-h-touch w-full items-center justify-between gap-3 px-4 py-2.5 text-start transition-colors',
+          selected ? 'bg-accent-soft/60' : 'hover:bg-surface',
         ].join(' ')}
       >
         <span className="min-w-0">
@@ -73,24 +73,32 @@ function Row({
           </span>
           {hint !== undefined && <span className="block text-xs text-fg-muted">{hint}</span>}
         </span>
-        <span
+        {/* Selected: a check, as in a native grouped list. */}
+        <svg
           aria-hidden="true"
-          className={[
-            'h-5 w-5 flex-none rounded-full border-2',
-            selected ? 'border-accent bg-accent' : 'border-line',
-          ].join(' ')}
-        />
+          viewBox="0 0 24 24"
+          className={['h-5 w-5 flex-none text-accent', selected ? '' : 'invisible'].join(' ')}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
       </button>
     </li>
   );
 }
+
+const GROUP = 'divide-y divide-line overflow-hidden rounded-xl bg-surface-raised';
 
 export function LanguagePicker(props: LanguagePickerProps) {
   const { t } = useT();
 
   if (props.kind === 'ui') {
     return (
-      <ul role="radiogroup" aria-label={t('set.interfaceLanguage')} className={['grid gap-2', props.className].filter(Boolean).join(' ')}>
+      <ul role="radiogroup" aria-label={t('set.interfaceLanguage')} className={[GROUP, props.className].filter(Boolean).join(' ')}>
         {UI_LOCALES.map((locale: UiLocale) => (
           <Row
             key={locale}
@@ -107,7 +115,7 @@ export function LanguagePicker(props: LanguagePickerProps) {
   }
 
   return (
-    <ul role="radiogroup" aria-label={t('set.translationLanguage')} className={['grid gap-2', props.className].filter(Boolean).join(' ')}>
+    <ul role="radiogroup" aria-label={t('set.translationLanguage')} className={[GROUP, props.className].filter(Boolean).join(' ')}>
       {/* "Off" comes first and is a real, explicitly-labelled choice rather than
           an empty state, because studying in German only is a legitimate goal. */}
       <Row

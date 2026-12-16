@@ -133,7 +133,7 @@ export function StorageCard() {
   return (
     <div className="space-y-4">
       {/* Storage persistence */}
-      <div className="rounded-xl border border-line bg-surface-raised p-4">
+      <div className="rounded-xl bg-surface-raised p-4">
         <p className="text-base text-fg">{t('set.storage.title')}</p>
         <p className="mt-1 text-sm text-fg-muted">
           {persisted === 'granted' && t('set.storage.persisted')}
@@ -148,7 +148,7 @@ export function StorageCard() {
       </div>
 
       {/* Export / import */}
-      <div className="rounded-xl border border-line bg-surface-raised p-4">
+      <div className="rounded-xl bg-surface-raised p-4">
         <p className="text-base text-fg">{t('set.export')}</p>
         <p className="mt-1 text-sm text-fg-muted">{t('set.export.desc')}</p>
         <Button variant="secondary" className="mt-3" onClick={handleExport}>
@@ -190,7 +190,7 @@ export function StorageCard() {
       </div>
 
       {/* Snapshots */}
-      <div className="rounded-xl border border-line bg-surface-raised p-4">
+      <div className="rounded-xl bg-surface-raised p-4">
         <p className="text-base text-fg">{t('set.snapshots.title')}</p>
         <p className="mt-1 text-sm text-fg-muted">{t('set.snapshots.desc')}</p>
 
@@ -199,7 +199,7 @@ export function StorageCard() {
         ) : (
           <ul className="mt-3 space-y-2">
             {snapshots.map((snap) => (
-              <li key={snap.id} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
+              <li key={snap.id} className="flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
                 <span className="min-w-0 truncate text-sm text-fg">
                   {t('set.snapshots.item', { date: formatDate(snap.at), questions: snap.questionCount })}
                 </span>
