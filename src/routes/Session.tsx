@@ -296,6 +296,13 @@ export default function Session(): ReactNode {
 
   const startedKeyRef = useRef<string | null>(null);
   const committedRef = useRef(false);
+  // One id per run, so a checkpoint taken when the page is hidden and the final
+  // commit write the SAME record (upserted by id) instead of two sessions.
+  const runIdRef = useRef<string>(sessionId());
+  // XP already granted for this run by a checkpoint; the commit grants the rest.
+  const xpGrantedRef = useRef(0);
+  // How many answers the last checkpoint saved, so an unchanged run is not rewritten.
+  const checkpointedRef = useRef(0);
 
   useEffect(() => {
     if (!hydrated || activeState === null) return;
@@ -304,6 +311,9 @@ export default function Session(): ReactNode {
 
     startedKeyRef.current = sessionKey;
     committedRef.current = false;
+    runIdRef.current = sessionId();
+    xpGrantedRef.current = 0;
+    checkpointedRef.current = 0;
 
     // Read the store imperatively so this effect does not re-run on every write.
     const app = useAppStore.getState();
@@ -360,37 +370,67 @@ export default function Session(): ReactNode {
   // Records what was answered as one session. Used when the queue finishes and
   // when the user leaves part-way, so leaving keeps the same record "End
   // session" does. Guarded, so it records at most once per run.
-  const commitSession = useCallback(() => {
-    if (committedRef.current || activeState === null) return;
-    const state = useSessionStore.getState();
-    const answers = sessionAnswers(state);
-    // Nothing answered means there is nothing to record — an empty
-    // `SessionResult` would only pollute the history and the accuracy charts.
-    if (answers.length === 0) return;
+  //
+  // `final: false` is the checkpoint taken when the page is hidden or closed
+  // (see below): same record, same id, but the run stays open, so finishing
+  // later overwrites it with the full session and grants only the XP not yet
+  // granted. Nothing is ever counted twice.
+  const recordSession = useCallback(
+    (final: boolean) => {
+      if (committedRef.current || activeState === null) return;
+      const state = useSessionStore.getState();
+      const answers = sessionAnswers(state);
+      // Nothing answered means there is nothing to record — an empty
+      // `SessionResult` would only pollute the history and the accuracy charts.
+      if (answers.length === 0) return;
+      if (!final && answers.length === checkpointedRef.current) return;
 
-    committedRef.current = true;
-    const result: SessionResult = {
-      id: sessionId(),
-      mode: state.mode,
-      ...(state.levelId !== null ? { levelId: state.levelId } : {}),
-      state: activeState,
-      startedAt: state.startedAt,
-      finishedAt: Date.now(),
-      answers,
-      correct: answers.reduce((total, a) => total + (a.correct ? 1 : 0), 0),
-      total: answers.length,
-    };
+      if (final) committedRef.current = true;
+      checkpointedRef.current = answers.length;
+      const xp = xpFor(answers) - xpGrantedRef.current;
+      xpGrantedRef.current += xp;
+      const result: SessionResult = {
+        id: runIdRef.current,
+        mode: state.mode,
+        ...(state.levelId !== null ? { levelId: state.levelId } : {}),
+        state: activeState,
+        startedAt: state.startedAt,
+        finishedAt: Date.now(),
+        answers,
+        correct: answers.reduce((total, a) => total + (a.correct ? 1 : 0), 0),
+        total: answers.length,
+      };
 
-    const app = useAppStore.getState();
-    void (async () => {
-      await app.finishSession(result);
-      await app.gainXp(xpFor(answers));
-    })();
-  }, [activeState]);
+      const app = useAppStore.getState();
+      void (async () => {
+        await app.finishSession(result);
+        if (xp !== 0) await app.gainXp(xp);
+      })();
+    },
+    [activeState],
+  );
+
+  const commitSession = useCallback(() => recordSession(true), [recordSession]);
 
   useEffect(() => {
     if (active && finished) commitSession();
   }, [active, finished, commitSession]);
+
+  // A reload, a closed tab or a phone locking mid-session never unmounts the
+  // runner, so none of the paths above run. `pagehide` and going hidden are the
+  // last moments the page reliably gets; checkpoint the run there.
+  useEffect(() => {
+    const checkpoint = () => recordSession(false);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') checkpoint();
+    };
+    window.addEventListener('pagehide', checkpoint);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', checkpoint);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [recordSession]);
 
   /* ──────────────────────────── interaction ─────────────────────────────── */
 
@@ -487,6 +527,9 @@ export default function Session(): ReactNode {
         level={level}
         onAgain={() => {
           committedRef.current = false;
+          runIdRef.current = sessionId();
+          xpGrantedRef.current = 0;
+          checkpointedRef.current = 0;
           setReplay((n) => n + 1);
         }}
       />
