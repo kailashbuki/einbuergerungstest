@@ -433,5 +433,6 @@
   "dash.seen": "شوهد {count} من {total}",
   "dash.streak.days.one": "{count} يوم",
   "dash.streak.best.one": "الأفضل: {count} يوم",
-  "worlds.subtitle.one": "اكتمال {cleared} من {total} مستوى"
+  "worlds.subtitle.one": "اكتمال {cleared} من {total} مستوى",
+  "session.title.due": "مراجعة"
 }

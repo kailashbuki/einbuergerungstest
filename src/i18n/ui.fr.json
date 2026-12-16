@@ -433,5 +433,6 @@
   "dash.seen": "{count} sur {total} vues",
   "dash.streak.days.one": "{count} jour",
   "dash.streak.best.one": "Record : {count} jour",
-  "worlds.subtitle.one": "{cleared} sur {total} niveau réussi"
+  "worlds.subtitle.one": "{cleared} sur {total} niveau réussi",
+  "session.title.due": "Révision"
 }

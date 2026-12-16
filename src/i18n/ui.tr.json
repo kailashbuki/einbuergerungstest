@@ -433,5 +433,6 @@
   "dash.seen": "{total} sorudan {count} görüldü",
   "dash.streak.days.one": "{count} gün",
   "dash.streak.best.one": "En iyi: {count} gün",
-  "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı"
+  "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı",
+  "session.title.due": "Tekrar"
 }

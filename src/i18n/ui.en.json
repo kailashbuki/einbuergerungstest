@@ -433,5 +433,6 @@
   "dash.seen": "{count} of {total} seen",
   "dash.streak.days.one": "{count} day",
   "dash.streak.best.one": "Best: {count} day",
-  "worlds.subtitle.one": "{cleared} of {total} level cleared"
+  "worlds.subtitle.one": "{cleared} of {total} level cleared",
+  "session.title.due": "Review"
 }
