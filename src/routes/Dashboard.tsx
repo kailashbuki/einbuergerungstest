@@ -28,6 +28,7 @@ import { MockAttemptRow } from '@/components/MockAttemptRow';
 import { ActionButton, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
+import { levelName, worldName } from '@/i18n/curriculumNames';
 import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
@@ -109,7 +110,7 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
     case 'start':
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.start', { name: action.level.name }),
+        label: t('dash.next.start', { name: levelName(t, action.level) }),
         detail: t('dash.next.startDetail', {
           count: action.level.questionIds.length,
           minutes: minutesFor(action.level.questionIds.length),
@@ -118,13 +119,15 @@ function useActionProps(action: NextAction): { to: string; label: string; detail
     case 'review':
       // Shared with Learn, so the same action reads and links the same there.
       return reviewActionProps(t, action.now + action.waiting);
-    case 'continue':
+    case 'continue': {
+      const world = state !== null ? worldOfLevel(state, action.level.id) : undefined;
       return {
         to: `/level/${action.level.id}`,
-        label: t('dash.next.continue', { name: action.level.name }),
+        label: t('dash.next.continue', { name: levelName(t, action.level) }),
         // Its world, so the topic has its context.
-        detail: (state !== null ? worldOfLevel(state, action.level.id)?.name : undefined) ?? action.level.name,
+        detail: world !== undefined ? worldName(t, world) : levelName(t, action.level),
       };
+    }
     case 'mock':
       return {
         to: '/mock',
@@ -444,7 +447,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         subtitle={
           <>
             <bdi>{stateName}</bdi> · {/* Seen = answered at least once: everything but the "not tried" step. */}
-            {t('dash.seen', { count: formatNumber(derived.answered), total: formatNumber(deck.length) })}
+            {t('dash.seen', { count: derived.answered, total: deck.length })}
           </>
         }
       />

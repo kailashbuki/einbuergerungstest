@@ -15,7 +15,16 @@
 
 import { useCallback, useEffect, useId, useState, type ChangeEvent } from 'react';
 import { useT } from '@/i18n/useT';
-import { useAppStore, useBadges, useMocks, usePracticeDays, useProgress, useSessions, useSettings, useXp } from '@/store';
+import {
+  useAppStore,
+  useBadges,
+  useMocks,
+  usePracticeDays,
+  useProgress,
+  useSessions,
+  useSettings,
+  useXp,
+} from '@/store';
 import { DB_VERSION } from '@/lib/db';
 import { isPersisted, requestPersistentStorage, type PersistState } from '@/lib/db/persist';
 import { listSnapshots, restoreSnapshot, type SnapshotMeta } from '@/lib/db/snapshots';
@@ -201,7 +210,7 @@ export function StorageCard() {
             {snapshots.map((snap) => (
               <li key={snap.id} className="flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
                 <span className="min-w-0 truncate text-sm text-fg">
-                  {t('set.snapshots.item', { date: formatDate(snap.at), questions: snap.questionCount })}
+                  {t('set.snapshots.item', { date: formatDate(snap.at), count: snap.questionCount })}
                 </span>
                 <Button variant="ghost" onClick={() => void handleRestore(snap.id)} disabled={busy}>
                   {t('set.snapshots.restore')}

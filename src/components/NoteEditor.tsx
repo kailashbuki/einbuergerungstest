@@ -88,7 +88,7 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
   return (
     <div className="rounded-xl bg-surface-raised p-3">
       {status}
-      <label htmlFor={fieldId} className="block text-sm font-semibold text-fg">
+      <label htmlFor={fieldId} className="block text-[13px] font-medium uppercase tracking-wide text-fg-muted">
         {t('q.note')}
       </label>
       <textarea

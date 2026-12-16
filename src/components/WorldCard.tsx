@@ -12,6 +12,7 @@ import { isLevelCleared, masteryCountsOf, type MasteryCounts } from '@/lib/maste
 import { LadderBar } from '@/components/charts/LadderBar';
 import { lastAnswersForLevel } from '@/lib/nextStep';
 import { useT } from '@/i18n/useT';
+import { worldName } from '@/i18n/curriculumNames';
 import { LevelTile } from './LevelTile';
 
 export interface WorldSummary {
@@ -77,7 +78,7 @@ export function WorldItem({
         className="flex min-h-touch w-full items-center gap-3 py-2.5 text-start"
       >
         <span className="min-w-0 flex-1">
-          <span className={`block text-[15px] text-fg ${expanded ? 'font-semibold' : ''}`}>{world.name}</span>
+          <span className={`block text-[15px] text-fg ${expanded ? 'font-semibold' : ''}`}>{worldName(t, world)}</span>
           <span className="block text-[13px] tabular-nums text-fg-muted" data-testid="world-total">
             {t('worlds.levelCount', { count: summary.questionCount })}
             {' · '}

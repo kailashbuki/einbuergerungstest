@@ -60,7 +60,7 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
 
   const toReadyText =
     sessionsToReady !== null
-      ? t('dash.hero.sessions', { count: formatNumber(sessionsToReady) })
+      ? t('dash.hero.sessions', { count: sessionsToReady })
       : ready
         ? t('dash.timeToReady.ready')
         : t('dash.timeToReady.unknown');

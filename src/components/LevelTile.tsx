@@ -7,6 +7,7 @@
 import { Link } from 'react-router-dom';
 import type { Level } from '@/types';
 import { useT } from '@/i18n/useT';
+import { levelName } from '@/i18n/curriculumNames';
 import { Chevron } from '@/components/practice';
 import { LadderBar } from '@/components/charts/LadderBar';
 import { CLEAR_THRESHOLD, type MasteryCounts } from '@/lib/mastery';
@@ -114,7 +115,7 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
         <span className="min-w-0 flex-1">
           {/* The name wraps rather than truncates; the badge flows after it. */}
           <span className="block text-[15px] leading-snug text-fg">
-            {level.name}
+            {levelName(t, level)}
             <span className="sr-only">, {t('worlds.levelCount', { count: total })}</span>
             {recommended && (
               <span className="ms-1.5 inline-block rounded-md bg-accent px-1.5 py-px align-[1px] text-[11px] font-semibold leading-4 text-accent-fg">
