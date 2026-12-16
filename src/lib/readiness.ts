@@ -106,6 +106,28 @@ function meanProbability(questions: readonly Question[], progress: ProgressMap):
   return total / questions.length;
 }
 
+/**
+ * The pass chance in words. The chance itself rests on hand-set per-question
+ * probabilities that nothing has calibrated against real exams, so a figure
+ * like "99%" claims more precision than the model has; five plain steps do not.
+ */
+export type PassOutlook = 'veryLikely' | 'likely' | 'tossUp' | 'unlikely' | 'notYet';
+
+export const OUTLOOK_THRESHOLDS: Readonly<Record<Exclude<PassOutlook, 'notYet'>, number>> = {
+  veryLikely: 0.95,
+  likely: 0.75,
+  tossUp: 0.4,
+  unlikely: 0.1,
+};
+
+export function outlookFor(passChance: number): PassOutlook {
+  if (passChance >= OUTLOOK_THRESHOLDS.veryLikely) return 'veryLikely';
+  if (passChance >= OUTLOOK_THRESHOLDS.likely) return 'likely';
+  if (passChance >= OUTLOOK_THRESHOLDS.tossUp) return 'tossUp';
+  if (passChance >= OUTLOOK_THRESHOLDS.unlikely) return 'unlikely';
+  return 'notYet';
+}
+
 export function bandFor(score: number): ReadinessBand {
   if (score < PASS_MARK) return 'notReady';
   if (score < READY_SCORE) return 'borderline';

@@ -430,6 +430,10 @@
   "worlds.subtitle.one": "{total} में से {cleared} लेवल पूरे",
   "session.title.due": "दोहराएँ",
   "drill.size.short": "प्रति अभ्यास",
-  "dash.hero.chance": "पास होने की संभावना",
-  "dash.hero.expected": "{total} में से लगभग {score} सही · {mark} ज़रूरी"
+  "dash.hero.expected": "{total} में से लगभग {score} सही · {mark} ज़रूरी",
+  "dash.outlook.veryLikely": "पास होना लगभग तय",
+  "dash.outlook.likely": "पास होने की संभावना",
+  "dash.outlook.tossUp": "कुछ भी हो सकता है",
+  "dash.outlook.unlikely": "पास होना मुश्किल",
+  "dash.outlook.notYet": "अभी तैयार नहीं"
 }

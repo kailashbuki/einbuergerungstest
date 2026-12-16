@@ -19,7 +19,7 @@ import {
 } from '@/lib/db';
 import { federalQuestions, stateQuestions } from '@/lib/deck';
 import { allLevels, worldsOf } from '@/lib/curriculum';
-import { estimatedSessionsToReady, PASS_MARK, READY_SCORE, readinessScore } from '@/lib/readiness';
+import { estimatedSessionsToReady, outlookFor, PASS_MARK, READY_SCORE, readinessScore } from '@/lib/readiness';
 import { DEFAULT_DRILL_SIZE, NEMESIS_WRONG_THRESHOLD } from '@/lib/scheduler';
 import { useAppStore } from '@/store';
 import type { ProgressMap } from '@/lib/progressModel';
@@ -249,21 +249,21 @@ describe('Dashboard with seeded progress', () => {
     const expected = readinessScore(STATE, progress);
     renderDashboard();
 
-    const percent = Math.round(Math.min(0.99, Math.max(0.01, expected.passChance)) * 100);
-    const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuenow', String(percent));
-    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(`${percent}%`);
+    // No percentage anywhere: the chance is a label in the title, not a figure.
+    expect(screen.getByRole('region', { name: 'Predicted score' }).textContent).not.toMatch(/%/);
     expect(screen.getByTestId('readiness-expected')).toHaveTextContent(
       `About ${Math.round(expected.score)} of 33 right · ${expected.passMark} needed`,
     );
   });
 
-  it('titles the page with the readiness band, then the Bundesland and how many have been seen', () => {
-    const { band } = readinessScore(STATE, progress);
+  it('titles the page with the pass outlook in words, then the Bundesland and how many have been seen', () => {
+    const { passChance } = readinessScore(STATE, progress);
+    // Seeded: below the pass mark, with some chance left.
+    expect(outlookFor(passChance)).toBe('unlikely');
     renderDashboard();
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveAttribute('data-band', band);
-    expect(h1).toHaveTextContent(/^Not ready yet$/);
+    expect(h1).toHaveAttribute('data-outlook', 'unlikely');
+    expect(h1).toHaveTextContent(/^Unlikely to pass$/);
     const sub = h1.nextElementSibling!;
     // Seeded: 50 federal and all 10 Bundesland questions answered.
     expect(sub).toHaveTextContent(/^Baden-Württemberg · 60 of 310 seen$/);
@@ -341,9 +341,8 @@ describe('Dashboard with seeded progress', () => {
     useAppStore.setState({ progress: all });
     renderDashboard();
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      readinessScore(STATE, all).band === 'solid' ? 'Comfortably ready' : /^Ready$/,
-    );
+    expect(readinessScore(STATE, all).passChance).toBeGreaterThanOrEqual(0.95);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Very likely to pass$/);
   });
 
   it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
@@ -412,7 +411,7 @@ describe('Dashboard with seeded progress', () => {
 
     // readiness, streak, mock trend. The question rows are text, not a chart.
     expect(all.length).toBeGreaterThanOrEqual(3);
-    expect(all.some((text) => text.includes(`${PASS_MARK} needed`) && text.includes('chance to pass'))).toBe(true);
+    expect(all.some((text) => text.includes(`${PASS_MARK} needed`) && text.includes('Unlikely to pass'))).toBe(true);
     expect(all.some((text) => text.includes('Practised today'))).toBe(true);
     expect(container.querySelectorAll('svg[aria-hidden="true"]').length).toBeGreaterThan(0);
   });
@@ -440,10 +439,9 @@ describe('Dashboard and existing users’ stored data', () => {
     expect(Object.keys(before.progress)).toHaveLength(60);
 
     renderDashboard();
-    const { passChance } = readinessScore(STATE, before.progress);
-    expect(screen.getByRole('progressbar')).toHaveAttribute(
-      'aria-valuenow',
-      String(Math.round(Math.min(0.99, Math.max(0.01, passChance)) * 100)),
+    const { score, passMark } = readinessScore(STATE, before.progress);
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(
+      `About ${Math.min(Math.round(score), passMark - 1)} of 33 right`,
     );
     fireEvent.click(screen.getByRole('link', { name: /Review due questions/ }));
 

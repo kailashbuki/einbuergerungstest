@@ -32,7 +32,7 @@ import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
-import { estimatedSessionsToReady, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
+import { estimatedSessionsToReady, OUT_OF, outlookFor, PASS_MARK, readinessScore } from '@/lib/readiness';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -74,15 +74,15 @@ function Group({
 function PageTitle({
   title,
   subtitle,
-  band,
+  outlook,
 }: {
   readonly title: string;
   readonly subtitle?: ReactNode;
-  readonly band?: string;
+  readonly outlook?: string;
 }) {
   return (
     <header className="px-1">
-      <h1 className="text-[34px] font-bold leading-tight text-fg" data-band={band}>
+      <h1 className="text-[34px] font-bold leading-tight text-fg" data-outlook={outlook}>
         {title}
       </h1>
       {subtitle !== undefined ? <p className="text-[15px] text-fg-muted">{subtitle}</p> : null}
@@ -437,10 +437,10 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
-      {/* The title is the answer to "am I ready?"; the score card under it says by how much. */}
+      {/* The title answers "would I pass?" in words; the card under it gives the score behind it. */}
       <PageTitle
-        title={t(`dash.readiness.band.${derived.readiness.band}`)}
-        band={derived.readiness.band}
+        title={t(`dash.outlook.${outlookFor(derived.readiness.passChance)}`)}
+        outlook={outlookFor(derived.readiness.passChance)}
         subtitle={
           <>
             <bdi>{stateName}</bdi> · {/* Seen = answered at least once: everything but the "not tried" step. */}

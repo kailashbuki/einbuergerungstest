@@ -430,6 +430,10 @@
   "worlds.subtitle.one": "{cleared} з {total} рівня пройдено",
   "session.title.due": "Повторення",
   "drill.size.short": "за раз",
-  "dash.hero.chance": "шанс скласти",
-  "dash.hero.expected": "Приблизно {score} з {total} правильно · потрібно {mark}"
+  "dash.hero.expected": "Приблизно {score} з {total} правильно · потрібно {mark}",
+  "dash.outlook.veryLikely": "Майже напевно складете",
+  "dash.outlook.likely": "Найімовірніше складете",
+  "dash.outlook.tossUp": "Шанси приблизно рівні",
+  "dash.outlook.unlikely": "Найімовірніше не складете",
+  "dash.outlook.notYet": "Поки не готові"
 }

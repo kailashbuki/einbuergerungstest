@@ -1,27 +1,20 @@
-// The dashboard's hero: the chance of passing the real exam today, as a ring
-// and a percentage, with the whole-number score it comes from underneath.
+// The dashboard's hero, under a title that says in words whether the user
+// would pass (see `outlookFor`): the score behind that verdict in whole
+// questions, how far there is to go, and the last mock.
 //
-// WHY A CHANCE. "30.6 of 33" asks the reader to know that 17 passes and to
-// make sense of a fraction of a question. "98% chance to pass" answers the
-// question they have. Near the pass mark it stays honest: a predicted 17.2
-// reads as roughly even odds, not as "would pass".
-//
-// FORM. A single ratio against a limit is a meter. The ring is decorative
-// (aria-hidden); the same facts are a progressbar and a sentence for assistive
-// tech. The band is the page title, so it is not repeated here.
+// WHY NO PERCENTAGE. The pass chance rests on hand-set per-question
+// probabilities nothing has calibrated against real exams; "99%" claims a
+// precision the model does not have. The ring still fills with that chance,
+// as a shape, not a figure.
 //
 // The caller owns the empty state: with nothing answered the engine still
 // returns a blind-guess score, and that must never be shown as a prediction.
 
 import { useT } from '@/i18n/useT';
-import type { Readiness, ReadinessBand } from '@/lib/readiness';
+import { outlookFor, type Readiness, type ReadinessBand } from '@/lib/readiness';
 import type { MockResult } from '@/types';
 
 const READY_BANDS: readonly ReadinessBand[] = ['ready', 'solid'];
-
-/** Never "0%" or "100%": the model is an estimate, and the exam is a draw. */
-const MIN_SHOWN = 0.01;
-const MAX_SHOWN = 0.99;
 
 /**
  * The expected score in whole questions. Rounded, except that a score under
@@ -52,14 +45,12 @@ export interface ReadinessCardProps {
 }
 
 export function ReadinessCard({ readiness, sessionsToReady, lastMock }: ReadinessCardProps) {
-  const { t, formatNumber, formatPercent } = useT();
+  const { t, formatNumber } = useT();
   const { score, outOf, passMark, band, passChance } = readiness;
   const ready = READY_BANDS.includes(band);
 
   const fraction = clampFraction(passChance);
-  const shown = Math.min(MAX_SHOWN, Math.max(MIN_SHOWN, fraction));
-  const chanceText = formatPercent(shown);
-  const chanceLabel = t('dash.hero.chance');
+  const outlookText = t(`dash.outlook.${outlookFor(passChance)}`);
   const expectedText = t('dash.hero.expected', {
     score: formatNumber(wholeScore(score, passMark)),
     total: formatNumber(outOf),
@@ -105,12 +96,7 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
         </svg>
 
         <div className="min-w-0">
-          {/* Visually a hero figure; the progressbar below carries it for assistive tech. */}
-          <p aria-hidden="true" data-testid="readiness-chance">
-            <span className="text-[34px] font-bold leading-none tabular-nums text-fg">{chanceText}</span>
-            <span className="ms-1.5 text-[15px] font-medium text-fg-muted">{chanceLabel}</span>
-          </p>
-          <p className="mt-1.5 text-[13px] tabular-nums text-fg" data-testid="readiness-expected">
+          <p className="text-[17px] font-semibold leading-snug tabular-nums text-fg" data-testid="readiness-expected">
             {expectedText}
           </p>
           <p className="mt-0.5 text-[13px] text-fg-muted">{toReadyText}</p>
@@ -128,18 +114,7 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
         </div>
       </div>
 
-      <p className="sr-only">
-        {t('a11y.chartDescription', { description: `${chanceText} ${chanceLabel}. ${expectedText}.` })}
-      </p>
-      <p
-        className="sr-only"
-        role="progressbar"
-        aria-label={chanceLabel}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(shown * 100)}
-        aria-valuetext={`${chanceText} ${chanceLabel}`}
-      />
+      <p className="sr-only">{t('a11y.chartDescription', { description: `${outlookText}. ${expectedText}.` })}</p>
     </section>
   );
 }

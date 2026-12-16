@@ -430,6 +430,10 @@
   "worlds.subtitle.one": "اكتمال {cleared} من {total} مستوى",
   "session.title.due": "مراجعة",
   "drill.size.short": "لكل تدريب",
-  "dash.hero.chance": "فرصة النجاح",
-  "dash.hero.expected": "نحو {score} من {total} صحيحة · المطلوب {mark}"
+  "dash.hero.expected": "نحو {score} من {total} صحيحة · المطلوب {mark}",
+  "dash.outlook.veryLikely": "النجاح شبه مؤكد",
+  "dash.outlook.likely": "النجاح مرجّح",
+  "dash.outlook.tossUp": "النتيجة غير محسومة",
+  "dash.outlook.unlikely": "النجاح غير مرجّح",
+  "dash.outlook.notYet": "لست جاهزًا بعد"
 }

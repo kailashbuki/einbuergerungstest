@@ -430,6 +430,10 @@
   "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı",
   "session.title.due": "Tekrar",
   "drill.size.short": "tur başı",
-  "dash.hero.chance": "geçme şansı",
-  "dash.hero.expected": "{total} sorudan yaklaşık {score} doğru · {mark} gerekli"
+  "dash.hero.expected": "{total} sorudan yaklaşık {score} doğru · {mark} gerekli",
+  "dash.outlook.veryLikely": "Geçmen çok olası",
+  "dash.outlook.likely": "Geçmen olası",
+  "dash.outlook.tossUp": "Sonuç belirsiz",
+  "dash.outlook.unlikely": "Geçmen pek olası değil",
+  "dash.outlook.notYet": "Henüz hazır değilsin"
 }

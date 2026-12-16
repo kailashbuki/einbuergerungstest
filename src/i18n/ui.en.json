@@ -430,6 +430,10 @@
   "worlds.subtitle.one": "{cleared} of {total} level cleared",
   "session.title.due": "Review",
   "drill.size.short": "per drill",
-  "dash.hero.chance": "chance to pass",
-  "dash.hero.expected": "About {score} of {total} right · {mark} needed"
+  "dash.hero.expected": "About {score} of {total} right · {mark} needed",
+  "dash.outlook.veryLikely": "Very likely to pass",
+  "dash.outlook.likely": "Likely to pass",
+  "dash.outlook.tossUp": "Could go either way",
+  "dash.outlook.unlikely": "Unlikely to pass",
+  "dash.outlook.notYet": "Not ready yet"
 }

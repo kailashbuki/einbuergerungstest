@@ -62,15 +62,9 @@ describe('ReadinessCard', () => {
     return renderChart(<ReadinessCard readiness={borderline} sessionsToReady={4} lastMock={mock(25)} {...over} />);
   }
 
-  it('leads with the chance to pass, never 0% or 100%', () => {
-    const { unmount } = renderCard({ readiness: { ...borderline, passChance: 0.8361 } });
-    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^84%\s*chance to pass$/);
-    unmount();
-    const second = renderCard({ readiness: { ...borderline, passChance: 0.9996 } });
-    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^99%/);
-    second.unmount();
-    renderCard({ readiness: { ...borderline, passChance: 0.0001 } });
-    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^1%/);
+  it('shows no percentage: the chance is only a shape in the ring', () => {
+    renderCard({ readiness: { ...borderline, passChance: 0.8361 } });
+    expect(screen.getByRole('region').textContent).not.toMatch(/%|84/);
   });
 
   it('gives the score in whole questions, never rounded up onto the pass mark', () => {
@@ -119,15 +113,11 @@ describe('ReadinessCard', () => {
     expect(screen.getByText('Not enough data yet')).toBeInTheDocument();
   });
 
-  it('exposes a progressbar and a text alternative carrying the same conclusion', () => {
+  it('gives assistive tech the verdict and the score in one sentence', () => {
     renderCard({ readiness: { ...borderline, passChance: 0.6234 } });
-    const bar = screen.getByRole('progressbar', { name: 'chance to pass' });
-    expect(bar).toHaveAttribute('aria-valuemax', '100');
-    expect(bar).toHaveAttribute('aria-valuenow', '62');
-    expect(bar).toHaveAttribute('aria-valuetext', '62% chance to pass');
+    expect(screen.queryByRole('progressbar')).toBeNull();
     const [description] = chartDescriptions();
-    expect(description).toContain('62% chance to pass');
-    expect(description).toContain(`About 19 of 33 right · ${PASS_MARK} needed`);
+    expect(description).toBe(`Chart: Could go either way. About 19 of 33 right · ${PASS_MARK} needed.`);
   });
 });
 

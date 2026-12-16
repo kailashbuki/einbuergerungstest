@@ -8,6 +8,7 @@ import {
   PASS_MARK,
   READY_SCORE,
   bandFor,
+  outlookFor,
   chanceAtLeast,
   drawnCorrectDistribution,
   estimatedSessionsToReady,
@@ -300,5 +301,19 @@ describe('pass chance', () => {
     expect(nearMark).not.toBeNull();
     expect(nearMark!).toBeGreaterThan(0.3);
     expect(nearMark!).toBeLessThan(0.7);
+  });
+});
+
+describe('outlookFor', () => {
+  it('puts each chance in one of five plain steps, the threshold itself counting upward', () => {
+    expect(outlookFor(0.95)).toBe('veryLikely');
+    expect(outlookFor(0.9499)).toBe('likely');
+    expect(outlookFor(0.75)).toBe('likely');
+    expect(outlookFor(0.7499)).toBe('tossUp');
+    expect(outlookFor(0.4)).toBe('tossUp');
+    expect(outlookFor(0.3999)).toBe('unlikely');
+    expect(outlookFor(0.1)).toBe('unlikely');
+    expect(outlookFor(0.0999)).toBe('notYet');
+    expect(outlookFor(0)).toBe('notYet');
   });
 });
