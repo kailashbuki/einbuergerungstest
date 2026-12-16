@@ -2,7 +2,7 @@
 // data router like the app's own, since that is what makes the guard work.
 import 'fake-indexeddb/auto';
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Layout } from '@/components/Layout';
@@ -121,7 +121,7 @@ describe('the app name in the header', () => {
     const router = renderApp('/mock');
     fireEvent.click(await screen.findByRole('button', { name: 'Start exam' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Submit exam' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Submit exam' }));
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/review\//));
     expect(screen.queryByTestId('leave-confirm')).toBeNull();
   });
