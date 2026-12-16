@@ -95,7 +95,7 @@ describe('Learn — practise a world', () => {
     const worlds = worldsOf('BW');
     const href = (id: string) => `/drill/run?scope=world&world=${encodeURIComponent(id)}&size=10`;
     expect(screen.getAllByTestId('practise-world').map((a) => a.getAttribute('href'))).toEqual([href(worlds[0]!.id)]);
-    fireEvent.click(within(screen.getByTestId('other-topics')).getByText(worlds[3]!.name));
+    fireEvent.click(within(screen.getByTestId('topics')).getByText(worlds[3]!.name));
     expect(screen.getAllByTestId('practise-world').map((a) => a.getAttribute('href'))).toEqual([href(worlds[3]!.id)]);
   });
 
@@ -272,10 +272,14 @@ describe('Learn — weak spots', () => {
   });
 });
 
-describe('Learn — open world and other topics', () => {
-  it('opens the world holding the next level and lists every other world once, in order', () => {
+const worldRow = (id: string): HTMLElement =>
+  screen.getAllByTestId('world-row').find((r) => r.getAttribute('data-world') === id)!;
+const worldButton = (id: string): HTMLElement => within(worldRow(id)).getAllByRole('button')[0]!;
+
+describe('Learn — one Topics list', () => {
+  it('opens the world holding the next level, and keeps every world in its own place', () => {
     const worlds = worldsOf('BW');
-    // Clear nothing but make the recommended level sit in the third world.
+    // Make the recommended level sit in the third world.
     const target = worlds[2]!;
     useAppStore.setState({
       sessions: [],
@@ -288,11 +292,14 @@ describe('Learn — open world and other topics', () => {
     });
     renderLearn();
     expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', target.id);
-    const rows = within(screen.getByTestId('other-topics')).getAllByTestId('world-row');
-    expect(rows.map((r) => r.getAttribute('data-world'))).toEqual(worlds.filter((w) => w !== target).map((w) => w.id));
+    expect(worldButton(target.id)).toHaveAttribute('aria-expanded', 'true');
+    expect(worldButton(worlds[0]!.id)).toHaveAttribute('aria-expanded', 'false');
+    const rows = within(screen.getByTestId('topics')).getAllByTestId('world-row');
+    expect(rows.map((r) => r.getAttribute('data-world'))).toEqual(worlds.map((w) => w.id));
+    expect(screen.queryByTestId('other-topics')).toBeNull();
   });
 
-  it('gives each other world its size, levels cleared and ladder, and says Cleared when all are', () => {
+  it('gives each world its size, levels cleared and ladder, and says Cleared when all are', () => {
     const worlds = worldsOf('BW');
     const first = worlds[0]!;
     useAppStore.setState({
@@ -300,36 +307,38 @@ describe('Learn — open world and other topics', () => {
         first.levels.flatMap((l) => l.questionIds).map((id) => [id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2 })]),
       ),
     });
-    renderLearn({ pathname: '/worlds', state: { world: worlds[1]!.id } });
-    const row = within(screen.getByTestId('other-topics'))
-      .getAllByTestId('world-row')
-      .find((r) => r.getAttribute('data-world') === first.id)!;
+    renderLearn();
     const size = new Set(first.levels.flatMap((l) => l.questionIds)).size;
-    expect(within(row).getByTestId('world-total')).toHaveTextContent(`${size} questions · Cleared`);
-    expect(within(row).getByTestId('world-ladder').querySelector('[data-step="mastered"]')).not.toBeNull();
-    const other = within(screen.getByTestId('other-topics'))
-      .getAllByTestId('world-row')
-      .find((r) => r.getAttribute('data-world') === worlds[2]!.id)!;
-    expect(within(other).getByTestId('world-total')).toHaveTextContent(`· 0 of ${worlds[2]!.levels.length} ${worlds[2]!.levels.length === 1 ? 'level' : 'levels'} cleared`);
+    expect(within(worldRow(first.id)).getByTestId('world-total')).toHaveTextContent(`${size} questions · Cleared`);
+    expect(within(worldRow(first.id)).getByTestId('world-ladder').querySelector('[data-step="mastered"]')).not.toBeNull();
+    const n = worlds[2]!.levels.length;
+    expect(within(worldRow(worlds[2]!.id)).getByTestId('world-total')).toHaveTextContent(
+      `· 0 of ${n} ${n === 1 ? 'level' : 'levels'} cleared`,
+    );
   });
 
-  it('opens a tapped world in place of the current one, moves focus to it, and keeps it across a tab change', () => {
+  it('opens a tapped world in place, closes it on a second tap, and remembers the choice across tabs', () => {
     const worlds = worldsOf('BW');
     const router = renderLearn();
-    fireEvent.click(within(screen.getByTestId('other-topics')).getByText(worlds[4]!.name));
-    const open = screen.getByTestId('open-world');
-    expect(open).toHaveAttribute('data-world', worlds[4]!.id);
-    expect(within(open).getByRole('heading', { level: 2 })).toHaveFocus();
-    // The first world is now a row among the others.
-    expect(
-      within(screen.getByTestId('other-topics'))
-        .getAllByTestId('world-row')
-        .map((r) => r.getAttribute('data-world')),
-    ).toContain(worlds[0]!.id);
+    const order = () => screen.getAllByTestId('world-row').map((r) => r.getAttribute('data-world'));
+    const before = order();
+
+    fireEvent.click(worldButton(worlds[4]!.id));
+    expect(screen.getAllByTestId('open-world')).toHaveLength(1);
+    expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', worlds[4]!.id);
+    expect(worldButton(worlds[4]!.id)).toHaveAttribute('aria-expanded', 'true');
+    // Nothing moved.
+    expect(order()).toEqual(before);
+    expect(within(worldRow(worlds[4]!.id)).getByText(worlds[4]!.levels[0]!.name)).toBeInTheDocument();
     expect((router.state.location.state as { world: string }).world).toBe(worlds[4]!.id);
+
     fireEvent.click(screen.getByRole('tab', { name: /^Missed/ }));
     fireEvent.click(screen.getByRole('tab', { name: /^Topics/ }));
     expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', worlds[4]!.id);
+
+    fireEvent.click(worldButton(worlds[4]!.id));
+    expect(screen.queryByTestId('open-world')).toBeNull();
+    expect(worldButton(worlds[4]!.id)).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('puts the size picker below every tab, once', () => {

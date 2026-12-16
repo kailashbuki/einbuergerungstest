@@ -424,7 +424,6 @@
   "mock.quit.title": "المغادرة دون التسليم؟",
   "mock.quit.body": "ستُحذف إجاباتك في هذه المحاولة ولن تُسجَّل. يبقى تقدّمك في التعلّم كما هو.",
   "mock.quit.confirm": "مغادرة",
-  "learn.otherTopics": "مواضيع أخرى",
   "dash.hero.ofTotal": "من {total}",
   "dash.hero.wouldPass": "ستنجح",
   "dash.hero.needed": "المطلوب {mark}",

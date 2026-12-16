@@ -424,7 +424,6 @@
   "mock.quit.title": "Вийти, не здаючи іспит?",
   "mock.quit.body": "Відповіді цієї спроби буде відкинуто, і її не збережено. Ваш прогрес у навчанні залишиться без змін.",
   "mock.quit.confirm": "Вийти",
-  "learn.otherTopics": "Інші теми",
   "dash.hero.ofTotal": "з {total}",
   "dash.hero.wouldPass": "Склали б",
   "dash.hero.needed": "потрібно {mark}",

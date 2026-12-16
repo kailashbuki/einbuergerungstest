@@ -424,7 +424,6 @@
   "mock.quit.title": "Quitter sans rendre la copie ?",
   "mock.quit.body": "Vos réponses de cette tentative sont abandonnées et elle n’est pas enregistrée. Votre progression reste intacte.",
   "mock.quit.confirm": "Quitter",
-  "learn.otherTopics": "Autres thèmes",
   "dash.hero.ofTotal": "sur {total}",
   "dash.hero.wouldPass": "Réussite probable",
   "dash.hero.needed": "{mark} requises",

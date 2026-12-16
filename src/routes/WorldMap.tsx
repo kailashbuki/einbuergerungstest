@@ -19,7 +19,7 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
@@ -29,7 +29,7 @@ import { SET_ICONS, SetRow, SizePicker, drillHref } from '@/components/practice'
 import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
-import { summarizeWorld, WorldRow, WorldSection } from '@/components/WorldCard';
+import { summarizeWorld, WorldItem } from '@/components/WorldCard';
 import { ReviewAction } from '@/components/PrimaryAction';
 
 function WorldMapSkeleton() {
@@ -56,22 +56,12 @@ export default function WorldMap() {
   const setView = (next: LearnView): void => {
     navigate({ hash: next === 'topics' ? '' : next }, { replace: true, state: location.state });
   };
+  // Which world is open lives in the history entry, so Back from a level lands
+  // on the same one. `null` = all closed; absent = the default (the next level's).
   const chosenWorld = (location.state as { world?: unknown } | null)?.world;
-  const openWorldId = typeof chosenWorld === 'string' ? chosenWorld : null;
-  // Opening another world moves focus (and the view) to its heading, not on first paint.
-  const openHeadingRef = useRef<HTMLHeadingElement>(null);
-  const [focusOpen, setFocusOpen] = useState(false);
-  const openWorld = (id: string): void => {
-    navigate({ hash: location.hash }, { replace: true, state: { world: id } });
-    setFocusOpen(true);
+  const toggleWorld = (id: string): void => {
+    navigate({ hash: location.hash }, { replace: true, state: { world: id === open ? null : id } });
   };
-  useEffect(() => {
-    if (!focusOpen) return;
-    setFocusOpen(false);
-    const heading = openHeadingRef.current;
-    heading?.focus({ preventScroll: true });
-    heading?.scrollIntoView?.({ block: 'start' });
-  }, [focusOpen]);
   const tabRefs = useRef<Record<LearnView, HTMLButtonElement | null>>({
     topics: null,
     missed: null,
@@ -107,10 +97,14 @@ export default function WorldMap() {
   const worlds = worldsOf(state);
   const { clearedCount, totalLevels, recommended } = levelProgress(state, progress, sessions);
   const recommendedLevelId = recommended?.id ?? null;
-  const open =
-    worlds.find((w) => w.id === openWorldId) ??
-    worlds.find((w) => w.levels.some((level) => level.id === recommendedLevelId)) ??
-    worlds[0]!;
+  const defaultOpen =
+    worlds.find((w) => w.levels.some((level) => level.id === recommendedLevelId))?.id ?? worlds[0]?.id ?? null;
+  const open: string | null =
+    chosenWorld === null
+      ? null
+      : typeof chosenWorld === 'string' && worlds.some((w) => w.id === chosenWorld)
+        ? chosenWorld
+        : defaultOpen;
 
   const deck = activeDeck(state);
   const due = dueForReview(deck, progress, Date.now()).length;
@@ -206,30 +200,21 @@ export default function WorldMap() {
             {/* The same action, label and drill size as the dashboard's. */}
             <ReviewAction due={due} />
 
-            <WorldSection
-              ref={openHeadingRef}
-              world={open}
-              summary={summarizeWorld(open, progress, sessions)}
-              progress={progress}
-              recommendedLevelId={recommendedLevelId}
-              practiceHref={drillHref('world', size, { world: open.id })}
-              practiceNewHref={drillHref('new', size, { world: open.id })}
-            />
-
-            {worlds.length > 1 ? (
-              <Group title={t('learn.otherTopics')} testId="other-topics">
-                {worlds
-                  .filter((w) => w.id !== open.id)
-                  .map((world) => (
-                    <WorldRow
-                      key={world.id}
-                      world={world}
-                      summary={summarizeWorld(world, progress, sessions)}
-                      onOpen={() => openWorld(world.id)}
-                    />
-                  ))}
-              </Group>
-            ) : null}
+            <Group testId="topics">
+              {worlds.map((world) => (
+                <WorldItem
+                  key={world.id}
+                  world={world}
+                  summary={summarizeWorld(world, progress, sessions)}
+                  progress={progress}
+                  recommendedLevelId={recommendedLevelId}
+                  expanded={world.id === open}
+                  onToggle={() => toggleWorld(world.id)}
+                  practiceHref={drillHref('world', size, { world: world.id })}
+                  practiceNewHref={drillHref('new', size, { world: world.id })}
+                />
+              ))}
+            </Group>
 
             <Group title={t('learn.everything')}>
               <SetRow

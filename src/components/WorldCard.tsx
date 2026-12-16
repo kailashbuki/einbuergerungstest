@@ -1,14 +1,9 @@
-// Worlds on the Learn screen, as grouped lists:
-//
-//   - `WorldSection`: the open world. A small caps header ("POLITIK IN DER
-//     DEMOKRATIE · 96") over a white list of its levels, then a drill over the
-//     whole world and one over its untried questions.
-//   - `WorldRow`: every other world as one row (name, size, levels cleared, a
-//     short ladder). Tapping it makes it the open world.
+// Worlds on the Learn screen: one Topics list, a row per world (name, size,
+// levels cleared, a short ladder). A row opens its levels in place, followed by
+// a drill over the whole world and one over its untried questions.
 //
 // Nothing is locked: every level can be played at any time.
 
-import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Chevron } from '@/components/practice';
 import type { SessionResult, World } from '@/types';
@@ -41,118 +36,122 @@ export function summarizeWorld(world: World, progress: ProgressMap, sessions: re
   };
 }
 
-export interface WorldSectionProps {
+export interface WorldItemProps {
   readonly world: World;
   readonly summary: WorldSummary;
   readonly progress: ProgressMap;
   /** The single level the map recommends playing next, or `null` if none. */
   readonly recommendedLevelId: string | null;
+  readonly expanded: boolean;
+  readonly onToggle: () => void;
   /** Runs a drill over this world's own questions. */
   readonly practiceHref: string;
   /** Runs a drill over this world's questions never answered yet. */
   readonly practiceNewHref: string;
 }
 
-/** The open world: its levels as a grouped list. The heading takes focus when another world is opened. */
-export const WorldSection = forwardRef<HTMLHeadingElement, WorldSectionProps>(function WorldSection(
-  { world, summary, progress, recommendedLevelId, practiceHref, practiceNewHref },
-  headingRef,
-) {
+/**
+ * One world in the Topics list. The row stays where it is; tapping it opens its
+ * levels underneath, in place, and tapping again closes them.
+ */
+export function WorldItem({
+  world,
+  summary,
+  progress,
+  recommendedLevelId,
+  expanded,
+  onToggle,
+  practiceHref,
+  practiceNewHref,
+}: WorldItemProps) {
   const { t, formatNumber } = useT();
-  const headingId = `world-${world.id}`;
-  return (
-    <section aria-labelledby={headingId} data-testid="open-world" data-world={world.id}>
-      <h2
-        ref={headingRef}
-        id={headingId}
-        tabIndex={-1}
-        className="scroll-mt-24 px-4 pb-1.5 text-[13px] uppercase tracking-wide text-fg-muted outline-none"
-      >
-        <span>{world.name}</span>
-        {' · '}
-        <span className="tabular-nums" data-testid="world-total">
-          {formatNumber(summary.questionCount)}
-        </span>
-        <span className="sr-only">
-          {' '}
-          {t('worlds.levelCount', { count: summary.questionCount })},{' '}
-          {t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length, count: world.levels.length })}
-        </span>
-      </h2>
-      <ul className="divide-y divide-line rounded-xl bg-surface-raised ps-4 pe-3">
-        {world.levels.map((level, index) => (
-          <LevelTile
-            key={level.id}
-            level={level}
-            counts={masteryCountsOf(level.questionIds, progress)}
-            cleared={summary.cleared[index]!}
-            recommended={level.id === recommendedLevelId}
-          />
-        ))}
-        <li>
-          <Link
-            to={practiceHref}
-            data-testid="practise-world"
-            className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-[15px] text-accent"
-          >
-            {t('learn.practiseWorld')}
-            <Chevron />
-          </Link>
-        </li>
-        {/* Only while there is something new left in this world. */}
-        {summary.counts.new > 0 && (
-          <li>
-            <Link
-              to={practiceNewHref}
-              data-testid="practise-world-new"
-              className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-[15px] text-accent"
-            >
-              {t('learn.practiseWorldNew')}
-              <span className="flex items-center gap-1">
-                <span className="tabular-nums text-fg-muted">{formatNumber(summary.counts.new)}</span>
-                <Chevron />
-              </span>
-            </Link>
-          </li>
-        )}
-      </ul>
-    </section>
-  );
-});
-
-export interface WorldRowProps {
-  readonly world: World;
-  readonly summary: WorldSummary;
-  readonly onOpen: () => void;
-}
-
-/** A folded world: one row; tapping it opens the world in place of the current one. */
-export function WorldRow({ world, summary, onOpen }: WorldRowProps) {
-  const { t } = useT();
   const all = summary.clearedCount === world.levels.length;
+  const panelId = `world-${world.id}-levels`;
   return (
-    <li data-testid="world-row" data-world={world.id}>
+    <li data-testid="world-row" data-world={world.id} data-expanded={expanded ? 'true' : undefined}>
       <button
         type="button"
-        onClick={onOpen}
-        aria-expanded={false}
+        onClick={onToggle}
+        aria-expanded={expanded}
+        aria-controls={panelId}
         className="flex min-h-touch w-full items-center gap-3 py-2.5 text-start"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] text-fg">{world.name}</span>
+          <span className={`block text-[15px] text-fg ${expanded ? 'font-semibold' : ''}`}>{world.name}</span>
           <span className="block text-[13px] tabular-nums text-fg-muted" data-testid="world-total">
             {t('worlds.levelCount', { count: summary.questionCount })}
             {' · '}
             {all
               ? t('worlds.star.cleared')
-              : t('worlds.subtitle', { cleared: summary.clearedCount, total: world.levels.length, count: world.levels.length })}
+              : t('worlds.subtitle', {
+                  cleared: summary.clearedCount,
+                  total: world.levels.length,
+                  count: world.levels.length,
+                })}
           </span>
         </span>
         <span className="w-16 shrink-0" data-testid="world-ladder">
           <LadderBar counts={summary.counts} size="sm" />
         </span>
-        <Chevron />
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          focusable="false"
+          className={`h-4 w-4 shrink-0 text-fg-muted transition-transform ${expanded ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M5 7.5l5 5 5-5" />
+        </svg>
       </button>
+
+      {expanded ? (
+        <ul
+          id={panelId}
+          data-testid="open-world"
+          data-world={world.id}
+          className="-me-1 mb-1 divide-y divide-line border-t border-line ps-2"
+        >
+          {world.levels.map((level, index) => (
+            <LevelTile
+              key={level.id}
+              level={level}
+              counts={masteryCountsOf(level.questionIds, progress)}
+              cleared={summary.cleared[index]!}
+              recommended={level.id === recommendedLevelId}
+            />
+          ))}
+          <li>
+            <Link
+              to={practiceHref}
+              data-testid="practise-world"
+              className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-[15px] text-accent"
+            >
+              {t('learn.practiseWorld')}
+              <Chevron />
+            </Link>
+          </li>
+          {/* Only while there is something new left in this world. */}
+          {summary.counts.new > 0 && (
+            <li>
+              <Link
+                to={practiceNewHref}
+                data-testid="practise-world-new"
+                className="flex min-h-touch items-center justify-between gap-3 py-2.5 text-[15px] text-accent"
+              >
+                {t('learn.practiseWorldNew')}
+                <span className="flex items-center gap-1">
+                  <span className="tabular-nums text-fg-muted">{formatNumber(summary.counts.new)}</span>
+                  <Chevron />
+                </span>
+              </Link>
+            </li>
+          )}
+        </ul>
+      ) : null}
     </li>
   );
 }

@@ -150,14 +150,16 @@ describe('WorldMap', () => {
     expect(within(link).getByTestId('level-right')).toHaveTextContent(/^10 right once · try the 2 not tried to clear$/);
   });
 
-  it('opens only the world holding the next level; the others are rows with their ladder showing', async () => {
+  it('lists every world once, in order, with only the one holding the next level open', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
     renderWorldMap();
     expect(screen.getAllByTestId('open-world')).toHaveLength(1);
     expect(within(screen.getByTestId('open-world')).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
-    expect(screen.getAllByTestId('world-row')).toHaveLength(worldsOf('BW').length - 1);
-    expect(screen.getAllByTestId('world-ladder')).toHaveLength(worldsOf('BW').length - 1);
+    expect(screen.getAllByTestId('world-row').map((r) => r.getAttribute('data-world'))).toEqual(
+      worldsOf('BW').map((w) => w.id),
+    );
+    expect(screen.getAllByTestId('world-ladder')).toHaveLength(worldsOf('BW').length);
   });
 
   it('says each level\'s question count to a screen reader, and has no final-test levels', async () => {
@@ -172,14 +174,14 @@ describe('WorldMap', () => {
   it('counts each of a world\'s questions once, and gives every world its total', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
-    const sizes = worldsOf('BW').map((w) => new Set(w.levels.flatMap((l) => l.questionIds)).size);
     const totals = screen.getAllByTestId('world-total').map((el) => el.textContent);
-    // The open world's header carries the bare number, the rows a sentence.
-    expect(totals[0]).toBe('48');
-    expect(totals.slice(1)).toEqual(sizes.slice(1).map((n, i) => {
-        const levels = worldsOf('BW')[i + 1]!.levels.length;
+    expect(totals).toEqual(
+      worldsOf('BW').map((w) => {
+        const n = new Set(w.levels.flatMap((l) => l.questionIds)).size;
+        const levels = w.levels.length;
         return `${n} questions · 0 of ${levels} ${levels === 1 ? 'level' : 'levels'} cleared`;
-      }));
+      }),
+    );
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {

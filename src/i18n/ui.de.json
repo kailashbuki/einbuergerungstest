@@ -424,7 +424,6 @@
   "mock.quit.title": "Ohne Abgabe verlassen?",
   "mock.quit.body": "Deine Antworten in diesem Versuch werden verworfen und nicht gespeichert. Dein Lernfortschritt bleibt erhalten.",
   "mock.quit.confirm": "Verlassen",
-  "learn.otherTopics": "Weitere Themen",
   "dash.hero.ofTotal": "von {total}",
   "dash.hero.wouldPass": "Würde bestehen",
   "dash.hero.needed": "{mark} nötig",
