@@ -1,8 +1,8 @@
 // The Learn screen: review first when something is due, then the world path,
-// with the weak-spot sets on their own tabs. It replaced a separate Drill tab.
+// then one Practise list with every question set. It replaced a separate Drill tab.
 import 'fake-indexeddb/auto';
 
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, MemoryRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import WorldMap from './WorldMap';
@@ -148,23 +148,51 @@ describe('Learn — practise a world', () => {
   });
 });
 
-describe('Learn — weak spots', () => {
-  const tab = (name: RegExp) => screen.getByRole('tab', { name });
+describe('Learn — one Practise list', () => {
+  const setLink = (id: string): HTMLElement | null => within(screen.getByTestId(id)).queryByRole('link');
 
-  it('opens on the topics, and on the weak spots when arriving from the old /drill URL', () => {
+  it('has no tabs: every set is on the one screen, with the topics', () => {
     renderLearn();
-    expect(tab(/^Topics$/)).toHaveAttribute('aria-selected', 'true');
-    expect(screen.queryByTestId('weak-spots')).toBeNull();
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.getByTestId('topics')).toBeInTheDocument();
+    const practise = screen.getByTestId('practise');
+    expect(within(practise).getByRole('heading', { name: 'Practise' })).toBeInTheDocument();
+    expect(
+      within(practise)
+        .getAllByRole('listitem')
+        .map((li) => li.getAttribute('data-testid')),
+    ).toEqual(['set-all', 'set-missed', 'set-nemesis', 'set-flagged', 'set-new']);
   });
 
-  it('opens the missed tab when arriving from the old /drill URL', () => {
+  it('lands the old /drill URL on the Practise list', () => {
     const router = renderLearn('/drill');
     expect(router.state.location.pathname).toBe('/worlds');
-    expect(tab(/^Missed/)).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByTestId('weak-spots')).toBeInTheDocument();
+    expect(screen.getByTestId('practise')).toHaveAttribute('id', 'practise');
   });
 
-  it('counts each set on its tab and links each to its drill', async () => {
+  it('gives the rows the dashboard links to the ids those links name', () => {
+    renderLearn();
+    expect(screen.getByTestId('set-missed')).toHaveAttribute('id', 'missed');
+    expect(screen.getByTestId('set-flagged')).toHaveAttribute('id', 'flagged');
+    expect(screen.getByTestId('set-new')).toHaveAttribute('id', 'new');
+  });
+
+  it('scrolls to the row a link names, as the dashboard\'s "Not tried" does', async () => {
+    const scrolled: string[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this.id);
+    };
+    try {
+      renderLearn('/worlds#new');
+      await waitFor(() => expect(scrolled).toEqual(['new']));
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
+  it('counts each set and links each to its drill', async () => {
     const deck = activeDeck('BW');
     useAppStore.setState({
       progress: {
@@ -175,39 +203,23 @@ describe('Learn — weak spots', () => {
     });
     await useAppStore.getState().toggleFlag(deck[5]!.id);
     renderLearn();
-    expect(tab(/^Missed/)).toHaveTextContent('Missed 2');
-    expect(tab(/^Flagged/)).toHaveTextContent('Flagged 1');
+    expect(within(screen.getByTestId('set-missed')).getByText('2')).toBeInTheDocument();
+    expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
     // Three answered, one flagged but never answered: still new.
-    expect(tab(/^New/)).toHaveTextContent(`New ${deck.length - 3}`);
-
-    fireEvent.click(tab(/^Missed/));
-    const missed = screen.getByTestId('set-missed');
-    expect(within(missed).getByText('2')).toBeInTheDocument();
-    expect(within(missed).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
-    fireEvent.click(tab(/^Flagged/));
-    expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute(
-      'href',
-      '/drill/run?scope=flagged&size=10',
-    );
-    fireEvent.click(tab(/^New/));
-    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute(
-      'href',
-      '/drill/run?scope=new&size=10',
-    );
-    // Only one view at a time.
-    expect(screen.queryByTestId('set-missed')).toBeNull();
-    expect(screen.queryAllByTestId('practise-world')).toHaveLength(0);
+    expect(within(screen.getByTestId('set-new')).getByText(String(deck.length - 3))).toBeInTheDocument();
+    expect(setLink('set-missed')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
+    expect(setLink('set-flagged')).toHaveAttribute('href', '/drill/run?scope=flagged&size=10');
+    expect(setLink('set-new')).toHaveAttribute('href', '/drill/run?scope=new&size=10');
+    expect(setLink('set-all')).toHaveAttribute('href', '/drill/run?scope=all&size=10');
   });
 
   it('keeps an empty set visible with what would fill it, but not as a link', () => {
     renderLearn();
-    fireEvent.click(tab(/^Flagged/));
     const flagged = screen.getByTestId('set-flagged');
     expect(within(flagged).getByText('Tap the flag on any question to add it')).toBeInTheDocument();
-    expect(within(flagged).queryByRole('link')).toBeNull();
-    fireEvent.click(tab(/^Missed/));
-    expect(within(screen.getByTestId('set-nemesis')).queryByRole('link')).toBeNull();
-    expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
+    expect(setLink('set-flagged')).toBeNull();
+    expect(setLink('set-nemesis')).toBeNull();
+    expect(setLink('set-missed')).toBeNull();
   });
 
   it('lists a question that is missed, a nemesis and flagged under each of those', () => {
@@ -216,35 +228,32 @@ describe('Learn — weak spots', () => {
       progress: { [deck[0]!.id]: entry({ seen: 5, wrong: 5, flagged: true }) },
     });
     renderLearn();
-    fireEvent.click(tab(/^Missed/));
     expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
     expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
-    fireEvent.click(tab(/^Flagged/));
     expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
-  });
-
-  it('keeps the whole-deck set with the topics, not among the weak spots', () => {
-    renderLearn();
-    expect(screen.getByTestId('set-all')).toBeInTheDocument();
-    fireEvent.click(tab(/^Missed/));
-    expect(screen.queryByTestId('set-all')).toBeNull();
   });
 
   it('applies the chosen size to every practice link, but not to the review, which matches the dashboard', () => {
     seed(40, 25);
+    useAppStore.setState((s) => ({
+      progress: { ...s.progress, [activeDeck('BW')[45]!.id]: entry({ seen: 1, wrong: 1, flagged: true }) },
+    }));
     renderLearn();
     fireEvent.click(screen.getByRole('radio', { name: '20' }));
     expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
     const links = practiceLinks().filter((a) => !a.getAttribute('href')?.includes('scope=due'));
-    expect(links.length).toBeGreaterThanOrEqual(3);
+    expect(links.length).toBeGreaterThanOrEqual(6);
     for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
+    for (const id of ['set-all', 'set-missed', 'set-flagged', 'set-new']) {
+      expect(setLink(id)?.getAttribute('href')).toMatch(/[?&]size=20$/);
+    }
     expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute(
       'href',
       '/drill/run?scope=due&size=10',
     );
   });
 
-  it('a nemesis answered right since leaves Nemesis, so the Missed badge matches the dashboard', () => {
+  it('a nemesis answered right since leaves Nemesis, and Missed', () => {
     const deck = activeDeck('BW');
     useAppStore.setState({
       progress: {
@@ -253,56 +262,8 @@ describe('Learn — weak spots', () => {
       },
     });
     renderLearn();
-    // Only the still-missed one: the same count as the dashboard's Missed step.
-    expect(tab(/^Missed/)).toHaveTextContent('Missed 1');
-    fireEvent.click(tab(/^Missed/));
     expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
     expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
-  });
-
-  it('keeps the tab in the URL, so Back from a drill lands on it', () => {
-    const router = renderLearn('/worlds#flagged');
-    expect(tab(/^Flagged/)).toHaveAttribute('aria-selected', 'true');
-    fireEvent.click(tab(/^New/));
-    expect(router.state.location.hash).toBe('#new');
-    fireEvent.click(tab(/^Topics/));
-    expect(router.state.location.hash).toBe('');
-  });
-
-  it('moves between tabs with the arrow keys, Home and End, with one Tab stop', () => {
-    renderLearn();
-    expect(screen.getAllByRole('tab').filter((el) => el.tabIndex === 0)).toHaveLength(1);
-    fireEvent.keyDown(tab(/^Topics/), { key: 'ArrowRight' });
-    expect(tab(/^Missed/)).toHaveAttribute('aria-selected', 'true');
-    expect(tab(/^Missed/)).toHaveFocus();
-    fireEvent.keyDown(tab(/^Missed/), { key: 'ArrowLeft' });
-    expect(tab(/^Topics/)).toHaveAttribute('aria-selected', 'true');
-    // Wraps around.
-    fireEvent.keyDown(tab(/^Topics/), { key: 'ArrowLeft' });
-    expect(tab(/^New/)).toHaveAttribute('aria-selected', 'true');
-    fireEvent.keyDown(tab(/^New/), { key: 'Home' });
-    expect(tab(/^Topics/)).toHaveFocus();
-    fireEvent.keyDown(tab(/^Topics/), { key: 'End' });
-    expect(tab(/^New/)).toHaveAttribute('tabindex', '0');
-    expect(tab(/^Topics/)).toHaveAttribute('tabindex', '-1');
-  });
-
-  it('carries the chosen size to the other tabs, which have no size control of their own', () => {
-    useAppStore.setState({ progress: { [activeDeck('BW')[0]!.id]: entry({ seen: 1, wrong: 1 }) } });
-    renderLearn();
-    fireEvent.click(screen.getByRole('radio', { name: '20' }));
-    fireEvent.click(tab(/^Missed/));
-    expect(screen.queryByRole('radiogroup', { name: 'Questions per session' })).toBeNull();
-    expect(within(screen.getByTestId('set-missed')).getByRole('link')).toHaveAttribute(
-      'href',
-      '/drill/run?scope=missed&size=20',
-    );
-    expect(within(screen.getByTestId('set-nemesis')).queryByRole('link')).toBeNull();
-    fireEvent.click(tab(/^New/));
-    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute(
-      'href',
-      '/drill/run?scope=new&size=20',
-    );
   });
 
   it('offers the real exam length as a size', () => {
@@ -360,7 +321,7 @@ describe('Learn — one Topics list', () => {
     );
   });
 
-  it('opens a tapped world in place, closes it on a second tap, and remembers the choice across tabs', () => {
+  it('opens a tapped world in place, closes it on a second tap, and remembers the choice in the history entry', () => {
     const worlds = worldsOf('BW');
     const router = renderLearn();
     const order = () => screen.getAllByTestId('world-row').map((r) => r.getAttribute('data-world'));
@@ -375,33 +336,29 @@ describe('Learn — one Topics list', () => {
     expect(within(worldRow(worlds[4]!.id)).getByText(worlds[4]!.levels[0]!.name)).toBeInTheDocument();
     expect((router.state.location.state as { world: string }).world).toBe(worlds[4]!.id);
 
-    fireEvent.click(screen.getByRole('tab', { name: /^Missed/ }));
-    fireEvent.click(screen.getByRole('tab', { name: /^Topics/ }));
-    expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', worlds[4]!.id);
-
     fireEvent.click(worldButton(worlds[4]!.id));
     expect(screen.queryByTestId('open-world')).toBeNull();
     expect(worldButton(worlds[4]!.id)).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('puts the size on one row at the top of the Practise list, on the Topics tab only', () => {
+  it('puts the size on its own row at the very top, above the review and every list', () => {
+    seed(5, 5);
     renderLearn();
     expect(screen.getAllByRole('radiogroup', { name: 'Questions per session' })).toHaveLength(1);
-    const practise = screen.getByTestId('practise');
     const row = screen.getByTestId('size-row');
-    expect(within(practise).getAllByRole('listitem')[0]).toBe(row);
+    expect(within(screen.getByTestId('size')).getAllByRole('listitem')).toEqual([row]);
     expect(row).toContainElement(screen.getByRole('radiogroup', { name: 'Questions per session' }));
     expect(
       within(row)
         .getAllByRole('radio')
         .map((r) => r.textContent),
     ).toEqual(['10', '20', '33']);
-    expect(screen.queryByTestId('size-rail')).toBeNull();
-    for (const name of [/^Missed/, /^Flagged/, /^New/]) {
-      fireEvent.click(screen.getByRole('tab', { name }));
-      expect(screen.queryByTestId('size-row')).toBeNull();
-      expect(screen.queryByRole('radiogroup', { name: 'Questions per session' })).toBeNull();
+    // Before the review, the topics and the Practise list, in document order.
+    const review = screen.getByRole('link', { name: /Review due questions/ });
+    for (const later of [review, screen.getByTestId('topics'), screen.getByTestId('practise')]) {
+      expect(row.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
+    expect(screen.queryByTestId('size-rail')).toBeNull();
   });
 
   it('starts at the default size and remembers a choice on this device, across visits', () => {

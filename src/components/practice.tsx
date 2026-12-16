@@ -100,6 +100,8 @@ export const SET_ICONS = {
 } as const;
 
 export interface SetRowProps {
+  /** A link target: `/worlds#missed` scrolls to the row with this id. */
+  readonly id?: string;
   readonly testId: string;
   readonly to: string;
   readonly title: string;
@@ -109,7 +111,7 @@ export interface SetRowProps {
 }
 
 /** One drillable set. With nothing in it, it stays visible but is not a link. */
-export function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) {
+export function SetRow({ testId, id, to, title, detail, count, icon }: SetRowProps) {
   const { formatNumber } = useT();
   const empty = count === 0;
   const body: ReactNode = (
@@ -126,7 +128,7 @@ export function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) 
     </>
   );
   return (
-    <li data-testid={testId}>
+    <li data-testid={testId} id={id}>
       {empty ? (
         <div className="flex min-h-touch items-center gap-3 py-2.5">{body}</div>
       ) : (

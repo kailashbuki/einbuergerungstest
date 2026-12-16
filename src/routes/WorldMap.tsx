@@ -5,13 +5,15 @@
 //   2. The open world — by default the one holding the recommended level — as
 //      a grouped list of its levels, then every other world as one row under
 //      "Other topics"; tapping one opens it instead.
-//   3. Practise: the questions-per-drill size, as one row with a segmented
-//      control, over the whole-deck drill. The size is remembered on this
-//      device (see `useDrillSize`) and used by every practice link on every
-//      tab, so it needs no control of its own anywhere else.
-//   Above all of it: tabs (Topics, Missed, Flagged, New). The tab lives in the
-//   URL hash and the open world in the history entry's state, so Back from a
-//   level or a drill lands on the same view.
+//   3. Practise: every question set in one list — weakest first, missed last
+//      time, nemesis, flagged, not tried yet.
+//   Above all of it: the questions-per-session size, as one row with a
+//   segmented control. It is remembered on this device (see `useDrillSize`) and
+//   used by every practice link on the screen, which is why it sits at the top
+//   rather than inside one group. The open world lives in the history entry's
+//   state, so Back from a level or a drill lands on the same view. A hash
+//   (`#missed`, `#new`, `#flagged`; the old `/drill` URL sends `#practice`)
+//   scrolls to that row.
 //
 // This replaced a separate Drill tab, whose topic list used upstream categories
 // that did not match the worlds of the same name.
@@ -22,7 +24,7 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
@@ -47,31 +49,26 @@ function WorldMapSkeleton() {
 }
 
 export default function WorldMap() {
-  const { t, formatNumber } = useT();
+  const { t } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
   const sessions = useSessions();
   const [size, setSize] = useDrillSize();
-  // The tab is the URL hash; the old `/drill` URL arrives with `#practice`.
   const location = useLocation();
   const navigate = useNavigate();
-  const view = viewOfHash(location.hash);
-  const setView = (next: LearnView): void => {
-    navigate({ hash: next === 'topics' ? '' : next }, { replace: true, state: location.state });
-  };
+  const anchor = anchorOfHash(location.hash);
   // Which world is open lives in the history entry, so Back from a level lands
   // on the same one. `null` = all closed; absent = the default (the next level's).
   const chosenWorld = (location.state as { world?: unknown } | null)?.world;
   const toggleWorld = (id: string): void => {
     navigate({ hash: location.hash }, { replace: true, state: { world: id === open ? null : id } });
   };
-  const tabRefs = useRef<Record<LearnView, HTMLButtonElement | null>>({
-    topics: null,
-    missed: null,
-    flagged: null,
-    new: null,
-  });
+  // A link to one set (the dashboard's "Missed" and "Not tried") lands on it.
+  useEffect(() => {
+    if (!hydrated || anchor === null) return;
+    document.getElementById(anchor)?.scrollIntoView?.({ block: 'center' });
+  }, [hydrated, anchor]);
 
   // While IndexedDB is still loading we must not render an all-empty map —
   // that would look wrong (and be wrong) for a returning user with progress.
@@ -112,42 +109,12 @@ export default function WorldMap() {
   const missedIds = deck.filter((q) => masteryOf(progress[q.id]) === 'learning').map((q) => q.id);
   const nemesisIds = buildNemesis(deck, progress, deck.length).map((q) => q.id);
   const flaggedIds = deck.filter((q) => progress[q.id]?.flagged === true).map((q) => q.id);
-  // The tab counts both of its rows, each question once. Nemesis only holds
-  // questions still missed, so this is the Missed count the dashboard links here with.
-  const missedTab = new Set([...missedIds, ...nemesisIds]).size;
   const missed = missedIds.length;
   const nemesis = nemesisIds.length;
   const flagged = flaggedIds.length;
 
   const newCount = deck.filter((q) => masteryOf(progress[q.id]) === 'new').length;
   const seen = deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length;
-
-  const tabs: readonly { readonly id: LearnView; readonly label: string; readonly count?: number }[] = [
-    { id: 'topics', label: t('learn.tab.topics') },
-    { id: 'missed', label: t('learn.tab.missed'), count: missedTab },
-    { id: 'flagged', label: t('learn.tab.flagged'), count: flagged },
-    { id: 'new', label: t('learn.tab.new'), count: newCount },
-  ];
-
-  // The tab pattern: one Tab stop, arrows move between tabs (mirrored in RTL).
-  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>): void => {
-    const at = VIEWS.indexOf(view);
-    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
-    const next =
-      event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? VIEWS.length - 1
-          : step === undefined
-            ? null
-            : (at + step + VIEWS.length) % VIEWS.length;
-    if (next === null) return;
-    event.preventDefault();
-    const id = VIEWS[next]!;
-    setView(id);
-    tabRefs.current[id]?.focus();
-  };
 
   return (
     <PageColumn className="space-y-5">
@@ -166,141 +133,99 @@ export default function WorldMap() {
         }
       />
 
-      {/* One view at a time: the topic path, or one of the weak-spot sets. */}
-      <div role="tablist" aria-label={t('learn.tabs')} className="flex rounded-[10px] bg-line p-0.5">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            ref={(el) => {
-              tabRefs.current[tab.id] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`learn-tab-${tab.id}`}
-            aria-selected={view === tab.id}
-            aria-controls="learn-panel"
-            tabIndex={view === tab.id ? 0 : -1}
-            onClick={() => setView(tab.id)}
-            onKeyDown={onTabKey}
-            className={[
-              'flex min-h-touch min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1 text-[13px] leading-tight transition-colors',
-              view === tab.id ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
-            ].join(' ')}
-          >
-            <span className="min-w-0 truncate">{tab.label}</span>
-            {tab.count !== undefined ? (
-              <span className={`tabular-nums ${view === tab.id ? 'text-fg' : 'font-normal text-fg-muted'}`}>
-                {' '}
-                {formatNumber(tab.count)}
-              </span>
-            ) : null}
-          </button>
+      <Group testId="size">
+        <SizeRow size={size} onChange={setSize} />
+      </Group>
+
+      {/* The same action, label and drill size as the dashboard's. */}
+      <ReviewAction due={due} />
+
+      <Group testId="topics">
+        {worlds.map((world) => (
+          <WorldItem
+            key={world.id}
+            world={world}
+            summary={summarizeWorld(world, progress, sessions)}
+            progress={progress}
+            recommendedLevelId={recommendedLevelId}
+            expanded={world.id === open}
+            onToggle={() => toggleWorld(world.id)}
+            practiceHref={drillHref('world', size, { world: world.id })}
+            practiceNewHref={drillHref('new', size, { world: world.id })}
+          />
         ))}
-      </div>
+      </Group>
 
-      <div id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${view}`} className="space-y-5">
-        {view === 'topics' ? (
-          <>
-            {/* The same action, label and drill size as the dashboard's. */}
-            <ReviewAction due={due} />
-
-            <Group testId="topics">
-              {worlds.map((world) => (
-                <WorldItem
-                  key={world.id}
-                  world={world}
-                  summary={summarizeWorld(world, progress, sessions)}
-                  progress={progress}
-                  recommendedLevelId={recommendedLevelId}
-                  expanded={world.id === open}
-                  onToggle={() => toggleWorld(world.id)}
-                  practiceHref={drillHref('world', size, { world: world.id })}
-                  practiceNewHref={drillHref('new', size, { world: world.id })}
-                />
-              ))}
-            </Group>
-
-            {/* The one place to choose the size; every practice link on every tab uses it. */}
-            <Group title={t('learn.everything')} testId="practise">
-              <SizeRow size={size} onChange={setSize} />
-              <SetRow
-                testId="set-all"
-                to={drillHref('all', size)}
-                title={t('drill.set.all')}
-                detail={t('drill.set.all.desc')}
-                count={deck.length}
-                icon={SET_ICONS.all}
-              />
-            </Group>
-          </>
-        ) : (
-          <Group testId="weak-spots">
-            {view === 'missed' ? (
-              <>
-                <SetRow
-                  testId="set-missed"
-                  to={drillHref('missed', size)}
-                  title={t('drill.set.missed')}
-                  detail={t(missed === 0 ? 'drill.set.missed.none' : 'drill.set.missed.desc')}
-                  count={missed}
-                  icon={SET_ICONS.missed}
-                />
-                <SetRow
-                  testId="set-nemesis"
-                  to={drillHref('nemesis', size)}
-                  title={t('drill.scope.nemesis')}
-                  detail={t(nemesis === 0 ? 'drill.set.nemesis.none' : 'drill.set.nemesis.desc')}
-                  count={nemesis}
-                  icon={SET_ICONS.nemesis}
-                />
-              </>
-            ) : view === 'flagged' ? (
-              <SetRow
-                testId="set-flagged"
-                to={drillHref('flagged', size)}
-                title={t('drill.scope.flagged')}
-                detail={t(flagged === 0 ? 'drill.set.flagged.none' : 'drill.set.flagged.desc')}
-                count={flagged}
-                icon={SET_ICONS.flagged}
-              />
-            ) : (
-              <SetRow
-                testId="set-new"
-                to={drillHref('new', size)}
-                title={t('drill.set.new')}
-                detail={t(newCount === 0 ? 'drill.set.new.none' : 'drill.set.new.desc')}
-                count={newCount}
-                icon={SET_ICONS.new}
-              />
-            )}
-          </Group>
-        )}
-      </div>
+      <Group title={t('learn.practise')} testId="practise" id="practise">
+        <SetRow
+          testId="set-all"
+          to={drillHref('all', size)}
+          title={t('drill.set.all')}
+          detail={t('drill.set.all.desc')}
+          count={deck.length}
+          icon={SET_ICONS.all}
+        />
+        <SetRow
+          testId="set-missed"
+          id="missed"
+          to={drillHref('missed', size)}
+          title={t('drill.set.missed')}
+          detail={t(missed === 0 ? 'drill.set.missed.none' : 'drill.set.missed.desc')}
+          count={missed}
+          icon={SET_ICONS.missed}
+        />
+        <SetRow
+          testId="set-nemesis"
+          to={drillHref('nemesis', size)}
+          title={t('drill.scope.nemesis')}
+          detail={t(nemesis === 0 ? 'drill.set.nemesis.none' : 'drill.set.nemesis.desc')}
+          count={nemesis}
+          icon={SET_ICONS.nemesis}
+        />
+        <SetRow
+          testId="set-flagged"
+          id="flagged"
+          to={drillHref('flagged', size)}
+          title={t('drill.scope.flagged')}
+          detail={t(flagged === 0 ? 'drill.set.flagged.none' : 'drill.set.flagged.desc')}
+          count={flagged}
+          icon={SET_ICONS.flagged}
+        />
+        <SetRow
+          testId="set-new"
+          id="new"
+          to={drillHref('new', size)}
+          title={t('drill.set.new')}
+          detail={t(newCount === 0 ? 'drill.set.new.none' : 'drill.set.new.desc')}
+          count={newCount}
+          icon={SET_ICONS.new}
+        />
+      </Group>
     </PageColumn>
   );
 }
 
-type LearnView = 'topics' | 'missed' | 'flagged' | 'new';
-const VIEWS: readonly LearnView[] = ['topics', 'missed', 'flagged', 'new'];
-
-function viewOfHash(hash: string): LearnView {
+/** The row a hash points at, or `null`. The old `/drill` URL sends `#practice`. */
+function anchorOfHash(hash: string): string | null {
   const key = hash.replace(/^#/, '');
-  if (key === 'practice') return 'missed';
-  return (VIEWS as readonly string[]).includes(key) ? (key as LearnView) : 'topics';
+  if (key === 'practice') return 'practise';
+  return ['missed', 'flagged', 'new'].includes(key) ? key : null;
 }
 
 /** An iOS-style grouped list: an optional small caps title over a white block. */
 function Group({
   title,
   testId,
+  id,
   children,
 }: {
   readonly title?: string;
   readonly testId?: string;
+  readonly id?: string;
   readonly children: ReactNode;
 }): ReactNode {
   return (
-    <section data-testid={testId}>
+    <section data-testid={testId} id={id}>
       {title !== undefined ? (
         <h2 className="px-4 pb-1.5 text-[13px] uppercase tracking-wide text-fg-muted">{title}</h2>
       ) : null}
