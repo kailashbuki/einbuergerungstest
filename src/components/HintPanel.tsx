@@ -95,7 +95,7 @@ export function HintPanel({
           <HintStep step={1} label={t('hint.counter', { current: 1, total: MAX_HINTS })}>
             {/* The question's own hint; the topic name only for a question without one. */}
             {question.hint !== undefined ? (
-              <p lang="de" data-testid="hint-text">
+              <p lang="de" dir="ltr" className="text-start" data-testid="hint-text">
                 {question.hint}
               </p>
             ) : (

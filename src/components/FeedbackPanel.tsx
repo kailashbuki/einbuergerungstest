@@ -84,7 +84,7 @@ export function FeedbackPanel({
               {translatedExplanation}
             </TranslationBlock>
           ) : (
-            <p lang="de" className="mt-0.5 text-[15px] leading-relaxed text-fg">
+            <p lang="de" dir="ltr" className="mt-0.5 text-start text-[15px] leading-relaxed text-fg">
               {question.explanation}
             </p>
           )}

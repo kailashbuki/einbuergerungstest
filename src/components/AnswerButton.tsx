@@ -71,9 +71,7 @@ export function AnswerButton({
   // Every option keeps its translation, dimmed ones too: after answering, the
   // wrong options' meanings are part of what there is to learn.
   const sub =
-    translated !== null && translationLocale !== null
-      ? { text: translated, locale: translationLocale }
-      : null;
+    translated !== null && translationLocale !== null ? { text: translated, locale: translationLocale } : null;
   const showTranslation = sub !== null;
   const label = t('q.optionLabel', { letter });
 
@@ -118,7 +116,10 @@ export function AnswerButton({
       </span>
       <span className="sr-only">{label}</span>
       <span className="min-w-0 flex-1">
-        <span className="block">{text}</span>
+        {/* German, so it keeps its own language and direction inside an RTL interface. */}
+        <span lang="de" dir="ltr" className="block text-start" data-testid="answer-text">
+          {text}
+        </span>
         {/* "the party members · your answer": the marker shares the translation's
             line, or takes one of its own when there is no translation. */}
         {showTranslation || visual === 'wrong' ? (

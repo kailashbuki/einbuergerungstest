@@ -621,3 +621,41 @@ describe('hint step 2 line', () => {
     expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(`${two[0]} and ${two[1]}`);
   });
 });
+
+describe('German blocks in an RTL interface', () => {
+  it('marks the question, every option, the hint and the explanation lang="de" dir="ltr"', async () => {
+    const withAll = deck.find((q) => !isPanelQuestion(q) && q.image === undefined && q.explanation.trim().length > 0);
+    expect(withAll).toBeDefined();
+    if (withAll === undefined) return;
+    await freshStore({ uiLocale: 'ar', recallFirst: false });
+    const question: Question = { ...withAll, hint: 'Denk an das Grundgesetz.' };
+    renderCard(
+      <QuestionCard
+        question={question}
+        answered
+        chosen={question.solution}
+        hintsUsed={1}
+        onHint={() => undefined}
+        onAnswer={() => undefined}
+      />,
+      'ar',
+    );
+    await waitFor(() => expect(document.documentElement.dir).toBe('rtl'));
+
+    const german: HTMLElement[] = [
+      screen.getByRole('heading', { level: 2, name: question.question }),
+      ...screen.getAllByTestId('answer-text'),
+      screen.getByTestId('hint-text'),
+      within(screen.getByTestId('explanation')).getByText(question.explanation),
+    ];
+    expect(german).toHaveLength(7);
+    for (const el of german) {
+      expect(el).toHaveAttribute('lang', 'de');
+      expect(el).toHaveAttribute('dir', 'ltr');
+      expect(el).toHaveClass('text-start');
+    }
+    expect(screen.getAllByTestId('answer-text').map((el) => el.textContent)).toEqual(
+      OPTION_KEYS.map((k) => question.options[k]),
+    );
+  });
+});
