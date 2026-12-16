@@ -6,6 +6,17 @@ import { useAppStore } from './index';
 import { closeDb, deleteDb, loadProgressDoc } from '@/lib/db';
 import * as outbox from '@/lib/db/outbox';
 import { activeDeck } from '@/lib/deck';
+import { setLoadedSyncAdapter } from '@/lib/sync/active';
+import type { SyncAdapter } from '@/types';
+
+/** A configured adapter with someone signed in: the only state in which the store queues mutations. */
+function signInFakeAccount(): void {
+  setLoadedSyncAdapter({
+    name: 'fake',
+    configured: true,
+    account: () => ({ uid: 'u1', email: null, displayName: null }),
+  } as unknown as SyncAdapter);
+}
 
 /**
  * Each test starts from a genuinely empty browser: the Zustand singleton is
@@ -40,6 +51,7 @@ async function freshStore(): Promise<void> {
 }
 
 beforeEach(async () => {
+  setLoadedSyncAdapter(null);
   await freshStore();
 });
 
@@ -65,6 +77,7 @@ describe('hydration and onboarding gate', () => {
 
 describe('answering', () => {
   it('writes progress, marks the practice day and queues a sync mutation', async () => {
+    signInFakeAccount();
     const now = Date.UTC(2026, 0, 15, 10, 0, 0);
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await useAppStore.getState().answer('F001', { correct: true, hintsUsed: 0 }, now);
@@ -208,6 +221,7 @@ describe('scoped reset', () => {
 // precisely so the account keeps its own.
 describe('wipeLocalData', () => {
   it('clears everything local, including the queue', async () => {
+    signInFakeAccount();
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await useAppStore.getState().answer('F001', { correct: true, hintsUsed: 0 });
     await useAppStore.getState().gainXp(40);

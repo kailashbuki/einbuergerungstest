@@ -280,6 +280,8 @@
   "common.clear": "Effacer",
   "err.title": "Une erreur est survenue",
   "err.generic": "Une erreur est survenue. Ta progression est en sécurité.",
+  "err.storageUnavailable": "La progression ne peut pas être enregistrée dans ce navigateur. Tu peux continuer, mais rien ne sera conservé après la fermeture de l'application.",
+  "err.saveFailed": "Tes derniers progrès n'ont pas pu être enregistrés — l'appareil manque peut-être d'espace. Libère de l'espace, puis recharge.",
   "err.reload": "Recharger l'appli",
   "err.notFound.title": "Page introuvable",
   "err.notFound.desc": "Cette page n'existe pas.",

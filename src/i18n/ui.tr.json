@@ -280,6 +280,8 @@
   "common.clear": "Temizle",
   "err.title": "Bir şeyler ters gitti",
   "err.generic": "Bir şeyler ters gitti. İlerlemen güvende.",
+  "err.storageUnavailable": "Bu tarayıcıda ilerleme kaydedilemiyor. Çalışmaya devam edebilirsin, ancak uygulamayı kapattıktan sonra hiçbir şey saklanmaz.",
+  "err.saveFailed": "Son ilerlemen kaydedilemedi — cihazın depolama alanı dolmuş olabilir. Yer aç, ardından yeniden yükle.",
   "err.reload": "Uygulamayı yeniden yükle",
   "err.notFound.title": "Sayfa bulunamadı",
   "err.notFound.desc": "Bu sayfa mevcut değil.",
