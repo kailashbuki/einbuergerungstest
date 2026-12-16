@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
+import { modalIsOpen } from './ui/modal';
+import { useDocumentTitle } from './useDocumentTitle';
 import { DashboardIcon, MockExamIcon, SettingsIcon, WorldsIcon } from './ui/Icons';
 
 interface NavItem {
@@ -19,6 +21,60 @@ const NAV_ITEMS: readonly NavItem[] = [
 ];
 
 /**
+ * The `document.title` key for a path, or `null` for the screens that title
+ * themselves (a level or drill is named after what it is).
+ */
+export function routeTitleKey(pathname: string): string | null {
+  if (pathname.startsWith('/level/') || pathname === '/drill/run') return null;
+  if (pathname === '/') return 'nav.dashboard';
+  if (pathname === '/worlds' || pathname === '/drill') return 'nav.worlds';
+  if (pathname === '/mock') return 'nav.mock';
+  if (pathname.startsWith('/review/')) return 'mock.review.title';
+  if (pathname === '/settings') return 'nav.settings';
+  return 'err.notFound.title';
+}
+
+/**
+ * After a route change, focus moves to the new page's <h1>, the way a page load
+ * starts a screen reader at the top: otherwise focus stays on the nav link that
+ * was pressed and nothing says the page changed. Not on first load (the browser
+ * and the skip link handle that), not to a #hash target, not out of a dialog,
+ * and not when the new page has already put focus somewhere of its own. The
+ * route is lazy, so the heading is waited for, for up to about a second.
+ */
+function useFocusHeadingOnNavigate(pathname: string, hash: string): void {
+  const first = useRef(true);
+  // Read when the path changes; a hash-only change (Learn's tabs) is not a new page.
+  const hashRef = useRef(hash);
+  hashRef.current = hash;
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return undefined;
+    }
+    if (hashRef.current.length > 1) return undefined;
+    let frame = 0;
+    let tries = 0;
+    const attempt = (): void => {
+      const main = document.getElementById('main-content');
+      if (main === null || modalIsOpen()) return;
+      const active = document.activeElement;
+      if (active !== null && active !== document.body && active !== main && main.contains(active)) return;
+      const heading = main.querySelector('h1');
+      if (heading !== null) {
+        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+        return;
+      }
+      tries += 1;
+      if (tries < 60) frame = requestAnimationFrame(attempt);
+    };
+    frame = requestAnimationFrame(attempt);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+}
+
+/**
  * App shell: header (app name + a settings gear reachable in exactly one tap
  * from every screen) + bottom nav sized for thumbs. Uses logical CSS
  * properties (ps/pe/ms/me, text-start) throughout so it mirrors correctly
@@ -26,7 +82,10 @@ const NAV_ITEMS: readonly NavItem[] = [
  */
 export function Layout() {
   const { t } = useT();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const titleKey = routeTitleKey(pathname);
+  useDocumentTitle(titleKey === null ? null : t(titleKey));
+  useFocusHeadingOnNavigate(pathname, hash);
   const active = (to: string, also: readonly string[]): boolean =>
     (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)) ||
     also.some((p) => pathname.startsWith(p));

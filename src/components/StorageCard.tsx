@@ -15,7 +15,16 @@
 
 import { useCallback, useEffect, useId, useState, type ChangeEvent } from 'react';
 import { useT } from '@/i18n/useT';
-import { useAppStore, useBadges, useMocks, usePracticeDays, useProgress, useSessions, useSettings, useXp } from '@/store';
+import {
+  useAppStore,
+  useBadges,
+  useMocks,
+  usePracticeDays,
+  useProgress,
+  useSessions,
+  useSettings,
+  useXp,
+} from '@/store';
 import { DB_VERSION } from '@/lib/db';
 import { isPersisted, requestPersistentStorage, type PersistState } from '@/lib/db/persist';
 import { listSnapshots, restoreSnapshot, type SnapshotMeta } from '@/lib/db/snapshots';
@@ -158,23 +167,25 @@ export function StorageCard() {
         <div className="mt-4 border-t border-line pt-4">
           <p className="text-base text-fg">{t('set.import')}</p>
           <p className="mt-1 text-sm text-fg-muted">{t('set.import.desc')}</p>
+          <input
+            id={importInputId}
+            type="file"
+            accept="application/json,.json"
+            className="peer sr-only"
+            disabled={busy}
+            onChange={(e) => void handleImportChange(e)}
+          />
+          {/* After the input, so `peer-focus-visible` can draw the ring the hidden input cannot. */}
           <label
             htmlFor={importInputId}
             className={[
               'mt-3 inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl border border-line bg-surface-raised px-5 py-3 text-base font-medium text-fg transition-colors hover:bg-surface',
+              'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent',
               busy ? 'pointer-events-none opacity-50' : 'cursor-pointer',
             ].join(' ')}
           >
             {t('set.import')}
           </label>
-          <input
-            id={importInputId}
-            type="file"
-            accept="application/json,.json"
-            className="sr-only"
-            disabled={busy}
-            onChange={(e) => void handleImportChange(e)}
-          />
         </div>
 
         {message !== null && (

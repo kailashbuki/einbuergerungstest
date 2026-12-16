@@ -33,7 +33,9 @@ export function Toggle({ checked, onChange, label, id, disabled = false }: Toggl
         aria-hidden="true"
         className={[
           'flex h-7 w-[3.25rem] flex-none items-center rounded-full border p-0.5 transition-colors',
-          checked ? 'justify-end border-accent bg-accent' : 'justify-start border-transparent bg-fg-muted/35',
+          checked
+            ? 'justify-end border-accent bg-accent'
+            : 'justify-start border-transparent bg-[rgb(var(--color-control-off))]',
         ].join(' ')}
       >
         <span className="h-5 w-5 flex-none rounded-full bg-white shadow" />
