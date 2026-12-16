@@ -51,7 +51,7 @@ describe('curriculum names are localised', () => {
 
   it('falls back to the curriculum name for an id the tables do not know', () => {
     expect(levelName(tFor(de), { id: 'not-a-level', name: 'Raw name' })).toBe('Raw name');
-    expect(worldName(tFor(de), { id: 'not-a-world', name: 'Raw world', heimat: false })).toBe('Raw world');
+    expect(worldName(tFor(de), { id: 'not-a-world', name: 'Raw world' })).toBe('Raw world');
   });
 
   it('passes the Heimat world and level through as the state name', () => {

@@ -166,9 +166,9 @@ async function selectState(): Promise<void> {
   await useAppStore.getState().patchSettings({ state: STATE, onboarded: true });
 }
 
-function renderDashboard(now: number = NOW) {
+function renderDashboard(now: number = NOW, locale: 'en' | 'de' = 'en') {
   return render(
-    <I18nProvider initialLocale="en">
+    <I18nProvider initialLocale={locale}>
       <MemoryRouter>
         <Dashboard now={now} />
       </MemoryRouter>
@@ -224,6 +224,11 @@ describe('Dashboard with zero progress', () => {
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', `/level/${first.id}`);
     expect(links[0]).toHaveTextContent(`Start: ${first.name}`);
+  });
+
+  it('names the first level in the interface language', async () => {
+    renderDashboard(NOW, 'de');
+    expect(await screen.findByRole('link', { name: /^Starten: Die NS-Diktatur/ })).toBeInTheDocument();
   });
 });
 
