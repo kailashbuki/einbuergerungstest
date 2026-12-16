@@ -88,7 +88,8 @@ function DashTitle({
   readonly subtitle?: ReactNode;
   readonly outlook?: string;
 }) {
-  return <PageTitle title={title} subtitle={subtitle} titleProps={{ 'data-outlook': outlook }} />;
+  const { t } = useT();
+  return <PageTitle brand={t('app.name')} title={title} subtitle={subtitle} titleProps={{ 'data-outlook': outlook }} />;
 }
 
 /** A quiet link for a group header, with a 44px hit area that overhangs it. */

@@ -123,6 +123,12 @@ function bavaria(): Promise<HTMLElement> {
 }
 
 describe('Onboarding — step 1 (Bundesland, required)', () => {
+  it('names the app at the top of the wizard', async () => {
+    renderWizard();
+    await bavaria();
+    expect(screen.getByTestId('brand')).toHaveTextContent(/^Einbürgerungstest$/);
+  });
+
   it('pre-selects nothing and blocks progress until a state is chosen', async () => {
     renderWizard();
     await bavaria();

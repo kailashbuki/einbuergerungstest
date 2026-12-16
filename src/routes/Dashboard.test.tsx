@@ -203,6 +203,18 @@ describe('Dashboard with zero progress', () => {
     await selectState();
   });
 
+  it('names the app over the title, in German, since there is no app bar', () => {
+    renderDashboard();
+    const brand = screen.getByTestId('brand');
+    expect(brand).toHaveTextContent(/^Einbürgerungstest$/);
+    expect(brand).toHaveAttribute('lang', 'de');
+    // Above the title, not part of it.
+    expect(
+      brand.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent('Einbürgerungstest');
+  });
+
   it('shows one welcome instead of a wall of zeros or a fake 8.25 / 33', () => {
     const { container } = renderDashboard();
 

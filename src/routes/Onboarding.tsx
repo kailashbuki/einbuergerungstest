@@ -41,7 +41,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { StatePicker } from '@/components/StatePicker';
 import { Button } from '@/components/ui/Button';
-import { PAGE_COLUMN } from '@/components/ui/Page';
+import { BRAND_LINE, PAGE_COLUMN } from '@/components/ui/Page';
 import type { StateCode } from '@/data/states';
 import { detectTranslationLocale, detectUiLocale } from '@/i18n/index';
 import { useT } from '@/i18n/useT';
@@ -299,6 +299,9 @@ export default function Onboarding() {
     <div className="flex min-h-screen flex-col bg-surface text-fg">
       <header className="border-b border-line pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
         <div className={PAGE_COLUMN}>
+          <p lang="de" dir="ltr" className={`${BRAND_LINE} text-start`} data-testid="brand">
+            {t('app.name')}
+          </p>
           <p data-testid="onb-step" className="text-sm font-medium text-fg-muted">
             {t('onb.step', { current: step, total: totalSteps })}
           </p>

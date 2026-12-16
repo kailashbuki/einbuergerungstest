@@ -20,6 +20,9 @@ export const PAGE_COLUMN = 'mx-auto w-full max-w-[640px] px-4';
 /** The tab screen's large title. Starts at the column's 16px inset; never runs under the gear. */
 export const LARGE_TITLE = 'pe-12 text-[34px] font-bold leading-tight text-fg';
 
+/** The app's name as a small label over a title: there is no app bar to carry it. */
+export const BRAND_LINE = 'text-[13px] font-semibold uppercase tracking-wide text-accent';
+
 /** The line under the large title. */
 export const LARGE_SUBTITLE = 'text-[15px] text-fg-muted';
 
@@ -43,16 +46,24 @@ export function PageColumn({
 export function PageTitle({
   title,
   subtitle,
+  brand,
   className = '',
   titleProps,
 }: {
   readonly title: ReactNode;
   readonly subtitle?: ReactNode;
+  /** The app's name over the title; only the home screen carries it. */
+  readonly brand?: string;
   readonly className?: string;
   readonly titleProps?: Readonly<Record<`data-${string}`, string | undefined>>;
 }) {
   return (
     <header className={className || undefined}>
+      {brand !== undefined ? (
+        <p lang="de" dir="ltr" className={`${BRAND_LINE} text-start`} data-testid="brand">
+          {brand}
+        </p>
+      ) : null}
       <h1 className={LARGE_TITLE} {...titleProps}>
         {title}
       </h1>
