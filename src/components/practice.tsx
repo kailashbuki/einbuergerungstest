@@ -48,7 +48,15 @@ function SetIcon({ path, muted }: { readonly path: string; readonly muted: boole
       aria-hidden="true"
       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${muted ? 'bg-surface text-fg-muted' : 'bg-accent/10 text-accent'}`}
     >
-      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 20 20"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d={path} />
       </svg>
     </span>
@@ -102,15 +110,15 @@ export function SetRow({ testId, to, title, detail, count, icon }: SetRowProps) 
   );
 }
 
-/** 10 / 20 / 33, applied to every practice link on the screen. */
+/** 10 / 20 / 33, applied to every practice link on the screen: one list row with a small segmented control. */
 export function SizePicker({ size, onChange }: { readonly size: number; readonly onChange: (size: number) => void }) {
   const { t, formatNumber } = useT();
   return (
-    <div className="flex items-center justify-between gap-3">
-      <p id="drill-size" className="text-sm text-fg-muted">
+    <div className="flex min-h-touch items-center justify-between gap-3">
+      <p id="drill-size" className="text-[15px] text-fg">
         {t('drill.size.label')}
       </p>
-      <div role="radiogroup" aria-labelledby="drill-size" className="flex rounded-xl border border-line bg-surface-raised p-0.5">
+      <div role="radiogroup" aria-labelledby="drill-size" className="flex rounded-lg bg-line p-0.5">
         {DRILL_SIZES.map((s) => (
           <button
             key={s}
@@ -118,9 +126,14 @@ export function SizePicker({ size, onChange }: { readonly size: number; readonly
             role="radio"
             aria-checked={size === s}
             onClick={() => onChange(s)}
-            className={`min-h-touch min-w-touch rounded-lg px-3 text-sm font-medium tabular-nums ${size === s ? 'bg-accent text-accent-fg' : 'text-fg-muted'}`}
+            // 44px tall to tap, drawn as a 28px segment.
+            className="-my-2 flex min-h-touch min-w-[2.75rem] items-center justify-center text-[13px] tabular-nums"
           >
-            {formatNumber(s)}
+            <span
+              className={`flex h-7 w-full items-center justify-center rounded-md px-2 ${size === s ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'text-fg-muted'}`}
+            >
+              {formatNumber(s)}
+            </span>
           </button>
         ))}
       </div>

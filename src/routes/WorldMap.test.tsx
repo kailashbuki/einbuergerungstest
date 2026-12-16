@@ -2,7 +2,7 @@
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
 
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useAppStore } from '@/store';
@@ -111,11 +111,11 @@ describe('WorldMap', () => {
     const link = screen.getByText(WORLD_1_LEVEL_2.name).closest('a');
     if (link === null) throw new Error('unreachable');
     expect(link).toHaveAttribute('href', `/level/${WORLD_1_LEVEL_2.id}`);
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`0 of ${WORLD_1_LEVEL_2.questionIds.length} right · need 9 to clear`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`${WORLD_1_LEVEL_2.questionIds.length} not tried · need 9 to clear`);
     expect(document.body.textContent).not.toMatch(/Locked|first$|Enter anyway/);
   });
 
-  it('draws each level on the ladder with a tick where it clears, and says how many right it takes', async () => {
+  it('says how many right a level takes, with no tick crowding its short bar', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await answerCorrect(WORLD_1_LEVEL_1.questionIds, 3);
     renderWorldMap();
@@ -123,8 +123,9 @@ describe('WorldMap', () => {
     if (link === null) throw new Error('unreachable');
     const total = WORLD_1_LEVEL_1.questionIds.length;
     const need = Math.ceil(0.7 * total - 1e-9);
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 right once · need ${need} to clear`);
-    expect(within(link).getByTestId('ladder-tick').style.insetInlineStart).toBe('70%');
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 right once · ${total - 3} not tried · need ${need} to clear`);
+    expect(within(link).queryByTestId('ladder-tick')).toBeNull();
+    expect(within(link).getByTestId('level-ladder').querySelector('[data-step="familiar"]')).not.toBeNull();
     expect(link.textContent).not.toMatch(/\d+% complete/);
   });
 
@@ -137,7 +138,7 @@ describe('WorldMap', () => {
     renderWorldMap();
     const link = screen.getByText(WORLD_1_LEVEL_1.name).closest('a');
     if (link === null) throw new Error('unreachable');
-    expect(within(link).getByTestId('level-right')).toHaveTextContent('9 right once · Cleared');
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(`Cleared · ${WORLD_1_LEVEL_1.questionIds.length} questions`);
   });
 
   it('with enough right but some never answered, asks for those instead of saying Cleared', async () => {
@@ -146,64 +147,36 @@ describe('WorldMap', () => {
     renderWorldMap();
     const link = screen.getByText(WORLD_1_LEVEL_1.name).closest('a');
     if (link === null) throw new Error('unreachable');
-    expect(within(link).getByTestId('level-right')).toHaveTextContent('10 right once · try the 2 not tried to clear');
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(/^10 right once · try the 2 not tried to clear$/);
   });
 
-  it('gives each world the same ladder figures as Drill, with no percentage', async () => {
+  it('opens only the world holding the next level; the others are rows with their ladder showing', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
     renderWorldMap();
-    const [first] = screen.getAllByTestId('world-ladder');
-    expect(within(first!).getByTestId('ladder-figures').textContent).toMatch(/^0 mastered3 right once0 missed\d+ not tried$/);
+    expect(screen.getAllByTestId('open-world')).toHaveLength(1);
+    expect(within(screen.getByTestId('open-world')).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
+    expect(screen.getAllByTestId('world-row')).toHaveLength(worldsOf('BW').length - 1);
+    expect(screen.getAllByTestId('world-ladder')).toHaveLength(worldsOf('BW').length - 1);
   });
 
-  it('keeps each world\'s ladder in its summary, so a collapsed world still shows its progress', async () => {
-    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
-    await answerCorrect(WORLD_1_LEVEL_2.questionIds, 3);
-    renderWorldMap();
-    const [ladder] = screen.getAllByTestId('world-ladder');
-    const summary = ladder!.closest('summary');
-    expect(summary).not.toBeNull();
-    fireEvent.click(summary!);
-    expect(summary!.closest('details')).not.toHaveAttribute('open');
-    expect(within(summary!).getByText('right once')).toBeInTheDocument();
-  });
-
-  it('opens only the world holding the next level; the others stay folded with their ladder showing', async () => {
-    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
-    renderWorldMap();
-    const worlds = [...document.querySelectorAll('details')].filter((d) => d.id !== 'practice');
-    expect(worlds.filter((d) => d.open)).toHaveLength(1);
-    expect(within(worlds.find((d) => d.open)!).getByText(WORLD_1_LEVEL_1.name)).toBeInTheDocument();
-  });
-
-  it('shows each level\'s question count in its circle, and has no final-test levels', async () => {
+  it('says each level\'s question count to a screen reader, and has no final-test levels', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
     const first = screen.getByText(WORLD_1_LEVEL_1.name).closest('a')!;
-    expect(first.querySelector('[aria-hidden="true"]')).toHaveTextContent(String(WORLD_1_LEVEL_1.questionIds.length));
     expect(within(first).getByText(', 12 questions')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Boss|Final test/);
     expect(document.body.textContent).not.toMatch(/\b1\.1\b/);
   });
 
-  it('counts each of a world\'s questions once, though its final test reuses them', async () => {
+  it('counts each of a world\'s questions once, and gives every world its total', async () => {
     await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
     renderWorldMap();
-    const world = worldsOf('BW')[0]!;
-    const unique = new Set(world.levels.flatMap((level) => level.questionIds)).size;
-    const [first] = screen.getAllByTestId('world-ladder');
-    expect(within(first!).getByTestId('ladder-figures')).toHaveTextContent(`${unique} not tried`);
-  });
-
-  it('gives every world its total number of questions', async () => {
-    await useAppStore.getState().patchSettings({ state: 'BW', onboarded: true });
-    renderWorldMap();
+    const sizes = worldsOf('BW').map((w) => new Set(w.levels.flatMap((l) => l.questionIds)).size);
     const totals = screen.getAllByTestId('world-total').map((el) => el.textContent);
-    expect(totals).toEqual(
-      worldsOf('BW').map((w) => `${new Set(w.levels.flatMap((l) => l.questionIds)).size} questions`),
-    );
-    expect(totals[0]).toBe('48 questions');
+    // The open world's header carries the bare number, the rows a sentence.
+    expect(totals[0]).toBe('48');
+    expect(totals.slice(1)).toEqual(sizes.slice(1).map((n, i) => `${n} questions · 0 of ${worldsOf('BW')[i + 1]!.levels.length} levels cleared`));
   });
 
   it('marks the level that nextLevel returns as recommended', async () => {

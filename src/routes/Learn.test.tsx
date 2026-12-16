@@ -41,7 +41,7 @@ function seed(count: number, due: number): void {
   });
 }
 
-function renderLearn(path = '/worlds') {
+function renderLearn(path: string | { pathname: string; hash?: string; state?: unknown } = '/worlds') {
   const router = createMemoryRouter(
     [
       { path: '/worlds', element: <WorldMap /> },
@@ -90,14 +90,13 @@ describe('Learn — review first', () => {
 });
 
 describe('Learn — practise a world', () => {
-  it('gives every world a drill over its own questions', () => {
+  it('gives the open world a drill over its own questions, and any world once opened', () => {
     renderLearn();
-    const links = screen.getAllByTestId('practise-world');
     const worlds = worldsOf('BW');
-    expect(links).toHaveLength(worlds.length);
-    links.forEach((link, i) => {
-      expect(link).toHaveAttribute('href', `/drill/run?scope=world&world=${encodeURIComponent(worlds[i]!.id)}&size=10`);
-    });
+    const href = (id: string) => `/drill/run?scope=world&world=${encodeURIComponent(id)}&size=10`;
+    expect(screen.getAllByTestId('practise-world').map((a) => a.getAttribute('href'))).toEqual([href(worlds[0]!.id)]);
+    fireEvent.click(within(screen.getByTestId('other-topics')).getByText(worlds[3]!.name));
+    expect(screen.getAllByTestId('practise-world').map((a) => a.getAttribute('href'))).toEqual([href(worlds[3]!.id)]);
   });
 
   it('offers new questions only, per world, with how many are left', () => {
@@ -113,8 +112,10 @@ describe('Learn — practise a world', () => {
     const world = worldsOf('BW')[0]!;
     const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
     useAppStore.setState({ progress: Object.fromEntries(ids.map((id) => [id, entry({ seen: 1, correct: 1, consecutiveCorrect: 1 })])) });
-    renderLearn();
-    expect(screen.getAllByTestId('practise-world-new')).toHaveLength(worldsOf('BW').length - 1);
+    renderLearn({ pathname: '/worlds', state: { world: world.id } });
+    expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', world.id);
+    expect(screen.queryByTestId('practise-world-new')).toBeNull();
+    expect(screen.getByTestId('practise-world')).toBeInTheDocument();
   });
 
   it('says how many questions have been seen so far', () => {
@@ -212,7 +213,7 @@ describe('Learn — weak spots', () => {
     fireEvent.click(screen.getByRole('radio', { name: '20' }));
     expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
     const links = practiceLinks().filter((a) => !a.getAttribute('href')?.includes('scope=due'));
-    expect(links.length).toBeGreaterThan(5);
+    expect(links.length).toBeGreaterThanOrEqual(3);
     for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
     expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
   });
@@ -271,6 +272,77 @@ describe('Learn — weak spots', () => {
   });
 });
 
+describe('Learn — open world and other topics', () => {
+  it('opens the world holding the next level and lists every other world once, in order', () => {
+    const worlds = worldsOf('BW');
+    // Clear nothing but make the recommended level sit in the third world.
+    const target = worlds[2]!;
+    useAppStore.setState({
+      sessions: [],
+      progress: Object.fromEntries(
+        worlds
+          .slice(0, 2)
+          .flatMap((w) => w.levels.flatMap((l) => l.questionIds))
+          .map((id) => [id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2 })]),
+      ),
+    });
+    renderLearn();
+    expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', target.id);
+    const rows = within(screen.getByTestId('other-topics')).getAllByTestId('world-row');
+    expect(rows.map((r) => r.getAttribute('data-world'))).toEqual(worlds.filter((w) => w !== target).map((w) => w.id));
+  });
+
+  it('gives each other world its size, levels cleared and ladder, and says Cleared when all are', () => {
+    const worlds = worldsOf('BW');
+    const first = worlds[0]!;
+    useAppStore.setState({
+      progress: Object.fromEntries(
+        first.levels.flatMap((l) => l.questionIds).map((id) => [id, entry({ seen: 2, correct: 2, consecutiveCorrect: 2 })]),
+      ),
+    });
+    renderLearn({ pathname: '/worlds', state: { world: worlds[1]!.id } });
+    const row = within(screen.getByTestId('other-topics'))
+      .getAllByTestId('world-row')
+      .find((r) => r.getAttribute('data-world') === first.id)!;
+    const size = new Set(first.levels.flatMap((l) => l.questionIds)).size;
+    expect(within(row).getByTestId('world-total')).toHaveTextContent(`${size} questions · Cleared`);
+    expect(within(row).getByTestId('world-ladder').querySelector('[data-step="mastered"]')).not.toBeNull();
+    const other = within(screen.getByTestId('other-topics'))
+      .getAllByTestId('world-row')
+      .find((r) => r.getAttribute('data-world') === worlds[2]!.id)!;
+    expect(within(other).getByTestId('world-total')).toHaveTextContent(`· 0 of ${worlds[2]!.levels.length} levels cleared`);
+  });
+
+  it('opens a tapped world in place of the current one, moves focus to it, and keeps it across a tab change', () => {
+    const worlds = worldsOf('BW');
+    const router = renderLearn();
+    fireEvent.click(within(screen.getByTestId('other-topics')).getByText(worlds[4]!.name));
+    const open = screen.getByTestId('open-world');
+    expect(open).toHaveAttribute('data-world', worlds[4]!.id);
+    expect(within(open).getByRole('heading', { level: 2 })).toHaveFocus();
+    // The first world is now a row among the others.
+    expect(
+      within(screen.getByTestId('other-topics'))
+        .getAllByTestId('world-row')
+        .map((r) => r.getAttribute('data-world')),
+    ).toContain(worlds[0]!.id);
+    expect((router.state.location.state as { world: string }).world).toBe(worlds[4]!.id);
+    fireEvent.click(screen.getByRole('tab', { name: /^Missed/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^Topics/ }));
+    expect(screen.getByTestId('open-world')).toHaveAttribute('data-world', worlds[4]!.id);
+  });
+
+  it('puts the size picker below every tab, once', () => {
+    renderLearn();
+    expect(screen.getAllByRole('radiogroup', { name: 'Questions per drill' })).toHaveLength(1);
+    fireEvent.click(screen.getByRole('tab', { name: /^Flagged/ }));
+    expect(screen.getAllByRole('radiogroup', { name: 'Questions per drill' })).toHaveLength(1);
+    // Last in the panel.
+    const panel = screen.getByRole('tabpanel');
+    expect(panel.lastElementChild).toContainElement(screen.getByRole('radiogroup'));
+  });
+});
+
 describe('Level tile — honest "cleared"', () => {
   const level = worldsOf('BW')[0]!.levels[0]!;
   const total = level.questionIds.length;
@@ -296,7 +368,7 @@ describe('Level tile — honest "cleared"', () => {
     cleanup();
     const right = Math.ceil(total / 2);
     tile(right, false);
-    const C = 2 * Math.PI * 15.5;
+    const C = 2 * Math.PI * 13.25;
     expect(screen.getByTestId('level-ring').getAttribute('stroke-dasharray')).toBe(
       `${((C * right) / total).toFixed(2)} ${C.toFixed(2)}`,
     );
@@ -304,29 +376,32 @@ describe('Level tile — honest "cleared"', () => {
 
   it('says Cleared when enough are right now', () => {
     tile(total, true);
-    expect(screen.getByTestId('level-right')).toHaveTextContent(`${total} right once · Cleared`);
+    expect(screen.getByTestId('level-right')).toHaveTextContent(`Cleared · ${total} questions`);
+    expect(screen.getByTestId('level-ring')).toHaveClass('stroke-correct');
   });
 
-  it('names both right steps, mastered first, and leaves out an empty one', () => {
+  it('names both right steps, mastered first, and leaves out an empty one, while not yet cleared', () => {
     render(
       <MemoryRouter>
         <I18nProvider initialLocale="en">
           <ul>
             <LevelTile
               level={level}
-              counts={{ mastered: 8, familiar: 1, learning: total - 9, new: 0 }}
-              cleared
+              counts={{ mastered: 4, familiar: 1, learning: total - 5, new: 0 }}
+              cleared={false}
               recommended={false}
             />
           </ul>
         </I18nProvider>
       </MemoryRouter>,
     );
-    expect(screen.getByTestId('level-right')).toHaveTextContent('8 mastered · 1 right once · Cleared');
+    expect(screen.getByTestId('level-right')).toHaveTextContent('4 mastered · 1 right once · need 9 to clear');
   });
 
   it('says Passed and how many to review when a past run cleared it but fewer are right now', () => {
     tile(3, true);
     expect(screen.getByTestId('level-right')).toHaveTextContent(`3 right once · Passed · ${total - 3} to review`);
+    // Passed long ago is not the same as solid now: the ring stays teal.
+    expect(screen.getByTestId('level-ring')).toHaveClass('stroke-accent');
   });
 });

@@ -36,7 +36,7 @@ export interface LadderBarProps {
    * Optional marker, 0–1 of the bar, e.g. where a level clears. Drawn as a tick
    * across the bar; its meaning must be stated in text next to it.
    */
-  readonly tick?: number;
+  readonly tick?: number | undefined;
   readonly size?: 'md' | 'sm';
   readonly testId?: string;
 }

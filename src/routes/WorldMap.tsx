@@ -2,11 +2,13 @@
 //
 //   1. Due for review — only when something is due, because then it comes first
 //      (the same order as the dashboard's next action).
-//   2. The world path — worlds, each expanding to its levels, plus a
-//      "Practise this world" drill per world.
-//   Above both: tabs (Topics, Missed, Flagged, New) and the questions-per-drill
-//   size used by every practice link. The tab lives in the URL hash, so Back
-//   from a drill lands on the same tab.
+//   2. The open world — by default the one holding the recommended level — as
+//      a grouped list of its levels, then every other world as one row under
+//      "Other topics"; tapping one opens it instead.
+//   Above both: tabs (Topics, Missed, Flagged, New). Below every tab: the
+//   questions-per-drill size used by every practice link. The tab lives in the
+//   URL hash and the open world in the history entry's state, so Back from a
+//   level or a drill lands on the same view.
 //
 // This replaced a separate Drill tab, whose topic list used upstream categories
 // that did not match the worlds of the same name.
@@ -17,7 +19,7 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
@@ -27,7 +29,7 @@ import { SET_ICONS, SetRow, SizePicker, drillHref } from '@/components/practice'
 import { levelProgress } from '@/lib/nextStep';
 import { useActiveState, useHydrated, useProgress, useSessions } from '@/store';
 import { useT } from '@/i18n/useT';
-import { WorldCard } from '@/components/WorldCard';
+import { summarizeWorld, WorldRow, WorldSection } from '@/components/WorldCard';
 import { ReviewAction } from '@/components/PrimaryAction';
 
 function WorldMapSkeleton() {
@@ -41,7 +43,7 @@ function WorldMapSkeleton() {
 }
 
 export default function WorldMap() {
-  const { t } = useT();
+  const { t, formatNumber } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -52,9 +54,30 @@ export default function WorldMap() {
   const navigate = useNavigate();
   const view = viewOfHash(location.hash);
   const setView = (next: LearnView): void => {
-    navigate({ hash: next === 'topics' ? '' : next }, { replace: true });
+    navigate({ hash: next === 'topics' ? '' : next }, { replace: true, state: location.state });
   };
-  const tabRefs = useRef<Record<LearnView, HTMLButtonElement | null>>({ topics: null, missed: null, flagged: null, new: null });
+  const chosenWorld = (location.state as { world?: unknown } | null)?.world;
+  const openWorldId = typeof chosenWorld === 'string' ? chosenWorld : null;
+  // Opening another world moves focus (and the view) to its heading, not on first paint.
+  const openHeadingRef = useRef<HTMLHeadingElement>(null);
+  const [focusOpen, setFocusOpen] = useState(false);
+  const openWorld = (id: string): void => {
+    navigate({ hash: location.hash }, { replace: true, state: { world: id } });
+    setFocusOpen(true);
+  };
+  useEffect(() => {
+    if (!focusOpen) return;
+    setFocusOpen(false);
+    const heading = openHeadingRef.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView?.({ block: 'start' });
+  }, [focusOpen]);
+  const tabRefs = useRef<Record<LearnView, HTMLButtonElement | null>>({
+    topics: null,
+    missed: null,
+    flagged: null,
+    new: null,
+  });
 
   // While IndexedDB is still loading we must not render an all-empty map —
   // that would look wrong (and be wrong) for a returning user with progress.
@@ -84,6 +107,10 @@ export default function WorldMap() {
   const worlds = worldsOf(state);
   const { clearedCount, totalLevels, recommended } = levelProgress(state, progress, sessions);
   const recommendedLevelId = recommended?.id ?? null;
+  const open =
+    worlds.find((w) => w.id === openWorldId) ??
+    worlds.find((w) => w.levels.some((level) => level.id === recommendedLevelId)) ??
+    worlds[0]!;
 
   const deck = activeDeck(state);
   const due = dueForReview(deck, progress, Date.now()).length;
@@ -112,7 +139,13 @@ export default function WorldMap() {
     const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
     const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
     const next =
-      event.key === 'Home' ? 0 : event.key === 'End' ? VIEWS.length - 1 : step === undefined ? null : (at + step + VIEWS.length) % VIEWS.length;
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? VIEWS.length - 1
+          : step === undefined
+            ? null
+            : (at + step + VIEWS.length) % VIEWS.length;
     if (next === null) return;
     event.preventDefault();
     const id = VIEWS[next]!;
@@ -125,7 +158,9 @@ export default function WorldMap() {
       <header>
         <h1 className="text-[34px] font-bold leading-tight text-fg">{t('worlds.title')}</h1>
         <p className="text-[15px] text-fg-muted">
-          <span className="whitespace-nowrap">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</span>
+          <span className="whitespace-nowrap">
+            {t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}
+          </span>
           {' · '}
           <span className="whitespace-nowrap" data-testid="learn-seen">
             {t('learn.seen', { count: seen, total: deck.length })}
@@ -150,21 +185,20 @@ export default function WorldMap() {
             onClick={() => setView(tab.id)}
             onKeyDown={onTabKey}
             className={[
-              'flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1 py-1 leading-tight transition-colors',
+              'flex min-h-touch min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1 text-[13px] leading-tight transition-colors',
               view === tab.id ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
-            <span className="max-w-full truncate text-[13px]">{tab.label}</span>
-            {/* The count on its own line, so a long word and three digits never wrap. */}
+            <span className="min-w-0 truncate">{tab.label}</span>
             {tab.count !== undefined ? (
-              <span className="text-[11px] font-normal tabular-nums text-fg-muted"> {tab.count}</span>
+              <span className={`tabular-nums ${view === tab.id ? 'text-fg' : 'font-normal text-fg-muted'}`}>
+                {' '}
+                {formatNumber(tab.count)}
+              </span>
             ) : null}
           </button>
         ))}
       </div>
-
-      {/* Shared by every practice link on every tab, so it sits above them all. */}
-      <SizePicker size={size} onChange={setSize} />
 
       <div id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${view}`} className="space-y-5">
         {view === 'topics' ? (
@@ -172,20 +206,30 @@ export default function WorldMap() {
             {/* The same action, label and drill size as the dashboard's. */}
             <ReviewAction due={due} />
 
-            <ul className="space-y-4">
-              {worlds.map((world) => (
-                <li key={world.id}>
-                  <WorldCard
-                    world={world}
-                    progress={progress}
-                    sessions={sessions}
-                    recommendedLevelId={recommendedLevelId}
-                    practiceHref={drillHref('world', size, { world: world.id })}
-                    practiceNewHref={drillHref('new', size, { world: world.id })}
-                  />
-                </li>
-              ))}
-            </ul>
+            <WorldSection
+              ref={openHeadingRef}
+              world={open}
+              summary={summarizeWorld(open, progress, sessions)}
+              progress={progress}
+              recommendedLevelId={recommendedLevelId}
+              practiceHref={drillHref('world', size, { world: open.id })}
+              practiceNewHref={drillHref('new', size, { world: open.id })}
+            />
+
+            {worlds.length > 1 ? (
+              <Group title={t('learn.otherTopics')} testId="other-topics">
+                {worlds
+                  .filter((w) => w.id !== open.id)
+                  .map((world) => (
+                    <WorldRow
+                      key={world.id}
+                      world={world}
+                      summary={summarizeWorld(world, progress, sessions)}
+                      onOpen={() => openWorld(world.id)}
+                    />
+                  ))}
+              </Group>
+            ) : null}
 
             <Group title={t('learn.everything')}>
               <SetRow
@@ -240,6 +284,13 @@ export default function WorldMap() {
             )}
           </Group>
         )}
+
+        {/* Shared by every practice link on every tab. */}
+        <ul className="rounded-xl bg-surface-raised px-4">
+          <li>
+            <SizePicker size={size} onChange={setSize} />
+          </li>
+        </ul>
       </div>
     </div>
   );
