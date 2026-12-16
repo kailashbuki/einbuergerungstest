@@ -33,7 +33,14 @@ import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
-import { estimatedSessionsToReady, OUT_OF, outlookFor, PASS_MARK, readinessScore } from '@/lib/readiness';
+import {
+  estimatedSessionsToReady,
+  isPredictedToPass,
+  OUT_OF,
+  outlookFor,
+  PASS_MARK,
+  readinessScore,
+} from '@/lib/readiness';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -382,12 +389,12 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
     if (state === null) return null;
     let answered = 0;
     for (const q of deck) if ((progress[q.id]?.seen ?? 0) > 0) answered += 1;
-    const readiness = readinessScore(state, progress);
+    const readiness = readinessScore(state, progress, now);
     const levels = levelProgress(state, progress, sessions);
     const action = nextAction({
       answered,
       dueCount: dueForReview(deck, progress, now).length,
-      score: readiness.score,
+      predictedToPass: isPredictedToPass(readiness.passChance),
       recommended: levels.recommended,
       firstLevel: allLevels(state)[0],
     });
@@ -395,7 +402,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       answered,
       readiness,
       action,
-      sessionsToReady: estimatedSessionsToReady(state, progress),
+      sessionsToReady: estimatedSessionsToReady(state, progress, now),
     };
   }, [state, deck, progress, sessions, now]);
 

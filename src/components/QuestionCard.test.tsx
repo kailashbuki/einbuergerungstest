@@ -397,16 +397,16 @@ describe('drill tools', () => {
     }
     renderCard(<Stateful />);
     const tool = screen.getByRole('button', { name: 'Hint' });
-    expect(screen.queryByText(/will not count as mastered/)).toBeNull();
+    expect(screen.queryByText(/to count as mastered/)).toBeNull();
 
     await user.click(tool);
-    expect(screen.getByText(/will not count as mastered/)).toBeInTheDocument();
+    expect(screen.getByText(/to count as mastered/)).toBeInTheDocument();
     expect(screen.queryByTestId('hint-step-1')).toBeNull();
 
     // The second tap is a hint, not a close.
     await user.click(tool);
     expect(screen.getByTestId('hint-step-1')).toBeInTheDocument();
-    expect(screen.queryByText(/will not count as mastered/)).toBeNull();
+    expect(screen.queryByText(/to count as mastered/)).toBeNull();
 
     await user.click(tool);
     expect(screen.getByTestId('hint-eliminated')).toBeInTheDocument();
@@ -481,9 +481,9 @@ describe('drill tools', () => {
     renderCard(<Stateful />);
     await user.click(screen.getByRole('button', { name: 'Hint' }));
     const panel = screen.getByRole('region', { name: 'Hint' });
-    expect(within(panel).getByText(/will not count as mastered/)).toBeInTheDocument();
+    expect(within(panel).getByText(/to count as mastered/)).toBeInTheDocument();
     await user.click(within(panel).getByRole('button', { name: 'Show hint 1 of 3' }));
-    expect(within(panel).queryByText(/will not count as mastered/)).toBeNull();
+    expect(within(panel).queryByText(/to count as mastered/)).toBeNull();
     expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint 1 of 3\s*Denk an die Länder\.$/);
     expect(within(panel).getByRole('button', { name: 'Show hint 2 of 3' })).toBeInTheDocument();
   });

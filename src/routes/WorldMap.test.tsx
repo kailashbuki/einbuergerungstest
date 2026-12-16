@@ -111,7 +111,9 @@ describe('WorldMap', () => {
     const link = screen.getByText(WORLD_1_LEVEL_2.name).closest('a');
     if (link === null) throw new Error('unreachable');
     expect(link).toHaveAttribute('href', `/level/${WORLD_1_LEVEL_2.id}`);
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`${WORLD_1_LEVEL_2.questionIds.length} not tried · need 9 to clear`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(
+      `${WORLD_1_LEVEL_2.questionIds.length} not tried · 9 more to clear`,
+    );
     expect(document.body.textContent).not.toMatch(/Locked|first$|Enter anyway/);
   });
 
@@ -123,7 +125,9 @@ describe('WorldMap', () => {
     if (link === null) throw new Error('unreachable');
     const total = WORLD_1_LEVEL_1.questionIds.length;
     const need = Math.ceil(0.7 * total - 1e-9);
-    expect(within(link).getByTestId('level-right')).toHaveTextContent(`3 right once · ${total - 3} not tried · need ${need} to clear`);
+    expect(within(link).getByTestId('level-right')).toHaveTextContent(
+      `3 right once · ${total - 3} not tried · ${need - 3} more to clear`,
+    );
     expect(within(link).queryByTestId('ladder-tick')).toBeNull();
     expect(within(link).getByTestId('level-ladder').querySelector('[data-step="familiar"]')).not.toBeNull();
     expect(link.textContent).not.toMatch(/\d+% complete/);

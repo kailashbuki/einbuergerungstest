@@ -276,7 +276,7 @@ describe('Review — drill what you missed', () => {
         </MemoryRouter>
       </I18nProvider>,
     );
-    const link = await screen.findByRole('link', { name: 'Drill the 31 you got wrong' });
+    const link = await screen.findByRole('link', { name: 'Practise the 31 you got wrong' });
     const ids = new URLSearchParams(link.getAttribute('href')!.split('?')[1]).get('ids')!.split(',');
     expect(ids).toEqual(paper.slice(2).map((q) => q.id));
 
@@ -300,6 +300,6 @@ describe('Review — drill what you missed', () => {
     );
     render(<TestApp mockId="mock-perfect" />);
     await screen.findByText('Passed');
-    expect(screen.queryByRole('link', { name: /Drill the/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Practise the/ })).toBeNull();
   });
 });

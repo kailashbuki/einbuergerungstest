@@ -11,6 +11,7 @@
 import { activeDeck, federalQuestions, stateQuestions } from './deck';
 import { masteryOf } from './mastery';
 import type { ProgressMap } from './progressModel';
+import { DAY_MS } from './scheduler';
 import type { MasteryBucket, Question, QuestionProgress, StateCode } from '@/types';
 
 /** Exam shape. */
@@ -26,7 +27,7 @@ export const SESSION_SIZE = 10;
 /** Mastery needs two clean correct answers, so a question needs ~2 exposures. */
 export const REPS_PER_MASTERY = 2;
 
-/** Score at or above which we stop nagging and drop the "sessions to go" estimate. */
+/** Score boundary between the `borderline` and `ready` bands. Not the "ready" the app acts on — see {@link isPredictedToPass}. */
 export const READY_SCORE = 21;
 /** Comfortably above the pass mark — exam variance is roughly ±3 questions. */
 export const SOLID_SCORE = 28;
@@ -60,6 +61,30 @@ export const MIN_PROBABILITY = 0.1;
 /** Never claim certainty. */
 export const MAX_PROBABILITY = 0.99;
 
+/** Four options: what a blind guess gets right. Forgetting decays towards this, never below. */
+export const GUESS_PROBABILITY = 0.25;
+/** FSRS's power forgetting curve, R(t) = (1 + F·t/S)^-½, scaled so R(S) = 0.9. */
+const FORGETTING_FACTOR = 19 / 81;
+/** A memory is assumed to last at least this long, however short the interval the scheduler handed out. */
+export const MIN_STABILITY_MS = DAY_MS;
+
+/**
+ * Share of what was known about a question that is still there `elapsedMs`
+ * after the last answer, when the scheduler had set it due `intervalMs` later.
+ *
+ * 1 until the question is due — the scheduler's interval is its claim of how
+ * long the memory lasts, so nothing decays before then. After that, the FSRS
+ * power curve relative to its value at the due date: R(t)/R(S) with stability
+ * S = max(interval, 1 day). A question two days overdue on a 1-day interval
+ * keeps ~85% of it; a 1-day question left for a month keeps ~38%.
+ */
+export function retention(intervalMs: number, elapsedMs: number): number {
+  const stability = Math.max(Number.isFinite(intervalMs) ? intervalMs : 0, MIN_STABILITY_MS);
+  if (!(elapsedMs > stability)) return 1;
+  const curve = (t: number): number => (1 + (FORGETTING_FACTOR * t) / stability) ** -0.5;
+  return Math.min(1, curve(elapsedMs) / curve(stability));
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
@@ -73,15 +98,27 @@ function round2(value: number): number {
  * the observed accuracy where there is history — a question answered 3/10 is
  * weaker than its bucket suggests, and one answered 8/8 is stronger.
  *
- * Monotonic in the bucket for any fixed history, which keeps the hero number
- * from ever going *down* when a user's mastery goes up.
+ * With `now`, that estimate is then aged: the part above a blind guess is the
+ * user's *knowledge*, k = (p − ¼)/(1 − ¼), and it fades by {@link retention}
+ * once the question is overdue, p = ¼ + ¾·k·ρ. A guess stays a guess, a
+ * question is never worse than a guess for having been forgotten, and one the
+ * user is confidently wrong about (below ¼) is left alone. Without `now`
+ * (targets, some tests) there is no ageing.
+ *
+ * Monotonic in the bucket for any fixed history and timing, which keeps the
+ * hero number from ever going *down* when a user's mastery goes up.
  */
-export function questionProbability(progress: QuestionProgress | undefined): number {
+export function questionProbability(progress: QuestionProgress | undefined, now?: number): number {
   if (progress === undefined || progress.seen === 0) return BUCKET_PROBABILITY.new;
   const base = BUCKET_PROBABILITY[masteryOf(progress)];
   const smoothed = (progress.correct + HISTORY_PSEUDO_COUNT * base) / (progress.seen + HISTORY_PSEUDO_COUNT);
-  const blended = (1 - HISTORY_WEIGHT) * base + HISTORY_WEIGHT * smoothed;
-  return clamp(blended, MIN_PROBABILITY, MAX_PROBABILITY);
+  const blended = clamp((1 - HISTORY_WEIGHT) * base + HISTORY_WEIGHT * smoothed, MIN_PROBABILITY, MAX_PROBABILITY);
+  // A row without a usable answer time cannot be aged; it keeps its estimate.
+  if (now === undefined || blended <= GUESS_PROBABILITY || !(progress.lastSeen > 0)) return blended;
+  const interval = progress.dueAt - progress.lastSeen;
+  const rho = retention(interval > 0 ? interval : MIN_STABILITY_MS, now - progress.lastSeen);
+  const knowledge = (blended - GUESS_PROBABILITY) / (1 - GUESS_PROBABILITY);
+  return clamp(GUESS_PROBABILITY + (1 - GUESS_PROBABILITY) * knowledge * rho, MIN_PROBABILITY, MAX_PROBABILITY);
 }
 
 /** P(correct) for a question that has just been mastered — the ceiling a drill can realistically reach. */
@@ -99,10 +136,10 @@ const MASTERED_TARGET_PROBABILITY = questionProbability({
   updatedAt: 1,
 });
 
-function meanProbability(questions: readonly Question[], progress: ProgressMap): number {
+function meanProbability(questions: readonly Question[], progress: ProgressMap, now?: number): number {
   if (questions.length === 0) return 0;
   let total = 0;
-  for (const q of questions) total += questionProbability(progress[q.id]);
+  for (const q of questions) total += questionProbability(progress[q.id], now);
   return total / questions.length;
 }
 
@@ -119,6 +156,18 @@ export const OUTLOOK_THRESHOLDS: Readonly<Record<Exclude<PassOutlook, 'notYet'>,
   tossUp: 0.4,
   unlikely: 0.1,
 };
+
+/**
+ * The one "ready" the app acts on: the outlook says *likely* or *very likely*
+ * to pass. It is what the dashboard title says, so the "sessions to
+ * exam-ready" line, the ring's colour and the suggestion to take a mock exam
+ * all switch at the moment the title starts promising a pass — and Welcome's
+ * "take mock exams once you're predicted to pass" means exactly this. A
+ * toss-up is not a prediction to pass.
+ */
+export function isPredictedToPass(passChance: number): boolean {
+  return passChance >= OUTLOOK_THRESHOLDS.likely;
+}
 
 export function outlookFor(passChance: number): PassOutlook {
   if (passChance >= OUTLOOK_THRESHOLDS.veryLikely) return 'veryLikely';
@@ -213,21 +262,30 @@ function confidenceOf(deck: readonly Question[], progress: ProgressMap): number 
   return clamp(observed / (deck.length * REPS_PER_MASTERY), 0, 1);
 }
 
+/** The pass chance for these per-question probabilities (federal pool, state pool). */
+function passChanceOf(federal: readonly number[], state: readonly number[]): number {
+  return chanceAtLeast(
+    drawnCorrectDistribution(federal, FEDERAL_WEIGHT),
+    drawnCorrectDistribution(state, STATE_WEIGHT),
+    PASS_MARK,
+  );
+}
+
 /**
  * Predicted score out of 33 for the *active* state only. Federal progress is
  * shared across states (ids are global), so switching Bundesland changes only
  * the 3-point state component.
+ *
+ * Pass `now` to age overdue questions (see {@link questionProbability}); the
+ * dashboard always does.
  */
-export function readinessScore(state: StateCode, progress: ProgressMap): Readiness {
-  const federalComponent = meanProbability(federalQuestions(), progress) * FEDERAL_WEIGHT;
-  const stateComponent = meanProbability(stateQuestions(state), progress) * STATE_WEIGHT;
+export function readinessScore(state: StateCode, progress: ProgressMap, now?: number): Readiness {
+  const federalComponent = meanProbability(federalQuestions(), progress, now) * FEDERAL_WEIGHT;
+  const stateComponent = meanProbability(stateQuestions(state), progress, now) * STATE_WEIGHT;
   const score = clamp(round2(federalComponent + stateComponent), 0, OUT_OF);
-  const probabilities = (questions: readonly Question[]) => questions.map((q) => questionProbability(progress[q.id]));
-  const passChance = chanceAtLeast(
-    drawnCorrectDistribution(probabilities(federalQuestions()), FEDERAL_WEIGHT),
-    drawnCorrectDistribution(probabilities(stateQuestions(state)), STATE_WEIGHT),
-    PASS_MARK,
-  );
+  const probabilities = (questions: readonly Question[]) =>
+    questions.map((q) => questionProbability(progress[q.id], now));
+  const passChance = passChanceOf(probabilities(federalQuestions()), probabilities(stateQuestions(state)));
   return {
     score,
     outOf: OUT_OF,
@@ -240,18 +298,6 @@ export function readinessScore(state: StateCode, progress: ProgressMap): Readine
   };
 }
 
-/**
- * Rough number of ~10-question sessions still needed to reach `READY_SCORE`.
- *
- * Model: repeatedly "master" the question with the best points-per-question
- * payoff until the target is reached, then assume each question needs
- * `REPS_PER_MASTERY` exposures and each session holds `SESSION_SIZE` of them.
- * State questions are worth 0.3 points each against 0.1 for a federal one, so
- * the estimate naturally spends its first session on the Heimat questions.
- *
- * `null` when the user is already at or above `READY_SCORE`, or when there is
- * nothing left that could raise the score.
- */
 /**
  * Exam points one question is worth in expectation: the exam draws 30 of the
  * 300 federal questions and 3 of the 10 state ones, so a federal question is
@@ -271,8 +317,8 @@ export function pointsPerQuestion(q: Question): number {
  * now. Never negative: a question already above the mastered target has
  * nothing left to give, not a cost.
  */
-export function questionGain(q: Question, progress: ProgressMap): number {
-  const gain = (MASTERED_TARGET_PROBABILITY - questionProbability(progress[q.id])) * pointsPerQuestion(q);
+export function questionGain(q: Question, progress: ProgressMap, now?: number): number {
+  const gain = (MASTERED_TARGET_PROBABILITY - questionProbability(progress[q.id], now)) * pointsPerQuestion(q);
   return gain > 0 ? gain : 0;
 }
 
@@ -282,41 +328,60 @@ export function questionGain(q: Question, progress: ProgressMap): number {
  * question that is both flagged and in a category is not double-counted
  * within one area.
  */
-export function pointsToGain(questions: readonly Question[], progress: ProgressMap): number {
+export function pointsToGain(questions: readonly Question[], progress: ProgressMap, now?: number): number {
   const seen = new Set<string>();
   let total = 0;
   for (const q of questions) {
     if (seen.has(q.id)) continue;
     seen.add(q.id);
-    total += questionGain(q, progress);
+    total += questionGain(q, progress, now);
   }
   return total;
 }
 
-export function estimatedSessionsToReady(state: StateCode, progress: ProgressMap): number | null {
+/**
+ * Rough number of ~10-question sessions still needed until the user is
+ * {@link isPredictedToPass predicted to pass} — the moment the dashboard title
+ * turns to "Likely to pass", so the two can never disagree.
+ *
+ * Model: "master" questions in order of points-per-question payoff (a state
+ * question is worth 0.3 exam points against 0.1 for a federal one, so the
+ * Heimat questions come first) until the pass chance reaches the target, then
+ * assume each needs `REPS_PER_MASTERY` exposures and each session holds
+ * `SESSION_SIZE` of them. The pass chance only rises as more are mastered, so
+ * the fewest that reach it are found by bisection.
+ *
+ * `null` when the user is already predicted to pass, or when mastering
+ * everything left would still not get there.
+ */
+export function estimatedSessionsToReady(state: StateCode, progress: ProgressMap, now?: number): number | null {
   const federal = federalQuestions();
   const stateQs = stateQuestions(state);
   if (federal.length === 0 || stateQs.length === 0) return null;
 
-  const current = readinessScore(state, progress).score;
-  if (current >= READY_SCORE) return null;
+  const federalP = federal.map((q) => questionProbability(progress[q.id], now));
+  const stateP = stateQs.map((q) => questionProbability(progress[q.id], now));
+  if (isPredictedToPass(passChanceOf(federalP, stateP))) return null;
 
-  const gains: number[] = [];
-  for (const q of [...federal, ...stateQs]) {
-    const gain = questionGain(q, progress);
-    if (gain > 0) gains.push(gain);
+  const candidates: { readonly federal: boolean; readonly at: number; readonly gain: number }[] = [];
+  federal.forEach((q, at) => candidates.push({ federal: true, at, gain: questionGain(q, progress, now) }));
+  stateQs.forEach((q, at) => candidates.push({ federal: false, at, gain: questionGain(q, progress, now) }));
+  const useful = candidates.filter((c) => c.gain > 0).sort((a, b) => b.gain - a.gain);
+
+  const readyAfter = (count: number): boolean => {
+    const f = [...federalP];
+    const s = [...stateP];
+    for (const c of useful.slice(0, count)) (c.federal ? f : s)[c.at] = MASTERED_TARGET_PROBABILITY;
+    return isPredictedToPass(passChanceOf(f, s));
+  };
+  if (useful.length === 0 || !readyAfter(useful.length)) return null;
+
+  let lo = 1;
+  let hi = useful.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (readyAfter(mid)) hi = mid;
+    else lo = mid + 1;
   }
-  if (gains.length === 0) return null;
-
-  gains.sort((a, b) => b - a);
-  let needed = READY_SCORE - current;
-  let questions = 0;
-  for (const gain of gains) {
-    if (needed <= 0) break;
-    needed -= gain;
-    questions += 1;
-  }
-  if (needed > 0) return null;
-
-  return Math.max(1, Math.ceil((questions * REPS_PER_MASTERY) / SESSION_SIZE));
+  return Math.max(1, Math.ceil((lo * REPS_PER_MASTERY) / SESSION_SIZE));
 }

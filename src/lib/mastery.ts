@@ -3,11 +3,12 @@
 // These are the *display* semantics of progress: the heatmap colour, the 1–3
 // stars on a level tile, the category bars on the dashboard. Thresholds are
 // intentionally crisp and few, so that a user can learn the rule ("get it right
-// twice in a row without a hint") in one sentence.
+// twice in a row without a hint, on different days") in one sentence.
 
 import { CATEGORY_IDS, type CategoryId } from '@/data/categories';
 import type { AnswerRecord, MasteryBucket, Question, QuestionId, QuestionProgress } from '@/types';
 import type { ProgressMap } from './progressModel';
+import { answerOutcome } from './scheduler';
 
 /** Two clean repetitions is the bar for ★★★ / "mastered". Enough to be real, low enough to be reachable for 310 questions. */
 export const MASTERY_STREAK = 2;
@@ -19,19 +20,23 @@ export const CLEAR_THRESHOLD = 0.7;
 export const MASTERY_BUCKETS: readonly MasteryBucket[] = ['new', 'learning', 'familiar', 'mastered'];
 
 /**
- * Bucket for one question:
+ * Bucket for one question, read off the clean streak `consecutiveCorrect`
+ * (see `recordAnswer` for what lengthens and resets it):
  *
  * - `new`      — never answered (undefined progress, or `seen === 0`).
- * - `mastered` — `consecutiveCorrect >= 2` **and** `hintsUsed === 0`.
- * - `familiar` — `consecutiveCorrect >= 1` (includes hinted-but-correct).
- * - `learning` — seen, but the last answer was wrong.
+ * - `mastered` — `consecutiveCorrect >= 2`: right without a hint twice in a
+ *   row, the second time about a day after the first.
+ * - `familiar` — `consecutiveCorrect >= 1`: the last answer was clean.
+ * - `learning` — seen, but the last answer was wrong or needed a hint.
  *
- * The hint rule is the one users notice: answering twice correctly *with* a hint
- * leaves you at `familiar` forever. Hints buy a correct answer, not mastery.
+ * Hints are a streak rule, not a lifetime mark: a hinted answer resets the
+ * streak, and two later clean answers earn mastery back. (Rows written before
+ * this rule may carry a streak that included hinted answers; nothing in the
+ * stored row can tell those apart, so they read by the same rule.)
  */
 export function masteryOf(progress: QuestionProgress | undefined): MasteryBucket {
   if (progress === undefined || progress.seen === 0) return 'new';
-  if (progress.consecutiveCorrect >= MASTERY_STREAK && progress.hintsUsed === 0) return 'mastered';
+  if (progress.consecutiveCorrect >= MASTERY_STREAK) return 'mastered';
   if (progress.consecutiveCorrect >= FAMILIAR_STREAK) return 'familiar';
   return 'learning';
 }
@@ -69,8 +74,9 @@ export function masteryCountsOf(questionIds: readonly QuestionId[], progress: Pr
 }
 
 /**
- * "Currently correct": the most recent answer was correct. `consecutiveCorrect`
- * already encodes exactly that, since a wrong answer resets it to 0.
+ * "Currently correct": the most recent answer was clean. `consecutiveCorrect`
+ * already encodes exactly that, since a wrong or hinted answer resets it to 0
+ * and a same-session retry cannot raise it.
  */
 function isCurrentlyCorrect(progress: QuestionProgress | undefined): boolean {
   return progress !== undefined && progress.consecutiveCorrect >= FAMILIAR_STREAK;
@@ -85,7 +91,7 @@ function clearedRatio(questionIds: readonly QuestionId[], progress: ProgressMap)
   return correct / questionIds.length;
 }
 
-/** 0–100, the share of the level's questions whose last answer was correct. */
+/** 0–100, the share of the level's questions whose last answer was clean. */
 export function levelProgressPercent(questionIds: readonly QuestionId[], progress: ProgressMap): number {
   return Math.round(clearedRatio(questionIds, progress) * 100);
 }
@@ -118,6 +124,49 @@ export function isLevelCleared(
   return pass !== null && pass.ratio >= CLEAR_THRESHOLD;
 }
 
+/**
+ * Whether one answer in a session counts as right: the right option, without
+ * a hint. This is the same reading `recordAnswer` gives the streak, so a
+ * session's "right" and the ladder after it agree.
+ */
+export function isCleanAnswer(answer: Pick<AnswerRecord, 'correct' | 'hintsUsed'>): boolean {
+  return answerOutcome(answer.correct, answer.hintsUsed) === 'clean';
+}
+
+/**
+ * Per question in one run: right only if *every* attempt at it in that run
+ * was clean, so a miss followed by a right retry ("again in 3") is a miss.
+ * In first-answered order.
+ */
+function cleanByQuestion(answers: readonly AnswerRecord[]): Map<QuestionId, boolean> {
+  const clean = new Map<QuestionId, boolean>();
+  for (const answer of answers) {
+    clean.set(answer.questionId, (clean.get(answer.questionId) ?? true) && isCleanAnswer(answer));
+  }
+  return clean;
+}
+
+export interface SessionTally {
+  /** Distinct questions answered in the run. */
+  readonly total: number;
+  /** Of those, right every time and without a hint. */
+  readonly right: number;
+  /** The rest, in first-answered order — what "drill the ones you missed" should hold. */
+  readonly missedIds: readonly QuestionId[];
+}
+
+/**
+ * The end-of-session count, by question rather than by attempt: a 12-question
+ * level with three retries is "9 of 12", not "10 of 15", and the missed list
+ * is exactly the questions the ladder moves to Missed.
+ */
+export function sessionTally(answers: readonly AnswerRecord[]): SessionTally {
+  const clean = cleanByQuestion(answers);
+  const missedIds: QuestionId[] = [];
+  for (const [id, ok] of clean) if (!ok) missedIds.push(id);
+  return { total: clean.size, right: clean.size - missedIds.length, missedIds };
+}
+
 interface PassStats {
   readonly ratio: number;
   /** True when the pass covered every question in the level and got all of them right. */
@@ -127,8 +176,9 @@ interface PassStats {
 /**
  * What "one pass" means: a single `SessionResult`-shaped list of answers. Only
  * answers for questions in this level are considered; a question answered more
- * than once in that pass must have been correct *every* time, so a
- * wrong-then-retry inside the same run does not count as a clean pass.
+ * than once in that pass must have been right *every* time, so a
+ * wrong-then-retry inside the same run does not count as a clean pass. Hinted
+ * or copied answers are not right (see {@link isCleanAnswer}).
  */
 function passStats(
   questionIds: readonly QuestionId[],
@@ -136,12 +186,7 @@ function passStats(
 ): PassStats | null {
   if (lastPassAnswers === undefined || questionIds.length === 0) return null;
   const inLevel = new Set<QuestionId>(questionIds);
-  const allCorrect = new Map<QuestionId, boolean>();
-  for (const answer of lastPassAnswers) {
-    if (!inLevel.has(answer.questionId)) continue;
-    const previous = allCorrect.get(answer.questionId);
-    allCorrect.set(answer.questionId, (previous ?? true) && answer.correct);
-  }
+  const allCorrect = cleanByQuestion(lastPassAnswers.filter((a) => inLevel.has(a.questionId)));
   if (allCorrect.size === 0) return null;
   let correct = 0;
   for (const ok of allCorrect.values()) {
@@ -149,6 +194,11 @@ function passStats(
   }
   const covered = allCorrect.size === inLevel.size;
   return { ratio: correct / questionIds.length, perfect: covered && correct === inLevel.size };
+}
+
+/** Share of the level's questions one run got right (0 when it touched none of them). */
+export function passRatio(questionIds: readonly QuestionId[], answers: readonly AnswerRecord[]): number {
+  return passStats(questionIds, answers)?.ratio ?? 0;
 }
 
 /* ─────────────────────────── category strength ───────────────────── */

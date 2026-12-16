@@ -10,7 +10,7 @@ import type { SessionResult, World } from '@/types';
 import type { ProgressMap } from '@/lib/progressModel';
 import { isLevelCleared, masteryCountsOf, type MasteryCounts } from '@/lib/mastery';
 import { LadderBar } from '@/components/charts/LadderBar';
-import { lastAnswersForLevel } from '@/lib/nextStep';
+import { bestAnswersForLevel } from '@/lib/nextStep';
 import { useT } from '@/i18n/useT';
 import { worldName } from '@/i18n/curriculumNames';
 import { LevelTile } from './LevelTile';
@@ -27,7 +27,7 @@ export interface WorldSummary {
 export function summarizeWorld(world: World, progress: ProgressMap, sessions: readonly SessionResult[]): WorldSummary {
   const ids = [...new Set(world.levels.flatMap((level) => level.questionIds))];
   const cleared = world.levels.map((level) =>
-    isLevelCleared(level.questionIds, progress, lastAnswersForLevel(sessions, level.id)),
+    isLevelCleared(level.questionIds, progress, bestAnswersForLevel(sessions, level)),
   );
   return {
     questionCount: ids.length,

@@ -7,6 +7,8 @@ import {
   MOCK_TOTAL_QUESTIONS,
   buildMockPaper,
   buildMockResult,
+  mockDrillHref,
+  mockWrongIds,
   scoreMockPaper,
   type MockResponses,
 } from './mockExam';
@@ -134,5 +136,35 @@ describe('buildMockResult', () => {
     expect(result.total).toBe(MOCK_TOTAL_QUESTIONS);
     expect(result.durationMs).toBe(45 * 60_000);
     expect(result.answers).toHaveLength(MOCK_TOTAL_QUESTIONS);
+  });
+});
+
+describe('mockWrongIds / mockDrillHref', () => {
+  it('lists the wrong and the unanswered questions in paper order, for the ids drill', () => {
+    const paper = buildMockPaper(STATE, 7);
+    const [a, b, c, d] = paper;
+    if (a === undefined || b === undefined || c === undefined || d === undefined) throw new Error('short paper');
+    const wrongKey = (q: Question) => (['a', 'b', 'c', 'd'] as const).find((k) => k !== q.solution) ?? 'a';
+    const responses: MockResponses = Object.fromEntries(
+      paper.map((q) => [q.id, { chosen: q.solution, answeredAt: 1 }]),
+    );
+    const result = buildMockResult({
+      id: 'm',
+      state: STATE,
+      startedAt: 0,
+      finishedAt: 1,
+      paper,
+      responses: { ...responses, [b.id]: { chosen: wrongKey(b), answeredAt: 1 }, [d.id]: undefined },
+    });
+    expect(mockWrongIds(result)).toEqual([b.id, d.id]);
+    expect(mockDrillHref(result)).toBe(`/drill/run?scope=ids&ids=${b.id},${d.id}`);
+  });
+
+  it('offers no drill for a clean paper', () => {
+    const paper = buildMockPaper(STATE, 8);
+    const responses: MockResponses = Object.fromEntries(paper.map((q) => [q.id, { chosen: q.solution }]));
+    const result = buildMockResult({ id: 'm', state: STATE, startedAt: 0, finishedAt: 1, paper, responses });
+    expect(mockWrongIds(result)).toEqual([]);
+    expect(mockDrillHref(result)).toBeNull();
   });
 });

@@ -138,3 +138,34 @@ export function buildMockResult(input: BuildMockResultInput): MockResult {
     passed: score.passed,
   };
 }
+
+/**
+ * The questions a mock got wrong, unanswered ones included, in paper order and
+ * each once — for the review screen's "Drill the N you got wrong". Pair it with
+ * {@link mockDrillHref}.
+ *
+ * Reading a mock never writes progress: a mock is the exam under exam
+ * conditions, and its answers stay out of the scheduler and the ladder. The
+ * drill it links to is what records practice on those questions.
+ */
+export function mockWrongIds(result: Pick<MockResult, 'answers'>): readonly QuestionId[] {
+  const seen = new Set<QuestionId>();
+  const wrong: QuestionId[] = [];
+  for (const answer of result.answers) {
+    if (answer.correct || seen.has(answer.questionId)) continue;
+    seen.add(answer.questionId);
+    wrong.push(answer.questionId);
+  }
+  return wrong;
+}
+
+/**
+ * `/drill/run?scope=ids&ids=…` for the questions a mock got wrong, or `null`
+ * when it got none wrong (show no button then). The drill serves exactly
+ * these, in this order, untruncated — the same route the session summary's
+ * "Drill the N you missed" uses.
+ */
+export function mockDrillHref(result: Pick<MockResult, 'answers'>): string | null {
+  const ids = mockWrongIds(result);
+  return ids.length === 0 ? null : `/drill/run?scope=ids&ids=${ids.map(encodeURIComponent).join(',')}`;
+}

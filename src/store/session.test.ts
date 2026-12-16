@@ -130,27 +130,36 @@ describe('hint ladder', () => {
 });
 
 describe('hint cost reaching the app store', () => {
-  it('accumulates hintsUsed across attempts and permanently blocks three stars', async () => {
+  it('accumulates hintsUsed across attempts; a hinted answer resets the clean streak', async () => {
     const question = deck[0];
     expect(question).toBeDefined();
     if (question === undefined) return;
 
     const app = () => useAppStore.getState();
+    const t0 = Date.UTC(2026, 2, 1, 9, 0, 0);
 
-    // Correct, but it took two hints.
-    await app().answer(question.id, { correct: true, hintsUsed: 2 });
+    // Correct, but it took two hints: right, yet not a step towards mastery.
+    await app().answer(question.id, { correct: true, hintsUsed: 2 }, t0);
     expect(app().progress[question.id]?.hintsUsed).toBe(2);
-    expect(app().progress[question.id]?.consecutiveCorrect).toBe(1);
+    expect(app().progress[question.id]?.consecutiveCorrect).toBe(0);
 
-    // Correct again, clean this time. The streak reaches the mastery threshold…
-    await app().answer(question.id, { correct: true, hintsUsed: 0 });
+    // Two clean answers a day apart earn mastery back; the lifetime counter stays.
+    await app().answer(question.id, { correct: true, hintsUsed: 0 }, t0 + 60_000);
+    await app().answer(question.id, { correct: true, hintsUsed: 0 }, t0 + 60_000 + 86_400_000);
     const after = app().progress[question.id];
     expect(after?.consecutiveCorrect).toBe(2);
-    // …but the lifetime hint count is cumulative and never resets, so the
-    // question can never reach 'mastered'. That permanence is the whole point of
-    // making a hint a real trade rather than a free peek.
     expect(after?.hintsUsed).toBe(2);
-    expect(masteryOf(after)).not.toBe('mastered');
+    expect(masteryOf(after)).toBe('mastered');
+  });
+
+  it('records a retry through the store without counting it as a recall', async () => {
+    const question = deck[1];
+    if (question === undefined) return;
+    const app = () => useAppStore.getState();
+    await app().answer(question.id, { correct: false, hintsUsed: 0 }, 1_000);
+    await app().answer(question.id, { correct: true, hintsUsed: 0, retry: true }, 61_000);
+    expect(app().progress[question.id]?.seen).toBe(2);
+    expect(masteryOf(app().progress[question.id])).toBe('learning');
   });
 
   it('charges XP per hint but never drops a correct answer to zero', () => {

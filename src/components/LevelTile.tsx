@@ -86,7 +86,8 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
 
   const status = !cleared
     ? right < need
-      ? t('worlds.level.toClear', { count: need })
+      ? // What is still missing, not the bar itself: "4 more to clear" with 5 of 9 right.
+        t('worlds.level.toClear', { count: need - right })
       : // Enough right, but clearing also needs every question answered once.
         t('worlds.level.tryRest', { count: counts.new })
     : right >= need

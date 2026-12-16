@@ -3,12 +3,14 @@ import { STATE_CODES } from '@/data/states';
 import type { QuestionId, QuestionProgress } from '@/types';
 import { activeDeck, federalQuestions, stateQuestions } from './deck';
 import { emptyProgress, type ProgressMap } from './progressModel';
+import { DAY_MS } from './scheduler';
 import {
   OUT_OF,
   PASS_MARK,
-  READY_SCORE,
   bandFor,
+  isPredictedToPass,
   outlookFor,
+  retention,
   chanceAtLeast,
   drawnCorrectDistribution,
   estimatedSessionsToReady,
@@ -46,11 +48,43 @@ describe('questionProbability', () => {
     const base = { seen: 4, correct: 3, wrong: 1, lastSeen: T0, dueAt: T0 + 1 };
     const learning = questionProbability(prog({ ...base, consecutiveCorrect: 0 }));
     const familiar = questionProbability(prog({ ...base, consecutiveCorrect: 1 }));
-    const hinted = questionProbability(prog({ ...base, consecutiveCorrect: 2, hintsUsed: 1 }));
     const clean = questionProbability(prog({ ...base, consecutiveCorrect: 2 }));
     expect(learning).toBeLessThan(familiar);
-    expect(familiar).toBe(hinted); // hinted stays in the familiar band
-    expect(hinted).toBeLessThan(clean);
+    expect(familiar).toBeLessThan(clean);
+  });
+
+  it('does not age a question before it is due, and never without a clock', () => {
+    const p = prog({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: T0, dueAt: T0 + 3 * DAY_MS });
+    expect(questionProbability(p, T0 + 3 * DAY_MS)).toBe(questionProbability(p));
+    expect(questionProbability(p, T0 + 4 * DAY_MS)).toBeLessThan(questionProbability(p));
+  });
+
+  it('a mastered question left long overdue fades toward a guess, never below it', () => {
+    const p = prog({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: T0, dueAt: T0 + DAY_MS });
+    const fresh = questionProbability(p, T0);
+    const month = questionProbability(p, T0 + 31 * DAY_MS);
+    const decade = questionProbability(p, T0 + 3650 * DAY_MS);
+    expect(fresh).toBeGreaterThan(0.95);
+    // p = 1/4 + 3/4 * k * rho, with rho(31 days on a 1-day interval) ~ 0.39.
+    const k = (fresh - 0.25) / 0.75;
+    expect(month).toBeCloseTo(0.25 + 0.75 * k * retention(DAY_MS, 31 * DAY_MS), 10);
+    expect(month).toBeLessThan(0.6);
+    expect(decade).toBeGreaterThan(0.25);
+    expect(decade).toBeLessThan(0.35);
+  });
+
+  it('leaves a guess and a below-guess misconception alone', () => {
+    const wrong = prog({ seen: 30, correct: 0, wrong: 30, lastSeen: T0, dueAt: T0 + 1 });
+    expect(questionProbability(wrong, T0 + 100 * DAY_MS)).toBe(questionProbability(wrong));
+  });
+
+  it('retention: 1 until due, then the FSRS power curve relative to the due date', () => {
+    expect(retention(DAY_MS, DAY_MS)).toBe(1);
+    expect(retention(60_000, DAY_MS)).toBe(1); // stability is at least a day
+    expect(retention(DAY_MS, 3 * DAY_MS)).toBeCloseTo((1 + (19 / 81) * 3) ** -0.5 / 0.9, 10);
+    expect(retention(10 * DAY_MS, 20 * DAY_MS)).toBeCloseTo(retention(DAY_MS, 2 * DAY_MS), 10);
+    // A clock that cannot be read ages nothing, rather than turning the score into NaN.
+    expect(retention(DAY_MS, Number.NaN)).toBe(1);
   });
 
   it('pulls a mastered-but-historically-shaky question down', () => {
@@ -189,7 +223,7 @@ describe('estimatedSessionsToReady', () => {
 
   it('shrinks as the user improves', () => {
     const cold = estimatedSessionsToReady('BW', {}) ?? 0;
-    const warm = estimatedSessionsToReady('BW', mapFor(FEDERAL_IDS.slice(0, 150), mastered())) ?? 0;
+    const warm = estimatedSessionsToReady('BW', mapFor(FEDERAL_IDS.slice(0, 80), mastered())) ?? 0;
     expect(warm).toBeGreaterThan(0);
     expect(warm).toBeLessThan(cold);
   });
@@ -199,8 +233,43 @@ describe('estimatedSessionsToReady', () => {
       activeDeck('BW').map((q) => q.id),
       mastered(),
     );
-    expect(readinessScore('BW', progress).score).toBeGreaterThanOrEqual(READY_SCORE);
+    expect(isPredictedToPass(readinessScore('BW', progress).passChance)).toBe(true);
     expect(estimatedSessionsToReady('BW', progress)).toBeNull();
+  });
+
+  it('targets the same "ready" as the title: null exactly when the outlook says likely to pass', () => {
+    // Sweep the number of mastered federal questions across the boundary.
+    for (const n of [100, 120, 130, 140, 150, 160, 200]) {
+      const progress = mapFor(FEDERAL_IDS.slice(0, n), mastered());
+      const outlook = outlookFor(readinessScore('BW', progress).passChance);
+      const ready = outlook === 'likely' || outlook === 'veryLikely';
+      expect(estimatedSessionsToReady('BW', progress) === null).toBe(ready);
+    }
+  });
+
+  it('counts the sessions it takes to be predicted to pass, not to reach a score', () => {
+    const progress = mapFor(FEDERAL_IDS.slice(0, 100), mastered());
+    const estimate = estimatedSessionsToReady('BW', progress) ?? 0;
+    expect(estimate).toBeGreaterThan(0);
+    // Mastering about estimate × 5 more questions (best payoff first) is ready;
+    // about half that is not.
+    const state = stateQuestions('BW').map((q) => q.id);
+    const more = (count: number) => {
+      const extra = [...state, ...FEDERAL_IDS.slice(100)].slice(0, count);
+      return { ...progress, ...mapFor(extra, mastered()) };
+    };
+    expect(isPredictedToPass(readinessScore('BW', more(estimate * 5)).passChance)).toBe(true);
+    expect(isPredictedToPass(readinessScore('BW', more(Math.floor((estimate * 5) / 2))).passChance)).toBe(false);
+  });
+
+  it('ages the estimate with the clock: a month off makes it longer', () => {
+    const progress = mapFor(
+      FEDERAL_IDS.slice(0, 150),
+      prog({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: T0, dueAt: T0 + DAY_MS }),
+    );
+    const now = estimatedSessionsToReady('BW', progress, T0) ?? 0;
+    const later = estimatedSessionsToReady('BW', progress, T0 + 30 * DAY_MS) ?? 0;
+    expect(later).toBeGreaterThan(now);
   });
 });
 
@@ -301,6 +370,16 @@ describe('pass chance', () => {
     expect(nearMark).not.toBeNull();
     expect(nearMark!).toBeGreaterThan(0.3);
     expect(nearMark!).toBeLessThan(0.7);
+  });
+});
+
+describe('isPredictedToPass', () => {
+  it('is the likely / very likely outlook', () => {
+    expect(isPredictedToPass(0.75)).toBe(true);
+    expect(isPredictedToPass(0.7499)).toBe(false);
+    for (const chance of [0, 0.1, 0.4, 0.7499, 0.75, 0.9, 0.95, 1]) {
+      expect(isPredictedToPass(chance)).toBe(['likely', 'veryLikely'].includes(outlookFor(chance)));
+    }
   });
 });
 

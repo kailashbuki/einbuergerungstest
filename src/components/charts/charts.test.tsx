@@ -169,7 +169,7 @@ describe('MasteryOverview', () => {
 
   it('says what each step means for a screen reader', () => {
     renderChart(<MasteryOverview counts={counts} />);
-    expect(screen.getByText(/Right twice in a row, without hints/)).toHaveClass('sr-only');
+    expect(screen.getByText(/Right twice in a row without hints/)).toHaveClass('sr-only');
     expect(screen.getByText(/Never answered/)).toHaveClass('sr-only');
   });
 });

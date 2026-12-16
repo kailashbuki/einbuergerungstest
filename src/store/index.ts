@@ -84,7 +84,12 @@ export interface AppState {
   patchSettings(patch: Partial<Settings>): Promise<void>;
   switchState(state: StateCode): Promise<void>;
 
-  answer(questionId: QuestionId, input: { correct: boolean; hintsUsed: number }, now?: number): Promise<QuestionProgress>;
+  /** `retry`: the same-session retry of a question just missed — recorded, but not a recall (see `recordAnswer`). */
+  answer(
+    questionId: QuestionId,
+    input: { correct: boolean; hintsUsed: number; retry?: boolean },
+    now?: number,
+  ): Promise<QuestionProgress>;
   toggleFlag(questionId: QuestionId, now?: number): Promise<void>;
   setNote(questionId: QuestionId, note: string, now?: number): Promise<void>;
 
@@ -254,7 +259,12 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   async answer(questionId, input, now = Date.now()) {
     const prev = get().progress[questionId];
-    const next = recordAnswer(prev, { correct: input.correct, hintsUsed: input.hintsUsed, now });
+    const next = recordAnswer(prev, {
+      correct: input.correct,
+      hintsUsed: input.hintsUsed,
+      retry: input.retry === true,
+      now,
+    });
 
     await putQuestionProgress(questionId, next);
     localWrites += 1;

@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { AnswerRecord, Question, QuestionId, QuestionProgress } from '@/types';
 import { activeDeck } from './deck';
-import { emptyProgress, type ProgressMap } from './progressModel';
+import { emptyProgress, recordAnswer, type ProgressMap } from './progressModel';
+import { DAY_MS, MINUTE_MS } from './scheduler';
 import {
   CLEAR_THRESHOLD,
   categoryStrength,
+  isCleanAnswer,
   isLevelCleared,
+  sessionTally,
   untriedCount,
   levelProgressPercent,
   masteryCounts,
@@ -76,9 +79,36 @@ describe('masteryOf', () => {
     expect(masteryOf(streak(7))).toBe('mastered');
   });
 
-  it('keeps a hinted-but-twice-correct question at familiar, NOT mastered', () => {
-    expect(masteryOf(streak(2, 1))).toBe('familiar');
-    expect(masteryOf(streak(9, 1))).toBe('familiar');
+  it('reads the clean streak, not the lifetime hint counter: a hint long ago does not block mastery', () => {
+    expect(masteryOf(streak(2, 1))).toBe('mastered');
+    expect(masteryOf(streak(1, 4))).toBe('familiar');
+  });
+
+  /** Folds answers `(correct, hints, at)` through the real `recordAnswer`. */
+  const play = (...steps: readonly (readonly [boolean, number, number])[]): QuestionProgress | undefined =>
+    steps.reduce<QuestionProgress | undefined>(
+      (p, [correct, hintsUsed, now]) => recordAnswer(p, { correct, hintsUsed, now }),
+      undefined,
+    );
+
+  it('a hinted answer resets the streak; two later clean answers, a day apart, earn mastery back', () => {
+    const mastered = play([true, 0, T0], [true, 0, T0 + DAY_MS]);
+    expect(masteryOf(mastered)).toBe('mastered');
+    const hinted = recordAnswer(mastered, { correct: true, hintsUsed: 1, now: T0 + 3 * DAY_MS });
+    expect(masteryOf(hinted)).toBe('learning');
+    const once = recordAnswer(hinted, { correct: true, hintsUsed: 0, now: T0 + 4 * DAY_MS });
+    expect(masteryOf(once)).toBe('familiar');
+    expect(masteryOf(recordAnswer(once, { correct: true, hintsUsed: 0, now: T0 + 5 * DAY_MS }))).toBe('mastered');
+  });
+
+  it('is not mastered ten minutes after first sight: the second clean answer must come about a day later', () => {
+    expect(masteryOf(play([true, 0, T0], [true, 0, T0 + 10 * MINUTE_MS]))).toBe('familiar');
+    expect(masteryOf(play([true, 0, T0], [true, 0, T0 + 10 * MINUTE_MS], [true, 0, T0 + 2 * DAY_MS]))).toBe('mastered');
+  });
+
+  it('an answer picked after the answer was shown is a miss', () => {
+    expect(masteryOf(play([true, 3, T0]))).toBe('learning');
+    expect(masteryOf(play([true, 0, T0], [true, 3, T0 + DAY_MS]))).toBe('learning');
   });
 });
 
@@ -92,7 +122,7 @@ describe('masteryCounts', () => {
     const progress: ProgressMap = {
       [levelId(0)]: prog({ seen: 1, wrong: 1, lastSeen: T0 }),
       [levelId(1)]: streak(1),
-      [levelId(2)]: streak(2, 4),
+      [levelId(2)]: streak(1, 4),
       [levelId(3)]: streak(2),
       [levelId(4)]: streak(5),
     };
@@ -148,18 +178,69 @@ describe('levelProgressPercent / isLevelCleared', () => {
     // A pass over every question, 8 right: cleared.
     const pass = LEVEL.map((id, i) => answer(id, i < 8));
     expect(isLevelCleared(LEVEL, {}, pass)).toBe(true);
-    expect(isLevelCleared(LEVEL, {}, LEVEL.map((id, i) => answer(id, i < 6)))).toBe(false);
+    expect(
+      isLevelCleared(
+        LEVEL,
+        {},
+        LEVEL.map((id, i) => answer(id, i < 6)),
+      ),
+    ).toBe(false);
     // 8 right but 2 never reached: not cleared.
-    expect(isLevelCleared(LEVEL, {}, LEVEL.slice(0, 8).map((id) => answer(id, true)))).toBe(false);
+    expect(
+      isLevelCleared(
+        LEVEL,
+        {},
+        LEVEL.slice(0, 8).map((id) => answer(id, true)),
+      ),
+    ).toBe(false);
+  });
+});
+
+describe('session counting', () => {
+  const rec = (questionId: QuestionId, correct: boolean, hintsUsed = 0): AnswerRecord => ({
+    questionId,
+    chosen: correct ? 'a' : 'b',
+    correct,
+    hintsUsed,
+    ms: 1000,
+  });
+
+  it('a clean answer is right; hinted or copied ones are not', () => {
+    expect(isCleanAnswer(rec('x', true))).toBe(true);
+    expect(isCleanAnswer(rec('x', true, 1))).toBe(false);
+    expect(isCleanAnswer(rec('x', true, 3))).toBe(false);
+    expect(isCleanAnswer(rec('x', false))).toBe(false);
+  });
+
+  it('counts questions, not attempts: a missed question retried right is still missed', () => {
+    const [a, b, c, d] = [levelId(0), levelId(1), levelId(2), levelId(3)];
+    const answers = [rec(a, true), rec(b, false), rec(c, true, 3), rec(d, true), rec(b, true)];
+    expect(sessionTally(answers)).toEqual({ total: 4, right: 2, missedIds: [b, c] });
+  });
+
+  it('a retry does not help a pass clear the level', () => {
+    // 6 right, 4 wrong then right on retry: 60%, not 100%.
+    const answers = [...LEVEL.map((id, i) => answer(id, i < 6)), ...LEVEL.slice(6).map((id) => answer(id, true))];
+    expect(isLevelCleared(LEVEL, {}, answers)).toBe(false);
+  });
+
+  it('answers copied after the answer was shown do not clear a level', () => {
+    const answers = LEVEL.map((id, i) => rec(id, true, i < 4 ? 3 : 0));
+    expect(isLevelCleared(LEVEL, {}, answers)).toBe(false);
+    expect(
+      isLevelCleared(
+        LEVEL,
+        {},
+        LEVEL.map((id, i) => rec(id, true, i < 3 ? 3 : 0)),
+      ),
+    ).toBe(true);
   });
 });
 
 describe('categoryStrength', () => {
   it('returns every category present in the deck, weakest first', () => {
     const rows = categoryStrength(DECK, {});
-    expect(rows.map((r) => r.category).sort()).toEqual(
-      [...new Set(DECK.map((q) => q.category))].sort(),
-    );
+    expect(rows.map((r) => r.category).sort()).toEqual([...new Set(DECK.map((q) => q.category))].sort());
     expect(rows.every((r) => r.strength === 0)).toBe(true);
     // All equally weak, so the tiebreak puts the biggest category first.
     expect(rows[0]?.category).toBe('general');
