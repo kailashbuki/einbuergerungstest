@@ -85,6 +85,25 @@ describe('the app name in the header', () => {
     expect(useAppStore.getState().sessions).toHaveLength(0);
   });
 
+  it('does not ask when nothing has been answered yet: there is nothing to lose', async () => {
+    const router = renderApp(`/level/${level.id}`);
+    await screen.findByText(questions[0]!.question);
+    fireEvent.click(dashboardTab());
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    expect(screen.queryByTestId('leave-confirm')).toBeNull();
+    expect(useAppStore.getState().sessions).toHaveLength(0);
+  });
+
+  it('the bar’s “‹ Learn” asks once, records, and lands on Learn without a second question', async () => {
+    const router = renderApp(`/level/${level.id}`);
+    await answerFirst();
+    fireEvent.click(screen.getByTestId('session-back'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Leave' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/worlds'));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    await waitFor(() => expect(useAppStore.getState().sessions).toHaveLength(1));
+  });
+
   it('on leaving, goes home and records what was answered, like ending the session', async () => {
     const router = renderApp(`/level/${level.id}`);
     await answerFirst();

@@ -16,25 +16,27 @@
 //     `SessionResult` containing exactly the answers that were given — never the
 //     unanswered remainder, and never nothing at all.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FlagButton } from '@/components/FlagButton';
 import { QuestionCard } from '@/components/QuestionCard';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { rightBreakdown } from '@/components/LevelTile';
+import { useDocumentTitle } from '@/components/useDocumentTitle';
 import { useT } from '@/i18n/useT';
 import { levelName, worldName } from '@/i18n/curriculumNames';
 import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
 import { allLevels, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
+import { levelProgress } from '@/lib/nextStep';
 import type { StateCode } from '@/data/states';
 import { CLEAR_THRESHOLD, isLevelCleared, masteryCountsOf, masteryOf, sessionTally } from '@/lib/mastery';
 import { LadderBar } from '@/components/charts/LadderBar';
 import type { ProgressMap } from '@/lib/progressModel';
 import { DEFAULT_DRILL_SIZE, buildDrill, buildNemesis, dueForReview, seededRng } from '@/lib/scheduler';
-import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
+import { useActiveState, useAppStore, useHydrated, useProgress, useSessions } from '@/store';
 import { canRequeue, currentSlot, currentStreak, sessionAnswers, useSessionStore, xpFor } from '@/store/session';
 import type { Level, OptionKey, Question, QuestionId, SessionResult } from '@/types';
 
@@ -246,21 +248,6 @@ export default function Session(): ReactNode {
     return map;
   }, [activeState, t]);
 
-  // The session bar is sticky; the pinned question sits right under it.
-  const [pinTop, setPinTop] = useState<number | null>(null);
-  const barObserver = useRef<ResizeObserver | null>(null);
-  const barRef = useCallback((el: HTMLElement | null) => {
-    barObserver.current?.disconnect();
-    barObserver.current = null;
-    if (el === null) return;
-    const measure = (): void => setPinTop(Math.round(el.getBoundingClientRect().height));
-    measure();
-    if (typeof ResizeObserver !== 'undefined') {
-      barObserver.current = new ResizeObserver(measure);
-      barObserver.current.observe(el);
-    }
-  }, []);
-
   /* ─────────────────────────── queue construction ────────────────────────── */
   const size = parseSize(search.get('size'));
   const idsParam = search.get('ids');
@@ -412,32 +399,48 @@ export default function Session(): ReactNode {
   const onReveal = useCallback(() => useSessionStore.getState().revealOptions(), []);
   const onNext = useCallback(() => useSessionStore.getState().advance(), []);
   const onRequeue = useCallback(() => useSessionStore.getState().requeueCurrent(), []);
+  // Pausing swaps the question for a Resume button, so focus would drop to
+  // <body>. Instead it follows the toggle: to Resume on pause, back to Pause on
+  // resume. Only after a toggle, never on the first render.
+  const pauseButtonRef = useRef<HTMLButtonElement>(null);
+  const resumeButtonRef = useRef<HTMLButtonElement>(null);
+  const focusAfterToggleRef = useRef(false);
   const onPauseToggle = useCallback(() => {
     const state = useSessionStore.getState();
+    focusAfterToggleRef.current = true;
     if (state.paused) state.resume();
     else state.pause();
   }, []);
+  useEffect(() => {
+    if (!focusAfterToggleRef.current) return;
+    focusAfterToggleRef.current = false;
+    (paused ? resumeButtonRef : pauseButtonRef).current?.focus();
+  }, [paused]);
 
-  /* ─────────────────────────── quit / pause ─────────────────────────────── */
+  /* ─────────────────────────────── leaving ──────────────────────────────── */
 
-  const [confirmQuit, setConfirmQuit] = useState(false);
+  // "‹ Learn" in the bar goes to Learn, as it says. With answers given it asks
+  // first, then records them (the same record finishing would write) on the way
+  // out; with none there is nothing to lose and nothing to ask.
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const fallbackHref = '/worlds';
 
   // Set when the runner itself navigates away, so the leave guard lets it pass.
   const leavingRef = useRef(false);
 
-  const doQuit = useCallback(() => {
-    const state = useSessionStore.getState();
-    setConfirmQuit(false);
-    if (sessionAnswers(state).length === 0) {
-      leavingRef.current = true;
-      navigate(fallbackHref);
-      return;
-    }
-    // Finishing (rather than navigating away) is what guarantees the commit
-    // effect runs and the partial session is recorded.
-    state.finish();
-  }, [navigate, fallbackHref]);
+  const leaveToLearn = useCallback(() => {
+    setConfirmLeave(false);
+    commitSession();
+    leavingRef.current = true;
+    navigate(fallbackHref);
+  }, [commitSession, navigate, fallbackHref]);
+
+  const onBack = useCallback(() => {
+    if (sessionAnswers(useSessionStore.getState()).length === 0) leaveToLearn();
+    else setConfirmLeave(true);
+  }, [leaveToLearn]);
+
+  useDocumentTitle(mode === 'learn' && level === undefined ? t('session.levelNotFound.title') : title);
 
   /* ───────────────────────────── rendering ─────────────────────────────── */
 
@@ -446,10 +449,11 @@ export default function Session(): ReactNode {
   }
 
   if (mode === 'learn' && level === undefined) {
+    // A stale or hand-edited link: say so, rather than pretend it is empty.
     return (
-      <Shell title={t('level.title', { name: levelId ?? '' })}>
-        <p className="text-fg-muted">{t('drill.empty')}</p>
-        <Link to="/worlds" className="text-accent underline">
+      <Shell title={t('session.levelNotFound.title')} testId="level-not-found">
+        <p className="text-[15px] text-fg-muted">{t('session.levelNotFound.desc')}</p>
+        <Link to={fallbackHref} className={buttonClassName('primary', 'w-full font-semibold')}>
           {t('done.backToWorlds')}
         </Link>
       </Shell>
@@ -466,12 +470,19 @@ export default function Session(): ReactNode {
   }
 
   if (slots.length === 0) {
+    // Each empty drill says why it is empty, and where to go instead.
+    const offerEverything = scope !== 'flagged' && scope !== 'all';
     return (
-      <Shell title={title}>
-        <p className="text-fg-muted">{t('drill.empty')}</p>
-        <Link to={fallbackHref} className="text-accent underline">
+      <Shell title={title} testId="drill-empty">
+        <p className="text-[15px] text-fg-muted">{t(emptyMessageKey(scope))}</p>
+        <Link to={fallbackHref} className={buttonClassName('primary', 'w-full font-semibold')}>
           {t('done.backToWorlds')}
         </Link>
+        {offerEverything ? (
+          <Link to="/drill/run?scope=all" className={buttonClassName('secondary', 'w-full')}>
+            {t('learn.everything')}
+          </Link>
+        ) : null}
       </Shell>
     );
   }
@@ -480,6 +491,7 @@ export default function Session(): ReactNode {
     return (
       <Summary
         level={level}
+        title={title}
         onAgain={() => {
           committedRef.current = false;
           setReplay((n) => n + 1);
@@ -503,21 +515,18 @@ export default function Session(): ReactNode {
   return (
     // 5.5rem ≈ the floating nav, so the card's own `mt-auto` Next row lands just
     // above it rather than behind it. The app header is hidden on this screen.
-    <div
-      className="flex min-h-[calc(100dvh-5.5rem)] flex-col gap-3 px-4 pb-2"
-      style={pinTop === null ? undefined : ({ '--pin-top': `${pinTop}px` } as CSSProperties)}
-    >
+    <div className="flex min-h-[calc(100dvh-5.5rem)] flex-col gap-3 px-4 pb-2">
+      {/* The only sticky part: navigation and progress, a fixed ~80px. */}
       <header
-        ref={barRef}
         data-testid="session-bar"
         className="sticky top-0 z-30 -mx-4 space-y-2 bg-surface px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]"
       >
         <div className="flex items-center gap-1">
-          {/* Back to Learn, through the same "end session?" question as before. */}
+          {/* Back to Learn: named by what it shows, and it goes where it says. */}
           <button
             type="button"
-            onClick={() => setConfirmQuit(true)}
-            aria-label={t('session.quit')}
+            onClick={onBack}
+            data-testid="session-back"
             className="-ms-2 inline-flex min-h-touch shrink-0 items-center rounded-lg pe-2 text-[17px] text-accent"
           >
             <svg
@@ -533,19 +542,21 @@ export default function Session(): ReactNode {
             >
               <path d="M15 5l-7 7 7 7" />
             </svg>
-            <span aria-hidden="true">{t('nav.worlds')}</span>
+            <span>{t('nav.worlds')}</span>
           </button>
           <h1 className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold text-fg">{title}</h1>
-          <span className="flex shrink-0 items-center">
-            {/* While paused the centred Resume below is the only resume control:
-                two buttons with the same accessible name would be ambiguous to a
-                screen reader and pointless to everyone else. */}
-            {!paused ? (
-              <IconTextButton label={t('session.pause')} onClick={onPauseToggle}>
-                <path d="M9 6v12M15 6v12" />
-              </IconTextButton>
-            ) : null}
-            {!paused ? <FlagButton questionId={question.id} /> : null}
+          {/* While paused the centred Resume below is the only resume control: two
+              buttons with the same name would be ambiguous. Pause and Flag stay in
+              the layout, only hidden (and so out of the tab order and the
+              accessibility tree), so the title does not shift when they go. */}
+          <span
+            className={['flex shrink-0 items-center', paused ? 'invisible' : ''].join(' ')}
+            data-testid="session-tools"
+          >
+            <IconTextButton ref={pauseButtonRef} label={t('session.pause')} onClick={onPauseToggle}>
+              <path d="M9 6v12M15 6v12" />
+            </IconTextButton>
+            <FlagButton questionId={question.id} />
           </span>
         </div>
 
@@ -586,7 +597,11 @@ export default function Session(): ReactNode {
       </header>
 
       <LeaveConfirm
-        shouldBlock={() => !leavingRef.current && !useSessionStore.getState().finished}
+        // Nothing answered, nothing to lose: no question to ask either.
+        shouldBlock={() => {
+          const state = useSessionStore.getState();
+          return !leavingRef.current && !state.finished && sessionAnswers(state).length > 0;
+        }}
         title={t('session.leave.title')}
         message={t('session.leave.saved')}
         leaveLabel={t('session.leave')}
@@ -594,14 +609,15 @@ export default function Session(): ReactNode {
         onLeave={commitSession}
       />
 
-      {confirmQuit ? (
+      {/* The same question, in the same words, as leaving by the bottom nav. */}
+      {confirmLeave ? (
         <ConfirmDialog
-          label={t('session.quit')}
-          message={t('session.quit.confirm')}
-          confirmLabel={t('session.quit')}
+          title={t('session.leave.title')}
+          message={t('session.leave.saved')}
+          confirmLabel={t('session.leave')}
           cancelLabel={t('session.quit.keepGoing')}
-          onConfirm={doQuit}
-          onCancel={() => setConfirmQuit(false)}
+          onConfirm={leaveToLearn}
+          onCancel={() => setConfirmLeave(false)}
           testId="quit-confirm"
         />
       ) : null}
@@ -609,9 +625,12 @@ export default function Session(): ReactNode {
       {paused ? (
         // The question leaves the DOM while paused: a "pause" that leaves the
         // answer on screen is not a pause.
-        <section className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <p className="text-fg-muted">{t('q.progress', { current, total })}</p>
-          <Button onClick={onPauseToggle}>{t('session.resume')}</Button>
+        // Where you are is already in the bar ("1 of 10"); this only says paused.
+        <section className="flex flex-1 flex-col items-center justify-center gap-3 text-center" data-testid="paused">
+          <p className="text-[17px] font-semibold text-fg">{t('session.paused')}</p>
+          <Button ref={resumeButtonRef} onClick={onPauseToggle} className="min-w-[10rem] font-semibold">
+            {t('session.resume')}
+          </Button>
         </section>
       ) : (
         <QuestionCard
@@ -651,16 +670,19 @@ export default function Session(): ReactNode {
 
 /** A 44px icon button whose name is spoken, not shown. */
 function IconTextButton({
+  ref,
   label,
   onClick,
   children,
 }: {
+  readonly ref?: Ref<HTMLButtonElement>;
   readonly label: string;
   readonly onClick: () => void;
   readonly children: ReactNode;
 }): ReactNode {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       aria-label={label}
@@ -683,10 +705,34 @@ function IconTextButton({
   );
 }
 
-function Shell({ title, children }: { readonly title: string; readonly children: ReactNode }): ReactNode {
+/** Why a drill has nothing in it, per scope. */
+function emptyMessageKey(scope: DrillScope): string {
+  switch (scope) {
+    case 'due':
+    case 'new':
+    case 'missed':
+    case 'nemesis':
+    case 'flagged':
+    case 'ids':
+      return `session.empty.${scope}`;
+    default:
+      return 'session.empty.other';
+  }
+}
+
+/** A screen with no question on it: a large title, a line of text, the way on. */
+function Shell({
+  title,
+  testId,
+  children,
+}: {
+  readonly title: string;
+  readonly testId?: string;
+  readonly children: ReactNode;
+}): ReactNode {
   return (
-    <div className="flex flex-col gap-3 p-4">
-      <h1 className="text-xl font-semibold text-fg">{title}</h1>
+    <div className="flex flex-col gap-3 px-4 pt-6" data-testid={testId}>
+      <h1 className="text-[34px] font-bold leading-tight text-fg">{title}</h1>
       {children}
     </div>
   );
@@ -696,6 +742,8 @@ function Shell({ title, children }: { readonly title: string; readonly children:
 
 interface SummaryProps {
   readonly level: Level | undefined;
+  /** The level's or drill's name, as in the session bar. */
+  readonly title: string;
   readonly onAgain: () => void;
 }
 
@@ -704,84 +752,153 @@ interface SummaryProps {
  * next step. Recomputed from live progress plus this run's answers, so the ladder
  * and the "cleared" verdict match what the world map will show a second later.
  */
-function Summary({ level, onAgain }: SummaryProps): ReactNode {
+function Summary({ level, title, onAgain }: SummaryProps): ReactNode {
   const { t, formatPercent } = useT();
   const progress = useProgress();
+  const sessions = useSessions();
   const activeState = useActiveState();
   const state = useSessionStore();
 
+  // The counts, each from one named place, so a change to what counts as
+  // "missed" or "cleared" lands here and nowhere in the markup below.
   const answers = sessionAnswers(state);
   // By question, not by attempt, and only clean answers are right: a miss put
   // right on its retry, a hinted answer or one copied after "Show the answer"
   // is missed — exactly what the ladder below moves to Missed.
-  const { right: correct, total, missedIds: missed } = sessionTally(answers);
-  const accuracy = total === 0 ? 0 : correct / total;
-  const xp = xpFor(answers);
+  const { right: correctAnswers, total: answeredCount, missedIds } = sessionTally(answers);
+  const accuracy = answeredCount === 0 ? 0 : correctAnswers / answeredCount;
+  const xpEarned = xpFor(answers);
+  const perfect = answeredCount > 0 && correctAnswers === answeredCount;
 
   const levelCounts = level !== undefined ? masteryCountsOf(level.questionIds, progress) : null;
   const cleared =
     level !== undefined ? isLevelCleared(level.questionIds, progress, answers) : accuracy >= CLEAR_THRESHOLD;
-  const upcoming = level !== undefined && activeState !== null ? nextLevel(activeState, level.id) : undefined;
 
-  return (
-    <div className="flex flex-col gap-4 p-4">
-      <header>
-        <h1 className="text-2xl font-semibold text-fg">{t('done.title')}</h1>
-        {/* aria-live so the result is announced when it replaces the question. */}
-        <div aria-live="polite" className="mt-1 space-y-1">
-          <p className="text-base text-fg">{t('done.score', { correct, total })}</p>
-          <p className="text-sm text-fg-muted">{t('done.accuracy', { percent: formatPercent(accuracy) })}</p>
-          <p className="text-sm text-accent">{t('done.xpEarned', { count: xp })}</p>
-        </div>
-      </header>
+  // "Next level" follows the map's recommendation (the first uncleared level
+  // after the furthest cleared one). This session may not be in `sessions` yet,
+  // so a recommendation of the level just cleared falls back to the next one.
+  const recommended =
+    level !== undefined && activeState !== null
+      ? levelProgress(activeState, progress, sessions).recommended
+      : undefined;
+  const upcoming =
+    level === undefined || activeState === null
+      ? undefined
+      : recommended !== undefined && recommended.id !== level.id
+        ? recommended
+        : nextLevel(activeState, level.id);
 
-      {total > 0 && correct === total ? (
-        <p className="rounded-2xl border border-correct bg-correct/10 p-3 text-fg">{t('done.perfect')}</p>
-      ) : null}
+  const drillMissedHref = `/drill/run?scope=ids&ids=${missedIds.join(',')}`;
+  const drillMissedLabel = t('done.drillMistakes', { count: missedIds.length });
 
-      {level !== undefined && levelCounts !== null ? (
-        <section className="space-y-1 rounded-xl bg-surface-raised p-3">
-          <LadderBar counts={levelCounts} tick={CLEAR_THRESHOLD} size="sm" />
-          <p className="pt-1 text-sm tabular-nums text-fg" data-testid="summary-right">
-            {rightBreakdown(t, levelCounts, level.questionIds.length)}
-          </p>
-          <p className="text-sm text-fg-muted">
-            {cleared ? t('done.cleared') : t('done.notCleared', { percent: formatPercent(CLEAR_THRESHOLD) })}
-          </p>
-        </section>
-      ) : (
-        <p className="text-sm text-fg-muted">{formatPercent(accuracy)}</p>
-      )}
+  // Exactly one primary action. A cleared level moves on; a level not cleared
+  // yet goes after what was missed (or again, if nothing was); a drill goes
+  // after what was missed, or back to Learn.
+  type Action = 'next' | 'drillMissed' | 'again' | 'learn';
+  const primary: Action =
+    level !== undefined
+      ? cleared && upcoming !== undefined
+        ? 'next'
+        : missedIds.length > 0
+          ? 'drillMissed'
+          : cleared
+            ? 'learn'
+            : 'again'
+      : missedIds.length > 0
+        ? 'drillMissed'
+        : 'learn';
+  // Then the rest, most useful first: moving on once cleared, practising otherwise.
+  const order: readonly Action[] = cleared ? ['next', 'drillMissed', 'again'] : ['drillMissed', 'again', 'next'];
+  const secondary: Action[] = order.filter(
+    (action) =>
+      action !== primary &&
+      (action !== 'next' || upcoming !== undefined) &&
+      (action !== 'drillMissed' || missedIds.length > 0),
+  );
 
-      <nav className="flex flex-col gap-2">
-        {upcoming !== undefined ? (
-          <Link
-            to={`/level/${upcoming.id}`}
-            className="inline-flex min-h-touch items-center justify-center rounded-xl bg-accent px-5 py-3 text-base font-medium text-accent-fg"
-          >
+  const renderAction = (action: Action, variant: 'primary' | 'secondary'): ReactNode => {
+    const cls = buttonClassName(variant, ['w-full', variant === 'primary' ? 'font-semibold' : ''].join(' '));
+    switch (action) {
+      case 'next':
+        return (
+          <Link key={action} to={`/level/${upcoming!.id}`} className={cls} data-action="next">
             {t('done.nextLevel')}
           </Link>
-        ) : null}
-
-        {missed.length > 0 ? (
-          <Link
-            to={`/drill/run?scope=ids&ids=${missed.join(',')}`}
-            className="inline-flex min-h-touch items-center justify-center rounded-xl border border-line px-5 py-3 text-base font-medium text-fg"
+        );
+      case 'drillMissed':
+        return (
+          <Link key={action} to={drillMissedHref} className={cls} data-action="drillMissed">
+            {drillMissedLabel}
+          </Link>
+        );
+      case 'again':
+        return (
+          <Button
+            key={action}
+            variant={variant}
+            onClick={onAgain}
+            className={['w-full', variant === 'primary' ? 'font-semibold' : ''].join(' ')}
+            data-action="again"
           >
-            {t('done.drillMistakes', { count: missed.length })}
+            {t('done.again')}
+          </Button>
+        );
+      case 'learn':
+        return (
+          <Link key={action} to="/worlds" className={cls} data-action="learn">
+            {t('done.backToWorlds')}
+          </Link>
+        );
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-5 px-4 pb-6 pt-6 md:mx-auto md:w-full md:max-w-xl" data-testid="summary">
+      <header>
+        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('done.title')}</h1>
+        <p className="mt-0.5 text-[15px] text-fg-muted">{title}</p>
+      </header>
+
+      {/* aria-live so the result is announced when it replaces the question. */}
+      <section aria-live="polite" className="space-y-3 rounded-xl bg-surface-raised p-4" data-testid="summary-card">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[22px] font-semibold tabular-nums text-fg" data-testid="summary-score">
+            {t('done.score', { correct: correctAnswers, total: answeredCount })}
+          </p>
+          <p className="shrink-0 text-[15px] font-semibold text-accent">{t('done.xpEarned', { count: xpEarned })}</p>
+        </div>
+
+        {level !== undefined && levelCounts !== null ? (
+          <div className="space-y-1.5">
+            <LadderBar counts={levelCounts} tick={CLEAR_THRESHOLD} size="sm" />
+            <p className="text-sm tabular-nums text-fg" data-testid="summary-right">
+              {rightBreakdown(t, levelCounts, level.questionIds.length)}
+            </p>
+          </div>
+        ) : (
+          // A drill has no ladder; its accuracy is the one figure, said once.
+          <p className="text-[15px] tabular-nums text-fg-muted" data-testid="summary-accuracy">
+            {t('done.accuracy', { percent: formatPercent(accuracy) })}
+          </p>
+        )}
+
+        {perfect ? (
+          <p className="text-[15px] font-medium text-correct">{t('done.perfect')}</p>
+        ) : level !== undefined ? (
+          <p className={['text-[15px]', cleared ? 'font-medium text-correct' : 'text-fg-muted'].join(' ')}>
+            {cleared ? t('done.cleared') : t('done.notCleared', { percent: formatPercent(CLEAR_THRESHOLD) })}
+          </p>
+        ) : null}
+      </section>
+
+      <nav aria-label={t('done.next')} className="flex flex-col gap-2">
+        {renderAction(primary, 'primary')}
+        {secondary.map((action) => renderAction(action, 'secondary'))}
+        {primary !== 'learn' ? (
+          <Link to="/worlds" className={buttonClassName('ghost', 'w-full text-fg-muted')} data-action="learn">
+            {t('done.backToWorlds')}
           </Link>
         ) : null}
-
-        <Button variant="secondary" onClick={onAgain}>
-          {t('done.again')}
-        </Button>
-
-        <Link
-          to="/worlds"
-          className="inline-flex min-h-touch items-center justify-center rounded-xl px-5 py-3 text-base font-medium text-fg-muted"
-        >
-          {t('done.backToWorlds')}
-        </Link>
       </nav>
     </div>
   );

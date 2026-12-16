@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
 import { FeedbackPanel, verdictText } from '@/components/FeedbackPanel';
 import { FlagButton } from '@/components/FlagButton';
 import { HintPanel } from '@/components/HintPanel';
 import { NoteEditor, NoteGlyph } from '@/components/NoteEditor';
 import { Button } from '@/components/ui/Button';
+import { modalIsOpen } from '@/components/ui/modal';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { asset } from '@/config/paths';
 import { activeTranslationLocale } from '@/i18n/dir';
@@ -142,31 +143,6 @@ export interface QuestionCardProps {
  * options are not merely visually hidden — they are absent from the DOM, so
  * neither a screen reader nor a curious tab press can leak them.
  */
-/** True while `ref` sits at its sticky offset, i.e. the page has scrolled past it. */
-function useIsStuck(ref: RefObject<HTMLElement | null>): boolean {
-  const [stuck, setStuck] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (el === null) return;
-    const check = () => {
-      const top = parseFloat(getComputedStyle(el).top);
-      // The element's own resting spot is below its offset; once scrolled up to
-      // the offset it stops there, and its natural flow position (the parent's
-      // top) has moved above it.
-      const parentTop = el.parentElement?.getBoundingClientRect().top ?? 0;
-      setStuck(Number.isFinite(top) && parentTop < top - 1);
-    };
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
-    };
-  }, [ref]);
-  return stuck;
-}
-
 export function QuestionCard({
   question,
   hintsUsed = 0,
@@ -213,10 +189,7 @@ export function QuestionCard({
   const [noteOpenFor, setNoteOpenFor] = useState<string | null>(null);
   const noteToolRef = useRef<HTMLButtonElement>(null);
 
-  // Whether the pinned question has reached the header, so it can take an edge
-  // and cap its height only then (unstuck, it reads as part of the page).
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const stuck = useIsStuck(stickyRef);
+  const nextRef = useRef<HTMLButtonElement>(null);
   const panel = isPanelQuestion(question);
 
   /* ─────────────────────────────── hints ────────────────────────────────── */
@@ -275,6 +248,9 @@ export function QuestionCard({
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target;
+      // An open dialog ("Leave this session?") owns the keyboard: a digit must
+      // not answer, nor Enter advance, the question behind it.
+      if (modalIsOpen(target)) return;
       // Never hijack typing in the note editor.
       if (target instanceof HTMLElement) {
         const tag = target.tagName;
@@ -317,6 +293,14 @@ export function QuestionCard({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [answered, onNext, revealed, reveal, pick]);
 
+  // Grading gives Next focus, so Enter goes on. Without scrolling: the question
+  // is no longer pinned, and jumping to Next would scroll it and the answer just
+  // marked out of view. Not while a dialog is open: that would pull focus out of
+  // it, and Escape and Tab would stop working there.
+  useEffect(() => {
+    if (answered && !modalIsOpen()) nextRef.current?.focus({ preventScroll: true });
+  }, [answered]);
+
   /* ───────────────────────────── rendering ─────────────────────────────── */
 
   const visualFor = (key: OptionKey): AnswerVisual => {
@@ -352,17 +336,10 @@ export function QuestionCard({
         {answered && !bare ? verdictText(t, question, chosen === question.solution) : ''}
       </p>
 
-      {/* ── the question, pinned under the session bar while the rest scrolls ── */}
-      <div
-        ref={stickyRef}
-        data-testid="question-sticky"
-        data-stuck={stuck ? 'true' : undefined}
-        className={[
-          // --pin-top: the session bar's height, set by the session.
-          'sticky top-[var(--pin-top,0px)] z-20 -mx-4 bg-surface px-4 pb-1 pt-1',
-          stuck ? 'max-h-[45dvh] overflow-y-auto border-b border-line shadow-sm' : '',
-        ].join(' ')}
-      >
+      {/* ── the question. It scrolls with the page: pinned, a three-line question
+          and its translation took a third of a phone screen, and the tools and
+          the right answer slid underneath it. Only the session bar is sticky. ── */}
+      <div data-testid="question-head" className="pt-1">
         <div className="flex min-h-[28px] items-center justify-between gap-2">
           <span className="min-w-0 truncate text-[13px] text-fg-muted" data-testid="question-meta">
             {t('q.number', { number: question.number })}
@@ -424,6 +401,8 @@ export function QuestionCard({
               // the next hint, as people expect from a Hint button. A hint cannot
               // be un-seen, so the tool never closes the panel.
               lockedOn={hintOpen}
+              // Says the panel is open, like English and Note do.
+              expanded={hintsEnabled ? hintOpen : undefined}
               disabledLook={hintsUsed >= MAX_HINTS || answered}
               badge={lifetimeHints > 0 ? lifetimeHints : undefined}
               onClick={() => {
@@ -524,8 +503,7 @@ export function QuestionCard({
         />
       ) : null}
 
-      {/* `autoFocus` fires on the mount that follows grading: it brings Next into
-          view and makes the Enter shortcut discoverable instead of secret. */}
+      {/* Next takes focus on grading (see the effect above). */}
       {answered && onNext !== undefined ? (
         <div className="mt-auto flex gap-2 pt-1">
           {requeueState === 'offer' && onRequeue !== undefined ? (
@@ -539,8 +517,12 @@ export function QuestionCard({
               {t('fb.requeue.short')}
             </button>
           ) : null}
-          {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
-          <Button autoFocus data-next="" onClick={onNext} className="min-h-[50px] flex-1 scroll-mb-28 font-semibold">
+          <Button
+            ref={nextRef}
+            data-next=""
+            onClick={onNext}
+            className="min-h-[50px] flex-1 scroll-mb-28 font-semibold"
+          >
             {nextLabel ?? t('q.next')}
           </Button>
         </div>

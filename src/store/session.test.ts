@@ -176,9 +176,7 @@ describe('eliminatedOptions', () => {
       expect(eliminatedOptions(question.id, question.solution, 0)).toEqual([]);
       expect(eliminatedOptions(question.id, question.solution, 1)).toEqual([]);
       for (const step of [2, 3, 9]) {
-        expect(eliminatedOptions(question.id, question.solution, step)).not.toContain(
-          question.solution,
-        );
+        expect(eliminatedOptions(question.id, question.solution, step)).not.toContain(question.solution);
       }
     }
   });
@@ -209,9 +207,7 @@ describe('eliminatedOptions', () => {
   it('does not eliminate the same letters for every question', () => {
     // A seed that ignored the id would strike out identical letters everywhere,
     // which would be trivially gameable.
-    const shapes = new Set(
-      deck.slice(0, 60).map((q) => [...eliminatedOptions(q.id, q.solution, 2)].sort().join('')),
-    );
+    const shapes = new Set(deck.slice(0, 60).map((q) => [...eliminatedOptions(q.id, q.solution, 2)].sort().join('')));
     expect(shapes.size).toBeGreaterThan(1);
   });
 });
@@ -232,6 +228,35 @@ describe('queue bookkeeping', () => {
     expect(answers[0]?.ms).toBe(500);
     expect(correctCount(s())).toBe(1);
     expect(currentStreak(s())).toBe(0);
+  });
+
+  it('leaves time spent paused out of the answer time', () => {
+    startThree();
+    const s = () => useSessionStore.getState();
+    // Shown at 1 000; paused from 1 200 to 61 200; answered at 61 500.
+    s().pause(1_200);
+    s().resume(61_200);
+    s().submit('a', true, 61_500);
+    expect(sessionAnswers(s())[0]?.ms).toBe(500);
+    // Two pauses on the next question add up the same way.
+    s().advance(62_000);
+    s().pause(62_100);
+    s().resume(63_100);
+    s().pause(63_200);
+    s().resume(64_200);
+    s().submit('b', false, 64_500);
+    expect(sessionAnswers(s())[1]?.ms).toBe(500);
+  });
+
+  it('does not stretch a pause by pausing twice, nor resume one that never began', () => {
+    startThree();
+    const s = () => useSessionStore.getState();
+    s().resume(5_000);
+    s().pause(1_200);
+    s().pause(30_000);
+    s().resume(31_200);
+    s().submit('a', true, 31_500);
+    expect(sessionAnswers(s())[0]?.ms).toBe(500);
   });
 
   it('ignores a double submit on the same slot', () => {
@@ -258,9 +283,7 @@ describe('queue bookkeeping', () => {
   });
 
   it('treats an empty queue as immediately finished', () => {
-    useSessionStore
-      .getState()
-      .start({ mode: 'drill', levelId: null, questionIds: [], recallFirst: true, now: 1 });
+    useSessionStore.getState().start({ mode: 'drill', levelId: null, questionIds: [], recallFirst: true, now: 1 });
     expect(useSessionStore.getState().finished).toBe(true);
     expect(sessionAnswers(useSessionStore.getState())).toEqual([]);
   });

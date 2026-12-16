@@ -37,16 +37,16 @@ const TONE_CLASSES: Record<ButtonTone, string> = {
   danger: 'text-wrong',
 };
 
-/** Primary interactive CTA. Always at least 44x44 for thumb reach; caller supplies layout (width/position). */
-export function Button({
-  variant = 'primary',
-  tone = 'default',
-  flush = false,
-  className,
-  children,
-  ...rest
-}: ButtonProps) {
-  const classes = [
+/**
+ * The button look, also for a `<Link>` that has to read as one of these
+ * buttons (a navigation is a link, not a button posing as one).
+ */
+export function buttonClassName(
+  variant: ButtonVariant = 'primary',
+  className?: string,
+  { tone = 'default', flush = false }: { readonly tone?: ButtonTone; readonly flush?: boolean } = {},
+): string {
+  return [
     'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-xl py-3',
     flush ? '-ms-3 px-3' : 'px-5',
     'text-base font-medium transition-opacity disabled:opacity-50 disabled:pointer-events-none',
@@ -56,9 +56,19 @@ export function Button({
   ]
     .filter(Boolean)
     .join(' ');
+}
 
+/** Primary interactive CTA. Always at least 44x44 for thumb reach; caller supplies layout (width/position). */
+export function Button({
+  variant = 'primary',
+  tone = 'default',
+  flush = false,
+  className,
+  children,
+  ...rest
+}: ButtonProps) {
   return (
-    <button type="button" className={classes} {...rest}>
+    <button type="button" className={buttonClassName(variant, className, { tone, flush })} {...rest}>
       {children}
     </button>
   );

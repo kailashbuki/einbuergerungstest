@@ -186,14 +186,13 @@ describe('quitting mid-session', () => {
     await screen.findByText(second.question);
     await answerCurrent(user, second, false);
 
-    // Quit is a two-step confirmation: an accidental tap must not end a session.
-    await user.click(screen.getByRole('button', { name: 'End session' }));
-    expect(screen.getByText(/End this session\?/i)).toBeInTheDocument();
-    const dialog = screen.getByRole('alertdialog');
-    await user.click(
-      [...dialog.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'End session') ?? dialog,
-    );
+    // Leaving is a two-step confirmation: an accidental tap must not end a session.
+    await user.click(screen.getByRole('button', { name: 'Learn' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Leave this session?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Leave' }));
 
+    // "‹ Learn" goes to Learn, as it says, with the answers recorded on the way.
+    await screen.findByText('worlds');
     await waitFor(() => {
       expect(useAppStore.getState().sessions.length).toBe(1);
     });
@@ -240,11 +239,9 @@ describe('quitting mid-session', () => {
     renderLevel(level.id);
     await screen.findByText(first.question);
 
-    await user.click(screen.getByRole('button', { name: 'End session' }));
-    const dialog = screen.getByRole('alertdialog');
-    await user.click(
-      [...dialog.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'End session') ?? dialog,
-    );
+    // Nothing answered, nothing to lose: no question, straight to Learn.
+    await user.click(screen.getByRole('button', { name: 'Learn' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
 
     // An empty session would only pollute the history and drag the accuracy
     // charts down with a 0/0.
@@ -261,13 +258,38 @@ describe('quitting mid-session', () => {
     const user = userEvent.setup();
     renderLevel(level.id);
     await screen.findByText(first.question);
+    await answerCurrent(user, first, true);
 
-    await user.click(screen.getByRole('button', { name: 'End session' }));
+    await user.click(screen.getByRole('button', { name: 'Learn' }));
     await user.click(screen.getByRole('button', { name: 'Keep going' }));
 
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     expect(screen.getByText(first.question)).toBeInTheDocument();
     expect(useAppStore.getState().sessions).toHaveLength(0);
+  });
+
+  it('ignores number keys and Enter while the leave question is open, and keeps focus in it', async () => {
+    const level = firstLevel();
+    const [first, second] = questionsOf(level);
+    const user = userEvent.setup();
+    renderLevel(level.id);
+    await screen.findByText(first!.question);
+    await answerCurrent(user, first!, true);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByText(second!.question);
+
+    await user.click(screen.getByRole('button', { name: 'Learn' }));
+    const keep = within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Keep going' });
+    expect(keep).toHaveFocus();
+    // A digit would have answered the question behind the dialog.
+    await user.keyboard('1');
+    expect(useSessionStore.getState().slots[1]?.answered).toBe(false);
+    expect(useAppStore.getState().progress[second!.id]).toBeUndefined();
+    expect(keep).toHaveFocus();
+    // Escape still reaches the dialog.
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByText(second!.question)).toBeInTheDocument();
   });
 });
 
@@ -291,6 +313,25 @@ describe('pausing', () => {
     await user.click(screen.getByRole('button', { name: 'Resume' }));
     expect(screen.getByText(first.question)).toBeInTheDocument();
   });
+
+  it('keeps focus on a control: Resume after pausing, Pause after resuming', async () => {
+    const level = firstLevel();
+    const first = questionsOf(level)[0]!;
+    const user = userEvent.setup();
+    renderLevel(level.id);
+    await screen.findByText(first.question);
+
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    expect(screen.getByRole('button', { name: 'Resume' })).toHaveFocus();
+    // Pause and Flag are hidden, not removed, so the title does not move.
+    expect(screen.getByTestId('session-tools')).toHaveClass('invisible');
+    // The bar already says "1 of 10"; the pause screen does not say it again as "1/10".
+    expect(screen.getByTestId('paused')).toHaveTextContent(/^Paused\s*Resume$/);
+
+    await user.click(screen.getByRole('button', { name: 'Resume' }));
+    expect(screen.getByRole('button', { name: 'Pause' })).toHaveFocus();
+    expect(screen.getByTestId('session-tools')).not.toHaveClass('invisible');
+  });
 });
 
 describe('finishing the queue', () => {
@@ -313,6 +354,11 @@ describe('finishing the queue', () => {
     // The level's ladder in counts, the same line as on Learn; no stars.
     expect(screen.getByTestId('summary-right')).toHaveTextContent(`${questions.length} right once`);
     expect(screen.queryByText(/stars? earned/)).toBeNull();
+    // A large title over one result card, and one primary way on: the level is
+    // cleared, so that is the next level.
+    expect(screen.getByRole('heading', { level: 1, name: 'Session complete' })).toHaveClass('text-[34px]');
+    expect(screen.getByTestId('summary-card')).toHaveClass('bg-surface-raised', 'rounded-xl');
+    expect(primaryAction()).toHaveTextContent('Next level');
     await waitFor(() => {
       expect(useAppStore.getState().sessions).toHaveLength(1);
     });
@@ -627,10 +673,11 @@ describe('the session bar', () => {
 
     const bar = screen.getByTestId('session-bar');
     expect(within(bar).getByRole('heading', { level: 1 })).toHaveTextContent(level.name);
-    // The pinned question sits under the bar: its measured height (0 in jsdom) is handed down.
-    expect(bar.parentElement!.style.getPropertyValue('--pin-top')).toBe('0px');
-    expect(screen.getByTestId('question-sticky').className).toContain('top-[var(--pin-top,0px)]');
-    const back = within(bar).getByRole('button', { name: 'End session' });
+    // Only the bar is sticky; the question scrolls with the page.
+    expect(bar).toHaveClass('sticky');
+    expect(screen.getByTestId('question-head').className).not.toMatch(/\bsticky\b/);
+    // The name it is spoken by is the name it shows.
+    const back = within(bar).getByRole('button', { name: 'Learn' });
     expect(back).toHaveTextContent('Learn');
 
     // The flag lives in the bar now, once, and flags the question on screen.
@@ -641,8 +688,10 @@ describe('the session bar', () => {
     // The meta line: number and the level the question belongs to.
     expect(screen.getByTestId('question-meta')).toHaveTextContent(`Question ${question.number} · ${level.name}`);
 
+    // Nothing answered yet: it simply goes to Learn.
     await user.click(back);
-    expect(screen.getByRole('alertdialog', { name: 'End session' })).toBeInTheDocument();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(await screen.findByText('worlds')).toBeInTheDocument();
   });
 
   it('titles a drill by what it is drawn from', async () => {
@@ -715,5 +764,132 @@ describe('mastered questions in a level', () => {
       }
     });
     expect(screen.queryByText('Which question does this fact answer?')).toBeNull();
+  });
+});
+
+/** Plays a whole level, answering correctly only where `right(i)` says so. */
+async function playLevel(
+  user: ReturnType<typeof userEvent.setup>,
+  questions: readonly Question[],
+  right: (i: number) => boolean,
+): Promise<void> {
+  for (let i = 0; i < questions.length; i += 1) {
+    const question = questions[i]!;
+    await screen.findByText(question.question);
+    await answerCurrent(user, question, right(i));
+    const label = i === questions.length - 1 ? 'Finish' : 'Next';
+    await user.click(screen.getByRole('button', { name: label }));
+  }
+  await screen.findByText('Session complete');
+}
+
+const primaryAction = (): HTMLElement => {
+  const nav = screen.getByRole('navigation', { name: 'What next' });
+  const primary = [...nav.querySelectorAll<HTMLElement>('a, button')].filter((el) =>
+    el.className.includes('bg-accent'),
+  );
+  expect(primary).toHaveLength(1);
+  return primary[0]!;
+};
+
+describe('the session summary', () => {
+  it('leads with drilling the misses, not the next level, when the level was not cleared', async () => {
+    const level = firstLevel();
+    const questions = questionsOf(level);
+    const user = userEvent.setup();
+    renderLevel(level.id);
+    // Two right, the rest wrong: well under the clear mark.
+    await playLevel(user, questions, (i) => i < 2);
+
+    const missed = questions.length - 2;
+    expect(primaryAction()).toHaveTextContent(`Practise the ${missed} you missed`);
+    expect(primaryAction().tagName).toBe('A');
+    // The others are the shared secondary buttons, not hand-made links.
+    const nav = screen.getByRole('navigation', { name: 'What next' });
+    expect(within(nav).getByRole('button', { name: 'Go again' })).toHaveClass('bg-surface-raised', 'border-line');
+    expect(within(nav).getByRole('link', { name: 'Next level' })).toHaveClass('bg-surface-raised', 'border-line');
+  });
+
+  it('says a drill’s accuracy once', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    const ids = deck.slice(0, 3).map((q) => q.id);
+    const user = userEvent.setup();
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={[`/drill/run?scope=ids&ids=${ids.join(',')}`]}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+    await playLevel(user, deck.slice(0, 3), (i) => i !== 1);
+    // Once on the whole screen, not "67% accuracy" and then a bare "67%".
+    expect(screen.getByTestId('summary').textContent!.match(/67/g)).toHaveLength(1);
+    expect(screen.getByTestId('summary-accuracy')).toHaveTextContent(/^67% accuracy$/);
+    expect(primaryAction()).toHaveTextContent('Practise the one you missed');
+  });
+});
+
+describe('empty and unknown sessions', () => {
+  function renderAt(path: string): void {
+    render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: (
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="/drill/run" element={<Session />} />
+              <Route path="/level/:levelId" element={<Session />} />
+            </Routes>
+          </MemoryRouter>
+        ),
+      }),
+    );
+  }
+
+  it.each([
+    ['due', /Nothing is due for review right now/],
+    ['missed', /Nothing to fix/],
+    ['flagged', /No flagged questions yet/],
+    ['nemesis', /No nemesis questions/],
+    ['ids&ids=nope', /None of these questions/],
+  ])('explains an empty %s drill in its own words', async (scope, message) => {
+    renderAt(`/drill/run?scope=${scope}`);
+    const empty = await screen.findByTestId('drill-empty');
+    expect(empty).toHaveTextContent(message);
+    expect(empty).not.toHaveTextContent('Play a level first');
+    expect(within(empty).getByRole('link', { name: 'Back to Learn' })).toHaveAttribute('href', '/worlds');
+  });
+
+  it('explains an empty "new" drill once every question has been answered', async () => {
+    const deck = (await import('@/lib/deck')).activeDeck('BW');
+    const seen = { seen: 1, correct: 1, wrong: 0, consecutiveCorrect: 1, hintsUsed: 0, lastSeen: 1, ease: 2.5 };
+    useAppStore.setState({
+      progress: Object.fromEntries(
+        deck.map((q) => [q.id, { ...seen, dueAt: Date.now() + 86_400_000, flagged: false, note: '', updatedAt: 1 }]),
+      ),
+    });
+    renderAt('/drill/run?scope=new');
+    expect(await screen.findByTestId('drill-empty')).toHaveTextContent(/answered every question at least once/);
+  });
+
+  it('shows a not-found state for an unknown level, with a way back', async () => {
+    renderAt('/level/does-not-exist');
+    const missing = await screen.findByTestId('level-not-found');
+    expect(within(missing).getByRole('heading', { level: 1 })).toHaveTextContent('Level not found');
+    expect(missing).not.toHaveTextContent('Nothing due');
+    expect(within(missing).getByRole('link', { name: 'Back to Learn' })).toBeInTheDocument();
+    expect(document.title).toBe('Level not found · Einbürgerungstest');
+  });
+
+  it('titles the browser tab after the level', async () => {
+    const level = firstLevel();
+    renderAt(`/level/${level.id}`);
+    await screen.findByTestId('session-bar');
+    expect(document.title).toBe(`${level.name} · Einbürgerungstest`);
   });
 });

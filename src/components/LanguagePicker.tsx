@@ -16,6 +16,7 @@
 import { LOCALE_INFO, TRANSLATION_LOCALES, UI_LOCALES } from '@/i18n/locales';
 import { dirFor, fontClassFor } from '@/i18n/dir';
 import { useT } from '@/i18n/useT';
+import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
 import type { TranslationLocale, TranslationSetting, UiLocale } from '@/types';
 
 interface CommonProps {
@@ -38,6 +39,7 @@ export type LanguagePickerProps = UiLanguagePickerProps | TranslationLanguagePic
 
 function Row({
   selected,
+  tabIndex,
   onSelect,
   label,
   lang,
@@ -46,6 +48,7 @@ function Row({
   hint,
 }: {
   readonly selected: boolean;
+  readonly tabIndex: 0 | -1;
   readonly onSelect: () => void;
   readonly label: string;
   readonly lang?: string;
@@ -54,11 +57,12 @@ function Row({
   readonly hint?: string;
 }) {
   return (
-    <li>
+    <div>
       <button
         type="button"
         role="radio"
         aria-checked={selected}
+        tabIndex={tabIndex}
         onClick={onSelect}
         className={[
           'flex min-h-touch w-full items-center justify-between gap-3 px-4 py-2.5 text-start transition-colors',
@@ -68,7 +72,11 @@ function Row({
         <span className="min-w-0">
           {/* The label carries its own lang/dir/font so a right-to-left endonym
               renders correctly inside a left-to-right list. */}
-          <span lang={lang} dir={dir} className={['block truncate text-base text-fg', fontClass].filter(Boolean).join(' ')}>
+          <span
+            lang={lang}
+            dir={dir}
+            className={['block truncate text-base text-fg', fontClass].filter(Boolean).join(' ')}
+          >
             {label}
           </span>
           {hint !== undefined && <span className="block text-xs text-fg-muted">{hint}</span>}
@@ -87,7 +95,7 @@ function Row({
           <path d="M5 12.5l4.5 4.5L19 7.5" />
         </svg>
       </button>
-    </li>
+    </div>
   );
 }
 
@@ -98,11 +106,17 @@ export function LanguagePicker(props: LanguagePickerProps) {
 
   if (props.kind === 'ui') {
     return (
-      <ul role="radiogroup" aria-label={t('set.interfaceLanguage')} className={[GROUP, props.className].filter(Boolean).join(' ')}>
-        {UI_LOCALES.map((locale: UiLocale) => (
+      <div
+        role="radiogroup"
+        aria-label={t('set.interfaceLanguage')}
+        className={[GROUP, props.className].filter(Boolean).join(' ')}
+        {...radioGroupProps()}
+      >
+        {UI_LOCALES.map((locale: UiLocale, index) => (
           <Row
             key={locale}
             selected={props.value === locale}
+            tabIndex={radioTabIndex(props.value === locale, index, UI_LOCALES.includes(props.value))}
             onSelect={() => props.onChange(locale)}
             label={LOCALE_INFO[locale].endonym}
             lang={LOCALE_INFO[locale].bcp47}
@@ -110,16 +124,25 @@ export function LanguagePicker(props: LanguagePickerProps) {
             fontClass={fontClassFor(locale)}
           />
         ))}
-      </ul>
+      </div>
     );
   }
 
   return (
-    <ul role="radiogroup" aria-label={t('set.translationLanguage')} className={[GROUP, props.className].filter(Boolean).join(' ')}>
+    // Plain divs, not ul/li: the radiogroup role would strip the list semantics.
+    // One tab stop for the group; the arrows move (and choose) within it.
+    <div
+      role="radiogroup"
+      aria-label={t('set.translationLanguage')}
+      className={[GROUP, props.className].filter(Boolean).join(' ')}
+      {...radioGroupProps()}
+    >
       {/* "Off" comes first and is a real, explicitly-labelled choice rather than
           an empty state, because studying in German only is a legitimate goal. */}
       <Row
         selected={props.value === 'off'}
+        // The tab stop unless a language is chosen.
+        tabIndex={TRANSLATION_LOCALES.some((l) => l === props.value) ? -1 : 0}
         onSelect={() => props.onChange('off')}
         label={t('set.translationLanguage.off')}
         hint={t('set.translationLanguage.off.hint')}
@@ -128,6 +151,7 @@ export function LanguagePicker(props: LanguagePickerProps) {
         <Row
           key={locale}
           selected={props.value === locale}
+          tabIndex={props.value === locale ? 0 : -1}
           onSelect={() => props.onChange(locale)}
           label={LOCALE_INFO[locale].endonym}
           lang={LOCALE_INFO[locale].bcp47}
@@ -135,6 +159,6 @@ export function LanguagePicker(props: LanguagePickerProps) {
           fontClass={fontClassFor(locale)}
         />
       ))}
-    </ul>
+    </div>
   );
 }

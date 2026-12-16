@@ -84,4 +84,30 @@ describe('ConfirmDialog', () => {
     fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
     expect(end).toHaveFocus();
   });
+
+  it('dims the page with a dark scrim in either theme, not the text colour', () => {
+    const { dialog } = openDialog();
+    // `bg-fg/30` is a light veil in dark mode; the scrim must darken in both.
+    expect(dialog.parentElement).toHaveClass('bg-black/40');
+    expect(dialog.parentElement!.className).not.toMatch(/bg-fg\//);
+  });
+
+  it('makes the rest of the page inert while open, and only for as long as it is open', () => {
+    // A sibling that was inert before the dialog must stay inert after it.
+    const already = document.createElement('div');
+    already.setAttribute('inert', '');
+    document.body.appendChild(already);
+
+    openDialog();
+    const backdrop = screen.getByRole('alertdialog').parentElement!;
+    const others = [...document.body.children].filter((el) => el !== backdrop);
+    expect(others.length).toBeGreaterThan(0);
+    for (const el of others) expect(el).toHaveAttribute('inert');
+    expect(backdrop).not.toHaveAttribute('inert');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep going' }));
+    for (const el of others.filter((el) => el !== already)) expect(el).not.toHaveAttribute('inert');
+    expect(already).toHaveAttribute('inert');
+    already.remove();
+  });
 });

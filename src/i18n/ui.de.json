@@ -402,5 +402,16 @@
   "mock.strip.unanswered": "Frage {number}, nicht beantwortet",
   "mock.drillWrong": "Nicht gewusste Fragen üben ({count})",
   "mock.filter.empty.wrong": "In dieser Probeprüfung gab es keine falschen Antworten.",
-  "mock.filter.empty.skipped": "Du hast jede Frage beantwortet."
+  "mock.filter.empty.skipped": "Du hast jede Frage beantwortet.",
+  "session.paused": "Pausiert",
+  "done.next": "Wie geht es weiter",
+  "session.empty.due": "Gerade ist nichts zur Wiederholung fällig. Fragen kommen hierher zurück, wenn es Zeit ist, sie wieder zu üben.",
+  "session.empty.new": "Du hast jede Frage mindestens einmal beantwortet.",
+  "session.empty.missed": "Nichts zu verbessern: Jede beantwortete Frage war beim letzten Mal richtig.",
+  "session.empty.nemesis": "Keine Angstgegner: Keine Frage war 3-mal falsch.",
+  "session.empty.flagged": "Noch keine markierten Fragen. Tippe bei einer Frage auf die Fahne, um sie hier zu sammeln.",
+  "session.empty.ids": "Keine dieser Fragen ist mehr in deinem Fragenkatalog.",
+  "session.empty.other": "Hier gibt es keine Fragen zum Üben.",
+  "session.levelNotFound.title": "Level nicht gefunden",
+  "session.levelNotFound.desc": "Dieses Level gibt es nicht, oder der Link ist veraltet."
 }

@@ -13,6 +13,7 @@ import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
+import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { SettingRow } from '@/components/SettingRow';
 import { Toggle } from '@/components/Toggle';
@@ -56,8 +57,14 @@ const THEME_OPTIONS: readonly { readonly key: ThemeSetting; readonly labelKey: s
 function ThemeControl({ value }: { readonly value: ThemeSetting }) {
   const { t } = useT();
   return (
-    <div role="radiogroup" aria-label={t('set.theme')} className="grid grid-cols-3 gap-0.5 rounded-xl bg-line/70 p-0.5">
-      {THEME_OPTIONS.map((opt) => {
+    // One tab stop; the arrows move between the three and choose.
+    <div
+      role="radiogroup"
+      aria-label={t('set.theme')}
+      className="grid grid-cols-3 gap-0.5 rounded-xl bg-line/70 p-0.5"
+      {...radioGroupProps()}
+    >
+      {THEME_OPTIONS.map((opt, index) => {
         const selected = opt.key === value;
         return (
           <button
@@ -65,6 +72,11 @@ function ThemeControl({ value }: { readonly value: ThemeSetting }) {
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={radioTabIndex(
+              selected,
+              index,
+              THEME_OPTIONS.some((o) => o.key === value),
+            )}
             onClick={() => patch({ theme: opt.key })}
             className={[
               'min-h-touch rounded-lg px-3 py-1.5 text-[13px] transition-colors',

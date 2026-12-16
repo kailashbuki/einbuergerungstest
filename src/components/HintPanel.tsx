@@ -62,7 +62,7 @@ export function HintPanel({
         onHint();
       }}
       disabled={disabled}
-      className="mt-1 inline-flex min-h-[40px] items-center rounded-lg bg-accent px-3.5 text-sm font-semibold text-accent-fg disabled:opacity-50"
+      className="mt-1 inline-flex min-h-touch items-center rounded-lg bg-accent px-3.5 text-sm font-semibold text-accent-fg disabled:opacity-50"
     >
       {t('hint.reveal', { current: hintsUsed + 1, total: MAX_HINTS })}
     </button>

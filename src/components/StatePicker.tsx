@@ -15,7 +15,8 @@
 //    README's known-gaps note.
 //  - Logical CSS properties only, so the grid mirrors under `dir="rtl"`.
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
+import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
 import { STATES, type StateCode } from '@/data/states';
 import { useT } from '@/i18n/useT';
 
@@ -38,6 +39,7 @@ function fold(value: string): string {
 export function StatePicker({ value, onChange, searchable = false, className }: StatePickerProps) {
   const { t } = useT();
   const [query, setQuery] = useState('');
+  const searchId = useId();
 
   const visible = useMemo(() => {
     const needle = fold(query.trim());
@@ -48,31 +50,51 @@ export function StatePicker({ value, onChange, searchable = false, className }: 
   return (
     <div className={className}>
       {searchable && (
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('state.search')}
-          aria-label={t('state.search')}
-          className="mb-3 w-full rounded-xl border border-transparent bg-surface-raised px-3 py-2 text-fg placeholder:text-fg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        />
+        <>
+          {/* A visible label: a placeholder disappears as soon as you type. */}
+          <label htmlFor={searchId} className="mb-1.5 block px-1 text-[13px] font-medium text-fg-muted">
+            {t('state.search')}
+          </label>
+          <input
+            id={searchId}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="mb-3 w-full rounded-xl border border-transparent bg-surface-raised px-3 py-2 text-fg placeholder:text-fg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          />
+        </>
       )}
 
       {/* A radiogroup, not a listbox: exactly one state is active at a time and
-          that is what assistive tech should announce. */}
-      <ul role="radiogroup" aria-label={t('state.label')} className="grid grid-cols-2 gap-2">
-        {visible.map((state) => {
+          that is what assistive tech should announce. Plain divs, not ul/li: the
+          group role would strip the list semantics anyway. One tab stop, arrows
+          between states; in Settings a choice switches the state and closes the
+          picker, so there the arrows only move and Space or Enter chooses. */}
+      <div
+        role="radiogroup"
+        aria-label={t('state.label')}
+        className="grid grid-cols-2 gap-2"
+        {...radioGroupProps({ selectOnMove: !searchable })}
+      >
+        {visible.map((state, index) => {
           const selected = state.code === value;
           return (
-            <li key={state.code}>
+            <div key={state.code}>
               <button
                 type="button"
                 role="radio"
                 aria-checked={selected}
+                tabIndex={radioTabIndex(
+                  selected,
+                  index,
+                  visible.some((s) => s.code === value),
+                )}
                 onClick={() => onChange(state.code)}
                 className={[
                   'flex min-h-touch w-full items-center gap-2 rounded-xl p-2 text-start transition-colors',
-                  selected ? 'bg-accent-soft ring-2 ring-inset ring-accent' : 'bg-surface-raised hover:bg-accent-soft/50',
+                  selected
+                    ? 'bg-accent-soft ring-2 ring-inset ring-accent'
+                    : 'bg-surface-raised hover:bg-accent-soft/50',
                 ].join(' ')}
               >
                 <span
@@ -97,10 +119,10 @@ export function StatePicker({ value, onChange, searchable = false, className }: 
                   {state.isCityState && <span className="block text-xs text-fg-muted">{t('state.cityState')}</span>}
                 </span>
               </button>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
 
       {visible.length === 0 && <p className="py-4 text-center text-sm text-fg-muted">{t('common.none')}</p>}
     </div>

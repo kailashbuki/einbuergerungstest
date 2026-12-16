@@ -112,6 +112,28 @@ describe('Settings', () => {
     await waitFor(() => expect(useAppStore.getState().settings.uiLocale).toBe('de'));
   });
 
+  it('gives the theme choice one tab stop and arrow keys', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+    const group = await screen.findByRole('radiogroup', { name: 'Theme' });
+    const radios = within(group).getAllByRole('radio');
+    expect(radios.filter((r) => r.tabIndex === 0)).toEqual([within(group).getByRole('radio', { checked: true })]);
+    within(group).getByRole('radio', { checked: true }).focus();
+    await user.keyboard('{ArrowLeft}');
+    await waitFor(() => expect(useAppStore.getState().settings.theme).toBe('dark'));
+  });
+
+  it('shows a focus ring on Import, whose real control is a visually hidden file input', async () => {
+    renderSettings();
+    const input = (await screen.findByLabelText('Import progress')) as HTMLInputElement;
+    expect(input).toHaveClass('peer', 'sr-only');
+    // `peer-*` only styles a later sibling: the label must come after the input.
+    const label = input.nextElementSibling;
+    expect(label?.tagName).toBe('LABEL');
+    expect(label?.getAttribute('for')).toBe(input.id);
+    expect(label?.className).toContain('peer-focus-visible:outline');
+  });
+
   it('switching Bundesland is lossless and shows the carry-over note', async () => {
     const t0 = Date.UTC(2026, 0, 10, 9, 0, 0);
     await useAppStore.getState().answer('F001', { correct: true, hintsUsed: 0 }, t0);
@@ -133,9 +155,7 @@ describe('Settings', () => {
     expect(useAppStore.getState().progress['F001']).toEqual(fedBefore);
 
     // The carry-over note names the previous state, so users are not afraid to switch.
-    await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Baden-Württemberg'),
-    );
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Baden-Württemberg'));
   });
 
   it('resetCurrentState requires confirmation and only clears the active state', async () => {

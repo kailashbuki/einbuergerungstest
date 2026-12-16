@@ -86,7 +86,16 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
   }
 
   return (
-    <div className="rounded-xl bg-surface-raised p-3">
+    // Escape is Cancel, as in any other editor that opens in place.
+    <div
+      className="rounded-xl bg-surface-raised p-3"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        event.stopPropagation();
+        onOpenChange(false);
+      }}
+    >
       {status}
       <label htmlFor={fieldId} className="block text-[13px] font-medium uppercase tracking-wide text-fg-muted">
         {t('q.note')}

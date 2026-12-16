@@ -20,6 +20,9 @@
   --color-fg: 11 18 32; /* #0B1220 ink */
   --color-fg-muted: 94 104 124; /* #5E687C, AA on page and on white */
   --color-line: 228 231 236; /* #E4E7EC hairlines */
+  /* A switch's off track: 4.1:1 on white, 3.8:1 on the page, and 4.1:1 under
+     the white knob (WCAG 1.4.11 asks 3:1 of a control's parts). */
+  --color-control-off: 118 126 141; /* #767E8D */
 
   --color-accent: 15 118 110; /* #0F766E teal */
   --color-accent-fg: 255 255 255;
@@ -46,6 +49,7 @@
   --color-fg: 230 237 243;
   --color-fg-muted: 148 158 172;
   --color-line: 48 54 61;
+  --color-control-off: 110 118 129; /* #6E7681: 3.8:1 on raised, 4.6:1 under the knob */
 
   --color-accent: 45 212 191; /* #2DD4BF, teal that reads on dark */
   --color-accent-fg: 4 47 46;
@@ -64,6 +68,9 @@
 
 html {
   color-scheme: light;
+  /* Keyboard focus and scrollIntoView stop short of the floating bottom nav,
+     so a focused control near the bottom is never hidden behind it. */
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 html.dark {
   color-scheme: dark;
@@ -81,6 +88,12 @@ body {
   outline-offset: 2px;
 }
 
+/* A page heading takes focus after a route change (see Layout) only so a
+   screen reader starts there; it is not a control and draws no ring. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* Skip-to-content link: visually hidden until focused. */
 .skip-link {
   @apply fixed start-2 top-2 z-50 -translate-y-16 rounded-md bg-accent px-4 py-2 text-accent-fg transition-transform;
@@ -93,10 +106,6 @@ body {
    step in greyscale and for every kind of colour vision. Shared by the bar
    segment and its legend swatch. */
 .ladder-missed {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgb(var(--color-ladder-missed)) 0 3px,
-    transparent 3px 6px
-  );
+  background-image: repeating-linear-gradient(-45deg, rgb(var(--color-ladder-missed)) 0 3px, transparent 3px 6px);
   box-shadow: inset 0 0 0 1px rgb(var(--color-ladder-missed));
 }
