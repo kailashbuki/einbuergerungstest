@@ -58,11 +58,7 @@ export function seedFromQuestionId(id: QuestionId): number {
  *
  * Pure and deterministic in `(solution, questionId, step)`.
  */
-export function eliminatedOptions(
-  questionId: QuestionId,
-  solution: OptionKey,
-  step: number,
-): readonly OptionKey[] {
+export function eliminatedOptions(questionId: QuestionId, solution: OptionKey, step: number): readonly OptionKey[] {
   const wrong = OPTION_KEYS.filter((key) => key !== solution);
   if (step >= MAX_HINTS) return wrong;
   if (step < 2) return [];
@@ -116,6 +112,8 @@ export interface SessionSliceState {
   readonly index: number;
   readonly startedAt: number;
   readonly paused: boolean;
+  /** Epoch ms the current pause began; 0 when not paused. */
+  readonly pausedAt: number;
   readonly finished: boolean;
   /** Question ids already granted a retry. A question comes back at most once. */
   readonly requeued: readonly QuestionId[];
@@ -129,8 +127,9 @@ export interface SessionSliceState {
   requeueCurrent(): void;
   /** Moves to the next slot, or finishes the session when there is none. */
   advance(now?: number): void;
-  pause(): void;
-  resume(): void;
+  /** Hides the question. Time spent paused is not counted towards its answer's `ms`. */
+  pause(now?: number): void;
+  resume(now?: number): void;
   /** Ends the session early (the user quit). Answered slots are kept. */
   finish(now?: number): void;
   reset(): void;
@@ -167,6 +166,7 @@ const IDLE = {
   index: 0,
   startedAt: 0,
   paused: false,
+  pausedAt: 0,
   finished: false,
   requeued: [] as readonly QuestionId[],
 } as const;
@@ -175,9 +175,7 @@ export const useSessionStore = create<SessionSliceState>((set, get) => ({
   ...IDLE,
 
   start({ mode, levelId, questionIds, recallFirst, now }) {
-    const slots = questionIds.map((id, at) =>
-      freshSlot(id, !recallFirst, false, at === 0 ? now : 0),
-    );
+    const slots = questionIds.map((id, at) => freshSlot(id, !recallFirst, false, at === 0 ? now : 0));
     set({
       active: true,
       mode,
@@ -187,6 +185,7 @@ export const useSessionStore = create<SessionSliceState>((set, get) => ({
       index: 0,
       startedAt: now,
       paused: false,
+      pausedAt: 0,
       // An empty queue is finished the moment it starts; the runner shows the
       // "nothing to do" state rather than a blank question.
       finished: slots.length === 0,
@@ -258,16 +257,28 @@ export const useSessionStore = create<SessionSliceState>((set, get) => ({
     });
   },
 
-  pause() {
-    set({ paused: true });
+  pause(now = Date.now()) {
+    if (get().paused) return;
+    set({ paused: true, pausedAt: now });
   },
 
-  resume() {
-    set({ paused: false });
+  resume(now = Date.now()) {
+    const { paused, pausedAt, slots, index } = get();
+    if (!paused) return;
+    const away = Math.max(0, now - pausedAt);
+    // Moving the current question's start forward by the pause is what keeps
+    // the pause out of its answer time; an answered question's time is final.
+    set({
+      paused: false,
+      pausedAt: 0,
+      slots: mapSlot(slots, index, (slot) =>
+        slot.answered || slot.startedAt === 0 ? slot : { ...slot, startedAt: slot.startedAt + away },
+      ),
+    });
   },
 
   finish() {
-    set({ finished: true, paused: false });
+    set({ finished: true, paused: false, pausedAt: 0 });
   },
 
   reset() {
