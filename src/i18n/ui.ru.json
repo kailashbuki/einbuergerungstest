@@ -86,6 +86,7 @@
   "q.optionLabel": "Вариант {letter}",
   "hint.button": "Подсказка",
   "hint.counter": "Подсказка {current} из {total}",
+  "hint.counter.inline": "Подсказка {current} из {total}:",
   "hint.1.category": "Это вопрос по теме {category}.",
   "hint.2.removed": "Убраны два неверных варианта: {options}.",
   "hint.used": "Использовано подсказок: {count}",

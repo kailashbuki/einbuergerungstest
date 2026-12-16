@@ -82,6 +82,7 @@
   "q.optionLabel": "Option {letter}",
   "hint.button": "Tipp",
   "hint.counter": "Tipp {current} von {total}",
+  "hint.counter.inline": "Tipp {current} von {total}:",
   "hint.1.category": "Das ist eine Frage zum Thema {category}.",
   "hint.2.removed": "Zwei falsche Optionen entfernt: {options}.",
   "hint.used": "Tipps genutzt: {count}",

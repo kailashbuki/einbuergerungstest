@@ -82,6 +82,7 @@
   "q.optionLabel": "Option {letter}",
   "hint.button": "Hint",
   "hint.counter": "Hint {current} of {total}",
+  "hint.counter.inline": "Hint {current} of {total}:",
   "hint.1.category": "This is a {category} question.",
   "hint.2.removed": "Two wrong options removed: {options}.",
   "hint.used": "Hints used: {count}",

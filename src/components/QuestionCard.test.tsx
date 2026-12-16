@@ -397,15 +397,26 @@ describe('drill tools', () => {
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
     const user = userEvent.setup();
-    renderCard(<QuestionCard question={prose} hintsUsed={0} onHint={() => undefined} onAnswer={() => undefined} />);
+    function Stateful(): ReactNode {
+      const [used, setUsed] = useState(0);
+      return (
+        <QuestionCard
+          question={prose!}
+          hintsUsed={used}
+          onHint={() => setUsed((n) => n + 1)}
+          onAnswer={() => undefined}
+        />
+      );
+    }
+    renderCard(<Stateful />);
     const tool = screen.getByRole('button', { name: 'Hint' });
     expect(tool).toHaveAttribute('aria-expanded', 'false');
     await user.click(tool);
     expect(tool).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('button', { name: /Show hint 1 of 3/ })).toHaveClass('min-h-touch');
+    expect(screen.getByRole('button', { name: /Show hint 2 of 3/ })).toHaveClass('min-h-touch');
   });
 
-  it('opens the warning on the first tap of Hint, and gives the next hint on every tap after', async () => {
+  it('gives hint 1 on the first tap of Hint, and the next hint on every tap after', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
@@ -423,23 +434,26 @@ describe('drill tools', () => {
     }
     renderCard(<Stateful />);
     const tool = screen.getByRole('button', { name: 'Hint' });
-    expect(screen.queryByText(/to count as mastered/)).toBeNull();
+    // The cost is the tooltip before any hint is taken.
+    expect(tool).toHaveAttribute(
+      'title',
+      'A hint resets this question: it takes two more answers without hints to count as mastered.',
+    );
+    expect(screen.queryByRole('region', { name: 'Hint' })).toBeNull();
 
-    await user.click(tool);
-    expect(screen.getByText(/to count as mastered/)).toBeInTheDocument();
-    expect(screen.queryByTestId('hint-step-1')).toBeNull();
-
-    // The second tap is a hint, not a close.
     await user.click(tool);
     expect(screen.getByTestId('hint-step-1')).toBeInTheDocument();
-    expect(screen.queryByText(/to count as mastered/)).toBeNull();
+    // And a line under the hints, for a touch screen.
+    expect(screen.getByTestId('hint-cost')).toHaveTextContent(/to count as mastered/);
 
+    // The second tap is the next hint, not a close.
     await user.click(tool);
     expect(screen.getByTestId('hint-eliminated')).toBeInTheDocument();
     await user.click(tool);
     expect(tool).toHaveAttribute('aria-disabled', 'true');
     await user.click(tool);
     expect(screen.getByTestId('hint-step-1')).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'Hint' })).getAllByRole('listitem')).toHaveLength(3);
   });
 
   it('gives no hint from the tool once the question is answered', async () => {
@@ -487,7 +501,7 @@ describe('drill tools', () => {
     expect(screen.getByRole('region', { name: 'Hint' })).toHaveFocus();
   });
 
-  it('keeps the hint to one compact block: warning and button first, then the hint and the next step', async () => {
+  it('keeps the hint to one compact block: the hint, what it cost, then the next step', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
@@ -507,13 +521,15 @@ describe('drill tools', () => {
     renderCard(<Stateful />);
     await user.click(screen.getByRole('button', { name: 'Hint' }));
     const panel = screen.getByRole('region', { name: 'Hint' });
-    expect(within(panel).getByText(/to count as mastered/)).toBeInTheDocument();
-    await user.click(within(panel).getByRole('button', { name: 'Show hint 1 of 3' }));
-    expect(within(panel).queryByText(/to count as mastered/)).toBeNull();
-    expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint 1 of 3\s*Denk an die Länder\.$/);
-    expect(within(panel).getByRole('button', { name: 'Show hint 2 of 3' })).toBeInTheDocument();
+    expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint 1 of 3: Denk an die Länder\.$/);
+    const cost = within(panel).getByTestId('hint-cost');
+    const next = within(panel).getByRole('button', { name: 'Show hint 2 of 3' });
+    expect(
+      within(panel).getByTestId('hint-step-1').compareDocumentPosition(cost) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(cost.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
-  it('gives all three hints one shape: "Hint n of 3" on its own line, then the body, no glyph on any row', async () => {
+  it('gives all three hints one shape: "Hint n of 3:" then the body on the same line, no glyph on any row', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
@@ -525,18 +541,19 @@ describe('drill tools', () => {
     const steps = within(panel).getAllByRole('listitem');
     expect(steps.map((li) => li.getAttribute('data-testid'))).toEqual(['hint-step-1', 'hint-step-2', 'hint-step-3']);
     expect(steps.map((li) => within(li).getByTestId('hint-label').textContent)).toEqual([
-      'Hint 1 of 3',
-      'Hint 2 of 3',
-      'Hint 3 of 3',
+      'Hint 1 of 3:',
+      'Hint 2 of 3:',
+      'Hint 3 of 3:',
     ]);
 
     for (const li of steps) {
-      // Label and body are separate blocks, label first, so copy/paste and screen readers get a break between them.
-      const blocks = Array.from(li.children);
-      expect(blocks[0]).toBe(within(li).getByTestId('hint-label'));
-      expect(blocks[0]?.tagName).toBe('P');
-      expect(blocks[1]?.tagName).toBe('P');
-      expect(blocks[1]?.textContent?.length).toBeGreaterThan(0);
+      // One line: the label opens the same paragraph as the body.
+      const line = li.firstElementChild;
+      expect(line?.tagName).toBe('P');
+      expect(line?.firstElementChild).toBe(within(li).getByTestId('hint-label'));
+      expect(line?.textContent?.length ?? 0).toBeGreaterThan(
+        (within(li).getByTestId('hint-label').textContent ?? '').length + 1,
+      );
       // Same icon treatment on every row: none.
       expect(li.querySelector('svg')).toBeNull();
     }

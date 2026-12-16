@@ -90,6 +90,7 @@
   "q.optionLabel": "الخيار {letter}",
   "hint.button": "تلميح",
   "hint.counter": "التلميح {current} من {total}",
+  "hint.counter.inline": "التلميح {current} من {total}:",
   "hint.1.category": "هذا سؤال من فئة {category}.",
   "hint.2.removed": "تمت إزالة خيارين خاطئين: {options}.",
   "hint.used": "التلميحات المستخدمة: {count}",

@@ -184,8 +184,7 @@ export function QuestionCard({
   const translation: QuestionTranslation | undefined = translations === null ? undefined : translations[question.id];
   const [translationOpenFor, setTranslationOpenFor] = useState<string | null>(null);
   const translationOpen = settings.alwaysShowTranslation || translationOpenFor === question.id;
-  // Hint and note open per question, so the next question starts closed.
-  const [hintOpenFor, setHintOpenFor] = useState<string | null>(null);
+  // The note opens per question, so the next question starts closed.
   const [noteOpenFor, setNoteOpenFor] = useState<string | null>(null);
   const noteToolRef = useRef<HTMLButtonElement>(null);
 
@@ -324,7 +323,7 @@ export function QuestionCard({
   };
 
   const translationAvailable = locale !== null && translation !== undefined;
-  const hintOpen = hintsEnabled && (hintsUsed > 0 || hintOpenFor === question.id);
+  const hintOpen = hintsEnabled && hintsUsed > 0;
   const noteOpen = noteOpenFor === question.id;
   const lifetimeHints = progress?.hintsUsed ?? 0;
 
@@ -397,17 +396,18 @@ export function QuestionCard({
           {hintsEnabled ? (
             <ToolButton
               label={t('hint.button')}
-              // First tap opens the panel with the warning; every further tap is
-              // the next hint, as people expect from a Hint button. A hint cannot
-              // be un-seen, so the tool never closes the panel.
+              // Every tap is the next hint, the first one included, as people
+              // expect from a Hint button. A hint cannot be un-seen, so the tool
+              // never closes the panel. The cost is the tooltip here, and a line
+              // under the hints, which is the one touch screens see.
+              title={t('hint.noMastery')}
               lockedOn={hintOpen}
               // Says the panel is open, like English and Note do.
               expanded={hintsEnabled ? hintOpen : undefined}
               disabledLook={hintsUsed >= MAX_HINTS || answered}
               badge={lifetimeHints > 0 ? lifetimeHints : undefined}
               onClick={() => {
-                if (!hintOpen) setHintOpenFor(question.id);
-                else if (hintsUsed < MAX_HINTS && !answered) onHint?.();
+                if (hintsUsed < MAX_HINTS && !answered) onHint?.();
               }}
             >
               <BulbIcon />
@@ -536,6 +536,7 @@ function ToolButton({
   label,
   labelLang,
   ariaLabel,
+  title,
   pressed,
   expanded,
   lockedOn = false,
@@ -548,6 +549,8 @@ function ToolButton({
   readonly label: string;
   readonly labelLang?: string;
   readonly ariaLabel?: string;
+  /** A tooltip on hover; never the only place something is said. */
+  readonly title?: string;
   readonly pressed?: boolean;
   readonly expanded?: boolean | undefined;
   /** Shown as on, but no longer a toggle. */
@@ -568,6 +571,7 @@ function ToolButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
+      title={title}
       aria-pressed={pressed}
       aria-expanded={expanded}
       aria-disabled={disabledLook ? true : undefined}

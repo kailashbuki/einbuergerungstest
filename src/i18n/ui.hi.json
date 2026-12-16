@@ -81,6 +81,7 @@
   "q.optionLabel": "विकल्प {letter}",
   "hint.button": "संकेत",
   "hint.counter": "{total} में से संकेत {current}",
+  "hint.counter.inline": "{total} में से संकेत {current}:",
   "hint.1.category": "यह एक {category} सवाल है।",
   "hint.2.removed": "दो गलत विकल्प हटा दिए गए: {options}।",
   "hint.used": "इस्तेमाल किए गए संकेत: {count}",

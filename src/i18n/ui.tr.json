@@ -80,6 +80,7 @@
   "q.optionLabel": "Seçenek {letter}",
   "hint.button": "İpucu",
   "hint.counter": "İpucu {current}/{total}",
+  "hint.counter.inline": "İpucu {current}/{total}:",
   "hint.1.category": "Bu bir {category} sorusu.",
   "hint.2.removed": "İki yanlış seçenek kaldırıldı: {options}.",
   "hint.used": "Kullanılan ipucu: {count}",

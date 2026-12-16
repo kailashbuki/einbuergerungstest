@@ -82,6 +82,7 @@
   "q.optionLabel": "Option {letter}",
   "hint.button": "Indice",
   "hint.counter": "Indice {current} sur {total}",
+  "hint.counter.inline": "Indice {current} sur {total} :",
   "hint.1.category": "C’est une question de type {category}.",
   "hint.2.removed": "Deux mauvaises options retirées : {options}.",
   "hint.used": "Indices utilisés : {count}",
