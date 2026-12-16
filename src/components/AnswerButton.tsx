@@ -71,9 +71,7 @@ export function AnswerButton({
   // Every option keeps its translation, dimmed ones too: after answering, the
   // wrong options' meanings are part of what there is to learn.
   const sub =
-    translated !== null && translationLocale !== null
-      ? { text: translated, locale: translationLocale }
-      : null;
+    translated !== null && translationLocale !== null ? { text: translated, locale: translationLocale } : null;
   const showTranslation = sub !== null;
   const label = t('q.optionLabel', { letter });
 
@@ -119,14 +117,21 @@ export function AnswerButton({
       <span className="sr-only">{label}</span>
       <span className="min-w-0 flex-1">
         <span className="block">{text}</span>
-        {/* "the party members · your answer": the marker shares the translation's
-            line, or takes one of its own when there is no translation. */}
+        {/* The translation, then "your answer" as a small tag on a line of its own.
+            Sharing the translation's line, a long translation pushed "· your answer"
+            onto the next line starting with the dot. */}
         {showTranslation || visual === 'wrong' ? (
-          <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-sm text-fg-muted" data-testid="answer-sub">
+          <span className="mt-0.5 block text-sm text-fg-muted" data-testid="answer-sub">
             {sub !== null ? <TranslationBlock locale={sub.locale}>{sub.text}</TranslationBlock> : null}
             {visual === 'wrong' ? (
-              <span aria-hidden="true">
-                {showTranslation ? '· ' : ''}
+              <span
+                aria-hidden="true"
+                data-testid="your-answer"
+                className={[
+                  'inline-block whitespace-nowrap text-[13px] font-medium text-wrong',
+                  showTranslation ? 'mt-0.5' : '',
+                ].join(' ')}
+              >
                 {t('q.yourAnswer')}
               </span>
             ) : null}

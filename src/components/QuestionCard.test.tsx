@@ -192,22 +192,18 @@ describe('localization: UI direction is independent of translation direction', (
     expect(screen.queryByRole('button', { name: /: Show translation$/ })).not.toBeInTheDocument();
   });
 
-  it('pins the question and its open translation, but not the answers, in one sticky block', async () => {
+  it('lets the question and its translation scroll with the page: nothing in the card is sticky', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ translation: 'ar', alwaysShowTranslation: true, recallFirst: false });
     renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
 
-    const pinned = await screen.findByTestId('question-sticky');
-    expect(pinned.className).toMatch(/\bsticky\b/);
-    expect(pinned).toContainElement(screen.getByRole('heading', { name: prose.question }));
-    await waitFor(() => expect(pinned.querySelector('[data-translation-locale="ar"]')).not.toBeNull());
-    // The answers scroll underneath; pinning them would leave nothing to scroll.
-    for (const key of OPTION_KEYS) {
-      expect(pinned).not.toContainElement(screen.getByText(prose.options[key]).closest('button'));
-    }
-    // At rest it reads as part of the page: no edge until scrolled to the header.
-    expect(pinned).not.toHaveAttribute('data-stuck');
+    const head = await screen.findByTestId('question-head');
+    expect(head).toContainElement(screen.getByRole('heading', { name: prose.question }));
+    await waitFor(() => expect(head.querySelector('[data-translation-locale="ar"]')).not.toBeNull());
+    // A pinned three-line question covered the tools and pushed the answer away.
+    for (const el of [head, ...head.querySelectorAll('*')])
+      expect(el.getAttribute('class') ?? '').not.toMatch(/\bsticky\b/);
   });
 
   it('renders no translation block at all when translation is off', async () => {
@@ -377,6 +373,36 @@ describe('drill tools', () => {
     nextButton.focus();
     fireEvent.keyDown(nextButton, { key: 'Enter' });
     expect(next).toBe(1);
+  });
+
+  it('closes the note editor on Escape, keeping what was saved, and returns focus to the tool', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+    const tool = screen.getByRole('button', { name: 'Note' });
+    await user.click(tool);
+    await user.type(screen.getByRole('textbox', { name: 'Note' }), 'draft');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(tool).toHaveAttribute('aria-expanded', 'false');
+    // Escape is Cancel: nothing was written.
+    expect(useAppStore.getState().progress[prose.id]?.note ?? '').toBe('');
+    await waitFor(() => expect(tool).toHaveFocus());
+  });
+
+  it('says whether the hint panel is open, like the other tools, and its button is a full touch target', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    renderCard(<QuestionCard question={prose} hintsUsed={0} onHint={() => undefined} onAnswer={() => undefined} />);
+    const tool = screen.getByRole('button', { name: 'Hint' });
+    expect(tool).toHaveAttribute('aria-expanded', 'false');
+    await user.click(tool);
+    expect(tool).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: /Show hint 1 of 3/ })).toHaveClass('min-h-touch');
   });
 
   it('opens the warning on the first tap of Hint, and gives the next hint on every tap after', async () => {
@@ -562,7 +588,11 @@ describe('after answering', () => {
     }
     const sub = within(row(wrong)).getByTestId('answer-sub');
     expect(sub.querySelector('[data-translation-locale="fr"]')).not.toBeNull();
-    expect(sub).toHaveTextContent(/· your answer$/);
+    // A tag of its own, never "· your answer" left to wrap onto a line by itself.
+    const tag = within(sub).getByTestId('your-answer');
+    expect(tag).toHaveTextContent(/^your answer$/);
+    expect(tag).toHaveClass('whitespace-nowrap');
+    expect(sub).not.toHaveTextContent('·');
   });
 
   it('puts "your answer" on its own line without a translation', async () => {
@@ -570,6 +600,14 @@ describe('after answering', () => {
     if (prose === undefined) return;
     const { wrong } = await answeredCard('off');
     expect(within(row(wrong)).getByTestId('answer-sub')).toHaveTextContent(/^your answer$/);
+  });
+
+  it('focuses Next once graded, so Enter goes on', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    renderCard(<QuestionCard question={prose} answered chosen={prose.solution} onNext={() => undefined} />);
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
   });
 
   it('speaks the verdict from a live region that was there before the answer, and shows none on screen', async () => {
@@ -619,5 +657,79 @@ describe('hint step 2 line', () => {
     const two = eliminatedOptions(prose.id, prose.solution, 2).map((k) => k.toUpperCase());
     expect(two).toHaveLength(2);
     expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(`${two[0]} and ${two[1]}`);
+  });
+});
+
+describe('keyboard shortcuts behind a dialog', () => {
+  /** A stand-in for the session's "End session?" dialog. */
+  function Dialog(): ReactNode {
+    return (
+      <div role="alertdialog" aria-modal="true" aria-label="End session">
+        <button type="button">Keep going</button>
+      </div>
+    );
+  }
+
+  it('does not answer on a number key while a modal dialog is open', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const picked: OptionKey[] = [];
+    renderCard(
+      <>
+        <QuestionCard question={prose} onAnswer={(k) => picked.push(k)} />
+        <Dialog />
+      </>,
+    );
+    const keep = screen.getByRole('button', { name: 'Keep going' });
+    keep.focus();
+    fireEvent.keyDown(keep, { key: '1' });
+    fireEvent.keyDown(document.body, { key: '2' });
+    expect(picked).toEqual([]);
+  });
+
+  it('answers on a number key once no dialog is open', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const picked: OptionKey[] = [];
+    renderCard(<QuestionCard question={prose} onAnswer={(k) => picked.push(k)} />);
+    fireEvent.keyDown(document.body, { key: '1' });
+    expect(picked).toEqual(['a']);
+  });
+
+  it('neither advances on Enter nor steals focus from an open dialog once graded', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    let next = 0;
+    function Harness(): ReactNode {
+      const [answered, setAnswered] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setAnswered(true)}>
+            grade
+          </button>
+          <QuestionCard
+            question={prose!}
+            answered={answered}
+            chosen={answered ? prose!.solution : null}
+            onNext={() => (next += 1)}
+          />
+          <Dialog />
+        </>
+      );
+    }
+    renderCard(<Harness />);
+    const keep = screen.getByRole('button', { name: 'Keep going' });
+    keep.focus();
+    // fireEvent does not move focus, so focus is still in the dialog here.
+    fireEvent.click(screen.getByRole('button', { name: 'grade' }));
+    // Grading happened behind the dialog: focus stays in it.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument());
+    expect(keep).toHaveFocus();
+    fireEvent.keyDown(keep, { key: 'Enter' });
+    fireEvent.keyDown(document.body, { key: 'Enter' });
+    expect(next).toBe(0);
   });
 });

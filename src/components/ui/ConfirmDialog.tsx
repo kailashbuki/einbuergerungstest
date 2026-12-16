@@ -4,7 +4,9 @@
 //
 // The safe choice (cancel) has focus when it opens, so Enter or Space never
 // throws work away; Escape cancels; Tab stays inside; focus returns to where
-// it was on close.
+// it was on close. Everything else in <body> is `inert` while it is open, so
+// neither a pointer, a screen reader's virtual cursor nor an `autoFocus` behind
+// it can reach the page.
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -38,13 +40,25 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const titleId = useId();
   const messageId = useId();
+  const backdropRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const cancelRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Only the siblings this dialog made inert are given back, so a page that
+    // was already inert for its own reasons stays that way.
+    const madeInert: Element[] = [];
+    for (const el of document.body.children) {
+      if (el === backdropRef.current || el.hasAttribute('inert')) continue;
+      el.setAttribute('inert', '');
+      madeInert.push(el);
+    }
     cancelRef.current?.focus();
-    return () => before?.focus?.();
+    return () => {
+      for (const el of madeInert) el.removeAttribute('inert');
+      before?.focus?.();
+    };
   }, []);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
@@ -69,8 +83,10 @@ export function ConfirmDialog({
 
   return createPortal(
     <div
+      ref={backdropRef}
       role="presentation"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-fg/30 p-6 backdrop-blur-sm"
+      // A fixed dark scrim in both themes: `bg-fg/30` turned light in dark mode.
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-6 backdrop-blur-sm"
       // A tap on the backdrop is "never mind", like Escape.
       onClick={(event) => {
         if (event.target === event.currentTarget) onCancel();
