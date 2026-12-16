@@ -263,10 +263,7 @@ export function parseRemoteProgressDoc(value: unknown): ProgressDoc | null {
     // Both are merged with `Math.max`, so an unbounded remote value would pin
     // them on every device for ever. The rules cannot express this bound (they
     // have no clock arithmetic on client values), so the client enforces it.
-    xp:
-      typeof rawXp === 'number' && Number.isFinite(rawXp) && rawXp > 0
-        ? Math.min(rawXp, MAX_XP)
-        : 0,
+    xp: typeof rawXp === 'number' && Number.isFinite(rawXp) && rawXp > 0 ? Math.min(rawXp, MAX_XP) : 0,
     updatedAt:
       typeof rawUpdatedAt === 'number' && Number.isFinite(rawUpdatedAt) && rawUpdatedAt > 0
         ? Math.min(rawUpdatedAt, ceiling)
@@ -300,10 +297,14 @@ export const MAX_REMOTE_DOC_BYTES = 900_000;
  */
 export function toRemoteData(doc: ProgressDoc): Record<string, unknown> {
   const json = JSON.stringify(doc);
-  if (json.length > MAX_REMOTE_DOC_BYTES) {
+  // UTF-8 bytes, which is what Firestore counts. `json.length` is UTF-16 code
+  // units and under-counts every non-Latin character — a note in Cyrillic,
+  // Arabic or Devanagari is 2-3 bytes per character.
+  const bytes = new TextEncoder().encode(json).length;
+  if (bytes > MAX_REMOTE_DOC_BYTES) {
     throw new SyncError(
       'too-large',
-      `progress document is ${json.length} bytes, over the ${MAX_REMOTE_DOC_BYTES} byte sync limit`,
+      `progress document is ${bytes} bytes, over the ${MAX_REMOTE_DOC_BYTES} byte sync limit`,
     );
   }
   const plain: unknown = JSON.parse(json);
@@ -406,10 +407,7 @@ export function overlayFromMutations(mutations: readonly Mutation[]): Overlay {
       case 'settings':
         // Settings are a coherent unit: the most recently stamped queued record
         // wins outright rather than being blended.
-        settings =
-          settings === null || mutation.value.updatedAt >= settings.updatedAt
-            ? mutation.value
-            : settings;
+        settings = settings === null || mutation.value.updatedAt >= settings.updatedAt ? mutation.value : settings;
         break;
       case 'session':
         sessions.set(mutation.value.id, mutation.value);
@@ -429,8 +427,7 @@ export function overlayFromMutations(mutations: readonly Mutation[]): Overlay {
           ? badges[mutation.badge]
           : undefined;
         // Earliest earn time wins, matching the document merge.
-        badges[mutation.badge] =
-          existing === undefined ? mutation.earnedAt : Math.min(existing, mutation.earnedAt);
+        badges[mutation.badge] = existing === undefined ? mutation.earnedAt : Math.min(existing, mutation.earnedAt);
         break;
       }
       case 'xp':
@@ -469,10 +466,7 @@ export function overlayFromMutations(mutations: readonly Mutation[]): Overlay {
  *
  * @param remote the validated remote document, or `null` when none exists yet.
  */
-export function applyMutations(
-  remote: ProgressDoc | null,
-  mutations: readonly Mutation[],
-): ProgressDoc {
+export function applyMutations(remote: ProgressDoc | null, mutations: readonly Mutation[]): ProgressDoc {
   const overlay = overlayFromMutations(mutations);
   if (remote === null) return overlay.doc;
   const merged = mergeDocs(remote, overlay.doc);
@@ -508,9 +502,7 @@ export interface RemoteResettable {
 }
 
 /** True when `adapter` can erase a cloud copy (i.e. it is not the no-op one). */
-export function supportsRemoteReset(
-  adapter: SyncAdapter,
-): adapter is SyncAdapter & RemoteResettable {
+export function supportsRemoteReset(adapter: SyncAdapter): adapter is SyncAdapter & RemoteResettable {
   return 'resetRemote' in adapter && typeof adapter.resetRemote === 'function';
 }
 
@@ -547,10 +539,7 @@ export function supportsRemoteReset(
  * everywhere means resetting on each device (or signing out on the others
  * first). Surfacing that in the confirmation dialog is a UI decision.
  */
-export async function resetRemoteProgress(
-  adapter: SyncAdapter,
-  cleared: ProgressDoc,
-): Promise<void> {
+export async function resetRemoteProgress(adapter: SyncAdapter, cleared: ProgressDoc): Promise<void> {
   if (!supportsRemoteReset(adapter)) return;
   try {
     await adapter.resetRemote(cleared);
@@ -592,9 +581,7 @@ export interface AccountDeletable {
 }
 
 /** True when `adapter` can delete an account (i.e. it is not the no-op one). */
-export function supportsAccountDeletion(
-  adapter: SyncAdapter,
-): adapter is SyncAdapter & AccountDeletable {
+export function supportsAccountDeletion(adapter: SyncAdapter): adapter is SyncAdapter & AccountDeletable {
   return 'deleteAccount' in adapter && typeof adapter.deleteAccount === 'function';
 }
 
@@ -672,9 +659,7 @@ export interface AccountObservable {
 }
 
 /** True when `adapter` reports account changes (i.e. it is not the no-op one). */
-export function supportsAccountObservation(
-  adapter: SyncAdapter,
-): adapter is SyncAdapter & AccountObservable {
+export function supportsAccountObservation(adapter: SyncAdapter): adapter is SyncAdapter & AccountObservable {
   return 'onAccountChanged' in adapter && typeof adapter.onAccountChanged === 'function';
 }
 
@@ -745,9 +730,7 @@ function isNetworkError(error: unknown): boolean {
 function isCancelledSignIn(error: unknown): boolean {
   const code = errorCode(error);
   return (
-    code === 'auth/popup-closed-by-user' ||
-    code === 'auth/cancelled-popup-request' ||
-    code === 'auth/user-cancelled'
+    code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled'
   );
 }
 
@@ -774,10 +757,7 @@ async function awaitAuthReady(auth: Auth): Promise<void> {
  * config is a compile-time constant, so it cannot change while the app runs.
  * When it is `false` this adapter is behaviourally identical to `./noop.ts`.
  */
-export function createFirestoreAdapter(): SyncAdapter &
-  RemoteResettable &
-  AccountDeletable &
-  AccountObservable {
+export function createFirestoreAdapter(): SyncAdapter & RemoteResettable & AccountDeletable & AccountObservable {
   const configured = isFirebaseConfigured();
 
   let status: SyncStatus = 'signed-out';
@@ -1190,10 +1170,7 @@ export function createFirestoreAdapter(): SyncAdapter &
       const uid = await currentUid(handle);
       if (uid === null) {
         status = 'signed-out';
-        throw new SyncError(
-          'signed-out',
-          'nobody is signed in, so the cloud copy was not cleared',
-        );
+        throw new SyncError('signed-out', 'nobody is signed in, so the cloud copy was not cleared');
       }
       status = 'syncing';
       try {

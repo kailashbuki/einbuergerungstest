@@ -413,12 +413,7 @@ describe('parseRemoteProgressDoc', () => {
    the pure core of push: outbox → remote document
    ═════════════════════════════════════════════════════════════════════ */
 
-function progressMutation(
-  id: string,
-  at: number,
-  questionId: string,
-  value: Partial<QuestionProgress>,
-): Mutation {
+function progressMutation(id: string, at: number, questionId: string, value: Partial<QuestionProgress>): Mutation {
   return {
     kind: 'progress',
     id,
@@ -711,6 +706,19 @@ describe('toRemoteData', () => {
       expect(isSyncError(error) ? error.code : '').toBe('too-large');
     }
   });
+
+  // Firestore's limit is in UTF-8 bytes, and notes are often in Cyrillic,
+  // Arabic or Devanagari: 2-3 bytes a character. Counting UTF-16 code units let a
+  // document through that the server then rejects.
+  it('measures the ceiling in UTF-8 bytes, not characters', () => {
+    // ~2 bytes per character: under the limit in characters, over it in bytes.
+    const characters = Math.ceil(MAX_REMOTE_DOC_BYTES * 0.6);
+    const cyrillic = validDoc({
+      progress: { F001: { ...defaultQuestionProgress(T0), note: 'ж'.repeat(characters) } },
+    });
+    expect(JSON.stringify(cyrillic).length).toBeLessThan(MAX_REMOTE_DOC_BYTES);
+    expect(() => toRemoteData(cyrillic)).toThrow(/sync limit/);
+  });
 });
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -761,9 +769,7 @@ describe('remote reset', () => {
   it('can be called unconditionally through the helper, whatever the adapter', async () => {
     // This is the property the store relies on: no `configured` check needed.
     await expect(resetRemoteProgress(noopSyncAdapter, clearedDoc())).resolves.toBeUndefined();
-    await expect(
-      resetRemoteProgress(createFirestoreAdapter(), clearedDoc()),
-    ).resolves.toBeUndefined();
+    await expect(resetRemoteProgress(createFirestoreAdapter(), clearedDoc())).resolves.toBeUndefined();
   });
 
   it('hands the adapter exactly the cleared document it was given', async () => {
@@ -886,9 +892,9 @@ describe('remote reset', () => {
     expect(before.progress).toEqual({});
     expect(before.xp).toBe(0);
 
-    await expect(
-      resetRemoteProgress(failingResetAdapter(new Error('unavailable')), cleared),
-    ).rejects.toBeInstanceOf(SyncError);
+    await expect(resetRemoteProgress(failingResetAdapter(new Error('unavailable')), cleared)).rejects.toBeInstanceOf(
+      SyncError,
+    );
 
     const after = await loadProgressDoc();
     // Untouched: this path performs no local writes at all, successful or not.
@@ -906,8 +912,6 @@ describe('remote reset', () => {
     // option, and not inside the read-merge-write transaction. Pinning the exact
     // call is the only way to assert that from here — a third argument or a
     // `runTransaction` wrapper would fail this.
-    expect(source).toContain(
-      'setDoc(doc(handle.firestore, USERS_COLLECTION, uid), resetRemotePayload(cleared)),',
-    );
+    expect(source).toContain('setDoc(doc(handle.firestore, USERS_COLLECTION, uid), resetRemotePayload(cleared)),');
   });
 });

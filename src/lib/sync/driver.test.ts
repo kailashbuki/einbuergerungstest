@@ -8,7 +8,7 @@ import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Mutation, ProgressDoc, SyncAccount, SyncAdapter, SyncStatus } from '@/types';
-import { closeDb, deleteDb, replaceProgressDoc } from '@/lib/db';
+import { closeDb, deleteDb, replaceProgressDoc, setSyncedUid } from '@/lib/db';
 import { DB_VERSION } from '@/lib/db/migrations';
 import { defaultProgressDoc, defaultSettings } from '@/lib/db/schema';
 import { useAppStore } from '@/store';
@@ -61,7 +61,15 @@ vi.mock('./firestore', () => ({
   },
 }));
 
-const { getSyncAdapter, resetSyncDriverForTests, syncInBackground, syncNow } = await import('./driver');
+const {
+  getSyncAdapter,
+  hasPersistedFirebaseUser,
+  resetSyncDriverForTests,
+  shouldSyncInBackground,
+  syncInBackground,
+  syncNow,
+} = await import('./driver');
+const { hasSignedInSyncAccount } = await import('./active');
 
 beforeEach(async () => {
   await closeDb();
@@ -187,5 +195,109 @@ describe('the sync driver', () => {
 
     expect(result.outcome).toBe('skipped');
     expect(h.pushes).toBe(0);
+  });
+});
+
+/* ─────────────── when background sync may load the SDK at all ─────────────── */
+
+describe('shouldSyncInBackground', () => {
+  const probe = (syncedUid: string | null, persisted: boolean) => ({
+    syncedUid: () => Promise.resolve(syncedUid),
+    persistedFirebaseUser: () => Promise.resolve(persisted),
+  });
+
+  it('stays off for a device that has never signed in, without loading the adapter', async () => {
+    await expect(shouldSyncInBackground(probe(null, false))).resolves.toBe(false);
+    expect(h.factoryCalls).toBe(0);
+  });
+
+  it('turns on once the document here has been synced for an account', async () => {
+    await expect(shouldSyncInBackground(probe('u1', false))).resolves.toBe(true);
+  });
+
+  it('turns on when Firebase persisted a session, even before any successful cycle', async () => {
+    await expect(shouldSyncInBackground(probe(null, true))).resolves.toBe(true);
+  });
+
+  it('turns on once the adapter was loaded in this page (a sign-in in Settings)', async () => {
+    await getSyncAdapter();
+    await expect(shouldSyncInBackground(probe(null, false))).resolves.toBe(true);
+  });
+
+  it('stays off when sync is unconfigured, whatever the markers say', async () => {
+    h.configured = false;
+    await expect(shouldSyncInBackground(probe('u1', true))).resolves.toBe(false);
+  });
+
+  it('falls through to the Firebase probe when the meta store cannot be read', async () => {
+    const broken = {
+      syncedUid: () => Promise.reject(new Error('nope')),
+      persistedFirebaseUser: () => Promise.resolve(true),
+    };
+    await expect(shouldSyncInBackground(broken)).resolves.toBe(true);
+  });
+
+  it('reads meta.syncedUid by default', async () => {
+    await setSyncedUid('u1');
+    await expect(shouldSyncInBackground()).resolves.toBe(true);
+  });
+
+  it('exposes the loaded adapter so the store knows when someone is signed in', async () => {
+    expect(hasSignedInSyncAccount()).toBe(false);
+    await getSyncAdapter();
+    expect(hasSignedInSyncAccount()).toBe(true);
+    h.account = null;
+    expect(hasSignedInSyncAccount()).toBe(false);
+  });
+});
+
+describe('hasPersistedFirebaseUser', () => {
+  afterEach(async () => {
+    localStorage.clear();
+    await new Promise<void>((resolve) => {
+      const req = indexedDB.deleteDatabase('firebaseLocalStorageDb');
+      req.onsuccess = req.onerror = req.onblocked = () => resolve();
+    });
+  });
+
+  async function seedFirebaseDb(keys: readonly string[]): Promise<void> {
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.open('firebaseLocalStorageDb', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('firebaseLocalStorage', { keyPath: 'fbase_key' });
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction('firebaseLocalStorage', 'readwrite');
+        for (const key of keys) tx.objectStore('firebaseLocalStorage').put({ fbase_key: key, value: {} });
+        tx.oncomplete = () => {
+          db.close();
+          resolve();
+        };
+      };
+    });
+  }
+
+  async function databaseNames(): Promise<string[]> {
+    return (await indexedDB.databases()).map((d) => d.name ?? '');
+  }
+
+  it('is false when Firebase never stored anything, and creates no database finding out', async () => {
+    await expect(hasPersistedFirebaseUser()).resolves.toBe(false);
+    expect(await databaseNames()).not.toContain('firebaseLocalStorageDb');
+  });
+
+  it('is false for a Firebase database with no signed-in user in it', async () => {
+    await seedFirebaseDb(['firebase:persistence:check']);
+    await expect(hasPersistedFirebaseUser()).resolves.toBe(false);
+  });
+
+  it('is true for a persisted user in IndexedDB', async () => {
+    await seedFirebaseDb(['firebase:authUser:KEY:[DEFAULT]']);
+    await expect(hasPersistedFirebaseUser()).resolves.toBe(true);
+  });
+
+  it('is true for a persisted user in localStorage', async () => {
+    localStorage.setItem('firebase:authUser:KEY:[DEFAULT]', '{}');
+    await expect(hasPersistedFirebaseUser()).resolves.toBe(true);
   });
 });
