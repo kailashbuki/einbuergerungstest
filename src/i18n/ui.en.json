@@ -424,5 +424,11 @@
   "mock.quit.title": "Leave without submitting?",
   "mock.quit.body": "Your answers in this attempt are discarded and it is not recorded. Your learning progress stays as it is.",
   "mock.quit.confirm": "Leave exam",
-  "learn.otherTopics": "Other topics"
+  "learn.otherTopics": "Other topics",
+  "dash.hero.ofTotal": "of {total}",
+  "dash.hero.wouldPass": "Would pass",
+  "dash.hero.needed": "{mark} needed",
+  "dash.hero.sessions": "About {count} sessions to exam-ready",
+  "dash.hero.lastMock": "Last mock: {score} of {total}",
+  "dash.seen": "{count} of {total} seen"
 }

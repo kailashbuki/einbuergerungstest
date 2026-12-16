@@ -424,5 +424,11 @@
   "mock.quit.title": "Teslim etmeden çıkılsın mı?",
   "mock.quit.body": "Bu denemedeki cevapların silinir ve deneme kaydedilmez. Öğrenme ilerlemen olduğu gibi kalır.",
   "mock.quit.confirm": "Çık",
-  "learn.otherTopics": "Diğer konular"
+  "learn.otherTopics": "Diğer konular",
+  "dash.hero.ofTotal": "/ {total}",
+  "dash.hero.wouldPass": "Geçerdin",
+  "dash.hero.needed": "{mark} gerekli",
+  "dash.hero.sessions": "Sınava hazır olmak için yaklaşık {count} oturum",
+  "dash.hero.lastMock": "Son deneme: {score}/{total}",
+  "dash.seen": "{total} sorudan {count} görüldü"
 }

@@ -424,5 +424,11 @@
   "mock.quit.title": "Выйти, не сдавая экзамен?",
   "mock.quit.body": "Ответы этой попытки будут отброшены, и она не сохранится. Ваш прогресс в обучении останется прежним.",
   "mock.quit.confirm": "Выйти",
-  "learn.otherTopics": "Другие темы"
+  "learn.otherTopics": "Другие темы",
+  "dash.hero.ofTotal": "из {total}",
+  "dash.hero.wouldPass": "Сдали бы",
+  "dash.hero.needed": "нужно {mark}",
+  "dash.hero.sessions": "Ещё около {count} занятий до готовности",
+  "dash.hero.lastMock": "Последний пробный: {score} из {total}",
+  "dash.seen": "просмотрено {count} из {total}"
 }
