@@ -123,11 +123,12 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
             )}
           </span>
           <span className="block text-[13px] tabular-nums text-fg-muted" data-testid="level-right">
-            {/* Each part stays whole; a line only breaks between parts. */}
+            {/* Each part stays whole, and carries the dot before it, so a line
+                only breaks between parts and never ends on a dangling "·". */}
             {parts.map((part, i) => (
               <span key={part}>
-                {i > 0 ? ' · ' : null}
-                <span className="whitespace-nowrap">{part}</span>
+                {i > 0 ? ' ' : null}
+                <span className="whitespace-nowrap">{i > 0 ? `· ${part}` : part}</span>
               </span>
             ))}
           </span>
