@@ -9,60 +9,57 @@
  * Tailwind's `rgb(var(--x) / <alpha-value>)` pattern can apply opacity
  * modifiers (e.g. `bg-accent/20`) — see tailwind.config.ts.
  *
- * Palette is warm and motivating (parchment / forest green / marigold)
- * rather than corporate blue-and-white. Both themes are hand-checked for
- * WCAG AA text contrast against their surface colours.
+ * Palette: ink and teal. One accent (teal) for everything you can tap and for
+ * "where you are"; green and red only ever mean right and wrong; everything
+ * else is neutral grey on a light grey page with white grouped lists. Both
+ * themes are checked for WCAG AA text contrast against their surfaces.
  */
 :root {
-  --color-surface: 251 247 238; /* warm parchment */
-  --color-surface-raised: 255 255 255;
-  --color-fg: 41 34 27; /* warm near-black */
-  --color-fg-muted: 106 94 80;
-  --color-line: 224 213 195;
+  --color-surface: 244 246 248; /* #F4F6F8 page */
+  --color-surface-raised: 255 255 255; /* grouped lists, cards */
+  --color-fg: 11 18 32; /* #0B1220 ink */
+  --color-fg-muted: 94 104 124; /* #5E687C, AA on page and on white */
+  --color-line: 228 231 236; /* #E4E7EC hairlines */
 
-  --color-accent: 31 111 84; /* forest green */
+  --color-accent: 15 118 110; /* #0F766E teal */
   --color-accent-fg: 255 255 255;
   /* Selected-row fill. A real token rather than `bg-accent/10` so the tint can
      be tuned per theme: a flat 10% alpha goes muddy over the dark surface. */
-  --color-accent-soft: 229 241 236;
+  --color-accent-soft: 230 242 241; /* #E6F2F1 */
 
-
-  --color-correct: 45 138 86;
-  --color-wrong: 196 62 56;
+  --color-correct: 21 128 61; /* #15803D, AA as text */
+  --color-wrong: 220 38 38; /* #DC2626 */
   /* Status amber for "borderline" and warnings: not a mastery step. */
-  --color-caution: 160 121 25;
+  --color-caution: 161 98 7; /* #A16207 */
 
-  /* The question ladder: one green ramp, darkest = most solid, plus a red
-     "missed" step that is always drawn hatched, so it never relies on hue.
-     Lightness carries the order on its own; checked with the dataviz
-     validator's ordinal mode. */
-  --color-ladder-mastered: 21 90 60; /* #155A3C */
-  --color-ladder-right: 63 138 99; /* #3F8A63 */
-  --color-ladder-missed: 180 71 63; /* #B4473F */
-  --color-ladder-track: 239 232 218; /* #EFE8DA */
+  /* The question ladder: a green ramp, darkest = most solid, plus a red
+     "missed" step that is always drawn hatched, so it never relies on hue. */
+  --color-ladder-mastered: 21 128 61; /* #15803D */
+  --color-ladder-right: 134 201 157; /* #86C99D */
+  --color-ladder-missed: 220 38 38; /* #DC2626 */
+  --color-ladder-track: 228 231 236; /* #E4E7EC */
 }
 
 .dark {
-  --color-surface: 26 24 22;
-  --color-surface-raised: 38 35 32;
-  --color-fg: 240 235 227;
-  --color-fg-muted: 176 166 152;
-  --color-line: 63 58 52;
+  --color-surface: 13 17 23; /* #0D1117 */
+  --color-surface-raised: 22 27 34; /* #161B22 */
+  --color-fg: 230 237 243;
+  --color-fg-muted: 148 158 172;
+  --color-line: 48 54 61;
 
-  --color-accent: 92 199 158; /* brighter green reads well on dark */
-  --color-accent-fg: 12 26 20;
-  --color-accent-soft: 26 48 41;
+  --color-accent: 45 212 191; /* #2DD4BF, teal that reads on dark */
+  --color-accent-fg: 4 47 46;
+  --color-accent-soft: 19 50 48;
 
-
-  --color-correct: 90 199 133;
-  --color-wrong: 235 110 102;
-  --color-caution: 224 160 74;
+  --color-correct: 74 222 128;
+  --color-wrong: 248 113 113;
+  --color-caution: 250 204 21;
 
   /* Dark mode: the most solid step is the lightest, i.e. furthest from the surface. */
-  --color-ladder-mastered: 143 224 180; /* #8FE0B4 */
-  --color-ladder-right: 63 154 108; /* #3F9A6C */
-  --color-ladder-missed: 224 117 108; /* #E0756C */
-  --color-ladder-track: 51 48 43; /* #33302B */
+  --color-ladder-mastered: 74 222 128; /* #4ADE80 */
+  --color-ladder-right: 34 120 74; /* #22784A */
+  --color-ladder-missed: 248 113 113; /* #F87171 */
+  --color-ladder-track: 48 54 61; /* #30363D */
 }
 
 html {

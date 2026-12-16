@@ -23,7 +23,7 @@
 // caveat.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { asset } from '@/config/paths';
 import { activeTranslationLocale } from '@/i18n/dir';
@@ -118,7 +118,7 @@ const XP_PASS_BONUS = 50;
 type ResponseMap = Readonly<Record<QuestionId, MockResponse>>;
 
 export default function MockExam() {
-  const { t } = useT();
+  const { t, formatDate, formatNumber } = useT();
   const navigate = useNavigate();
   const hydrated = useHydrated();
   const activeState = useActiveState();
@@ -238,20 +238,57 @@ export default function MockExam() {
 
   if (phase === 'intro') {
     const stateName = STATES_BY_CODE[activeState].name;
+    const previous = [...mocks].sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 3);
+    const facts = [
+      t('mock.intro.format', { state: stateName }),
+      t('mock.intro.time'),
+      t('mock.intro.pass'),
+      t('mock.intro.noFeedback'),
+      t('mock.intro.germanOnly'),
+    ];
     return (
-      <div className="mx-auto max-w-md p-4">
-        <h1 className="text-2xl font-semibold text-fg">{t('mock.title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('mock.intro.title')}</p>
-        <ul className="mt-4 space-y-3 text-fg">
-          <li>{t('mock.intro.format', { state: stateName })}</li>
-          <li>{t('mock.intro.time')}</li>
-          <li>{t('mock.intro.pass')}</li>
-          <li>{t('mock.intro.noFeedback')}</li>
-          <li>{t('mock.intro.germanOnly')}</li>
+      <div className="mx-auto max-w-md space-y-5 px-4 pb-4 pt-5">
+        <header>
+          <h1 className="text-[34px] font-bold leading-tight text-fg">{t('mock.title')}</h1>
+          <p className="text-[15px] text-fg-muted">{t('mock.intro.title')}</p>
+        </header>
+        <ul className="divide-y divide-line rounded-xl bg-surface-raised px-4 text-[15px] text-fg">
+          {facts.map((fact) => (
+            <li key={fact} className="py-3">
+              {fact}
+            </li>
+          ))}
         </ul>
-        <Button variant="primary" className="mt-6 w-full" onClick={handleStart}>
+        <Button variant="primary" className="min-h-[50px] w-full font-semibold" onClick={handleStart}>
           {t('mock.start')}
         </Button>
+        {previous.length > 0 ? (
+          <section aria-labelledby="mock-previous">
+            <h2 id="mock-previous" className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted">
+              {t('dash.history.title')}
+            </h2>
+            <ul className="divide-y divide-line rounded-xl bg-surface-raised px-4">
+              {previous.map((m) => (
+                <li key={m.id}>
+                  <Link
+                    to={`/review/${m.id}`}
+                    className="flex min-h-touch w-full items-center justify-between gap-3 py-2.5 text-start"
+                  >
+                    <span className="text-[15px] text-fg">
+                      {formatDate(m.finishedAt, { day: 'numeric', month: 'long' })}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className={`text-[15px] font-medium tabular-nums ${m.passed ? 'text-correct' : 'text-wrong'}`}>
+                        {t('common.of', { current: formatNumber(m.correct), total: formatNumber(m.total) })}
+                      </span>
+                      <span className="text-xs text-fg-muted">{t(m.passed ? 'mock.passed' : 'mock.failed')}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     );
   }

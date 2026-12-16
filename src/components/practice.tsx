@@ -58,7 +58,8 @@ function SetIcon({ path, muted }: { readonly path: string; readonly muted: boole
 export const SET_ICONS = {
   missed: 'M6 6l8 8M14 6l-8 8',
   nemesis: 'M10 6v5M10 14h.01M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0',
-  flagged: 'm10 3 2.2 4.5 4.8.7-3.5 3.4.8 4.9L10 14.2l-4.3 2.3.8-4.9L3 8.2l4.8-.7z',
+  flagged: 'M5 17V3.5M5 3.5h9l-1.6 3.25L14 10H5',
+  new: 'M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.4 1.4M13.6 13.6 15 15M5 15l1.4-1.4M13.6 6.4 15 5',
   all: 'M4 7h12M4 13h12',
 } as const;
 

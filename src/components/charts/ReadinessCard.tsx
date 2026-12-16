@@ -107,7 +107,7 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock, deckSize, 
         : t('dash.timeToReady.unknown');
 
   return (
-    <section aria-labelledby="dash-readiness" className="rounded-2xl border border-line bg-surface-raised p-4">
+    <section aria-labelledby="dash-readiness" className="rounded-xl bg-surface-raised p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="dash-readiness" className="text-xs font-medium text-fg-muted">

@@ -3,9 +3,8 @@ import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { FlagButton } from '@/components/FlagButton';
 import { HintPanel } from '@/components/HintPanel';
-import { NoteEditor } from '@/components/NoteEditor';
+import { NoteEditor, NoteGlyph } from '@/components/NoteEditor';
 import { Button } from '@/components/ui/Button';
-import { IconButton } from '@/components/ui/IconButton';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { asset } from '@/config/paths';
 import { activeTranslationLocale } from '@/i18n/dir';
@@ -116,8 +115,6 @@ export interface QuestionCardProps {
   readonly onSkip?: () => void;
   readonly requeueState?: 'unavailable' | 'offer' | 'done';
   readonly onRequeue?: () => void;
-  /** `q.progress`-style label rendered in the meta row. */
-  readonly progressLabel?: string;
   /**
    * Mock-exam mode: no hints, no explanation, no flag, no note, no correctness
    * feedback. The exam gives none of those, so practising under them would
@@ -181,7 +178,6 @@ export function QuestionCard({
   onSkip,
   requeueState = 'unavailable',
   onRequeue,
-  progressLabel,
   bare = false,
 }: QuestionCardProps): ReactNode {
   const { t } = useT();
@@ -207,6 +203,9 @@ export function QuestionCard({
     translations === null ? undefined : translations[question.id];
   const [translationOpenFor, setTranslationOpenFor] = useState<string | null>(null);
   const translationOpen = settings.alwaysShowTranslation || translationOpenFor === question.id;
+  // Hint and note open per question, so the next question starts closed.
+  const [hintOpenFor, setHintOpenFor] = useState<string | null>(null);
+  const [noteOpenFor, setNoteOpenFor] = useState<string | null>(null);
 
   // Whether the pinned question has reached the header, so it can take an edge
   // and cap its height only then (unstuck, it reads as part of the page).
@@ -329,122 +328,112 @@ export function QuestionCard({
     return value.trim().length > 0 ? value : null;
   };
 
+  const translationAvailable = locale !== null && translation !== undefined;
+  const hintOpen = hintsEnabled && (hintsUsed > 0 || hintOpenFor === question.id);
+  const noteOpen = noteOpenFor === question.id;
+
   return (
     <article className="flex min-h-full flex-col gap-3">
-      {/* ── meta row ── */}
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-col">
-          <span className="text-xs font-medium uppercase tracking-wide text-fg-muted">
-            {t('q.number', { number: question.number })}
-          </span>
-          {progressLabel !== undefined ? (
-            <span className="text-xs text-fg-muted">{progressLabel}</span>
-          ) : null}
+      {/* ── the question, pinned under the app header while the rest scrolls ── */}
+      <div
+        ref={stickyRef}
+        data-testid="question-sticky"
+        data-stuck={stuck ? 'true' : undefined}
+        className={[
+          // 69px: the Layout header (44px touch row + py-3 + 1px border).
+          'sticky top-[69px] z-30 -mx-4 bg-surface px-4 pb-1 pt-1',
+          stuck ? 'max-h-[45dvh] overflow-y-auto border-b border-line shadow-sm' : '',
+        ].join(' ')}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs text-fg-muted">{t('q.number', { number: question.number })}</span>
+          {!bare ? <FlagButton questionId={question.id} /> : null}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        {/* The German text is always visible; a translation is an aid underneath. */}
+        <h2 lang="de" className="text-start text-[22px] font-bold leading-snug text-fg">
+          {question.question}
+        </h2>
+        {translationOpen && translationAvailable ? (
+          <section aria-label={t('a11y.translationBlock', { language: LOCALE_INFO[locale].endonym })}>
+            <TranslationBlock locale={locale} className="mt-1 text-base leading-snug text-fg-muted">
+              {translation.question}
+            </TranslationBlock>
+          </section>
+        ) : null}
+      </div>
+
+      {question.image !== undefined ? (
+        <img
+          src={asset(question.image)}
+          alt={t('q.imageAlt', { number: question.number })}
+          className="mx-auto max-h-64 w-full rounded-xl border border-line object-contain"
+          loading="lazy"
+        />
+      ) : null}
+
+      {/* ── tools: one row, each a toggle ── */}
+      {ttsPossible || (translationAvailable && !settings.alwaysShowTranslation) || hintsEnabled || !bare ? (
+        <div className="flex gap-2" data-testid="question-tools">
           {ttsPossible ? (
-            <IconButton
-              aria-label={speaking ? t('q.stopReading') : t('q.readAloud')}
-              aria-pressed={speaking}
-              active={speaking}
+            <ToolButton
+              label={t('q.readAloud')}
+              ariaLabel={speaking ? t('q.stopReading') : t('q.readAloud')}
+              pressed={speaking}
               onClick={() => (speaking ? stopSpeaking() : startSpeaking(germanText))}
             >
               <SpeakerIcon muted={speaking} />
-            </IconButton>
+            </ToolButton>
           ) : null}
-          {!bare ? <FlagButton questionId={question.id} /> : null}
-        </div>
-      </header>
-
-      {/* ── scrollable upper area ── */}
-      <div className="flex-1 space-y-3">
-        {/* The German text is always visible; a translation is an aid alongside it.
-            Both stay pinned under the app header while the hint, the answers and
-            the explanation scroll by. */}
-        <div
-          ref={stickyRef}
-          data-testid="question-sticky"
-          data-stuck={stuck ? 'true' : undefined}
-          className={[
-            // 69px: the Layout header (44px touch row + py-3 + 1px border).
-            'sticky top-[69px] z-30 -mx-4 space-y-2 bg-surface px-4 py-2',
-            stuck ? 'max-h-[45dvh] overflow-y-auto border-b border-line shadow-sm' : '',
-          ].join(' ')}
-        >
-          <h2 lang="de" className="text-start text-xl font-semibold leading-snug text-fg">
-            {question.question}
-          </h2>
-          {translationOpen && locale !== null && translation !== undefined ? (
-            <section
-              className="rounded-2xl border border-line bg-surface-raised p-3"
-              aria-label={t('a11y.translationBlock', { language: LOCALE_INFO[locale].endonym })}
+          {translationAvailable && !settings.alwaysShowTranslation ? (
+            <ToolButton
+              label={LOCALE_INFO[locale].endonym}
+              ariaLabel={translationOpen ? t('q.hideTranslation') : t('q.showTranslation')}
+              expanded={translationOpen}
+              onClick={() => setTranslationOpenFor(translationOpen ? null : question.id)}
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                {t('q.translationLabel')}
-              </p>
-              <TranslationBlock locale={locale} className="mt-1 text-base leading-relaxed text-fg">
-                {translation.question}
-              </TranslationBlock>
-            </section>
+              <GlobeIcon />
+            </ToolButton>
+          ) : null}
+          {hintsEnabled ? (
+            <ToolButton
+              label={t('hint.button')}
+              expanded={hintOpen}
+              // Once a hint is used it stays on screen: it cannot be un-seen.
+              onClick={() => {
+                if (hintsUsed === 0) setHintOpenFor(hintOpen ? null : question.id);
+              }}
+            >
+              <BulbIcon />
+            </ToolButton>
+          ) : null}
+          {!bare ? (
+            <ToolButton
+              label={t('q.note')}
+              expanded={noteOpen}
+              onClick={() => setNoteOpenFor(noteOpen ? null : question.id)}
+            >
+              <NoteGlyph className="h-5 w-5" />
+            </ToolButton>
           ) : null}
         </div>
+      ) : null}
 
-        {question.image !== undefined ? (
-          <img
-            src={asset(question.image)}
-            alt={t('q.imageAlt', { number: question.number })}
-            className="mx-auto max-h-64 w-full rounded-2xl border border-line object-contain"
-            loading="lazy"
-          />
-        ) : null}
+      {hintOpen && onHint !== undefined ? (
+        <HintPanel
+          question={question}
+          hintsUsed={Math.min(hintsUsed, MAX_HINTS)}
+          lifetimeHints={progress?.hintsUsed ?? 0}
+          disabled={answered}
+          onHint={onHint}
+          translatedHint={translationOpen ? (translation?.hint ?? null) : null}
+          translationLocale={locale}
+        />
+      ) : null}
 
-        {locale !== null && translation !== undefined ? (
-          <div>
-            {!settings.alwaysShowTranslation ? (
-              <Button
-                variant="ghost"
-                onClick={() => setTranslationOpenFor(translationOpen ? null : question.id)}
-                aria-expanded={translationOpen}
-                className="px-3 py-2 text-sm"
-              >
-                {translationOpen ? t('q.hideTranslation') : t('q.showTranslation')}
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
-
-        {!revealed ? <p className="text-sm text-fg-muted">{t('q.recallPrompt')}</p> : null}
-
-        {hintsEnabled && onHint !== undefined ? (
-          <HintPanel
-            question={question}
-            hintsUsed={Math.min(hintsUsed, MAX_HINTS)}
-            lifetimeHints={progress?.hintsUsed ?? 0}
-            disabled={answered}
-            onHint={onHint}
-            translatedHint={translationOpen ? (translation?.hint ?? null) : null}
-            translationLocale={locale}
-          />
-        ) : null}
-
-        {answered && !bare ? (
-          <FeedbackPanel
-            question={question}
-            correct={chosen === question.solution}
-            streak={streak}
-            translatedExplanation={translation?.explanation ?? null}
-            translationLocale={locale}
-            requeueState={requeueState}
-            onRequeue={onRequeue ?? (() => undefined)}
-          />
-        ) : null}
-
-        {!bare ? <NoteEditor questionId={question.id} /> : null}
-      </div>
-
-      {/* ── thumb zone: reveal / answers / next ── */}
-      <div className="mt-auto space-y-2 pt-1">
-        {!revealed ? (
+      {/* ── answers ── */}
+      {!revealed ? (
+        <div className="space-y-2">
+          <p className="text-sm text-fg-muted">{t('q.recallPrompt')}</p>
           <div className="flex gap-2">
             <Button onClick={reveal} className="flex-1">
               {t('q.showOptions')}
@@ -455,43 +444,145 @@ export function QuestionCard({
               </Button>
             ) : null}
           </div>
-        ) : (
-          <>
-            <ul className="space-y-2">
-              {OPTION_KEYS.map((key) => (
-                <li key={key}>
-                  <AnswerButton
-                    optionKey={key}
-                    text={optionText(key)}
-                    translated={optionTranslation(key)}
-                    translationLocale={locale}
-                    visual={visualFor(key)}
-                    disabled={answered || struck.includes(key) || onAnswer === undefined}
-                    onSelect={pick}
-                  />
-                </li>
-              ))}
-            </ul>
+        </div>
+      ) : (
+        <>
+          <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface-raised">
+            {OPTION_KEYS.map((key) => (
+              <li key={key}>
+                <AnswerButton
+                  optionKey={key}
+                  text={optionText(key)}
+                  translated={optionTranslation(key)}
+                  translationLocale={locale}
+                  visual={visualFor(key)}
+                  disabled={answered || struck.includes(key) || onAnswer === undefined}
+                  onSelect={pick}
+                />
+              </li>
+            ))}
+          </ul>
+          {!answered && optionsRevealed === undefined && settings.recallFirst ? (
+            <Button variant="ghost" onClick={hide} className="w-full text-sm">
+              {t('q.hideOptions')}
+            </Button>
+          ) : null}
+        </>
+      )}
 
-            {/* `autoFocus` fires on the mount that follows grading: it scrolls the
-                button into the thumb zone and makes the Enter shortcut discoverable
-                instead of secret. */}
-            {answered && onNext !== undefined ? (
-              // eslint-disable-next-line jsx-a11y/no-autofocus
-              <Button autoFocus onClick={onNext} className="w-full">
-                {nextLabel ?? t('q.next')}
-              </Button>
-            ) : null}
+      {/* ── feedback below the answers, so they never move ── */}
+      {answered && !bare ? (
+        <FeedbackPanel
+          question={question}
+          correct={chosen === question.solution}
+          streak={streak}
+          translatedExplanation={translation?.explanation ?? null}
+          translationLocale={locale}
+          preferTranslation={translationOpen}
+          requeueState={requeueState}
+        />
+      ) : null}
 
-            {!answered && optionsRevealed === undefined && settings.recallFirst ? (
-              <Button variant="ghost" onClick={hide} className="w-full text-sm">
-                {t('q.hideOptions')}
-              </Button>
-            ) : null}
-          </>
-        )}
-      </div>
+      {!bare ? (
+        <NoteEditor
+          questionId={question.id}
+          open={noteOpen}
+          onOpenChange={(open) => setNoteOpenFor(open ? question.id : null)}
+        />
+      ) : null}
+
+      {/* `autoFocus` fires on the mount that follows grading: it brings Next into
+          view and makes the Enter shortcut discoverable instead of secret. */}
+      {answered && onNext !== undefined ? (
+        <div className="mt-auto flex gap-2 pt-1">
+          {requeueState === 'offer' && onRequeue !== undefined ? (
+            <button
+              type="button"
+              onClick={onRequeue}
+              aria-label={t('fb.requeue')}
+              className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-accent-soft px-3 text-base font-semibold text-accent"
+            >
+              <AgainIcon />
+              {t('fb.requeue.short')}
+            </button>
+          ) : null}
+          {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+          <Button autoFocus onClick={onNext} className="min-h-[50px] flex-1 font-semibold">
+            {nextLabel ?? t('q.next')}
+          </Button>
+        </div>
+      ) : null}
     </article>
+  );
+}
+
+/** One of the card's tools: an icon over a short label, tinted while on. */
+function ToolButton({
+  label,
+  ariaLabel,
+  pressed,
+  expanded,
+  onClick,
+  children,
+}: {
+  readonly label: string;
+  readonly ariaLabel?: string;
+  readonly pressed?: boolean;
+  readonly expanded?: boolean;
+  readonly onClick: () => void;
+  readonly children: ReactNode;
+}): ReactNode {
+  const on = pressed === true || expanded === true;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+      className={[
+        'flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-accent transition-colors',
+        on ? 'bg-accent-soft ring-[1.5px] ring-inset ring-accent' : 'bg-surface-raised',
+      ].join(' ')}
+    >
+      {children}
+      <span className={['max-w-full truncate text-[11.5px]', on ? 'font-semibold text-accent' : 'text-fg'].join(' ')}>
+        {label}
+      </span>
+    </button>
+  );
+}
+
+function ToolSvg({ children }: { readonly children: ReactNode }): ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+function GlobeIcon(): ReactNode {
+  return (
+    <ToolSvg>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z" />
+    </ToolSvg>
+  );
+}
+
+function BulbIcon(): ReactNode {
+  return (
+    <ToolSvg>
+      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />
+    </ToolSvg>
+  );
+}
+
+function AgainIcon(): ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" />
+    </svg>
   );
 }
 

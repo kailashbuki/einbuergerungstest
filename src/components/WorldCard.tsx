@@ -65,19 +65,14 @@ export function WorldCard({
     <details
       open={open}
       onToggle={handleToggle}
-      className={[
-        "group rounded-2xl border px-4 pb-1 pt-3",
-        world.heimat
-          ? "border-accent bg-accent/5"
-          : "border-line bg-surface-raised",
-      ].join(" ")}
+      className="group rounded-xl bg-surface-raised px-4 pb-1 pt-3"
     >
       {/* The summary carries the world's ladder, so a collapsed world still
           shows where it stands, not just its name. */}
       <summary className="block cursor-pointer list-none pb-2.5 [&::-webkit-details-marker]:hidden">
         <span className="flex min-h-touch items-center justify-between gap-3">
           <span className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-fg">
+            <h2 className="truncate text-[17px] font-semibold text-fg">
               {world.name}
             </h2>
             <span

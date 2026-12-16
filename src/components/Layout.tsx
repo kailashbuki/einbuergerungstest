@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { DashboardIcon, MockExamIcon, SettingsIcon, WorldsIcon } from './ui/Icons';
 
@@ -7,12 +7,15 @@ interface NavItem {
   readonly to: string;
   readonly labelKey: string;
   readonly icon: (props: { className?: string }) => ReactNode;
+  /** Other paths that belong to this tab. */
+  readonly also: readonly string[];
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { to: '/', labelKey: 'nav.dashboard', icon: DashboardIcon },
-  { to: '/worlds', labelKey: 'nav.worlds', icon: WorldsIcon },
-  { to: '/mock', labelKey: 'nav.mock', icon: MockExamIcon },
+  { to: '/', labelKey: 'nav.dashboard', icon: DashboardIcon, also: [] },
+  // A level or a drill is part of Learn, so the pill still says where you are.
+  { to: '/worlds', labelKey: 'nav.worlds', icon: WorldsIcon, also: ['/level/', '/drill'] },
+  { to: '/mock', labelKey: 'nav.mock', icon: MockExamIcon, also: ['/review/'] },
 ];
 
 /**
@@ -23,6 +26,7 @@ const NAV_ITEMS: readonly NavItem[] = [
  */
 export function Layout() {
   const { t } = useT();
+  const { pathname } = useLocation();
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-fg">
@@ -54,29 +58,40 @@ export function Layout() {
         </NavLink>
       </header>
 
-      <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
         <Outlet />
       </main>
 
+      {/* A floating pill: the current tab shows its name, the other two only
+          their icon (their name stays in the accessible label). The wrapper
+          ignores taps so the page stays scrollable around the pill. */}
       <nav
         aria-label={t('nav.menu')}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface-raised pb-safe-bottom"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2"
       >
-        <ul className="flex items-stretch justify-around">
-          {NAV_ITEMS.map(({ to, labelKey, icon: Icon }) => (
-            <li key={to} className="flex-1">
+        <ul className="pointer-events-auto flex items-center gap-0.5 rounded-full bg-surface-raised p-1 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.12)] ring-1 ring-line/60">
+          {NAV_ITEMS.map(({ to, labelKey, icon: Icon, also }) => (
+            <li key={to}>
               <NavLink
                 to={to}
                 end={to === '/'}
-                className={({ isActive }) =>
+                className={({ isActive: exact }) =>
                   [
-                    'flex min-h-touch flex-col items-center justify-center gap-1 py-2 text-xs font-medium',
-                    isActive ? 'text-accent' : 'text-fg-muted',
+                    'flex h-11 min-w-touch items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors',
+                    exact || also.some((p) => pathname.startsWith(p))
+                      ? 'bg-accent text-accent-fg'
+                      : 'text-fg-muted hover:text-fg',
                   ].join(' ')
                 }
               >
-                <Icon className="h-6 w-6" />
-                <span>{t(labelKey)}</span>
+                {({ isActive: exact }) => (
+                  <>
+                    <Icon className="h-5 w-5" />
+                    <span className={exact || also.some((p) => pathname.startsWith(p)) ? '' : 'sr-only'}>
+                      {t(labelKey)}
+                    </span>
+                  </>
+                )}
               </NavLink>
             </li>
           ))}

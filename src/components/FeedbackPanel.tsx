@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Button } from '@/components/ui/Button';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
+import { LOCALE_INFO } from '@/i18n/locales';
 import { useT } from '@/i18n/useT';
 import { seedFromQuestionId } from '@/store/session';
 import type { Question, TranslationLocale } from '@/types';
@@ -16,9 +16,10 @@ export interface FeedbackPanelProps {
   /** Translated explanation, or `null`. */
   readonly translatedExplanation: string | null;
   readonly translationLocale: TranslationLocale | null;
-  /** `'offer'` shows the requeue button, `'done'` confirms it, `'unavailable'` hides it. */
+  /** Whether the translation is open: the explanation then leads in that language. */
+  readonly preferTranslation: boolean;
+  /** `'done'` confirms a requeue; the requeue button itself sits next to Next. */
   readonly requeueState: 'unavailable' | 'offer' | 'done';
-  readonly onRequeue: () => void;
 }
 
 /**
@@ -38,11 +39,16 @@ export function FeedbackPanel({
   streak,
   translatedExplanation,
   translationLocale,
+  preferTranslation,
   requeueState,
-  onRequeue,
 }: FeedbackPanelProps): ReactNode {
   const { t } = useT();
-  const [showExplanation, setShowExplanation] = useState(false);
+  const hasTranslation = translatedExplanation !== null && translationLocale !== null;
+  // One language at a time: the reader's own while the translation is open, with
+  // the German a tap away; German otherwise. Choosing per question keeps a
+  // switch from carrying over to the next one.
+  const [germanFor, setGermanFor] = useState<string | null>(null);
+  const showGerman = !hasTranslation || !preferTranslation || germanFor === question.id;
 
   const praiseIndex = (seedFromQuestionId(question.id) % PRAISE_VARIANTS) + 1;
   const verdict = correct ? t(`fb.correct.${praiseIndex}`) : t('fb.wrong');
@@ -52,58 +58,50 @@ export function FeedbackPanel({
     <section
       aria-live="polite"
       className={[
-        'rounded-2xl border p-3',
-        correct ? 'border-correct bg-correct/10' : 'border-wrong bg-wrong/10',
+        'rounded-xl border-s-4 bg-surface-raised p-3',
+        correct ? 'border-correct' : 'border-wrong',
       ].join(' ')}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-base font-semibold text-fg">{verdict}</p>
+        <p className="text-base font-semibold text-fg">
+          {verdict}
+          {!correct ? (
+            <span className="font-normal"> {t('fb.wrong.correctIs', { letter: question.solution.toUpperCase() })}</span>
+          ) : null}
+        </p>
         {correct && streak > 1 ? (
-          <p className="rounded-full border border-line px-3 py-1 text-xs text-fg-muted">
+          <p className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
             {t('fb.streak', { count: streak })}
           </p>
         ) : null}
       </div>
 
-      {!correct ? (
-        <p className="mt-1 text-sm text-fg">
-          {t('fb.wrong.correctIs', { letter: question.solution.toUpperCase() })}
-        </p>
-      ) : null}
-
       {hasExplanation ? (
-        <div className="mt-2">
-          <Button
-            variant="ghost"
-            onClick={() => setShowExplanation((open) => !open)}
-            aria-expanded={showExplanation}
-            className="px-3 py-2 text-sm"
-          >
-            {showExplanation ? t('fb.hideExplanation') : t('fb.showExplanation')}
-          </Button>
-          {showExplanation ? (
-            <div className="mt-2 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">{t('fb.why')}</p>
-              {/* German first and always — the exam is German-only. */}
-              <p className="text-sm leading-relaxed text-fg">{question.explanation}</p>
-              {translatedExplanation !== null && translationLocale !== null ? (
-                <TranslationBlock
-                  locale={translationLocale}
-                  className="border-t border-line pt-2 text-sm leading-relaxed text-fg-muted"
-                >
-                  {translatedExplanation}
-                </TranslationBlock>
-              ) : null}
-            </div>
+        <div className="mt-2" data-testid="explanation">
+          <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">{t('fb.why')}</p>
+          {!showGerman && translationLocale !== null ? (
+            <TranslationBlock locale={translationLocale} className="mt-0.5 text-[15px] leading-relaxed text-fg">
+              {translatedExplanation}
+            </TranslationBlock>
+          ) : (
+            <p lang="de" className="mt-0.5 text-[15px] leading-relaxed text-fg">
+              {question.explanation}
+            </p>
+          )}
+          {hasTranslation && preferTranslation ? (
+            <button
+              type="button"
+              onClick={() => setGermanFor(showGerman ? null : question.id)}
+              className="mt-1 min-h-touch text-sm font-medium text-accent"
+            >
+              {showGerman && translationLocale !== null
+                ? t('fb.readTranslation', { language: LOCALE_INFO[translationLocale].endonym })
+                : t('fb.readGerman')}
+            </button>
           ) : null}
         </div>
       ) : null}
 
-      {requeueState === 'offer' ? (
-        <Button variant="secondary" onClick={onRequeue} className="mt-2 w-full px-4 py-2 text-sm">
-          {t('fb.requeue')}
-        </Button>
-      ) : null}
       {requeueState === 'done' ? (
         <p className="mt-2 text-sm text-fg-muted">{t('fb.requeued')}</p>
       ) : null}

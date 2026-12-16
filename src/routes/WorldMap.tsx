@@ -4,8 +4,8 @@
 //      (the same order as the dashboard's next action).
 //   2. The world path — worlds, each expanding to its levels, plus a
 //      "Practise this world" drill per world.
-//   3. Practise weak spots — collapsed: missed, nemesis, flagged, mixed, and the
-//      questions-per-drill size used by every practice link on the screen.
+//   3. Tabs for the weak spots — Missed (last time, and 3+ times), Flagged and
+//      New — each with the questions-per-drill size used by every practice link.
 //
 // This replaced a separate Drill tab, whose topic list used upstream categories
 // that did not match the worlds of the same name.
@@ -16,7 +16,7 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useState, type SyntheticEvent } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
@@ -47,9 +47,9 @@ export default function WorldMap() {
   const progress = useProgress();
   const sessions = useSessions();
   const [size, setSize] = useState<number>(DEFAULT_DRILL_SIZE);
-  // Arriving from the old `/drill` URL lands here with `#practice`: open it.
+  // Arriving from the old `/drill` URL lands here with `#practice`: show the weak spots.
   const location = useLocation();
-  const [practiceOpen, setPracticeOpen] = useState(location.hash === '#practice');
+  const [view, setView] = useState<LearnView>(location.hash === '#practice' ? 'missed' : 'topics');
 
   // While IndexedDB is still loading we must not render an all-empty map —
   // that would look wrong (and be wrong) for a returning user with progress.
@@ -88,103 +88,154 @@ export default function WorldMap() {
   const missed = missedIds.length;
   const nemesis = nemesisIds.length;
   const flagged = flaggedIds.length;
-  // Each question once: one can be missed, a nemesis and flagged at the same time.
-  const weakSpots = new Set([...missedIds, ...nemesisIds, ...flaggedIds]).size;
+
+  const newCount = deck.filter((q) => masteryOf(progress[q.id]) === 'new').length;
+  const seen = deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length;
+
+  const tabs: readonly { readonly id: LearnView; readonly label: string }[] = [
+    { id: 'topics', label: t('learn.tab.topics') },
+    { id: 'missed', label: t('learn.tab.missed', { count: missed }) },
+    { id: 'flagged', label: t('learn.tab.flagged', { count: flagged }) },
+    { id: 'new', label: t('learn.tab.new', { count: newCount }) },
+  ];
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="space-y-5 px-4 pb-4 pt-5">
       <header>
-        <h1 className="text-2xl font-semibold text-fg">{t('worlds.title')}</h1>
-        <p className="mt-1 text-fg-muted">
+        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('worlds.title')}</h1>
+        <p className="text-[15px] text-fg-muted">
           <span className="whitespace-nowrap">{t('worlds.subtitle', { cleared: clearedCount, total: totalLevels })}</span>
           {' · '}
           <span className="whitespace-nowrap" data-testid="learn-seen">
-            {t('learn.seen', {
-              count: deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length,
-              total: deck.length,
-            })}
+            {t('learn.seen', { count: seen, total: deck.length })}
           </span>
         </p>
       </header>
 
-      {/* The same action, label and drill size as the dashboard's. */}
-      <ReviewAction due={due} />
-
-      <ul className="space-y-3">
-        {worlds.map((world) => (
-          <li key={world.id}>
-            <WorldCard
-              world={world}
-              progress={progress}
-              sessions={sessions}
-              recommendedLevelId={recommendedLevelId}
-              practiceHref={drillHref('world', size, { world: world.id })}
-              practiceNewHref={drillHref('new', size, { world: world.id })}
-            />
-          </li>
+      {/* One view at a time: the topic path, or one of the weak-spot sets. */}
+      <div role="tablist" aria-label={t('learn.tabs')} className="flex rounded-[10px] bg-line p-0.5">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            id={`learn-tab-${tab.id}`}
+            aria-selected={view === tab.id}
+            aria-controls="learn-panel"
+            onClick={() => setView(tab.id)}
+            className={[
+              'min-h-[36px] flex-1 rounded-lg px-1 text-[13px] tabular-nums transition-colors',
+              view === tab.id ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
+            ].join(' ')}
+          >
+            {tab.label}
+          </button>
         ))}
-      </ul>
+      </div>
 
-      {/* Collapsed: these are small, targeted sets, not the main way through. */}
-      <details
-        id="practice"
-        data-testid="weak-spots"
-        open={practiceOpen}
-        onToggle={(event: SyntheticEvent<HTMLDetailsElement>) => setPracticeOpen(event.currentTarget.open)}
-        className="rounded-2xl border border-line bg-surface-raised px-4 py-1">
-        <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 py-2 [&::-webkit-details-marker]:hidden">
-          <span className="text-base font-semibold text-fg">{t('learn.practice.title')}</span>
-          <span className="shrink-0 text-sm tabular-nums text-fg-muted">
-            {t('worlds.levelCount', { count: weakSpots })}
-          </span>
-        </summary>
-        <div className="pb-2">
-          <SizePicker size={size} onChange={setSize} />
-          <ul className="mt-1 divide-y divide-line">
-            <SetRow
-              testId="set-missed"
-              to={drillHref('missed', size)}
-              title={t('drill.set.missed')}
-              detail={t(missed === 0 ? 'drill.set.missed.none' : 'drill.set.missed.desc')}
-              count={missed}
-              icon={SET_ICONS.missed}
-            />
-            <SetRow
-              testId="set-nemesis"
-              to={drillHref('nemesis', size)}
-              title={t('drill.scope.nemesis')}
-              detail={t(nemesis === 0 ? 'drill.set.nemesis.none' : 'drill.set.nemesis.desc')}
-              count={nemesis}
-              icon={SET_ICONS.nemesis}
-            />
-            <SetRow
-              testId="set-flagged"
-              to={drillHref('flagged', size)}
-              title={t('drill.scope.flagged')}
-              detail={t(flagged === 0 ? 'drill.set.flagged.none' : 'drill.set.flagged.desc')}
-              count={flagged}
-              icon={SET_ICONS.flagged}
-            />
-          </ul>
-          {/* The header counts each question once; the rows above can share questions. */}
-          {missed + nemesis + flagged > weakSpots ? (
-            <p className="pb-1 text-xs text-fg-muted" data-testid="weak-spots-overlap">
-              {t('learn.practice.overlap')}
-            </p>
-          ) : null}
-          {/* Not a weak spot: the whole deck, weakest first. */}
-          <ul className="border-t border-line">
-            <SetRow
-              testId="set-all"
-              to={drillHref('all', size)}
-              title={t('drill.set.all')}
-              detail={t('drill.set.all.desc')}
-              count={deck.length}
-              icon={SET_ICONS.all}
-            />
-          </ul>
-        </div>
-      </details>
+      <div id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${view}`} className="space-y-5">
+        {view === 'topics' ? (
+          <>
+            {/* The same action, label and drill size as the dashboard's. */}
+            <ReviewAction due={due} />
+
+            <ul className="space-y-4">
+              {worlds.map((world) => (
+                <li key={world.id}>
+                  <WorldCard
+                    world={world}
+                    progress={progress}
+                    sessions={sessions}
+                    recommendedLevelId={recommendedLevelId}
+                    practiceHref={drillHref('world', size, { world: world.id })}
+                    practiceNewHref={drillHref('new', size, { world: world.id })}
+                  />
+                </li>
+              ))}
+            </ul>
+
+            <Group title={t('learn.everything')}>
+              <SetRow
+                testId="set-all"
+                to={drillHref('all', size)}
+                title={t('drill.set.all')}
+                detail={t('drill.set.all.desc')}
+                count={deck.length}
+                icon={SET_ICONS.all}
+              />
+              <li className="py-2">
+                <SizePicker size={size} onChange={setSize} />
+              </li>
+            </Group>
+          </>
+        ) : (
+          <Group testId="weak-spots">
+            {view === 'missed' ? (
+              <>
+                <SetRow
+                  testId="set-missed"
+                  to={drillHref('missed', size)}
+                  title={t('drill.set.missed')}
+                  detail={t(missed === 0 ? 'drill.set.missed.none' : 'drill.set.missed.desc')}
+                  count={missed}
+                  icon={SET_ICONS.missed}
+                />
+                <SetRow
+                  testId="set-nemesis"
+                  to={drillHref('nemesis', size)}
+                  title={t('drill.scope.nemesis')}
+                  detail={t(nemesis === 0 ? 'drill.set.nemesis.none' : 'drill.set.nemesis.desc')}
+                  count={nemesis}
+                  icon={SET_ICONS.nemesis}
+                />
+              </>
+            ) : view === 'flagged' ? (
+              <SetRow
+                testId="set-flagged"
+                to={drillHref('flagged', size)}
+                title={t('drill.scope.flagged')}
+                detail={t(flagged === 0 ? 'drill.set.flagged.none' : 'drill.set.flagged.desc')}
+                count={flagged}
+                icon={SET_ICONS.flagged}
+              />
+            ) : (
+              <SetRow
+                testId="set-new"
+                to={drillHref('new', size)}
+                title={t('drill.set.new')}
+                detail={t(newCount === 0 ? 'drill.set.new.none' : 'drill.set.new.desc')}
+                count={newCount}
+                icon={SET_ICONS.new}
+              />
+            )}
+            <li className="py-2">
+              <SizePicker size={size} onChange={setSize} />
+            </li>
+          </Group>
+        )}
+      </div>
     </div>
+  );
+}
+
+type LearnView = 'topics' | 'missed' | 'flagged' | 'new';
+
+/** An iOS-style grouped list: an optional small caps title over a white block. */
+function Group({
+  title,
+  testId,
+  children,
+}: {
+  readonly title?: string;
+  readonly testId?: string;
+  readonly children: ReactNode;
+}): ReactNode {
+  return (
+    <section data-testid={testId}>
+      {title !== undefined ? (
+        <h2 className="px-4 pb-1.5 text-[13px] uppercase tracking-wide text-fg-muted">{title}</h2>
+      ) : null}
+      <ul className="divide-y divide-line rounded-xl bg-surface-raised px-4">{children}</ul>
+    </section>
   );
 }

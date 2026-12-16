@@ -28,26 +28,28 @@ export interface AnswerButtonProps {
   readonly onSelect: (key: OptionKey) => void;
 }
 
+// Rows of one grouped list (QuestionCard draws the container and dividers), so
+// a row carries only its fill; green and red only ever mean right and wrong.
 const VISUAL_CLASSES: Record<AnswerVisual, string> = {
-  idle: 'border-line bg-surface-raised text-fg active:bg-surface',
-  selected: 'border-accent bg-surface-raised text-fg ring-2 ring-accent',
-  correct: 'border-correct bg-correct/15 text-fg',
-  wrong: 'border-wrong bg-wrong/15 text-fg',
-  eliminated: 'border-line bg-surface text-fg-muted line-through opacity-60',
-  muted: 'border-line bg-surface text-fg-muted',
+  idle: 'bg-surface-raised text-fg active:bg-surface',
+  selected: 'bg-accent-soft text-fg',
+  correct: 'bg-correct/10 text-fg',
+  wrong: 'bg-wrong/10 text-fg',
+  eliminated: 'bg-surface-raised text-fg-muted line-through opacity-60',
+  muted: 'bg-surface-raised text-fg-muted',
 };
 
 const BADGE_CLASSES: Record<AnswerVisual, string> = {
   idle: 'border-line text-fg-muted',
   selected: 'border-accent bg-accent text-accent-fg',
-  correct: 'border-correct bg-correct text-accent-fg',
-  wrong: 'border-wrong bg-wrong text-accent-fg',
+  correct: 'border-correct bg-correct text-white',
+  wrong: 'border-wrong bg-wrong text-white',
   eliminated: 'border-line text-fg-muted',
   muted: 'border-line text-fg-muted',
 };
 
 /**
- * One of the four answers. Full-width and at least 56px tall so it is a
+ * One of the four answers: a row of the answer list, full-width and at least 44px tall so it is a
  * comfortable thumb target at 375px, with the a/b/c/d badge on the leading side
  * (logical, so it moves to the right under `dir="rtl"`).
  *
@@ -78,7 +80,7 @@ export function AnswerButton({
           : null;
 
   const classes = [
-    'flex w-full min-h-touch items-center gap-3 rounded-2xl border px-3 py-3 text-start',
+    'flex w-full min-h-touch items-start gap-3 px-4 py-3 text-start',
     'text-base leading-snug transition-colors disabled:pointer-events-none',
     VISUAL_CLASSES[visual],
   ].join(' ');
@@ -95,22 +97,35 @@ export function AnswerButton({
       <span
         aria-hidden="true"
         className={[
-          'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold',
+          'mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-semibold',
           BADGE_CLASSES[visual],
         ].join(' ')}
       >
-        {letter}
+        {visual === 'correct' ? <Mark path="M5 12.5l4.5 4.5L19 7.5" /> : visual === 'wrong' ? <Mark path="M6.5 6.5l11 11M17.5 6.5l-11 11" /> : letter}
       </span>
       <span className="sr-only">{label}</span>
       <span className="min-w-0 flex-1">
         <span className="block">{text}</span>
         {translated !== null && translationLocale !== null ? (
-          <TranslationBlock locale={translationLocale} className="mt-1 block text-sm text-fg-muted">
+          <TranslationBlock locale={translationLocale} className="mt-0.5 block text-sm text-fg-muted">
             {translated}
           </TranslationBlock>
+        ) : null}
+        {visual === 'wrong' ? (
+          <span aria-hidden="true" className="mt-0.5 block text-sm text-fg-muted">
+            {t('q.yourAnswer')}
+          </span>
         ) : null}
       </span>
       {statusLabel !== null ? <span className="sr-only">{statusLabel}</span> : null}
     </button>
+  );
+}
+
+function Mark({ path }: { readonly path: string }): ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} />
+    </svg>
   );
 }

@@ -57,15 +57,18 @@ function Card({
   readonly children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="rounded-2xl border border-line bg-surface-raised p-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id={id} className="text-base font-semibold text-fg">
+    // A grouped list: the title sits above the white block, as in iOS settings.
+    <section aria-labelledby={id}>
+      <div className="flex min-h-touch items-center justify-between gap-3 px-4">
+        <h2 id={id} className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">
           {title}
         </h2>
         {aside}
       </div>
-      {subtitle !== undefined && <p className="text-sm text-fg-muted">{subtitle}</p>}
-      <div className="mt-3">{children}</div>
+      <div className="rounded-xl bg-surface-raised p-4">
+        {subtitle !== undefined && <p className="mb-3 text-sm text-fg-muted">{subtitle}</p>}
+        {children}
+      </div>
     </section>
   );
 }
@@ -301,7 +304,7 @@ function Welcome({ stateName, action, deckSize }: { readonly stateName: string; 
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
       <h1 className="sr-only">{t('dash.title')}</h1>
-      <section aria-labelledby="dash-welcome" className="rounded-2xl border border-line bg-surface-raised p-5">
+      <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-5">
         <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">{t('dash.empty.eyebrow')}</p>
         <h2 id="dash-welcome" className="mt-1 text-2xl font-semibold text-fg">
           {t('dash.empty.title', { mark: formatNumber(PASS_MARK), total: formatNumber(OUT_OF) })}
@@ -335,7 +338,7 @@ export interface DashboardProps {
 }
 
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
-  const { t, formatNumber } = useT();
+  const { t, formatNumber, formatDate } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -417,9 +420,13 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-      {/* The header and the bottom nav already name this screen. */}
-      <h1 className="sr-only">{t('dash.title')}</h1>
+    <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
+      <header>
+        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
+        <p className="text-[15px] text-fg-muted">
+          {formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' })} · {stateName}
+        </p>
+      </header>
 
       <ReadinessCard
         readiness={derived.readiness}

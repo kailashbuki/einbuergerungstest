@@ -480,43 +480,64 @@ export default function Session(): ReactNode {
   const percent = Math.round((index / total) * 100);
   const sessionState = useSessionStore.getState();
   const streak = currentStreak(sessionState);
+  const rightSoFar = slots.filter((s) => s.answered && s.correct).length;
+  const missedSoFar = slots.filter((s) => s.answered && !s.correct).length;
 
   return (
-    // 8rem ≈ the app header plus the fixed bottom nav, so the card's own
-    // `mt-auto` thumb zone lands just above the nav rather than behind it.
-    <div className="flex min-h-[calc(100dvh-8rem)] flex-col gap-3 p-4">
-      <header className="space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="truncate text-lg font-semibold text-fg">{title}</h1>
-            <p className="text-xs text-fg-muted">
-              {t('session.footer', { level: title, current, total, streak })}
-            </p>
-          </div>
-          <div className="flex shrink-0 gap-1">
-            {/* While paused the centred Resume below is the only resume control:
-                two buttons with the same accessible name would be ambiguous to a
-                screen reader and pointless to everyone else. */}
-            {!paused ? (
-              <Button variant="ghost" onClick={onPauseToggle} className="px-3 py-2 text-sm">
-                {t('session.pause')}
-              </Button>
-            ) : null}
-            <Button variant="ghost" onClick={() => setConfirmQuit(true)} className="px-3 py-2 text-sm">
-              {t('session.quit')}
-            </Button>
-          </div>
+    // 9.5rem ≈ the app header plus the floating nav, so the card's own `mt-auto`
+    // Next row lands just above the nav rather than behind it.
+    <div className="flex min-h-[calc(100dvh-9.5rem)] flex-col gap-3 px-4 pb-2 pt-3">
+      <header className="-mt-1 space-y-2">
+        <div className="flex items-center gap-2">
+          <IconTextButton label={t('session.quit')} onClick={() => setConfirmQuit(true)}>
+            <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+          </IconTextButton>
+          <h1 className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold text-fg">{title}</h1>
+          {/* While paused the centred Resume below is the only resume control:
+              two buttons with the same accessible name would be ambiguous to a
+              screen reader and pointless to everyone else. */}
+          {!paused ? (
+            <IconTextButton label={t('session.pause')} onClick={onPauseToggle}>
+              <path d="M9 6v12M15 6v12" />
+            </IconTextButton>
+          ) : (
+            <span className="h-11 w-11" aria-hidden="true" />
+          )}
         </div>
 
+        {/* One step per question: green right, red missed, teal where you are. */}
         <div
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
           aria-label={t('a11y.progressBar', { percent })}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-surface-raised"
+          className="flex gap-[3px]"
+          data-testid="session-steps"
         >
-          <div className="h-full bg-accent transition-[width]" style={{ width: `${percent}%` }} />
+          {slots.map((s, at) => (
+            <span
+              key={at}
+              data-step={s.answered ? (s.correct ? 'right' : 'missed') : at === index ? 'current' : 'todo'}
+              className={[
+                'h-1.5 flex-1 rounded-full',
+                s.answered ? (s.correct ? 'bg-correct' : 'bg-wrong') : at === index ? 'bg-accent' : 'bg-line',
+              ].join(' ')}
+            />
+          ))}
+        </div>
+        <div className="flex items-center justify-between text-[12.5px] text-fg-muted">
+          <span className="tabular-nums">{t('session.of', { current, total })}</span>
+          <span className="flex items-center gap-3 tabular-nums" data-testid="session-tally">
+            <span className="flex items-center gap-1.5">
+              <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-correct" />
+              {t('session.right', { count: rightSoFar })}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-wrong" />
+              {t('session.missed', { count: missedSoFar })}
+            </span>
+          </span>
         </div>
       </header>
 
@@ -533,7 +554,7 @@ export default function Session(): ReactNode {
         <section
           role="alertdialog"
           aria-label={t('session.quit')}
-          className="rounded-2xl border border-line bg-surface-raised p-3"
+          className="rounded-xl bg-surface-raised p-3"
         >
           <p className="text-fg">{t('session.quit.confirm')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -587,7 +608,6 @@ export default function Session(): ReactNode {
               : 'unavailable'
           }
           onRequeue={onRequeue}
-          progressLabel={t('q.progress', { current, total })}
         />
       )}
     </div>
@@ -595,6 +615,30 @@ export default function Session(): ReactNode {
 }
 
 /* ──────────────────────────────── chrome ────────────────────────────────── */
+
+/** A 44px icon button whose name is spoken, not shown. */
+function IconTextButton({
+  label,
+  onClick,
+  children,
+}: {
+  readonly label: string;
+  readonly onClick: () => void;
+  readonly children: ReactNode;
+}): ReactNode {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-muted hover:bg-surface-raised"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        {children}
+      </svg>
+    </button>
+  );
+}
 
 function Shell({ title, children }: { readonly title: string; readonly children: ReactNode }): ReactNode {
   return (
@@ -657,7 +701,7 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
       ) : null}
 
       {level !== undefined && levelCounts !== null ? (
-        <section className="space-y-1 rounded-2xl border border-line bg-surface-raised p-3">
+        <section className="space-y-1 rounded-xl bg-surface-raised p-3">
           <LadderBar counts={levelCounts} tick={CLEAR_THRESHOLD} size="sm" />
           <p className="pt-1 text-sm tabular-nums text-fg" data-testid="summary-right">
             {rightBreakdown(t, levelCounts, level.questionIds.length)}

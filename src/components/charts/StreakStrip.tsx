@@ -16,7 +16,6 @@ import { useT } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
 import type { MockResult, PracticeDays } from '@/types';
 
-
 /** A `YYYY-MM-DD` key as a whole number of days, so streaks are DST-proof. */
 function dayNumberOfKey(key: string): number | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
@@ -114,43 +113,41 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
   ]);
 
   return (
-    <section aria-labelledby="dash-streak" className="rounded-2xl border border-line bg-surface-raised p-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="dash-streak" className="text-base font-semibold text-fg">
+    <section aria-labelledby="dash-streak">
+      <div className="flex min-h-touch items-end justify-between gap-3 px-4 pb-1">
+        <h2 id="dash-streak" className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">
           {t('dash.streak.title')}
         </h2>
         <p className="shrink-0 text-xs tabular-nums text-fg-muted">{t('dash.streak.best', { count: best })}</p>
       </div>
-      <p className="mt-1 text-sm">
-        <span className="font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
-        <span className="text-fg-muted"> · </span>
-        <span className={practisedToday ? 'text-accent' : 'text-fg-muted'}>{todayText}</span>
-      </p>
+      <div className="rounded-xl bg-surface-raised p-4">
+        <p className="text-sm">
+          <span className="font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
+          <span className="text-fg-muted"> · </span>
+          <span className={practisedToday ? 'text-accent' : 'text-fg-muted'}>{todayText}</span>
+        </p>
 
-      <ol
-        role="img"
-        aria-label={t('a11y.chartDescription', { description: summary })}
-        className="mt-3 flex gap-2"
-      >
-        {days.map((date, i) => {
-          const practised = practiceDays[dayKey(date.getTime())] === true;
-          const isToday = i === VISIBLE_DAYS - 1;
-          return (
-            <li key={dayKey(date.getTime())} aria-hidden="true">
-              <span
-                data-practised={practised ? 'true' : 'false'}
-                className={[
-                  'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
-                  practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
-                  isToday ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface-raised' : '',
-                ].join(' ')}
-              >
-                {formatDate(date, { weekday: 'narrow' })}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+        <ol role="img" aria-label={t('a11y.chartDescription', { description: summary })} className="mt-3 flex gap-2">
+          {days.map((date, i) => {
+            const practised = practiceDays[dayKey(date.getTime())] === true;
+            const isToday = i === VISIBLE_DAYS - 1;
+            return (
+              <li key={dayKey(date.getTime())} aria-hidden="true">
+                <span
+                  data-practised={practised ? 'true' : 'false'}
+                  className={[
+                    'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
+                    practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
+                    isToday ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface-raised' : '',
+                  ].join(' ')}
+                >
+                  {formatDate(date, { weekday: 'narrow' })}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

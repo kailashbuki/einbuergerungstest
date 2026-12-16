@@ -49,31 +49,30 @@ export function HintPanel({
   const struck = eliminatedOptions(question.id, question.solution, hintsUsed);
 
   return (
-    <section
-      aria-label={t('hint.button')}
-      className="rounded-2xl border border-line bg-surface-raised p-3"
-    >
+    <section aria-label={t('hint.button')} className="rounded-xl bg-accent-soft p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm font-semibold text-accent">
           {hintsUsed > 0 ? t('hint.counter', { current: hintsUsed, total: MAX_HINTS }) : t('hint.button')}
         </p>
-        <Button
-          variant="secondary"
-          onClick={onHint}
-          disabled={disabled || exhausted}
-          className="px-4 py-2 text-sm"
-        >
-          {exhausted ? t('hint.none') : t('hint.button')}
-        </Button>
+        {!exhausted ? (
+          <Button
+            variant="secondary"
+            onClick={onHint}
+            disabled={disabled}
+            className="min-h-0 px-3 py-1.5 text-sm"
+          >
+            {t('hint.reveal', { current: hintsUsed + 1, total: MAX_HINTS })}
+          </Button>
+        ) : null}
       </div>
 
       {/* The warning has to precede the first hint: after the tap the damage is done. */}
       {hintsUsed === 0 ? (
-        <p className="mt-2 text-sm text-fg-muted">{t('hint.noMastery')}</p>
+        <p className="mt-1 text-sm text-fg-muted">{t('hint.noMastery')}</p>
       ) : null}
 
       {/* aria-live so each newly revealed step is announced without moving focus. */}
-      <div aria-live="polite" className="mt-2 space-y-2">
+      <div aria-live="polite" className="mt-1 space-y-2 empty:hidden">
         {hintsUsed >= 1 ? (
           <div>
             <p className="text-sm font-semibold text-fg">{t('hint.1.title')}</p>

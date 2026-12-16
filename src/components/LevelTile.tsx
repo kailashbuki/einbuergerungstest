@@ -68,21 +68,34 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
           // show "Cleared" over a mostly red bar.
           t('worlds.level.passed', { count: total - right });
 
-  const badge = recommended ? 'bg-accent text-accent-fg' : 'bg-accent/10 text-accent';
+  // The circle is a ring that fills as questions come right, around the count.
+  const R = 15.5;
+  const C = 2 * Math.PI * R;
+  const filled = total === 0 ? 0 : Math.min(1, right / total);
 
   return (
     <li>
       <Link to={`/level/${level.id}`} className="flex min-h-touch items-center gap-3 py-2.5">
-        <span
-          aria-hidden="true"
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums ${badge}`}
-        >
-          {total}
+        <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center">
+          <svg viewBox="0 0 36 36" className="absolute inset-0 h-9 w-9 -rotate-90" focusable="false">
+            <circle cx="18" cy="18" r={R} fill="none" strokeWidth="3" className="stroke-line" />
+            <circle
+              cx="18"
+              cy="18"
+              r={R}
+              fill="none"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={`${(C * filled).toFixed(2)} ${C.toFixed(2)}`}
+              className={cleared ? 'stroke-correct' : 'stroke-accent'}
+            />
+          </svg>
+          <span className={`text-xs font-semibold tabular-nums ${recommended ? 'text-accent' : 'text-fg'}`}>{total}</span>
         </span>
 
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
-            <span className="truncate text-sm font-medium text-fg">{level.name}</span>
+            <span className="truncate text-[15px] font-medium text-fg">{level.name}</span>
             {/* The circle shows the question count; this is its spoken form. */}
             <span className="sr-only">, {t('worlds.levelCount', { count: total })}</span>
             {recommended && (

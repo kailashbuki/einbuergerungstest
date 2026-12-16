@@ -1,5 +1,5 @@
 // The Learn screen: review first when something is due, then the world path,
-// then the collapsed weak-spot sets. It replaced a separate Drill tab.
+// with the weak-spot sets on their own tabs. It replaced a separate Drill tab.
 import 'fake-indexeddb/auto';
 
 import { fireEvent, render, screen, within } from '@testing-library/react';
@@ -131,18 +131,22 @@ describe('Learn — practise a world', () => {
 });
 
 describe('Learn — weak spots', () => {
-  it('is collapsed by default, and open when arriving from the old /drill URL', () => {
+  const tab = (name: RegExp) => screen.getByRole('tab', { name });
+
+  it('opens on the topics, and on the weak spots when arriving from the old /drill URL', () => {
     renderLearn();
-    expect(screen.getByTestId('weak-spots')).not.toHaveAttribute('open');
+    expect(tab(/^Topics$/)).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByTestId('weak-spots')).toBeNull();
   });
 
-  it('opens when arriving from the old /drill URL', () => {
+  it('opens the missed tab when arriving from the old /drill URL', () => {
     const router = renderLearn('/drill');
     expect(router.state.location.pathname).toBe('/worlds');
-    expect(screen.getByTestId('weak-spots')).toHaveAttribute('open');
+    expect(tab(/^Missed/)).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('weak-spots')).toBeInTheDocument();
   });
 
-  it('counts the missed, nemesis and flagged sets and links each to its drill', async () => {
+  it('counts each set on its tab and links each to its drill', async () => {
     const deck = activeDeck('BW');
     useAppStore.setState({
       progress: {
@@ -153,23 +157,53 @@ describe('Learn — weak spots', () => {
     });
     await useAppStore.getState().toggleFlag(deck[5]!.id);
     renderLearn();
+    expect(tab(/^Missed/)).toHaveTextContent('Missed 2');
+    expect(tab(/^Flagged/)).toHaveTextContent('Flagged 1');
+    // Three answered, one flagged but never answered: still new.
+    expect(tab(/^New/)).toHaveTextContent(`New ${deck.length - 3}`);
+
+    fireEvent.click(tab(/^Missed/));
     const missed = screen.getByTestId('set-missed');
     expect(within(missed).getByText('2')).toBeInTheDocument();
     expect(within(missed).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=10');
+    fireEvent.click(tab(/^Flagged/));
     expect(within(screen.getByTestId('set-flagged')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=flagged&size=10');
-    // 2 missed + 0 nemesis + 1 flagged.
-    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('3 questions')).toBeInTheDocument();
-    // No overlap, so the rows add up to the header and need no note.
-    expect(screen.queryByTestId('weak-spots-overlap')).toBeNull();
+    fireEvent.click(tab(/^New/));
+    expect(within(screen.getByTestId('set-new')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=new&size=10');
+    // Only one view at a time.
+    expect(screen.queryByTestId('set-missed')).toBeNull();
+    expect(screen.queryAllByTestId('practise-world')).toHaveLength(0);
   });
 
   it('keeps an empty set visible with what would fill it, but not as a link', () => {
     renderLearn();
+    fireEvent.click(tab(/^Flagged/));
     const flagged = screen.getByTestId('set-flagged');
-    expect(within(flagged).getByText('Tap the star on any question to add it')).toBeInTheDocument();
+    expect(within(flagged).getByText('Tap the flag on any question to add it')).toBeInTheDocument();
     expect(within(flagged).queryByRole('link')).toBeNull();
+    fireEvent.click(tab(/^Missed/));
     expect(within(screen.getByTestId('set-nemesis')).queryByRole('link')).toBeNull();
     expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
+  });
+
+  it('lists a question that is missed, a nemesis and flagged under each of those', () => {
+    const deck = activeDeck('BW');
+    useAppStore.setState({
+      progress: { [deck[0]!.id]: entry({ seen: 5, wrong: 5, flagged: true }) },
+    });
+    renderLearn();
+    fireEvent.click(tab(/^Missed/));
+    expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
+    fireEvent.click(tab(/^Flagged/));
+    expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
+  });
+
+  it('keeps the whole-deck set with the topics, not among the weak spots', () => {
+    renderLearn();
+    expect(screen.getByTestId('set-all')).toBeInTheDocument();
+    fireEvent.click(tab(/^Missed/));
+    expect(screen.queryByTestId('set-all')).toBeNull();
   });
 
   it('applies the chosen size to every practice link, but not to the review, which matches the dashboard', () => {
@@ -181,26 +215,6 @@ describe('Learn — weak spots', () => {
     expect(links.length).toBeGreaterThan(5);
     for (const a of links) expect(a.getAttribute('href')).toMatch(/[?&]size=20$/);
     expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
-  });
-
-  it('counts each weak spot once, even when it is missed, a nemesis and flagged at once', async () => {
-    const deck = activeDeck('BW');
-    useAppStore.setState({
-      progress: { [deck[0]!.id]: entry({ seen: 5, wrong: 5, flagged: true }) },
-    });
-    renderLearn();
-    expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
-    expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
-    expect(within(screen.getByTestId('set-flagged')).getByText('1')).toBeInTheDocument();
-    expect(within(screen.getByTestId('weak-spots').querySelector('summary')!).getByText('1 questions')).toBeInTheDocument();
-    // 1 + 1 + 1 rows under a header of 1: say why they do not add up.
-    expect(screen.getByTestId('weak-spots-overlap')).toHaveTextContent('the total counts it once');
-  });
-
-  it('keeps the whole-deck set apart from the weak spots it is not', () => {
-    renderLearn();
-    const weakList = screen.getByTestId('set-missed').closest('ul');
-    expect(weakList).not.toContainElement(screen.getByTestId('set-all'));
   });
 
   it('offers the real exam length as a size', () => {

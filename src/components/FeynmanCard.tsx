@@ -53,7 +53,7 @@ export function FeynmanCard({
   return (
     <section
       aria-label={t('feynman.title')}
-      className="flex min-h-full flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-4"
+      className="flex min-h-full flex-col gap-3 rounded-xl bg-surface-raised p-4"
     >
       <header className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-semibold text-fg">{t('feynman.title')}</h2>
