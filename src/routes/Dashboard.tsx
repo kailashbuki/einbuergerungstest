@@ -21,7 +21,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipContentProps } from 'recharts';
-import { MasteryOverview, ReadinessCard, StreakStrip, type MasteryGroup } from '@/components/charts';
+import { MasteryOverview, ReadinessCard, StreakStrip, practisedDays, type MasteryGroup } from '@/components/charts';
 import { worldOfLevel } from '@/lib/curriculum';
 import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
@@ -370,6 +370,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   // A mock taken in another Bundesland answered 3 different state questions, so
   // its score is not comparable. Those attempts stay in the list (labelled with
   // the state they were taken in) but never in the trend or the top card.
+  const streakDays = useMemo(() => practisedDays(practiceDays, mocks), [practiceDays, mocks]);
   const ownMocks = useMemo<readonly MockResult[]>(
     () => mocks.filter((m) => m.state === state).sort((a, b) => a.finishedAt - b.finishedAt),
     [mocks, state],
@@ -441,7 +442,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         <MasteryOverview groups={masteryGroups} />
       </Card>
 
-      <StreakStrip practiceDays={practiceDays} today={now} />
+      <StreakStrip practiceDays={streakDays} today={now} />
 
       <MockHistory mocks={mocks} ownMocks={ownMocks} state={state} />
     </div>

@@ -14,7 +14,7 @@
 
 import { useT } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
-import type { PracticeDays } from '@/types';
+import type { MockResult, PracticeDays } from '@/types';
 
 
 /** A `YYYY-MM-DD` key as a whole number of days, so streaks are DST-proof. */
@@ -71,6 +71,20 @@ export function bestStreak(practiceDays: PracticeDays): number {
     previous = n;
   }
   return best;
+}
+
+/**
+ * The days to show as practised: every day an answer was recorded, plus every
+ * day a mock exam was finished. A mock goes through `finishMock`, not
+ * `answer()`, so it never marks a practice day of its own; a day spent on a
+ * mock exam is still a day of practice. Read-only: nothing stored changes.
+ */
+export function practisedDays(practiceDays: PracticeDays, mocks: readonly MockResult[]): PracticeDays {
+  if (mocks.length === 0) return practiceDays;
+  const out: Record<string, true> = {};
+  for (const [day, flag] of Object.entries(practiceDays)) if (flag === true) out[day] = true;
+  for (const mock of mocks) out[dayKey(mock.finishedAt)] = true;
+  return out;
 }
 
 const VISIBLE_DAYS = 7;

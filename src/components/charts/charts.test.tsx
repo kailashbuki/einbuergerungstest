@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak } from './index';
+import { LadderBar, LadderFigures, MasteryOverview, ReadinessCard, StreakStrip, bestStreak, currentStreak, practisedDays } from './index';
 import type { MasteryGroup } from './index';
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -255,6 +255,17 @@ describe('streak maths', () => {
 
   it('finds the best run anywhere in the record', () => {
     expect(bestStreak(daysAgo(0, 1, 20, 21, 22, 23))).toBe(4);
+  });
+
+  it('counts a day with only a mock exam as practised, and leaves the stored days alone', () => {
+    const stored = daysAgo(0, 2);
+    const copy = { ...stored };
+    const mock = { finishedAt: today - day } as MockResult;
+    const shown = practisedDays(stored, [mock]);
+    // The mock fills the gap yesterday, so the run is unbroken.
+    expect(currentStreak(shown, today)).toBe(3);
+    expect(currentStreak(stored, today)).toBe(1);
+    expect(stored).toEqual(copy);
   });
 
   it('ignores keys that are not day keys', () => {
