@@ -43,7 +43,7 @@ export function HintPanel({
   translatedHint = null,
   translationLocale = null,
 }: HintPanelProps): ReactNode {
-  const { t } = useT();
+  const { t, formatList } = useT();
   const exhausted = hintsUsed >= MAX_HINTS;
   const sectionRef = useRef<HTMLElement>(null);
   const refocus = useRef(false);
@@ -67,84 +67,79 @@ export function HintPanel({
     </button>
   );
 
+  const eliminated = eliminatedOptions(question.id, question.solution, 2).map((key) => key.toUpperCase());
+
   return (
     <section
       ref={sectionRef}
       tabIndex={-1}
       aria-label={t('hint.button')}
-      className="flex items-start gap-2 rounded-[10px] bg-accent-soft px-3 py-2.5 text-sm leading-snug text-fg focus:outline-none"
+      className="space-y-2 rounded-[10px] bg-accent-soft px-3 py-2.5 text-sm leading-snug text-fg focus:outline-none"
     >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        focusable="false"
-        className="mt-px h-4 w-4 shrink-0 text-accent"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />
-      </svg>
+      {/* The warning has to precede the first hint: after the tap the damage is done. */}
+      {hintsUsed === 0 ? (
+        <>
+          <p className="text-fg-muted">{t('hint.noMastery')}</p>
+          <div>{next}</div>
+        </>
+      ) : null}
 
-      <div className="min-w-0 flex-1 space-y-1.5">
-        {/* The warning has to precede the first hint: after the tap the damage is done. */}
-        {hintsUsed === 0 ? (
-          <>
-            <p className="text-fg-muted">{t('hint.noMastery')}</p>
-            <div>{next}</div>
-          </>
+      {/*
+        aria-live, and present before it fills, so each step is announced without moving focus.
+        Every step is the same shape: a "Hint n of 3" label on its own line, then the body, as
+        separate blocks so copied text and a screen reader both get label, break, body. No glyph
+        on any row: the label already names the step, and one icon per row would only repeat it.
+      */}
+      <ol aria-live="polite" className="space-y-2">
+        {hintsUsed >= 1 ? (
+          <HintStep step={1} label={t('hint.counter', { current: 1, total: MAX_HINTS })}>
+            {/* The question's own hint; the topic name only for a question without one. */}
+            {question.hint !== undefined ? (
+              <p lang="de" data-testid="hint-text">
+                {question.hint}
+              </p>
+            ) : (
+              <p>{t('hint.1.category', { category: t(`category.${question.category}`) })}</p>
+            )}
+            {question.hint !== undefined && translatedHint !== null && translationLocale !== null ? (
+              <TranslationBlock locale={translationLocale} className="mt-0.5 text-fg-muted">
+                {translatedHint}
+              </TranslationBlock>
+            ) : null}
+          </HintStep>
         ) : null}
 
-        {/* aria-live, and present before it fills, so each step is announced without moving focus. */}
-        <div aria-live="polite" className="space-y-1.5">
-          {hintsUsed >= 1 ? (
-            <div data-testid="hint-step-1">
-              <p>
-                <b className="me-1 font-semibold text-accent">{t('hint.button')}</b>
-                {/* The question's own hint; the topic name only for a question without one. */}
-                {question.hint !== undefined ? (
-                  <span lang="de" data-testid="hint-text">
-                    {question.hint}
-                  </span>
-                ) : (
-                  <span>{t('hint.1.category', { category: t(`category.${question.category}`) })}</span>
-                )}
-              </p>
-              {question.hint !== undefined && translatedHint !== null && translationLocale !== null ? (
-                <TranslationBlock locale={translationLocale} className="mt-0.5 text-fg-muted">
-                  {translatedHint}
-                </TranslationBlock>
-              ) : null}
-            </div>
-          ) : null}
-
-          {hintsUsed >= 2 ? (
-            <p>
-              <b className="me-1 font-semibold text-accent">{t('hint.counter', { current: 2, total: MAX_HINTS })}</b>
-              {t('hint.2.done')}{' '}
-              <span data-testid="hint-eliminated">
-                {/* The two struck at step 2, even once step 3 strikes the last one too. */}
-                {eliminatedOptions(question.id, question.solution, 2)
-                  .map((key) => key.toUpperCase())
-                  .join(', ')}
-              </span>
+        {hintsUsed >= 2 ? (
+          <HintStep step={2} label={t('hint.counter', { current: 2, total: MAX_HINTS })}>
+            {/* The two struck at step 2, even once step 3 strikes the last one too. */}
+            <p data-testid="hint-eliminated" data-letters={eliminated.join(' ')}>
+              {t('hint.2.removed', { options: formatList(eliminated) })}
             </p>
-          ) : null}
+          </HintStep>
+        ) : null}
 
-          {hintsUsed >= MAX_HINTS ? (
-            <p>
-              <b className="me-1 font-semibold text-accent">{t('hint.counter', { current: 3, total: MAX_HINTS })}</b>
-              {t('fb.wrong.correctIs', { letter: question.solution.toUpperCase() })}
-            </p>
-          ) : null}
-        </div>
+        {hintsUsed >= MAX_HINTS ? (
+          <HintStep step={3} label={t('hint.counter', { current: 3, total: MAX_HINTS })}>
+            <p>{t('fb.wrong.correctIs', { letter: question.solution.toUpperCase() })}</p>
+          </HintStep>
+        ) : null}
+      </ol>
 
-        {hintsUsed > 0 && !exhausted ? <p>{next}</p> : null}
+      {hintsUsed > 0 && !exhausted ? <div>{next}</div> : null}
 
-        {lifetimeHints > 0 ? <p className="text-xs text-fg-muted">{t('hint.used', { count: lifetimeHints })}</p> : null}
-      </div>
+      {lifetimeHints > 0 ? <p className="text-xs text-fg-muted">{t('hint.used', { count: lifetimeHints })}</p> : null}
     </section>
+  );
+}
+
+/** One rung of the ladder: the label as its own line, the body beneath it. */
+function HintStep({ step, label, children }: { step: number; label: string; children: ReactNode }): ReactNode {
+  return (
+    <li data-testid={`hint-step-${step}`}>
+      <p data-testid="hint-label" className="text-xs font-semibold text-accent">
+        {label}
+      </p>
+      {children}
+    </li>
   );
 }

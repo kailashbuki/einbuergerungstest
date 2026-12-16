@@ -272,9 +272,8 @@ describe('hint ladder', () => {
     );
 
     const struckLetters = (): readonly string[] =>
-      (screen.getByTestId('hint-eliminated').textContent ?? '')
-        .split(',')
-        .map((part) => part.trim())
+      (screen.getByTestId('hint-eliminated').getAttribute('data-letters') ?? '')
+        .split(' ')
         .filter((part) => part.length > 0);
 
     const first = struckLetters();
@@ -388,7 +387,12 @@ describe('drill tools', () => {
     function Stateful(): ReactNode {
       const [used, setUsed] = useState(0);
       return (
-        <QuestionCard question={prose!} hintsUsed={used} onHint={() => setUsed((n) => n + 1)} onAnswer={() => undefined} />
+        <QuestionCard
+          question={prose!}
+          hintsUsed={used}
+          onHint={() => setUsed((n) => n + 1)}
+          onAnswer={() => undefined}
+        />
       );
     }
     renderCard(<Stateful />);
@@ -419,7 +423,14 @@ describe('drill tools', () => {
     const user = userEvent.setup();
     let hints = 0;
     renderCard(
-      <QuestionCard question={prose} answered chosen={prose.solution} hintsUsed={0} onHint={() => (hints += 1)} onAnswer={() => undefined} />,
+      <QuestionCard
+        question={prose}
+        answered
+        chosen={prose.solution}
+        hintsUsed={0}
+        onHint={() => (hints += 1)}
+        onAnswer={() => undefined}
+      />,
     );
     const tool = screen.getByRole('button', { name: 'Hint' });
     expect(tool).toHaveAttribute('aria-disabled', 'true');
@@ -473,8 +484,60 @@ describe('drill tools', () => {
     expect(within(panel).getByText(/will not count as mastered/)).toBeInTheDocument();
     await user.click(within(panel).getByRole('button', { name: 'Show hint 1 of 3' }));
     expect(within(panel).queryByText(/will not count as mastered/)).toBeNull();
-    expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint\s*Denk an die Länder\.$/);
+    expect(within(panel).getByTestId('hint-step-1')).toHaveTextContent(/^Hint 1 of 3\s*Denk an die Länder\.$/);
     expect(within(panel).getByRole('button', { name: 'Show hint 2 of 3' })).toBeInTheDocument();
+  });
+  it('gives all three hints one shape: "Hint n of 3" on its own line, then the body, no glyph on any row', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const withHint: Question = { ...prose, hint: 'Denk an die Länder.' };
+    renderCard(<QuestionCard question={withHint} hintsUsed={3} onHint={() => undefined} onAnswer={() => undefined} />);
+    const panel = screen.getByRole('region', { name: 'Hint' });
+
+    // An ordered list of three items, in order, each led by the same label format.
+    const steps = within(panel).getAllByRole('listitem');
+    expect(steps.map((li) => li.getAttribute('data-testid'))).toEqual(['hint-step-1', 'hint-step-2', 'hint-step-3']);
+    expect(steps.map((li) => within(li).getByTestId('hint-label').textContent)).toEqual([
+      'Hint 1 of 3',
+      'Hint 2 of 3',
+      'Hint 3 of 3',
+    ]);
+
+    for (const li of steps) {
+      // Label and body are separate blocks, label first, so copy/paste and screen readers get a break between them.
+      const blocks = Array.from(li.children);
+      expect(blocks[0]).toBe(within(li).getByTestId('hint-label'));
+      expect(blocks[0]?.tagName).toBe('P');
+      expect(blocks[1]?.tagName).toBe('P');
+      expect(blocks[1]?.textContent?.length).toBeGreaterThan(0);
+      // Same icon treatment on every row: none.
+      expect(li.querySelector('svg')).toBeNull();
+    }
+    expect(panel.querySelector('svg')).toBeNull();
+
+    const struck = eliminatedOptions(withHint.id, withHint.solution, 2).map((k) => k.toUpperCase());
+    expect(within(steps[1]!).getByTestId('hint-eliminated')).toHaveTextContent(
+      `Two wrong options removed: ${struck[0]} and ${struck[1]}.`,
+    );
+    expect(steps[2]).toHaveTextContent(`The correct answer is ${withHint.solution.toUpperCase()}.`);
+  });
+
+  it("joins the struck options with the UI locale's list format", async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false, uiLocale: 'de' });
+    renderCard(
+      <QuestionCard question={prose} hintsUsed={2} onHint={() => undefined} onAnswer={() => undefined} />,
+      'de',
+    );
+    const struck = eliminatedOptions(prose.id, prose.solution, 2).map((k) => k.toUpperCase());
+    await waitFor(() =>
+      expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(
+        `Zwei falsche Optionen entfernt: ${struck[0]} und ${struck[1]}.`,
+      ),
+    );
+    expect(screen.getByTestId('hint-step-2')).toHaveTextContent(/^Tipp 2 von 3/);
   });
 });
 
@@ -553,8 +616,8 @@ describe('hint step 2 line', () => {
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
     renderCard(<QuestionCard question={prose} hintsUsed={3} onHint={() => undefined} onAnswer={() => undefined} />);
-    const two = eliminatedOptions(prose.id, prose.solution, 2).map((k) => k.toUpperCase()).join(', ');
-    expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(two);
-    expect(two.split(', ')).toHaveLength(2);
+    const two = eliminatedOptions(prose.id, prose.solution, 2).map((k) => k.toUpperCase());
+    expect(two).toHaveLength(2);
+    expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(`${two[0]} and ${two[1]}`);
   });
 });

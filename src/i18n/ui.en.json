@@ -114,7 +114,7 @@
   "hint.1.title": "A nudge",
   "hint.1.category": "This is a {category} question.",
   "hint.2.title": "Eliminate two options",
-  "hint.2.done": "Two wrong options removed.",
+  "hint.2.removed": "Two wrong options removed: {options}.",
   "hint.3.title": "Show the answer",
   "hint.used": "Hints used: {count}",
   "hint.noMastery": "Using a hint means this question will not count as mastered.",

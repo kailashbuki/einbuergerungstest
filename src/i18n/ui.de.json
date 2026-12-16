@@ -114,7 +114,7 @@
   "hint.1.title": "Ein Hinweis",
   "hint.1.category": "Das ist eine Frage zum Thema {category}.",
   "hint.2.title": "Zwei Optionen entfernen",
-  "hint.2.done": "Zwei falsche Optionen entfernt.",
+  "hint.2.removed": "Zwei falsche Optionen entfernt: {options}.",
   "hint.3.title": "Antwort zeigen",
   "hint.used": "Tipps genutzt: {count}",
   "hint.noMastery": "Mit einem Tipp zählt diese Frage nicht als gemeistert.",

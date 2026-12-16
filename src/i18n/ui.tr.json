@@ -114,7 +114,7 @@
   "hint.1.title": "Küçük bir dokunuş",
   "hint.1.category": "Bu bir {category} sorusu.",
   "hint.2.title": "İki seçeneği ele",
-  "hint.2.done": "İki yanlış seçenek kaldırıldı.",
+  "hint.2.removed": "İki yanlış seçenek kaldırıldı: {options}.",
   "hint.3.title": "Cevabı göster",
   "hint.used": "Kullanılan ipucu: {count}",
   "hint.noMastery": "İpucu kullanırsan bu soru ustalaşıldı sayılmaz.",
