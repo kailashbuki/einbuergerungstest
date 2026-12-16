@@ -1,5 +1,5 @@
 // Asks before leaving a session or mock exam that is under way, whichever way
-// the user leaves: the app name in the header, the bottom nav, settings, or the
+// the user leaves: the bottom nav, the Settings gear, or the
 // browser's back button. All of them are router navigations, so one blocker
 // covers them all.
 
