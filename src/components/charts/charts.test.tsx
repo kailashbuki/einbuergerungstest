@@ -66,16 +66,19 @@ describe('ReadinessCard', () => {
     renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
     expect(screen.getByText('16.6')).toBeInTheDocument();
     expect(screen.queryByText('17')).toBeNull();
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent('Not ready yet · 17 needed');
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(/^17 needed$/);
   });
 
-  it('says "Would pass" only in the ready bands, and names the band otherwise', () => {
+  it('colours the pill green only in the ready bands, and says "Would pass" only to screen readers there', () => {
+    // The band itself is the Dashboard's title; the pill shows only the pass mark.
     const { unmount } = renderCard({ readiness: { ...borderline, score: 23, band: 'ready' } });
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`Would pass · ${PASS_MARK} needed`);
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${PASS_MARK} needed$`));
     expect(screen.getByTestId('readiness-pill').className).toContain('text-correct');
+    expect(screen.getByText(/^Chart: .*Would pass/)).toHaveClass('sr-only');
     unmount();
     renderCard();
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`Borderline · ${PASS_MARK} needed`);
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${PASS_MARK} needed$`));
+    expect(screen.getByText(/^Chart: .*Borderline/)).toHaveClass('sr-only');
     expect(screen.queryByText(/Would pass/)).toBeNull();
     expect(screen.getByTestId('readiness-pill').className).not.toContain('text-correct');
   });

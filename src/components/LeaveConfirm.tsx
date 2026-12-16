@@ -3,9 +3,9 @@
 // browser's back button. All of them are router navigations, so one blocker
 // covers them all.
 
-import { useContext, useEffect, useRef } from 'react';
+import { useContext } from 'react';
 import { UNSAFE_DataRouterContext, useBlocker } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 export interface LeaveConfirmProps {
   /** Block navigation away while this returns true. Read at navigation time. */
@@ -34,46 +34,20 @@ function LeaveConfirmDialog({ shouldBlock, title, message, leaveLabel, stayLabel
       (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search) &&
       shouldBlock(),
   );
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const blocked = blocker.state === 'blocked';
-
-  useEffect(() => {
-    // Focus the safe choice, so Enter or Space does not throw a session away.
-    if (blocked) dialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-  }, [blocked]);
-
-  if (!blocked) return null;
+  if (blocker.state !== 'blocked') return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-fg/40 p-4" role="presentation">
-      <div
-        ref={dialogRef}
-        role="alertdialog"
-        aria-modal="true"
-        aria-label={title}
-        data-testid="leave-confirm"
-        className="w-full max-w-md rounded-xl bg-surface-raised p-4 shadow-lg"
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') blocker.reset();
-        }}
-      >
-        <p className="font-semibold text-fg">{title}</p>
-        <p className="mt-1 text-sm text-fg-muted">{message}</p>
-        <div className="mt-4 flex justify-end gap-2">
-          <Button variant="secondary" onClick={() => blocker.reset()}>
-            {stayLabel}
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              onLeave?.();
-              blocker.proceed();
-            }}
-          >
-            {leaveLabel}
-          </Button>
-        </div>
-      </div>
-    </div>
+    <ConfirmDialog
+      title={title}
+      message={message}
+      confirmLabel={leaveLabel}
+      cancelLabel={stayLabel}
+      onConfirm={() => {
+        onLeave?.();
+        blocker.proceed();
+      }}
+      onCancel={() => blocker.reset()}
+      testId="leave-confirm"
+    />
   );
 }

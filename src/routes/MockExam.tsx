@@ -30,6 +30,7 @@ import { activeTranslationLocale } from '@/i18n/dir';
 import { loadQuestionTranslations, LOCALE_INFO } from '@/i18n/index';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { MockAttemptRow } from '@/components/MockAttemptRow';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { ExamTimer } from '@/components/ExamTimer';
@@ -144,8 +145,6 @@ export default function MockExam() {
 
   const resumedRef = useRef(false);
   const submittingRef = useRef(false);
-  const confirmDialogRef = useRef<HTMLDivElement | null>(null);
-  const quitDialogRef = useRef<HTMLDivElement | null>(null);
 
   // Resume an interrupted exam exactly once, on first mount, before the intro ever paints.
   useEffect(() => {
@@ -183,14 +182,6 @@ export default function MockExam() {
       cancelled = true;
     };
   }, [translationLocale]);
-
-  useEffect(() => {
-    if (confirmOpen) confirmDialogRef.current?.focus();
-  }, [confirmOpen]);
-  // Focus the safe choice, so Enter does not throw the attempt away.
-  useEffect(() => {
-    if (quitOpen) quitDialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-  }, [quitOpen]);
 
   const currentQuestion = paper[index];
   const unansweredCount = useMemo(
@@ -457,61 +448,27 @@ export default function MockExam() {
       />
 
       {quitOpen && (
-        <div className="fixed inset-0 z-10 flex items-end justify-center bg-fg/40 p-4" role="presentation">
-          <div
-            ref={quitDialogRef}
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="mock-quit-title"
-            aria-describedby="mock-quit-body"
-            data-testid="mock-quit"
-            className="w-full max-w-md rounded-xl bg-surface-raised p-4 shadow-lg outline-none"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setQuitOpen(false);
-            }}
-          >
-            <p id="mock-quit-title" className="font-semibold text-fg">
-              {t('mock.quit.title')}
-            </p>
-            <p id="mock-quit-body" className="mt-1 text-sm text-fg-muted">
-              {t('mock.quit.body')}
-            </p>
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="secondary" onClick={() => setQuitOpen(false)}>
-                {t('mock.leave.stay')}
-              </Button>
-              <Button variant="secondary" className="font-semibold text-wrong" onClick={handleQuit}>
-                {t('mock.quit.confirm')}
-              </Button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          title={t('mock.quit.title')}
+          message={t('mock.quit.body')}
+          confirmLabel={t('mock.quit.confirm')}
+          cancelLabel={t('mock.leave.stay')}
+          onConfirm={handleQuit}
+          onCancel={() => setQuitOpen(false)}
+          tone="danger"
+          testId="mock-quit"
+        />
       )}
 
       {confirmOpen && (
-        <div className="fixed inset-0 z-10 flex items-end justify-center bg-fg/40 p-4" role="presentation">
-          <div
-            ref={confirmDialogRef}
-            tabIndex={-1}
-            role="alertdialog"
-            aria-modal="true"
-            aria-label={t('mock.submitExam')}
-            className="w-full max-w-md rounded-xl bg-surface-raised p-4 shadow-lg outline-none"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setConfirmOpen(false);
-            }}
-          >
-            <p className="text-fg">{t('mock.submit.confirm', { count: unansweredCount })}</p>
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
-                {t('common.cancel')}
-              </Button>
-              <Button variant="primary" onClick={handleSubmit}>
-                {t('common.confirm')}
-              </Button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          label={t('mock.submitExam')}
+          message={t('mock.submit.confirm', { count: unansweredCount })}
+          confirmLabel={t('common.confirm')}
+          cancelLabel={t('common.cancel')}
+          onConfirm={handleSubmit}
+          onCancel={() => setConfirmOpen(false)}
+        />
       )}
     </div>
   );

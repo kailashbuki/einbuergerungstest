@@ -134,9 +134,8 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
             className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium ${style.pill}`}
           >
             <BandGlyph ready={ready} className={`h-3.5 w-3.5 shrink-0 ${style.glyph}`} />
-            <span>
-              {statusText} · {neededText}
-            </span>
+            {/* The page title already names the band; the pill says what passing takes. */}
+            <span>{neededText}</span>
           </p>
           <p className="mt-1 text-[13px] text-fg-muted">{toReadyText}</p>
           {lastMock !== undefined ? (

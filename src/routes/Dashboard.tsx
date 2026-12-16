@@ -71,11 +71,20 @@ function Group({
 }
 
 /** The large title and the line under it, shared by every state of the page. */
-function PageTitle({ subtitle }: { readonly subtitle?: ReactNode }) {
-  const { t } = useT();
+function PageTitle({
+  title,
+  subtitle,
+  band,
+}: {
+  readonly title: string;
+  readonly subtitle?: ReactNode;
+  readonly band?: string;
+}) {
   return (
     <header className="px-1">
-      <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
+      <h1 className="text-[34px] font-bold leading-tight text-fg" data-band={band}>
+        {title}
+      </h1>
       {subtitle !== undefined ? <p className="text-[15px] text-fg-muted">{subtitle}</p> : null}
     </header>
   );
@@ -292,7 +301,7 @@ function DashboardSkeleton() {
   const { t } = useT();
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5" aria-busy="true">
-      <PageTitle />
+      <PageTitle title={t('nav.dashboard')} />
       <p className="sr-only">{t('common.loading')}</p>
       {/* Deliberately no numbers: showing a returning user "0 / 33" for one
           frame, before IndexedDB has been read, would be a real bug. The
@@ -318,7 +327,7 @@ function Welcome({
   const props = useActionProps(action);
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
-      <PageTitle subtitle={t('dash.empty.eyebrow')} />
+      <PageTitle title={t('dash.empty.eyebrow')} subtitle={<bdi>{stateName}</bdi>} />
       <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-4">
         <h2 id="dash-welcome" className="text-[22px] font-bold leading-snug text-fg">
           {t('dash.empty.title', { mark: formatNumber(PASS_MARK), total: formatNumber(OUT_OF) })}
@@ -355,7 +364,7 @@ export interface DashboardProps {
 }
 
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
-  const { t, formatNumber, formatDate } = useT();
+  const { t, formatNumber } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -408,7 +417,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   if (state === null || derived === null) {
     return (
       <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
+        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('nav.dashboard')}</h1>
         <p className="text-sm text-fg-muted">{t('dash.readiness.empty')}</p>
         <Link
           to="/settings"
@@ -428,11 +437,13 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-4 px-4 pb-4 pt-5">
+      {/* The title is the answer to "am I ready?"; the score card under it says by how much. */}
       <PageTitle
+        title={t(`dash.readiness.band.${derived.readiness.band}`)}
+        band={derived.readiness.band}
         subtitle={
           <>
-            {formatDate(now, { weekday: 'long' })} · <bdi>{stateName}</bdi> ·{' '}
-            {/* Seen = answered at least once: everything but the "not tried" step. */}
+            <bdi>{stateName}</bdi> · {/* Seen = answered at least once: everything but the "not tried" step. */}
             {t('dash.seen', { count: formatNumber(derived.answered), total: formatNumber(deck.length) })}
           </>
         }

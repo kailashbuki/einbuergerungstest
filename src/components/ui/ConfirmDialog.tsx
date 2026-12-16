@@ -1,0 +1,116 @@
+// A confirmation in the middle of the screen, over a dimmed and blurred page:
+// ending a session, leaving an exam, submitting one. Rendered into <body> so
+// no sticky bar or overlay can sit above it.
+//
+// The safe choice (cancel) has focus when it opens, so Enter or Space never
+// throws work away; Escape cancels; Tab stays inside; focus returns to where
+// it was on close.
+
+import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Button } from './Button';
+
+export interface ConfirmDialogProps {
+  /** Bold first line. Optional: a single sentence can go in `message` alone. */
+  readonly title?: string;
+  readonly message?: ReactNode;
+  /** Names the dialog when there is no title. */
+  readonly label?: string;
+  readonly confirmLabel: string;
+  readonly cancelLabel: string;
+  readonly onConfirm: () => void;
+  readonly onCancel: () => void;
+  /** `danger` draws the confirm button in red: the choice loses something. */
+  readonly tone?: 'default' | 'danger';
+  readonly testId?: string;
+}
+
+export function ConfirmDialog({
+  title,
+  message,
+  label,
+  confirmLabel,
+  cancelLabel,
+  onConfirm,
+  onCancel,
+  tone = 'default',
+  testId,
+}: ConfirmDialogProps) {
+  const titleId = useId();
+  const messageId = useId();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    cancelRef.current?.focus();
+    return () => before?.focus?.();
+  }, []);
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onCancel();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const buttons = [...(dialogRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
+    if (buttons.length === 0) return;
+    const first = buttons[0]!;
+    const last = buttons[buttons.length - 1]!;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  return createPortal(
+    <div
+      role="presentation"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-fg/30 p-6 backdrop-blur-sm"
+      // A tap on the backdrop is "never mind", like Escape.
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onCancel();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={title !== undefined ? titleId : undefined}
+        aria-label={title === undefined ? label : undefined}
+        aria-describedby={message !== undefined ? messageId : undefined}
+        data-testid={testId}
+        onKeyDown={onKeyDown}
+        className="w-full max-w-sm rounded-2xl bg-surface-raised p-5 text-center shadow-[0_20px_50px_rgb(0_0_0/0.25)] ring-1 ring-line dark:ring-white/10"
+      >
+        {title !== undefined ? (
+          <p id={titleId} className="text-[17px] font-semibold text-fg">
+            {title}
+          </p>
+        ) : null}
+        {message !== undefined ? (
+          <p id={messageId} className={`text-[15px] ${title !== undefined ? 'mt-1.5 text-fg-muted' : 'text-fg'}`}>
+            {message}
+          </p>
+        ) : null}
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <Button ref={cancelRef} variant="secondary" className="w-full" onClick={onCancel}>
+            {cancelLabel}
+          </Button>
+          <Button
+            variant={tone === 'danger' ? 'secondary' : 'primary'}
+            className={`w-full ${tone === 'danger' ? 'font-semibold !text-wrong' : ''}`}
+            onClick={onConfirm}
+          >
+            {confirmLabel}
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

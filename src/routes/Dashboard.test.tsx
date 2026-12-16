@@ -208,6 +208,8 @@ describe('Dashboard with zero progress', () => {
     const { container } = renderDashboard();
 
     expect(screen.getByText('Let’s get you to 17 of 33.')).toBeInTheDocument();
+    // No band before any answer: the title is a welcome, not a verdict.
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Welcome$/);
     // `readinessScore` returns 8.25/33 at zero progress; that must not surface.
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(container.textContent).not.toMatch(/NaN|Infinity|8\.25/);
@@ -253,15 +255,19 @@ describe('Dashboard with seeded progress', () => {
     expect(bar).toHaveAttribute('aria-valuemax', String(expected.outOf));
     const scoreText = new Intl.NumberFormat(EN, { maximumFractionDigits: 1 }).format(expected.score);
     expect(screen.getByText(scoreText)).toBeInTheDocument();
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(`${expected.passMark} needed`);
+    // The band is the page title, so the pill under the score only says what passing takes.
+    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${expected.passMark} needed$`));
   });
 
-  it('titles the page Today, with the weekday, the Bundesland and how many have been seen', () => {
+  it('titles the page with the readiness band, then the Bundesland and how many have been seen', () => {
+    const { band } = readinessScore(STATE, progress);
     renderDashboard();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Today');
-    const sub = screen.getByRole('heading', { level: 1 }).nextElementSibling!;
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveAttribute('data-band', band);
+    expect(h1).toHaveTextContent(/^Not ready yet$/);
+    const sub = h1.nextElementSibling!;
     // Seeded: 50 federal and all 10 Bundesland questions answered.
-    expect(sub).toHaveTextContent(/^Thursday · Baden-Württemberg · 60 of 310 seen$/);
+    expect(sub).toHaveTextContent(/^Baden-Württemberg · 60 of 310 seen$/);
     expect(sub.querySelector('bdi')).toHaveTextContent('Baden-Württemberg');
   });
 
@@ -336,6 +342,9 @@ describe('Dashboard with seeded progress', () => {
     useAppStore.setState({ progress: all });
     renderDashboard();
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      readinessScore(STATE, all).band === 'solid' ? 'Comfortably ready' : /^Ready$/,
+    );
   });
 
   it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
@@ -446,7 +455,7 @@ describe('Dashboard and existing users’ stored data', () => {
 describe('Dashboard with no state selected', () => {
   it('sends the user to settings instead of rendering a meaningless meter', () => {
     renderDashboard();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Today');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
     expect(screen.getByText('Answer a few questions to see your predicted score.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('progressbar')).toBeNull();

@@ -22,6 +22,7 @@ import { FeynmanCard } from '@/components/FeynmanCard';
 import { FlagButton } from '@/components/FlagButton';
 import { QuestionCard, useQuestionTranslations } from '@/components/QuestionCard';
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { rightBreakdown } from '@/components/LevelTile';
 import { useT } from '@/i18n/useT';
@@ -621,17 +622,15 @@ export default function Session(): ReactNode {
       />
 
       {confirmQuit ? (
-        <section role="alertdialog" aria-label={t('session.quit')} className="rounded-xl bg-surface-raised p-3">
-          <p className="text-fg">{t('session.quit.confirm')}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Button onClick={doQuit} className="px-4 py-2 text-sm">
-              {t('session.quit')}
-            </Button>
-            <Button variant="secondary" onClick={() => setConfirmQuit(false)} className="px-4 py-2 text-sm">
-              {t('session.quit.keepGoing')}
-            </Button>
-          </div>
-        </section>
+        <ConfirmDialog
+          label={t('session.quit')}
+          message={t('session.quit.confirm')}
+          confirmLabel={t('session.quit')}
+          cancelLabel={t('session.quit.keepGoing')}
+          onConfirm={doQuit}
+          onCancel={() => setConfirmQuit(false)}
+          testId="quit-confirm"
+        />
       ) : null}
 
       {paused ? (
