@@ -413,5 +413,7 @@
   "session.empty.other": "Il n’y a aucune question à travailler ici.",
   "session.levelNotFound.title": "Niveau introuvable",
   "session.levelNotFound.desc": "Ce niveau n’existe pas, ou le lien n’est plus à jour.",
-  "set.section.reset": "Réinitialiser"
+  "set.section.reset": "Réinitialiser",
+  "err.storageUnavailable": "La progression ne peut pas être enregistrée dans ce navigateur. Tu peux continuer, mais rien ne sera conservé après la fermeture de l'application.",
+  "err.saveFailed": "Tes derniers progrès n'ont pas pu être enregistrés — l'appareil manque peut-être d'espace. Libère de l'espace, puis recharge."
 }

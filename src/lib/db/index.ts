@@ -15,14 +15,7 @@
  *   separate concern that drains `outbox.ts`.
  */
 
-import {
-  openDB,
-  deleteDB,
-  type IDBPDatabase,
-  type IDBPObjectStore,
-  type IDBPTransaction,
-  type StoreNames,
-} from 'idb';
+import { openDB, deleteDB, type IDBPDatabase, type IDBPObjectStore, type IDBPTransaction, type StoreNames } from 'idb';
 import type {
   MockResult,
   ProgressDoc,
@@ -251,20 +244,12 @@ export async function setSyncedUid(uid: string | null): Promise<void> {
 
 export async function getSettings(): Promise<Settings> {
   const db = await openDb();
-  return safeRead(
-    'settings',
-    async () => coerceSettings(await db.get('settings', SETTINGS_KEY)),
-    defaultSettings(),
-  );
+  return safeRead('settings', async () => coerceSettings(await db.get('settings', SETTINGS_KEY)), defaultSettings());
 }
 
 export async function getQuestionProgress(id: QuestionId): Promise<QuestionProgress | null> {
   const db = await openDb();
-  return safeRead(
-    `progress[${id}]`,
-    async () => coerceQuestionProgress(await db.get('progress', id)),
-    null,
-  );
+  return safeRead(`progress[${id}]`, async () => coerceQuestionProgress(await db.get('progress', id)), null);
 }
 
 /**
@@ -420,16 +405,42 @@ export async function saveSettings(patch: Partial<Settings>, now = Date.now()): 
   return next;
 }
 
-export async function putQuestionProgress(
-  id: QuestionId,
-  value: QuestionProgress,
-  now = Date.now(),
-): Promise<void> {
+export async function putQuestionProgress(id: QuestionId, value: QuestionProgress, now = Date.now()): Promise<void> {
   const db = await openDb();
   const tx = db.transaction(['progress', 'meta'], 'readwrite');
   await tx.objectStore('progress').put(value, id);
   await tx.objectStore('meta').put(now, 'updatedAt');
   await tx.done;
+}
+
+/**
+ * Read one question's stored record, hand it to `update`, and write the result
+ * back — in ONE read-write transaction, so a write from another tab cannot land
+ * between the read and the write and be silently overwritten.
+ *
+ * This is what the store uses for answers, flags and notes. Building the next
+ * record from the in-memory cache instead loses work whenever two tabs are open:
+ * each tab's cache is missing the other's answers, and whichever writes last
+ * wins with a record that never saw them.
+ *
+ * `update` must be synchronous: awaiting anything else inside it would let the
+ * transaction commit early. A missing or unreadable record reaches it as `null`.
+ *
+ * @returns the record now stored.
+ */
+export async function updateQuestionProgress(
+  id: QuestionId,
+  update: (stored: QuestionProgress | null) => QuestionProgress,
+  now = Date.now(),
+): Promise<QuestionProgress> {
+  const db = await openDb();
+  const tx = db.transaction(['progress', 'meta'], 'readwrite');
+  const store = tx.objectStore('progress');
+  const next = update(coerceQuestionProgress(await store.get(id)));
+  await store.put(next, id);
+  await tx.objectStore('meta').put(now, 'updatedAt');
+  await tx.done;
+  return next;
 }
 
 /** Write many progress records in one transaction (end-of-session flush). */
@@ -489,10 +500,7 @@ export async function awardBadge(badge: string, earnedAt = Date.now()): Promise<
   const tx = db.transaction(['badges', 'meta'], 'readwrite');
   const store = tx.objectStore('badges');
   const existing: unknown = await store.get(badge);
-  const kept =
-    typeof existing === 'number' && Number.isFinite(existing)
-      ? Math.min(existing, earnedAt)
-      : earnedAt;
+  const kept = typeof existing === 'number' && Number.isFinite(existing) ? Math.min(existing, earnedAt) : earnedAt;
   await store.put(kept, badge);
   await tx.objectStore('meta').put(earnedAt, 'updatedAt');
   await tx.done;
@@ -556,7 +564,10 @@ export async function mergeIntoProgressDoc(
   // rejection from also surfacing as unhandled.
   tx.done.catch(() => undefined);
   try {
-    const local = await readDoc((name) => tx.objectStore(name), (_label, read) => read());
+    const local = await readDoc(
+      (name) => tx.objectStore(name),
+      (_label, read) => read(),
+    );
     const merged = merge(local);
     await writeDoc(tx, merged, now);
     await tx.done;
@@ -576,7 +587,6 @@ async function writeDoc(
   doc: ProgressDoc,
   now: number,
 ): Promise<void> {
-
   const settings = tx.objectStore('settings');
   await settings.clear();
   await settings.put(coerceSettings(doc.settings), SETTINGS_KEY);

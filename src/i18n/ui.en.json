@@ -226,6 +226,8 @@
   "common.none": "None",
   "err.title": "Something went wrong",
   "err.generic": "Something went wrong. Your progress is safe.",
+  "err.storageUnavailable": "Progress can't be saved in this browser. You can keep studying, but nothing will be kept after you close the app.",
+  "err.saveFailed": "Your latest progress could not be saved — the device may be out of storage. Free up space, then reload.",
   "err.reload": "Reload the app",
   "err.notFound.title": "Page not found",
   "err.notFound.desc": "That page does not exist.",

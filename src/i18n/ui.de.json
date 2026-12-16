@@ -215,6 +215,8 @@
   "common.none": "Keine",
   "err.title": "Etwas ist schiefgelaufen",
   "err.generic": "Etwas ist schiefgelaufen. Dein Fortschritt ist sicher.",
+  "err.storageUnavailable": "In diesem Browser kann kein Fortschritt gespeichert werden. Du kannst weiterlernen, aber nach dem Schließen der App ist alles weg.",
+  "err.saveFailed": "Dein neuester Fortschritt konnte nicht gespeichert werden – vielleicht ist der Speicher voll. Gib Speicher frei und lade die App neu.",
   "err.reload": "App neu laden",
   "err.notFound.title": "Seite nicht gefunden",
   "err.notFound.desc": "Diese Seite gibt es nicht.",

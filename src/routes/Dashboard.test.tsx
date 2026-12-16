@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Dashboard from './Dashboard';
@@ -460,10 +460,11 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('heading', { level: 1 }).nextElementSibling).toHaveTextContent('58 of 310 seen');
   });
 
-  it('labels the mock taken in another Bundesland and keeps it out of the trend', () => {
+  it('labels the mock taken in another Bundesland and keeps it out of the trend', async () => {
     const { container } = renderDashboard();
 
-    expect(container.querySelectorAll('.recharts-line-curve')).toHaveLength(1);
+    // The chart is lazy-loaded (Recharts stays out of the Dashboard chunk).
+    await waitFor(() => expect(container.querySelectorAll('.recharts-line-curve')).toHaveLength(1));
     expect(container.querySelectorAll('.recharts-dot')).toHaveLength(3);
     expect(container.querySelectorAll('.recharts-reference-line')).toHaveLength(1);
 

@@ -36,11 +36,38 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (!error) return this.props.children;
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface p-6 text-center text-fg">
-        <h1 className="text-xl font-semibold">{EN_MESSAGES['err.title']}</h1>
-        <p className="text-fg-muted">{EN_MESSAGES['err.generic']}</p>
-        <Button onClick={this.handleReload}>{EN_MESSAGES['err.reload']}</Button>
-      </div>
+      <CrashScreen
+        title={EN_MESSAGES['err.title'] ?? ''}
+        message={EN_MESSAGES['err.generic'] ?? ''}
+        reloadLabel={EN_MESSAGES['err.reload'] ?? ''}
+        onReload={this.handleReload}
+      />
     );
   }
+}
+
+export interface CrashScreenProps {
+  readonly title: string;
+  readonly message: string;
+  readonly reloadLabel: string;
+  readonly onReload: () => void;
+}
+
+/**
+ * The one "something went wrong" screen. Shared by this boundary and the
+ * router's `errorElement` (see `RouteError`), so a crash looks the same wherever
+ * it is caught. Takes its strings as props so each caller decides whether it can
+ * trust the i18n context.
+ */
+export function CrashScreen({ title, message, reloadLabel, onReload }: CrashScreenProps): ReactNode {
+  return (
+    <div
+      role="alert"
+      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface p-6 text-center text-fg"
+    >
+      <h1 className="text-xl font-semibold">{title}</h1>
+      <p className="text-fg-muted">{message}</p>
+      <Button onClick={onReload}>{reloadLabel}</Button>
+    </div>
+  );
 }

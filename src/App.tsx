@@ -1,11 +1,15 @@
-import { lazy, Suspense, useContext, useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
 import { BASE_PATH } from '@/config/paths';
 import { I18nContext, I18nProvider, useT } from '@/i18n/useT';
 import { detectUiLocale } from '@/i18n/index';
 import { Layout } from '@/components/Layout';
+import { StorageWarning, UpdatePrompt } from '@/components/AppBanners';
+import { RouteError } from '@/components/RouteError';
+import { onOtherTabWrite } from '@/lib/db/crossTab';
+import { applyUpdateIfSafe } from '@/lib/pwaUpdate';
 import { useAppStore, useHydrated, useNeedsOnboarding, useSettings } from '@/store';
-import { syncInBackground } from '@/lib/sync/driver';
+import { shouldSyncInBackground, syncInBackground } from '@/lib/sync/driver';
 import type { ThemeSetting } from '@/types';
 
 const Dashboard = lazy(() => import('@/routes/Dashboard'));
@@ -55,6 +59,7 @@ const router = createBrowserRouter(
       // nothing to tap away from the one thing the user has to do first.
       path: '/onboarding',
       element: withSuspense(<Onboarding />),
+      errorElement: <RouteError />,
     },
     {
       path: '/',
@@ -63,6 +68,10 @@ const router = createBrowserRouter(
           <Layout />
         </OnboardingGate>
       ),
+      // Without this, a render error or a lazy chunk that fails to load (an old
+      // page asking for the previous deploy's file names) shows React Router's
+      // English developer page to every user.
+      errorElement: <RouteError />,
       children: [
         { index: true, element: withSuspense(<Dashboard />) },
         { path: 'worlds', element: withSuspense(<WorldMap />) },
@@ -80,6 +89,23 @@ const router = createBrowserRouter(
   ],
   { basename: BASE_PATH },
 );
+
+// A deployed update waits for the user to leave the screen they are studying
+// on; arriving anywhere else is the moment to load it. See `lib/pwaUpdate.ts`.
+let lastPathname = router.state.location.pathname;
+router.subscribe((state) => {
+  const { pathname } = state.location;
+  if (pathname === lastPathname) return;
+  lastPathname = pathname;
+  applyUpdateIfSafe(pathname);
+});
+
+/** Router-relative pathname, live. For chrome rendered outside the route tree. */
+function useRouterPathname(): string {
+  const [pathname, setPathname] = useState(router.state.location.pathname);
+  useEffect(() => router.subscribe((state) => setPathname(state.location.pathname)), []);
+  return pathname;
+}
 
 /**
  * Resolves the `theme` setting (`light|dark|system`) to a `.dark` class on
@@ -147,22 +173,59 @@ function BackgroundSync(): null {
   useEffect(() => {
     if (!hydrated) return undefined;
 
-    void syncInBackground();
+    // Only once there is reason to think someone is signed in: answering
+    // "nobody" otherwise costs the whole Firebase SDK on every page load.
+    // Re-asked on each trigger until it says yes, so a sign-in in Settings
+    // starts the background triggers without a reload.
+    let enabled = false;
+    let live = true;
+    const run = async () => {
+      if (!enabled) enabled = await shouldSyncInBackground();
+      if (enabled && live) void syncInBackground();
+    };
+
+    void run();
 
     const onVisible = () => {
-      if (document.visibilityState === 'visible') void syncInBackground();
+      if (document.visibilityState === 'visible') void run();
     };
-    const onOnline = () => void syncInBackground();
+    const onOnline = () => void run();
 
     window.addEventListener('online', onOnline);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      live = false;
       window.removeEventListener('online', onOnline);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [hydrated]);
 
   return null;
+}
+
+/**
+ * Re-reads IndexedDB when another tab of the app writes to it, so two open
+ * windows do not show (and schedule from) different progress.
+ */
+function CrossTabSync(): null {
+  const hydrated = useHydrated();
+  useEffect(() => {
+    if (!hydrated) return undefined;
+    return onOtherTabWrite(() => {
+      if (useAppStore.getState().persistence !== 'unavailable') void useAppStore.getState().reloadFromDb();
+    });
+  }, [hydrated]);
+  return null;
+}
+
+function Banners(): ReactNode {
+  const pathname = useRouterPathname();
+  return (
+    <>
+      <StorageWarning />
+      <UpdatePrompt pathname={pathname} />
+    </>
+  );
 }
 
 export default function App() {
@@ -179,6 +242,8 @@ export default function App() {
       <LocaleSync />
       <ThemeSync />
       <BackgroundSync />
+      <CrossTabSync />
+      <Banners />
       <RouterProvider router={router} />
     </I18nProvider>
   );

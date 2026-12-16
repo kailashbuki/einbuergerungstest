@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import Session from './Session';
 import { I18nProvider } from '@/i18n/useT';
 import { allLevels } from '@/lib/curriculum';
-import { closeDb, deleteDb } from '@/lib/db';
+import { closeDb, deleteDb, loadProgressDoc } from '@/lib/db';
 import { questionById } from '@/lib/deck';
 import { useAppStore } from '@/store';
 import { useSessionStore } from '@/store/session';
@@ -416,6 +416,70 @@ describe('the summary counts questions, and only real recalls are right', () => 
       expect(progress[copied.id]?.consecutiveCorrect).toBe(0);
       expect(progress[copied.id]?.wrong).toBe(1);
     });
+  });
+});
+
+// A reload, a closed tab or a locked phone never unmounts the runner, so
+// before the checkpoint none of the commit paths ran and the session vanished.
+describe('the page going away mid-session', () => {
+  function hidePage(): void {
+    window.dispatchEvent(new Event('pagehide'));
+  }
+
+  it('records the answers given so far, once, and the finished session replaces it', async () => {
+    const level = firstLevel();
+    const questions = questionsOf(level);
+    const [first, second] = questions;
+    if (first === undefined || second === undefined) throw new Error('level too short');
+    const user = userEvent.setup();
+    renderLevel(level.id);
+
+    await screen.findByText(first.question);
+    await answerCurrent(user, first, true);
+    hidePage();
+    await waitFor(() => expect(useAppStore.getState().sessions).toHaveLength(1));
+    const checkpoint = useAppStore.getState().sessions[0];
+    expect(checkpoint?.total).toBe(1);
+    await waitFor(() => expect(useAppStore.getState().xp).toBeGreaterThan(0));
+    const xpAfterCheckpoint = useAppStore.getState().xp;
+
+    // Hiding again with nothing new answered writes nothing new.
+    hidePage();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(useAppStore.getState().sessions).toHaveLength(1);
+    expect(useAppStore.getState().xp).toBe(xpAfterCheckpoint);
+
+    // The user comes back and finishes.
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    for (let i = 1; i < questions.length; i += 1) {
+      const question = questions[i];
+      if (question === undefined) continue;
+      await screen.findByText(question.question);
+      await answerCurrent(user, question, true);
+      const label = i === questions.length - 1 ? 'Finish' : 'Next';
+      await user.click(screen.getByRole('button', { name: label }));
+    }
+    await screen.findByText('Session complete');
+
+    await waitFor(() => expect(useAppStore.getState().sessions[0]?.total).toBe(questions.length));
+    expect(useAppStore.getState().sessions).toHaveLength(1);
+    expect(useAppStore.getState().sessions[0]?.id).toBe(checkpoint?.id);
+    // XP for the whole run, granted once: the checkpoint's share is not repeated.
+    await waitFor(() => expect(useAppStore.getState().xp).toBe(xpAfterCheckpoint * questions.length));
+    const doc = await loadProgressDoc();
+    expect(doc.sessions).toHaveLength(1);
+    expect(doc.xp).toBe(xpAfterCheckpoint * questions.length);
+  });
+
+  it('records nothing when nothing was answered', async () => {
+    const level = firstLevel();
+    const first = questionsOf(level)[0];
+    if (first === undefined) throw new Error('empty level');
+    renderLevel(level.id);
+    await screen.findByText(first.question);
+    hidePage();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(useAppStore.getState().sessions).toHaveLength(0);
   });
 });
 

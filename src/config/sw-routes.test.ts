@@ -31,8 +31,20 @@ function urlPatterns(): string[] {
 
 describe('the service worker runtime-caching matchers', () => {
   it('has one matcher per runtime rule', () => {
-    // Question images, the Firebase SDK, the lazy i18n chunks.
-    expect(urlPatterns()).toHaveLength(3);
+    // Question images, the Firebase SDK, the lazy i18n + help chunks, the fonts.
+    expect(urlPatterns()).toHaveLength(4);
+  });
+
+  it('runtime-caches the lazy help chunks under the name manualChunks gives them', () => {
+    // The help texts used to be emitted as bare `en-<hash>.js`, which neither
+    // the precache exclusions nor this matcher could see.
+    expect(CONFIG).toContain('return help ? `assets/help.${help[1]}-[hash].js` : ');
+    expect(CONFIG).toContain('/\\/(ui|questions|help)\\.[a-z]{2}-[\\w-]+\\.js$/.test(url.pathname)');
+    const i18n = /\/(ui|questions|help)\.[a-z]{2}-[\w-]+\.js$/;
+    expect(i18n.test('/einbuergerungstest/assets/help.hi-BWo-tajn.js')).toBe(true);
+    expect(i18n.test('/einbuergerungstest/assets/ui.tr-D3EqMCi1.js')).toBe(true);
+    // Not every two-letter chunk is a language: `esm-<hash>.js` must stay precached.
+    expect(i18n.test('/einbuergerungstest/assets/esm-yd2h9PNH.js')).toBe(false);
   });
 
   it('closes over nothing: no matcher interpolates a build-time constant', () => {
@@ -40,9 +52,7 @@ describe('the service worker runtime-caching matchers', () => {
       // `${...}` is the tell — it can only be resolved in this module's scope,
       // never in the worker's.
       expect(pattern, `matcher must not interpolate: ${pattern}`).not.toContain('${');
-      expect(pattern, `matcher must not build a RegExp from a variable: ${pattern}`).not.toContain(
-        'new RegExp(',
-      );
+      expect(pattern, `matcher must not build a RegExp from a variable: ${pattern}`).not.toContain('new RegExp(');
     }
   });
 
@@ -88,5 +98,14 @@ describe('the precache exclusion list', () => {
     // The other six are optional and should still be deferred, or the whole
     // point of the list is lost.
     expect(excluded.sort()).toEqual(['ar', 'fr', 'hi', 'ru', 'tr', 'uk']);
+  });
+
+  it('defers the help texts and the webfonts instead of precaching them for everyone', () => {
+    expect(CONFIG).toContain("'assets/help.??-*.js',");
+    expect(CONFIG).toContain("'fonts/*',");
+  });
+
+  it('activates a new service worker without waiting for every window to close', () => {
+    expect(CONFIG).toMatch(/^\s*skipWaiting: true,$/m);
   });
 });
