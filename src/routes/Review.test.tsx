@@ -1,6 +1,6 @@
 // jsdom has no IndexedDB; this must load before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { ReactNode } from 'react';
@@ -8,7 +8,8 @@ import { I18nProvider } from '@/i18n/useT';
 import { useAppStore } from '@/store';
 import { closeDb, deleteDb } from '@/lib/db';
 import { buildMockPaper, buildMockResult } from '@/lib/mockExam';
-import Review from './Review';
+import Review, { drillHref, missedQuestionIds } from './Review';
+import Session from './Session';
 
 async function freshStore(): Promise<void> {
   await closeDb();
@@ -114,14 +115,191 @@ describe('Review', () => {
     // All: every question in the paper is listed.
     expect(screen.getAllByText('Your answer:', { exact: false }).length).toBe(33);
 
-    screen.getByRole('button', { name: 'Wrong only' }).click();
+    screen.getByRole('button', { name: 'Wrong only 1' }).click();
     await waitFor(() => {
       expect(screen.getAllByText('Your answer:', { exact: false }).length).toBe(1);
     });
 
-    screen.getByRole('button', { name: 'Skipped' }).click();
+    screen.getByRole('button', { name: `Skipped ${paper.length - 18}` }).click();
     await waitFor(() => {
       expect(screen.getAllByText('Your answer:', { exact: false }).length).toBe(paper.length - 18);
     });
+  });
+});
+
+/** Two right, the third wrong, the rest skipped: a clear fail. */
+async function failedMock(id: string) {
+  const startedAt = Date.UTC(2026, 0, 12, 9, 0, 0);
+  const paper = buildMockPaper('BW', startedAt);
+  const responses: Record<string, { chosen: 'a' | 'b' | 'c' | 'd'; answeredAt: number }> = {};
+  paper.slice(0, 2).forEach((q, i) => {
+    responses[q.id] = { chosen: q.solution, answeredAt: startedAt + i * 1000 };
+  });
+  const third = paper[2]!;
+  responses[third.id] = {
+    chosen: (['a', 'b', 'c', 'd'] as const).find((k) => k !== third.solution)!,
+    answeredAt: startedAt,
+  };
+  const result = buildMockResult({ id, state: 'BW', startedAt, finishedAt: startedAt + 20 * 60_000, paper, responses });
+  await useAppStore.getState().finishMock(result);
+  return { paper, result };
+}
+
+/** Every question answered, 20 of them right. */
+async function fullyAnsweredMock(id: string) {
+  const startedAt = Date.UTC(2026, 0, 13, 9, 0, 0);
+  const paper = buildMockPaper('BW', startedAt);
+  const responses = Object.fromEntries(
+    paper.map((q, i) => [
+      q.id,
+      {
+        chosen: i < 20 ? q.solution : (['a', 'b', 'c', 'd'] as const).find((k) => k !== q.solution)!,
+        answeredAt: startedAt,
+      },
+    ]),
+  );
+  await useAppStore
+    .getState()
+    .finishMock(buildMockResult({ id, state: 'BW', startedAt, finishedAt: startedAt + 20 * 60_000, paper, responses }));
+}
+
+describe('Review — the score', () => {
+  it('says the pass mark and the gap, not that the gap was needed', async () => {
+    await failedMock('mock-fail');
+    render(<TestApp mockId="mock-fail" />);
+    expect(await screen.findByText('Not passed')).toBeInTheDocument();
+    expect(screen.getByText('17 needed to pass · 15 short')).toBeInTheDocument();
+    expect(screen.queryByText(/You needed/)).toBeNull();
+  });
+
+  it('has no floating translations sentence', async () => {
+    await useAppStore.getState().patchSettings({ translation: 'en' });
+    await failedMock('mock-tr');
+    render(<TestApp mockId="mock-tr" />);
+    await screen.findByText('Not passed');
+    expect(screen.queryByText(/Translations are available/)).toBeNull();
+  });
+});
+
+describe('Review — German is marked as German', () => {
+  it('marks the question, the correct answer, the chosen answer and the explanation lang="de" dir="ltr"', async () => {
+    const { paper } = await failedMock('mock-lang');
+    render(<TestApp mockId="mock-lang" />);
+    await screen.findByText('Not passed');
+    const third = paper[2]!;
+    const item = screen.getByText(third.question).closest('li')!;
+    for (const el of [
+      within(item).getByText(third.question),
+      within(item).getByText(third.options[third.solution]),
+      ...(third.explanation.length > 0 ? [within(item).getByText(third.explanation)] : []),
+    ]) {
+      expect(el).toHaveAttribute('lang', 'de');
+      expect(el).toHaveAttribute('dir', 'ltr');
+    }
+    // "No answer given" is interface language, not German.
+    const skipped = screen.getByText(paper[3]!.question).closest('li')!;
+    expect(within(skipped).getByText('No answer given')).not.toHaveAttribute('lang');
+  });
+
+  it('shows the question translation as muted text under the German, not in a box', async () => {
+    await useAppStore.getState().patchSettings({ translation: 'en' });
+    await failedMock('mock-tr-style');
+    render(<TestApp mockId="mock-tr-style" />);
+    await screen.findByText('Not passed');
+    const blocks = await waitFor(() => {
+      const found = document.querySelectorAll('[data-translation-locale="en"]');
+      expect(found.length).toBeGreaterThan(0);
+      return [...found];
+    });
+    for (const block of blocks) {
+      expect(block).toHaveClass('text-fg-muted');
+      expect(block.className).not.toMatch(/rounded|bg-surface|p-3/);
+    }
+  });
+});
+
+describe('Review — filters', () => {
+  it('counts each filter and says so when one is empty', async () => {
+    await fullyAnsweredMock('mock-all');
+    render(<TestApp mockId="mock-all" />);
+    await screen.findByText('Passed');
+    expect(screen.getByRole('button', { name: 'All 33' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Wrong only 13' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Skipped 0' }));
+    expect(screen.getByRole('status')).toHaveTextContent('You answered every question.');
+    expect(screen.queryAllByText('Your answer:', { exact: false })).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'All 33' }));
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('says so when there is nothing wrong', async () => {
+    const startedAt = Date.UTC(2026, 0, 14, 9, 0, 0);
+    const paper = buildMockPaper('BW', startedAt);
+    await useAppStore.getState().finishMock(
+      buildMockResult({
+        id: 'mock-none-wrong',
+        state: 'BW',
+        startedAt,
+        finishedAt: startedAt + 60_000,
+        paper,
+        responses: {},
+      }),
+    );
+    render(<TestApp mockId="mock-none-wrong" />);
+    await screen.findByText('Not passed');
+    fireEvent.click(screen.getByRole('button', { name: 'Wrong only 0' }));
+    expect(screen.getByRole('status')).toHaveTextContent('No wrong answers in this exam.');
+  });
+});
+
+describe('Review — drill what you missed', () => {
+  it('builds the ids from the answers that were not right, in paper order', () => {
+    const answers = [
+      { questionId: 'q1', chosen: 'a', correct: true, hintsUsed: 0, ms: 0 },
+      { questionId: 'q2', chosen: 'b', correct: false, hintsUsed: 0, ms: 0 },
+      { questionId: 'q3', chosen: null, correct: false, hintsUsed: 0, ms: 0 },
+    ] as const;
+    expect(missedQuestionIds({ answers })).toEqual(['q2', 'q3']);
+    expect(drillHref(['q2', 'q3'])).toBe('/drill/run?scope=ids&ids=q2%2Cq3');
+  });
+
+  it('links to a drill of exactly those questions, and the drill opens on the first of them', async () => {
+    const { paper } = await failedMock('mock-drill');
+    render(
+      <I18nProvider initialLocale="en">
+        <MemoryRouter initialEntries={['/review/mock-drill']}>
+          <Routes>
+            <Route path="/review/:mockId" element={<Review />} />
+            <Route path="/drill/run" element={<Session />} />
+          </Routes>
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    const link = await screen.findByRole('link', { name: 'Drill the 31 you got wrong' });
+    const ids = new URLSearchParams(link.getAttribute('href')!.split('?')[1]).get('ids')!.split(',');
+    expect(ids).toEqual(paper.slice(2).map((q) => q.id));
+
+    fireEvent.click(link);
+    expect(await screen.findByRole('heading', { level: 2, name: paper[2]!.question })).toBeInTheDocument();
+  });
+
+  it('is not offered after a perfect exam', async () => {
+    const startedAt = Date.UTC(2026, 0, 15, 9, 0, 0);
+    const paper = buildMockPaper('BW', startedAt);
+    const responses = Object.fromEntries(paper.map((q) => [q.id, { chosen: q.solution, answeredAt: startedAt }]));
+    await useAppStore.getState().finishMock(
+      buildMockResult({
+        id: 'mock-perfect',
+        state: 'BW',
+        startedAt,
+        finishedAt: startedAt + 60_000,
+        paper,
+        responses,
+      }),
+    );
+    render(<TestApp mockId="mock-perfect" />);
+    await screen.findByText('Passed');
+    expect(screen.queryByRole('link', { name: /Drill the/ })).toBeNull();
   });
 });
