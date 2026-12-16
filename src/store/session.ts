@@ -53,8 +53,8 @@ export function seedFromQuestionId(id: QuestionId): number {
  * - steps 0–1 eliminate nothing (step 1 only names the topic).
  * - step 2 removes two of the three wrong options, leaving the correct answer
  *   and one distractor — a real 50/50 rather than a giveaway.
- * - step 3 removes the last distractor too, which is exactly what
- *   `hint.3.title` ("Show the answer") promises.
+ * - step 3 removes the last distractor too, matching the step-3 hint text
+ *   (`fb.wrong.correctIs`, "The correct answer is …").
  *
  * Pure and deterministic in `(solution, questionId, step)`.
  */
