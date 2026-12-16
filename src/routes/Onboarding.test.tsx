@@ -338,14 +338,17 @@ describe('Onboarding — history and where it ends', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/mock'));
   });
 
-  it('ignores a destination that is the home screen or not an in-app path', async () => {
-    const router = renderWizard({ pathname: '/onboarding', state: { from: '//evil.example/x' } });
-    await user.click(await bavaria());
-    await tapPrimary();
-    await tapPrimary();
-    await tapPrimary();
-    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/level\/.+/));
-  });
+  it.each(['//evil.example/x', '/', '/onboarding', 'https://example.com/'])(
+    'ignores %s as a destination: not an in-app path, or the home screen, or the wizard',
+    async (from) => {
+      const router = renderWizard({ pathname: '/onboarding', state: { from } });
+      await user.click(await bavaria());
+      await tapPrimary();
+      await tapPrimary();
+      await tapPrimary();
+      await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/level\/.+/));
+    },
+  );
 
   it('after finishing, Back does not reopen the wizard', async () => {
     const router = renderWizard();

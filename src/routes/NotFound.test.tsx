@@ -15,7 +15,10 @@ describe('the 404 page', () => {
         </MemoryRouter>
       </I18nProvider>,
     );
-    expect(screen.getByTestId('not-found').className).toContain(PAGE_COLUMN);
+    const column = screen.getByTestId('not-found').className;
+    expect(column).toContain(PAGE_COLUMN);
+    // No width of its own on top of the shared one.
+    expect(column.match(/max-w-/g)).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 }).className).toBe(LARGE_TITLE);
     const home = screen.getByRole('link');
     expect(home).toHaveAttribute('href', '/');

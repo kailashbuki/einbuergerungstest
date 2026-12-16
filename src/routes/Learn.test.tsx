@@ -453,6 +453,9 @@ describe('Learn — one Topics list', () => {
     try {
       fireEvent.keyDown(radio('10'), { key: 'ArrowLeft' });
       expect(radio('20')).toHaveAttribute('aria-checked', 'true');
+      fireEvent.keyDown(radio('20'), { key: 'ArrowRight' });
+      expect(radio('10')).toHaveAttribute('aria-checked', 'true');
+      fireEvent.keyDown(radio('10'), { key: 'ArrowLeft' });
     } finally {
       document.documentElement.dir = '';
     }

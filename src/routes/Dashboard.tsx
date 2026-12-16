@@ -427,8 +427,8 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   // one action. Any history at all keeps the normal dashboard, though: after a
   // switch to a Bundesland whose questions were never answered, the streak and
   // the mock attempts are still the user's own.
-  const hasHistory =
-    derived.answered > 0 || sessions.length > 0 || mocks.length > 0 || Object.keys(streakDays).length > 0;
+  // (`streakDays` already counts the day of every mock attempt.)
+  const hasHistory = derived.answered > 0 || sessions.length > 0 || Object.keys(streakDays).length > 0;
   if (!hasHistory) {
     return <Welcome stateName={stateName} action={derived.action} deckSize={deck.length} />;
   }
