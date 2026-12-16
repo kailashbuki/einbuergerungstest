@@ -18,7 +18,7 @@ export const LADDER_FILL = {
   mastered: 'bg-ladder-mastered',
   familiar: 'bg-ladder-right',
   learning: 'ladder-missed',
-  new: 'bg-ladder-track shadow-[inset_0_0_0_1px_rgb(var(--color-line))]',
+  new: 'bg-ladder-track shadow-[inset_0_0_0_1px_rgb(var(--color-fg-muted)/0.35)]',
 } as const;
 
 /** Drawn order, strongest first. `new` is the empty track, not a segment. */

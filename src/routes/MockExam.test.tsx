@@ -1,7 +1,8 @@
 // jsdom has no IndexedDB; this must load before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import type { MockResult, StateCode } from '@/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { I18nProvider } from '@/i18n/useT';
@@ -60,6 +61,37 @@ beforeEach(async () => {
 afterEach(() => {
   sessionStorage.clear();
   vi.useRealTimers();
+});
+
+function pastMock(id: string, correct: number, finishedAt: number, state: StateCode = 'BW'): MockResult {
+  return { id, state, startedAt: finishedAt - 60_000, finishedAt, durationMs: 60_000, answers: [], correct, total: 33, passed: correct >= 17 };
+}
+
+describe('MockExam intro — recent attempts', () => {
+  it('lists the three latest, newest first, with the year, another Bundesland named, and pass in green', () => {
+    useAppStore.setState({
+      mocks: [
+        pastMock('a', 10, new Date(2025, 0, 5).getTime()),
+        pastMock('b', 25, new Date(2025, 2, 9).getTime(), 'BY'),
+        pastMock('c', 30, new Date(2025, 4, 1).getTime()),
+        pastMock('d', 12, new Date(2025, 5, 2).getTime()),
+      ],
+    });
+    render(<TestApp />);
+    const list = screen.getByRole('region', { name: 'Recent attempts' });
+    const rows = within(list).getAllByRole('link');
+    expect(rows.map((a) => a.getAttribute('href'))).toEqual(['/review/d', '/review/c', '/review/b']);
+    expect(rows[0]).toHaveTextContent('Jun 2, 2025');
+    expect(within(rows[2]!).getByText('Bayern')).toBeInTheDocument();
+    expect(within(rows[0]!).queryByText('Baden-Württemberg')).toBeNull();
+    expect(within(rows[1]!).getByText('Passed')).toHaveClass('text-correct');
+    expect(within(rows[0]!).getByText('Not passed')).toHaveClass('text-wrong');
+  });
+
+  it('shows no list before the first attempt', () => {
+    render(<TestApp />);
+    expect(screen.queryByRole('region', { name: 'Recent attempts' })).toBeNull();
+  });
 });
 
 describe('MockExam', () => {
@@ -161,5 +193,45 @@ describe('MockExam', () => {
     expect(screen.queryByRole('button', { name: 'Start exam' })).not.toBeInTheDocument();
     const resumedOptionA = await screen.findByRole('button', { name: 'Option A' });
     expect(resumedOptionA.getAttribute('aria-pressed')).toBe('true');
+  });
+});
+
+describe('MockExam — leave without submitting', () => {
+  it('drops the attempt after a confirmation, records nothing, and does not resume it', async () => {
+    const view = render(<TestApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start exam' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Option A' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Leave exam' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Leave without submitting?' });
+    // The safe choice has focus.
+    expect(within(dialog).getByRole('button', { name: 'Back to the exam' })).toHaveFocus();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Back to the exam' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Option A' })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Leave exam' }));
+    fireEvent.click(
+      within(screen.getByRole('alertdialog', { name: 'Leave without submitting?' })).getByRole('button', { name: 'Leave exam' }),
+    );
+    expect(screen.getByRole('button', { name: 'Start exam' })).toBeInTheDocument();
+    expect(useAppStore.getState().mocks).toHaveLength(0);
+    expect(sessionStorage.length).toBe(0);
+
+    // Coming back starts fresh, not the dropped attempt.
+    view.unmount();
+    render(<TestApp />);
+    expect(screen.getByRole('button', { name: 'Start exam' })).toBeInTheDocument();
+  });
+
+  it('keeps the learning progress as it was', async () => {
+    const before = useAppStore.getState().progress;
+    render(<TestApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start exam' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Option A' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Leave exam' }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Leave exam' }));
+    expect(useAppStore.getState().progress).toBe(before);
+    expect(useAppStore.getState().xp).toBe(0);
   });
 });

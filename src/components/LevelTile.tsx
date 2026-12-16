@@ -79,16 +79,20 @@ export function LevelTile({ level, counts, cleared, recommended }: LevelTileProp
         <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center">
           <svg viewBox="0 0 36 36" className="absolute inset-0 h-9 w-9 -rotate-90" focusable="false">
             <circle cx="18" cy="18" r={R} fill="none" strokeWidth="3" className="stroke-line" />
-            <circle
-              cx="18"
-              cy="18"
-              r={R}
-              fill="none"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray={`${(C * filled).toFixed(2)} ${C.toFixed(2)}`}
-              className={cleared ? 'stroke-correct' : 'stroke-accent'}
-            />
+            {/* Nothing right yet: no arc at all (a round cap would draw a dot). */}
+            {filled > 0 ? (
+              <circle
+                cx="18"
+                cy="18"
+                r={R}
+                fill="none"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray={`${(C * filled).toFixed(2)} ${C.toFixed(2)}`}
+                data-testid="level-ring"
+                className={cleared && right >= need ? 'stroke-correct' : 'stroke-accent'}
+              />
+            ) : null}
           </svg>
           <span className={`text-xs font-semibold tabular-nums ${recommended ? 'text-accent' : 'text-fg'}`}>{total}</span>
         </span>

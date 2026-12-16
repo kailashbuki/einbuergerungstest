@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { useT } from '@/i18n/useT';
@@ -47,9 +47,20 @@ export function HintPanel({
   const { t } = useT();
   const exhausted = hintsUsed >= MAX_HINTS;
   const struck = eliminatedOptions(question.id, question.solution, hintsUsed);
+  const sectionRef = useRef<HTMLElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (exhausted && refocus.current) sectionRef.current?.focus();
+    refocus.current = false;
+  }, [exhausted]);
 
   return (
-    <section aria-label={t('hint.button')} className="rounded-xl bg-accent-soft p-3">
+    <section
+      ref={sectionRef}
+      tabIndex={-1}
+      aria-label={t('hint.button')}
+      className="rounded-xl bg-accent-soft p-3 focus:outline-none"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-semibold text-accent">
           {hintsUsed > 0 ? t('hint.counter', { current: hintsUsed, total: MAX_HINTS }) : t('hint.button')}
@@ -57,7 +68,11 @@ export function HintPanel({
         {!exhausted ? (
           <Button
             variant="secondary"
-            onClick={onHint}
+            onClick={() => {
+              // The last hint removes this button; keep focus in the panel, not on the page.
+              if (hintsUsed + 1 >= MAX_HINTS) refocus.current = true;
+              onHint();
+            }}
             disabled={disabled}
             className="min-h-0 px-3 py-1.5 text-sm"
           >
@@ -67,12 +82,10 @@ export function HintPanel({
       </div>
 
       {/* The warning has to precede the first hint: after the tap the damage is done. */}
-      {hintsUsed === 0 ? (
-        <p className="mt-1 text-sm text-fg-muted">{t('hint.noMastery')}</p>
-      ) : null}
+      {hintsUsed === 0 ? <p className="mt-1 text-sm text-fg-muted">{t('hint.noMastery')}</p> : null}
 
       {/* aria-live so each newly revealed step is announced without moving focus. */}
-      <div aria-live="polite" className="mt-1 space-y-2 empty:hidden">
+      <div aria-live="polite" className="space-y-2 [&:not(:empty)]:mt-1">
         {hintsUsed >= 1 ? (
           <div>
             <p className="text-sm font-semibold text-fg">{t('hint.1.title')}</p>
@@ -101,9 +114,7 @@ export function HintPanel({
             <p className="text-sm font-semibold text-fg">{t('hint.2.title')}</p>
             <p className="text-sm text-fg-muted">
               {t('hint.2.done')}{' '}
-              <span data-testid="hint-eliminated">
-                {struck.map((key) => key.toUpperCase()).join(', ')}
-              </span>
+              <span data-testid="hint-eliminated">{struck.map((key) => key.toUpperCase()).join(', ')}</span>
             </p>
           </div>
         ) : null}

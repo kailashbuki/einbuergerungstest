@@ -2,7 +2,7 @@
 // with the weak-spot sets on their own tabs. It replaced a separate Drill tab.
 import 'fake-indexeddb/auto';
 
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, MemoryRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import WorldMap from './WorldMap';
@@ -217,6 +217,54 @@ describe('Learn — weak spots', () => {
     expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
   });
 
+  it('counts a nemesis that was answered right last time on the Missed tab', () => {
+    const deck = activeDeck('BW');
+    useAppStore.setState({
+      progress: { [deck[0]!.id]: entry({ seen: 4, wrong: 3, correct: 1, consecutiveCorrect: 1 }) },
+    });
+    renderLearn();
+    expect(tab(/^Missed/)).toHaveTextContent('Missed 1');
+    fireEvent.click(tab(/^Missed/));
+    expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
+    expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
+  });
+
+  it('keeps the tab in the URL, so Back from a drill lands on it', () => {
+    const router = renderLearn('/worlds#flagged');
+    expect(tab(/^Flagged/)).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(tab(/^New/));
+    expect(router.state.location.hash).toBe('#new');
+    fireEvent.click(tab(/^Topics/));
+    expect(router.state.location.hash).toBe('');
+  });
+
+  it('moves between tabs with the arrow keys, Home and End, with one Tab stop', () => {
+    renderLearn();
+    expect(screen.getAllByRole('tab').filter((el) => el.tabIndex === 0)).toHaveLength(1);
+    fireEvent.keyDown(tab(/^Topics/), { key: 'ArrowRight' });
+    expect(tab(/^Missed/)).toHaveAttribute('aria-selected', 'true');
+    expect(tab(/^Missed/)).toHaveFocus();
+    fireEvent.keyDown(tab(/^Missed/), { key: 'ArrowLeft' });
+    expect(tab(/^Topics/)).toHaveAttribute('aria-selected', 'true');
+    // Wraps around.
+    fireEvent.keyDown(tab(/^Topics/), { key: 'ArrowLeft' });
+    expect(tab(/^New/)).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(tab(/^New/), { key: 'Home' });
+    expect(tab(/^Topics/)).toHaveFocus();
+    fireEvent.keyDown(tab(/^Topics/), { key: 'End' });
+    expect(tab(/^New/)).toHaveAttribute('tabindex', '0');
+    expect(tab(/^Topics/)).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('carries the chosen size across tabs', () => {
+    useAppStore.setState({ progress: { [activeDeck('BW')[0]!.id]: entry({ seen: 1, wrong: 1 }) } });
+    renderLearn();
+    fireEvent.click(screen.getByRole('radio', { name: '20' }));
+    fireEvent.click(tab(/^Missed/));
+    expect(screen.getByRole('radio', { name: '20' })).toHaveAttribute('aria-checked', 'true');
+    expect(within(screen.getByTestId('set-missed')).getByRole('link')).toHaveAttribute('href', '/drill/run?scope=missed&size=20');
+  });
+
   it('offers the real exam length as a size', () => {
     renderLearn();
     expect(screen.getByRole('radio', { name: '33' })).toBeInTheDocument();
@@ -241,6 +289,18 @@ describe('Level tile — honest "cleared"', () => {
         </I18nProvider>
       </MemoryRouter>,
     );
+
+  it('draws no ring with nothing right, and a ring as long as the share right', () => {
+    tile(0, false);
+    expect(screen.queryByTestId('level-ring')).toBeNull();
+    cleanup();
+    const right = Math.ceil(total / 2);
+    tile(right, false);
+    const C = 2 * Math.PI * 15.5;
+    expect(screen.getByTestId('level-ring').getAttribute('stroke-dasharray')).toBe(
+      `${((C * right) / total).toFixed(2)} ${C.toFixed(2)}`,
+    );
+  });
 
   it('says Cleared when enough are right now', () => {
     tile(total, true);

@@ -256,6 +256,24 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getAllByText(new RegExp(`Pass mark: ${expected.passMark}`)).length).toBeGreaterThanOrEqual(1);
   });
 
+  it('titles the page Today, with the date and the Bundesland under it', () => {
+    renderDashboard();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Today');
+    const sub = screen.getByRole('heading', { level: 1 }).nextElementSibling!;
+    expect(sub).toHaveTextContent(/^Thursday, September 24 · Baden-Württemberg$/);
+    expect(sub.querySelector('bdi')).toHaveTextContent('Baden-Württemberg');
+  });
+
+  it('colours a passed attempt green and a failed one red in the history', () => {
+    renderDashboard();
+    const history = screen.getByRole('region', { name: 'Mock exam history' });
+    fireEvent.click(within(history).getByRole('button', { name: 'All 4 attempts' }));
+    const row = (id: string) => within(history).getAllByRole('link').find((a) => a.getAttribute('href') === `/review/${id}`)!;
+    expect(within(row('m2')).getByText('Passed')).toHaveClass('text-correct');
+    expect(within(row('m1')).getByText('Not passed')).toHaveClass('text-wrong');
+    expect(within(row('m1')).getByText(/2026/)).toBeInTheDocument();
+  });
+
   it('estimates the remaining work from the engine, not from a guess', () => {
     const sessions = estimatedSessionsToReady(STATE, progress);
     renderDashboard();
@@ -407,6 +425,7 @@ describe('Dashboard and existing users’ stored data', () => {
 describe('Dashboard with no state selected', () => {
   it('sends the user to settings instead of rendering a meaningless meter', () => {
     renderDashboard();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Today');
     expect(screen.getByText('Answer a few questions to see your predicted score.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('progressbar')).toBeNull();

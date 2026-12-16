@@ -4,8 +4,9 @@
 //      (the same order as the dashboard's next action).
 //   2. The world path — worlds, each expanding to its levels, plus a
 //      "Practise this world" drill per world.
-//   3. Tabs for the weak spots — Missed (last time, and 3+ times), Flagged and
-//      New — each with the questions-per-drill size used by every practice link.
+//   Above both: tabs (Topics, Missed, Flagged, New) and the questions-per-drill
+//   size used by every practice link. The tab lives in the URL hash, so Back
+//   from a drill lands on the same tab.
 //
 // This replaced a separate Drill tab, whose topic list used upstream categories
 // that did not match the worlds of the same name.
@@ -16,8 +17,8 @@
 // the *whole* curriculum's play order (`allLevels`, `nextLevel`), not just one
 // world's.
 
-import { useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { worldsOf } from '@/lib/curriculum';
 import { activeDeck } from '@/lib/deck';
 import { masteryOf } from '@/lib/mastery';
@@ -29,7 +30,6 @@ import { useT } from '@/i18n/useT';
 import { WorldCard } from '@/components/WorldCard';
 import { ReviewAction } from '@/components/PrimaryAction';
 
-/** The most recent finished session's answers for `levelId`, or `undefined`. */
 function WorldMapSkeleton() {
   return (
     <div className="space-y-3" aria-hidden="true">
@@ -47,9 +47,14 @@ export default function WorldMap() {
   const progress = useProgress();
   const sessions = useSessions();
   const [size, setSize] = useState<number>(DEFAULT_DRILL_SIZE);
-  // Arriving from the old `/drill` URL lands here with `#practice`: show the weak spots.
+  // The tab is the URL hash; the old `/drill` URL arrives with `#practice`.
   const location = useLocation();
-  const [view, setView] = useState<LearnView>(location.hash === '#practice' ? 'missed' : 'topics');
+  const navigate = useNavigate();
+  const view = viewOfHash(location.hash);
+  const setView = (next: LearnView): void => {
+    navigate({ hash: next === 'topics' ? '' : next }, { replace: true });
+  };
+  const tabRefs = useRef<Record<LearnView, HTMLButtonElement | null>>({ topics: null, missed: null, flagged: null, new: null });
 
   // While IndexedDB is still loading we must not render an all-empty map —
   // that would look wrong (and be wrong) for a returning user with progress.
@@ -85,6 +90,8 @@ export default function WorldMap() {
   const missedIds = deck.filter((q) => masteryOf(progress[q.id]) === 'learning').map((q) => q.id);
   const nemesisIds = buildNemesis(deck, progress, deck.length).map((q) => q.id);
   const flaggedIds = deck.filter((q) => progress[q.id]?.flagged === true).map((q) => q.id);
+  // The tab counts both of its rows, each question once.
+  const missedTab = new Set([...missedIds, ...nemesisIds]).size;
   const missed = missedIds.length;
   const nemesis = nemesisIds.length;
   const flagged = flaggedIds.length;
@@ -92,12 +99,26 @@ export default function WorldMap() {
   const newCount = deck.filter((q) => masteryOf(progress[q.id]) === 'new').length;
   const seen = deck.filter((q) => (progress[q.id]?.seen ?? 0) > 0).length;
 
-  const tabs: readonly { readonly id: LearnView; readonly label: string }[] = [
+  const tabs: readonly { readonly id: LearnView; readonly label: string; readonly count?: number }[] = [
     { id: 'topics', label: t('learn.tab.topics') },
-    { id: 'missed', label: t('learn.tab.missed', { count: missed }) },
-    { id: 'flagged', label: t('learn.tab.flagged', { count: flagged }) },
-    { id: 'new', label: t('learn.tab.new', { count: newCount }) },
+    { id: 'missed', label: t('learn.tab.missed'), count: missedTab },
+    { id: 'flagged', label: t('learn.tab.flagged'), count: flagged },
+    { id: 'new', label: t('learn.tab.new'), count: newCount },
   ];
+
+  // The tab pattern: one Tab stop, arrows move between tabs (mirrored in RTL).
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>): void => {
+    const at = VIEWS.indexOf(view);
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
+    const next =
+      event.key === 'Home' ? 0 : event.key === 'End' ? VIEWS.length - 1 : step === undefined ? null : (at + step + VIEWS.length) % VIEWS.length;
+    if (next === null) return;
+    event.preventDefault();
+    const id = VIEWS[next]!;
+    setView(id);
+    tabRefs.current[id]?.focus();
+  };
 
   return (
     <div className="space-y-5 px-4 pb-4 pt-5">
@@ -117,21 +138,33 @@ export default function WorldMap() {
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            ref={(el) => {
+              tabRefs.current[tab.id] = el;
+            }}
             type="button"
             role="tab"
             id={`learn-tab-${tab.id}`}
             aria-selected={view === tab.id}
             aria-controls="learn-panel"
+            tabIndex={view === tab.id ? 0 : -1}
             onClick={() => setView(tab.id)}
+            onKeyDown={onTabKey}
             className={[
-              'min-h-[36px] flex-1 rounded-lg px-1 text-[13px] tabular-nums transition-colors',
+              'flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1 py-1 leading-tight transition-colors',
               view === tab.id ? 'bg-surface-raised font-semibold text-fg shadow-sm' : 'font-medium text-fg',
             ].join(' ')}
           >
-            {tab.label}
+            <span className="max-w-full truncate text-[13px]">{tab.label}</span>
+            {/* The count on its own line, so a long word and three digits never wrap. */}
+            {tab.count !== undefined ? (
+              <span className="text-[11px] font-normal tabular-nums text-fg-muted"> {tab.count}</span>
+            ) : null}
           </button>
         ))}
       </div>
+
+      {/* Shared by every practice link on every tab, so it sits above them all. */}
+      <SizePicker size={size} onChange={setSize} />
 
       <div id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${view}`} className="space-y-5">
         {view === 'topics' ? (
@@ -163,9 +196,6 @@ export default function WorldMap() {
                 count={deck.length}
                 icon={SET_ICONS.all}
               />
-              <li className="py-2">
-                <SizePicker size={size} onChange={setSize} />
-              </li>
             </Group>
           </>
         ) : (
@@ -208,9 +238,6 @@ export default function WorldMap() {
                 icon={SET_ICONS.new}
               />
             )}
-            <li className="py-2">
-              <SizePicker size={size} onChange={setSize} />
-            </li>
           </Group>
         )}
       </div>
@@ -219,6 +246,13 @@ export default function WorldMap() {
 }
 
 type LearnView = 'topics' | 'missed' | 'flagged' | 'new';
+const VIEWS: readonly LearnView[] = ['topics', 'missed', 'flagged', 'new'];
+
+function viewOfHash(hash: string): LearnView {
+  const key = hash.replace(/^#/, '');
+  if (key === 'practice') return 'missed';
+  return (VIEWS as readonly string[]).includes(key) ? (key as LearnView) : 'topics';
+}
 
 /** An iOS-style grouped list: an optional small caps title over a white block. */
 function Group({

@@ -87,7 +87,7 @@ export function FeynmanCard({
         {/* aria-live so the revealed question is announced in place. */}
         <div aria-live="polite">
           {revealed ? (
-            <div className="rounded-2xl border border-line bg-surface p-3">
+            <div className="rounded-xl bg-surface p-3">
               <p lang="de" className="text-start text-base font-medium leading-snug text-fg">
                 {question.question}
               </p>

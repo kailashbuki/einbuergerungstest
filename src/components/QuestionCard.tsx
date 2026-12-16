@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { FlagButton } from '@/components/FlagButton';
@@ -199,13 +199,13 @@ export function QuestionCard({
   }, []);
 
   /* ───────────────────────────── translation ─────────────────────────────── */
-  const translation: QuestionTranslation | undefined =
-    translations === null ? undefined : translations[question.id];
+  const translation: QuestionTranslation | undefined = translations === null ? undefined : translations[question.id];
   const [translationOpenFor, setTranslationOpenFor] = useState<string | null>(null);
   const translationOpen = settings.alwaysShowTranslation || translationOpenFor === question.id;
   // Hint and note open per question, so the next question starts closed.
   const [hintOpenFor, setHintOpenFor] = useState<string | null>(null);
   const [noteOpenFor, setNoteOpenFor] = useState<string | null>(null);
+  const noteToolRef = useRef<HTMLButtonElement>(null);
 
   // Whether the pinned question has reached the header, so it can take an edge
   // and cap its height only then (unstuck, it reads as part of the page).
@@ -237,15 +237,12 @@ export function QuestionCard({
     setSpeaking(false);
   }, []);
 
-  const startSpeaking = useCallback(
-    (text: string) => {
-      // `speakGerman` never throws and reports failure synchronously, so an
-      // unavailable voice simply leaves the button in its idle state.
-      const started = speakGerman(text, { onEnd: () => setSpeaking(false) });
-      setSpeaking(started);
-    },
-    [],
-  );
+  const startSpeaking = useCallback((text: string) => {
+    // `speakGerman` never throws and reports failure synchronously, so an
+    // unavailable voice simply leaves the button in its idle state.
+    const started = speakGerman(text, { onEnd: () => setSpeaking(false) });
+    setSpeaking(started);
+  }, []);
 
   // Autoplay + stop-on-change. Reading question 4 aloud must never continue over
   // question 5, so this cleanup runs on every question change regardless.
@@ -279,6 +276,14 @@ export function QuestionCard({
       }
 
       if (event.key === 'Enter') {
+        // Enter on another control (Again in 3, Read in German, a tool) is that control's.
+        if (
+          target instanceof HTMLElement &&
+          !target.closest('[data-next]') &&
+          target.closest('button, a, [role="button"]')
+        ) {
+          return;
+        }
         if (answered && onNext !== undefined) {
           event.preventDefault();
           onNext();
@@ -331,6 +336,7 @@ export function QuestionCard({
   const translationAvailable = locale !== null && translation !== undefined;
   const hintOpen = hintsEnabled && (hintsUsed > 0 || hintOpenFor === question.id);
   const noteOpen = noteOpenFor === question.id;
+  const lifetimeHints = progress?.hintsUsed ?? 0;
 
   return (
     <article className="flex min-h-full flex-col gap-3">
@@ -377,7 +383,7 @@ export function QuestionCard({
           {ttsPossible ? (
             <ToolButton
               label={t('q.readAloud')}
-              ariaLabel={speaking ? t('q.stopReading') : t('q.readAloud')}
+              // A fixed name; aria-pressed says whether it is reading.
               pressed={speaking}
               onClick={() => (speaking ? stopSpeaking() : startSpeaking(germanText))}
             >
@@ -387,7 +393,9 @@ export function QuestionCard({
           {translationAvailable && !settings.alwaysShowTranslation ? (
             <ToolButton
               label={LOCALE_INFO[locale].endonym}
-              ariaLabel={translationOpen ? t('q.hideTranslation') : t('q.showTranslation')}
+              labelLang={locale}
+              // The spoken name starts with the visible one (WCAG 2.5.3).
+              ariaLabel={`${LOCALE_INFO[locale].endonym}: ${translationOpen ? t('q.hideTranslation') : t('q.showTranslation')}`}
               expanded={translationOpen}
               onClick={() => setTranslationOpenFor(translationOpen ? null : question.id)}
             >
@@ -397,8 +405,11 @@ export function QuestionCard({
           {hintsEnabled ? (
             <ToolButton
               label={t('hint.button')}
-              expanded={hintOpen}
-              // Once a hint is used it stays on screen: it cannot be un-seen.
+              // Once a hint is used it stays on screen: it cannot be un-seen, so
+              // the tool stops being a toggle.
+              expanded={hintsUsed === 0 ? hintOpen : undefined}
+              lockedOn={hintsUsed > 0}
+              badge={lifetimeHints > 0 ? lifetimeHints : undefined}
               onClick={() => {
                 if (hintsUsed === 0) setHintOpenFor(hintOpen ? null : question.id);
               }}
@@ -409,6 +420,7 @@ export function QuestionCard({
           {!bare ? (
             <ToolButton
               label={t('q.note')}
+              buttonRef={noteToolRef}
               expanded={noteOpen}
               onClick={() => setNoteOpenFor(noteOpen ? null : question.id)}
             >
@@ -422,7 +434,7 @@ export function QuestionCard({
         <HintPanel
           question={question}
           hintsUsed={Math.min(hintsUsed, MAX_HINTS)}
-          lifetimeHints={progress?.hintsUsed ?? 0}
+          lifetimeHints={lifetimeHints}
           disabled={answered}
           onHint={onHint}
           translatedHint={translationOpen ? (translation?.hint ?? null) : null}
@@ -487,7 +499,11 @@ export function QuestionCard({
         <NoteEditor
           questionId={question.id}
           open={noteOpen}
-          onOpenChange={(open) => setNoteOpenFor(open ? question.id : null)}
+          onOpenChange={(open) => {
+            setNoteOpenFor(open ? question.id : null);
+            // The editor's buttons vanish on close; focus goes back to the Note tool.
+            if (!open) requestAnimationFrame(() => noteToolRef.current?.focus());
+          }}
         />
       ) : null}
 
@@ -507,7 +523,7 @@ export function QuestionCard({
             </button>
           ) : null}
           {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
-          <Button autoFocus onClick={onNext} className="min-h-[50px] flex-1 font-semibold">
+          <Button autoFocus data-next="" onClick={onNext} className="min-h-[50px] flex-1 font-semibold">
             {nextLabel ?? t('q.next')}
           </Button>
         </div>
@@ -519,34 +535,58 @@ export function QuestionCard({
 /** One of the card's tools: an icon over a short label, tinted while on. */
 function ToolButton({
   label,
+  labelLang,
   ariaLabel,
   pressed,
   expanded,
+  lockedOn = false,
+  badge,
+  buttonRef,
   onClick,
   children,
 }: {
   readonly label: string;
+  readonly labelLang?: string;
   readonly ariaLabel?: string;
   readonly pressed?: boolean;
-  readonly expanded?: boolean;
+  readonly expanded?: boolean | undefined;
+  /** Shown as on, but no longer a toggle. */
+  readonly lockedOn?: boolean;
+  /** A small count on the icon, e.g. hints used on this question before. */
+  readonly badge?: number | undefined;
+  readonly buttonRef?: Ref<HTMLButtonElement>;
   readonly onClick: () => void;
   readonly children: ReactNode;
 }): ReactNode {
-  const on = pressed === true || expanded === true;
+  const { formatNumber } = useT();
+  const on = pressed === true || expanded === true || lockedOn;
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
       aria-pressed={pressed}
       aria-expanded={expanded}
+      aria-disabled={lockedOn ? true : undefined}
       className={[
-        'flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-accent transition-colors',
+        'relative flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-accent transition-colors',
         on ? 'bg-accent-soft ring-[1.5px] ring-inset ring-accent' : 'bg-surface-raised',
       ].join(' ')}
     >
       {children}
-      <span className={['max-w-full truncate text-[11.5px]', on ? 'font-semibold text-accent' : 'text-fg'].join(' ')}>
+      {badge !== undefined ? (
+        <span
+          aria-hidden="true"
+          className="absolute end-2 top-1 min-w-[1.1rem] rounded-full bg-accent px-1 text-[10px] font-semibold leading-4 text-accent-fg tabular-nums"
+        >
+          {formatNumber(badge)}
+        </span>
+      ) : null}
+      <span
+        lang={labelLang}
+        className={['max-w-full truncate text-[11.5px]', on ? 'font-semibold text-accent' : 'text-fg'].join(' ')}
+      >
         {label}
       </span>
     </button>
@@ -555,7 +595,17 @@ function ToolButton({
 
 function ToolSvg({ children }: { readonly children: ReactNode }): ReactNode {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       {children}
     </svg>
   );
@@ -580,7 +630,17 @@ function BulbIcon(): ReactNode {
 
 function AgainIcon(): ReactNode {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className="h-[18px] w-[18px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" />
     </svg>
   );

@@ -23,6 +23,7 @@ import { Dot, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxi
 import type { TooltipContentProps } from 'recharts';
 import { MasteryOverview, ReadinessCard, StreakStrip, practisedDays, type MasteryGroup } from '@/components/charts';
 import { worldOfLevel } from '@/lib/curriculum';
+import { MockAttemptRow } from '@/components/MockAttemptRow';
 import { PrimaryAction, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
@@ -34,7 +35,7 @@ import { estimatedSessionsToReady, OUT_OF, PASS_MARK, readinessScore } from '@/l
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
-import type { MockResult, Question } from '@/types';
+import type { MockResult, Question, StateCode } from '@/types';
 
 /** How many past mock attempts to list before "All N attempts". */
 const MOCK_PREVIEW = 3;
@@ -217,9 +218,9 @@ function MockHistory({
 }: {
   readonly mocks: readonly MockResult[];
   readonly ownMocks: readonly MockResult[];
-  readonly state: string;
+  readonly state: StateCode;
 }) {
-  const { t, formatNumber, formatDate } = useT();
+  const { t, formatDate } = useT();
   const [showAll, setShowAll] = useState(false);
 
   const recent = useMemo(() => [...mocks].sort((a, b) => b.finishedAt - a.finishedAt), [mocks]);
@@ -243,27 +244,7 @@ function MockHistory({
           {points.length >= MIN_POINTS_FOR_TREND ? <MockTrend points={points} /> : null}
           <ul className="mt-2 divide-y divide-line">
             {shown.map((m) => (
-              <li key={m.id}>
-                <Link to={`/review/${m.id}`} className="flex min-h-touch items-center justify-between gap-3 py-1.5">
-                  <span className="min-w-0">
-                    <span className="block text-sm text-fg">
-                      {formatDate(m.finishedAt, { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </span>
-                    {/* A score from another Bundesland is not comparable, so say which one it was. */}
-                    {m.state !== state ? (
-                      <span className="block text-xs text-fg-muted">{STATES_BY_CODE[m.state].name}</span>
-                    ) : null}
-                  </span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    <span className="text-sm font-medium tabular-nums text-fg">
-                      {t('common.of', { current: formatNumber(m.correct), total: formatNumber(m.total) })}
-                    </span>
-                    <span className={`text-xs font-medium ${m.passed ? 'text-accent' : 'text-wrong'}`}>
-                      {t(m.passed ? 'mock.passed' : 'mock.failed')}
-                    </span>
-                  </span>
-                </Link>
-              </li>
+              <MockAttemptRow key={m.id} mock={m} state={state} />
             ))}
           </ul>
           {!showAll && recent.length > MOCK_PREVIEW ? (
@@ -287,7 +268,7 @@ function DashboardSkeleton() {
   const { t } = useT();
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4" aria-busy="true">
-      <h1 className="sr-only">{t('dash.title')}</h1>
+      <h1 className="sr-only">{t('dash.today')}</h1>
       <p className="sr-only">{t('common.loading')}</p>
       {/* Deliberately no numbers: showing a returning user "0 / 33" for one
           frame, before IndexedDB has been read, would be a real bug. */}
@@ -303,7 +284,7 @@ function Welcome({ stateName, action, deckSize }: { readonly stateName: string; 
   const props = useActionProps(action);
   return (
     <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-      <h1 className="sr-only">{t('dash.title')}</h1>
+      <h1 className="sr-only">{t('dash.today')}</h1>
       <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-5">
         <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">{t('dash.empty.eyebrow')}</p>
         <h2 id="dash-welcome" className="mt-1 text-2xl font-semibold text-fg">
@@ -401,7 +382,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   if (state === null || derived === null) {
     return (
       <div className="mx-auto w-full max-w-screen-sm space-y-3 p-4">
-        <h1 className="text-2xl font-semibold text-fg">{t('dash.title')}</h1>
+        <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
         <p className="text-sm text-fg-muted">{t('dash.readiness.empty')}</p>
         <Link
           to="/settings"
@@ -424,7 +405,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <header>
         <h1 className="text-[34px] font-bold leading-tight text-fg">{t('dash.today')}</h1>
         <p className="text-[15px] text-fg-muted">
-          {formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' })} · {stateName}
+          {formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' })} · <bdi>{stateName}</bdi>
         </p>
       </header>
 

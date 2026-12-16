@@ -601,7 +601,8 @@ export default function Session(): ReactNode {
           nextLabel={current >= total ? t('q.finish') : t('q.next')}
           onSkip={onNext}
           requeueState={
-            slot.answered && !slot.correct
+            // A retry missed again is not coming back a third time.
+            slot.answered && !slot.correct && !slot.requeue
               ? canRequeue(sessionState, slot.questionId)
                 ? 'offer'
                 : 'done'

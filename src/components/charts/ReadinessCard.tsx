@@ -143,12 +143,12 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock, deckSize, 
         <span className="min-w-0 ps-1 font-medium text-fg">{passLabel}</span>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line text-sm">
-        <div className="bg-surface-raised p-2.5">
+      <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+        <div className="rounded-lg bg-surface p-2.5">
           <dt className="text-xs text-fg-muted">{t('dash.readiness.toReady')}</dt>
           <dd className="mt-0.5 font-semibold text-fg">{toReadyText}</dd>
         </div>
-        <div className="bg-surface-raised p-2.5">
+        <div className="rounded-lg bg-surface p-2.5">
           <dt className="text-xs text-fg-muted">{t('dash.readiness.lastMock')}</dt>
           <dd className="mt-0.5 font-semibold text-fg">
             {lastMock === undefined ? (
@@ -158,7 +158,7 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock, deckSize, 
                 <span className="tabular-nums">
                   {t('dash.readiness.outOf', { score: formatNumber(lastMock.correct), total: formatNumber(lastMock.total) })}
                 </span>{' '}
-                <span className={`text-xs font-medium ${lastMock.passed ? 'text-accent' : 'text-wrong'}`}>
+                <span className={`text-xs font-medium ${lastMock.passed ? 'text-correct' : 'text-wrong'}`}>
                   {t(lastMock.passed ? 'mock.passed' : 'mock.failed')}
                 </span>
               </>

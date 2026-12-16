@@ -14,7 +14,7 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', labelKey: 'nav.dashboard', icon: DashboardIcon, also: [] },
   // A level or a drill is part of Learn, so the pill still says where you are.
-  { to: '/worlds', labelKey: 'nav.worlds', icon: WorldsIcon, also: ['/level/', '/drill'] },
+  { to: '/worlds', labelKey: 'nav.worlds', icon: WorldsIcon, also: ['/level/', '/drill/'] },
   { to: '/mock', labelKey: 'nav.mock', icon: MockExamIcon, also: ['/review/'] },
 ];
 
@@ -27,6 +27,9 @@ const NAV_ITEMS: readonly NavItem[] = [
 export function Layout() {
   const { t } = useT();
   const { pathname } = useLocation();
+  const active = (to: string, also: readonly string[]): boolean =>
+    (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)) ||
+    also.some((p) => pathname.startsWith(p));
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-fg">
@@ -69,30 +72,21 @@ export function Layout() {
         aria-label={t('nav.menu')}
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2"
       >
-        <ul className="pointer-events-auto flex items-center gap-0.5 rounded-full bg-surface-raised p-1 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.12)] ring-1 ring-line/60">
+        <ul className="pointer-events-auto flex items-center gap-0.5 rounded-full bg-surface-raised p-1 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.12)] ring-1 ring-line dark:ring-white/10">
           {NAV_ITEMS.map(({ to, labelKey, icon: Icon, also }) => (
             <li key={to}>
-              <NavLink
+              <Link
                 to={to}
-                end={to === '/'}
-                className={({ isActive: exact }) =>
-                  [
-                    'flex h-11 min-w-touch items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors',
-                    exact || also.some((p) => pathname.startsWith(p))
-                      ? 'bg-accent text-accent-fg'
-                      : 'text-fg-muted hover:text-fg',
-                  ].join(' ')
-                }
+                // A plain Link: NavLink would drop aria-current inside a level, drill or review.
+                aria-current={active(to, also) ? 'page' : undefined}
+                className={[
+                  'flex h-11 min-w-touch items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors',
+                  active(to, also) ? 'bg-accent text-accent-fg' : 'text-fg-muted hover:text-fg',
+                ].join(' ')}
               >
-                {({ isActive: exact }) => (
-                  <>
-                    <Icon className="h-5 w-5" />
-                    <span className={exact || also.some((p) => pathname.startsWith(p)) ? '' : 'sr-only'}>
-                      {t(labelKey)}
-                    </span>
-                  </>
-                )}
-              </NavLink>
+                <Icon className="h-5 w-5" />
+                <span className={active(to, also) ? '' : 'sr-only'}>{t(labelKey)}</span>
+              </Link>
             </li>
           ))}
         </ul>

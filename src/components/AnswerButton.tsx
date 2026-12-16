@@ -42,8 +42,8 @@ const VISUAL_CLASSES: Record<AnswerVisual, string> = {
 const BADGE_CLASSES: Record<AnswerVisual, string> = {
   idle: 'border-line text-fg-muted',
   selected: 'border-accent bg-accent text-accent-fg',
-  correct: 'border-correct bg-correct text-white',
-  wrong: 'border-wrong bg-wrong text-white',
+  correct: 'border-correct bg-correct text-accent-fg',
+  wrong: 'border-wrong bg-wrong text-accent-fg',
   eliminated: 'border-line text-fg-muted',
   muted: 'border-line text-fg-muted',
 };

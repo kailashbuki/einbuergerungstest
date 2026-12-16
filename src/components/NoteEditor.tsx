@@ -30,15 +30,16 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
   const [draft, setDraft] = useState(stored);
   const [savedAt, setSavedAt] = useState(0);
 
-  // Opening starts from what is stored; moving to another question must not
-  // carry the previous draft across.
+  // Opening starts from what is stored. `stored` is intentionally not a
+  // dependency: re-running on every store update would fight the user's typing.
   useEffect(() => {
     if (open) setDraft(stored);
-    setSavedAt(0);
-    // `stored` is intentionally not a dependency: re-running on every keystroke-
-    // driven store update would fight the user's own typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId, open]);
+  // "Saved" belongs to one question; it survives the editor closing on save.
+  useEffect(() => {
+    setSavedAt(0);
+  }, [questionId]);
 
   const save = useCallback(() => {
     void setNote(questionId, draft.trim());
@@ -55,6 +56,13 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
 
   const fieldId = `note-${questionId}`;
 
+  // One live region for both states, present before it fills, so "Saved" is read out.
+  const status = (
+    <p aria-live="polite" className="sr-only">
+      {savedAt > 0 ? t('q.note.saved') : ''}
+    </p>
+  );
+
   if (!open) {
     return (
       <>
@@ -62,22 +70,24 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
           <button
             type="button"
             onClick={() => onOpenChange(true)}
-            aria-label={t('q.note')}
             className="flex w-full min-h-touch items-start gap-2 rounded-xl border border-dashed border-line bg-surface-raised px-3 py-2.5 text-start text-sm text-fg"
           >
             <NoteGlyph />
-            <span className="whitespace-pre-wrap" data-testid="note-text">{stored}</span>
+            {/* The note itself is the button's name, after a spoken "Note:". */}
+            <span className="sr-only">{t('q.note')}: </span>
+            <span className="whitespace-pre-wrap" data-testid="note-text">
+              {stored}
+            </span>
           </button>
         ) : null}
-        <p aria-live="polite" className="sr-only">
-          {savedAt > 0 ? t('q.note.saved') : ''}
-        </p>
+        {status}
       </>
     );
   }
 
   return (
     <div className="rounded-xl bg-surface-raised p-3">
+      {status}
       <label htmlFor={fieldId} className="block text-sm font-semibold text-fg">
         {t('q.note')}
       </label>
@@ -111,9 +121,23 @@ export function NoteEditor({ questionId, open, onOpenChange }: NoteEditorProps):
   );
 }
 
-export function NoteGlyph({ className = 'mt-0.5 h-4 w-4 shrink-0 text-fg-muted' }: { readonly className?: string }): ReactNode {
+export function NoteGlyph({
+  className = 'mt-0.5 h-4 w-4 shrink-0 text-fg-muted',
+}: {
+  readonly className?: string;
+}): ReactNode {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M5 4h10l4 4v12H5z" />
       <path d="M8.5 12h7M8.5 15.5h5" />
     </svg>

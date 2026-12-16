@@ -23,13 +23,14 @@
 // caveat.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { asset } from '@/config/paths';
 import { activeTranslationLocale } from '@/i18n/dir';
 import { loadQuestionTranslations, LOCALE_INFO } from '@/i18n/index';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { Button } from '@/components/ui/Button';
+import { MockAttemptRow } from '@/components/MockAttemptRow';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
 import { ExamTimer } from '@/components/ExamTimer';
 import { useActiveState, useAppStore, useHydrated, useMocks, useSettings } from '@/store';
@@ -41,7 +42,14 @@ import {
   type MockResponses,
 } from '@/lib/mockExam';
 import { STATES_BY_CODE } from '@/data/states';
-import { OPTION_KEYS, type OptionKey, type Question, type QuestionId, type QuestionTranslations, type StateCode } from '@/types';
+import {
+  OPTION_KEYS,
+  type OptionKey,
+  type Question,
+  type QuestionId,
+  type QuestionTranslations,
+  type StateCode,
+} from '@/types';
 
 /* ───────────────────────── in-progress persistence ───────────────────────
  * A 60-minute exam on a phone WILL be backgrounded and often reloaded (the
@@ -118,7 +126,7 @@ const XP_PASS_BONUS = 50;
 type ResponseMap = Readonly<Record<QuestionId, MockResponse>>;
 
 export default function MockExam() {
-  const { t, formatDate, formatNumber } = useT();
+  const { t } = useT();
   const navigate = useNavigate();
   const hydrated = useHydrated();
   const activeState = useActiveState();
@@ -131,11 +139,13 @@ export default function MockExam() {
   const [responses, setResponses] = useState<ResponseMap>({});
   const [index, setIndex] = useState(0);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [quitOpen, setQuitOpen] = useState(false);
   const [translations, setTranslations] = useState<QuestionTranslations | null>(null);
 
   const resumedRef = useRef(false);
   const submittingRef = useRef(false);
   const confirmDialogRef = useRef<HTMLDivElement | null>(null);
+  const quitDialogRef = useRef<HTMLDivElement | null>(null);
 
   // Resume an interrupted exam exactly once, on first mount, before the intro ever paints.
   useEffect(() => {
@@ -177,6 +187,10 @@ export default function MockExam() {
   useEffect(() => {
     if (confirmOpen) confirmDialogRef.current?.focus();
   }, [confirmOpen]);
+  // Focus the safe choice, so Enter does not throw the attempt away.
+  useEffect(() => {
+    if (quitOpen) quitDialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+  }, [quitOpen]);
 
   const currentQuestion = paper[index];
   const unansweredCount = useMemo(
@@ -205,6 +219,19 @@ export default function MockExam() {
     },
     [currentQuestion],
   );
+
+  // Leave without submitting: the attempt is dropped, nothing is recorded, and
+  // only this exam's in-progress snapshot is cleared. Saved progress is untouched.
+  const handleQuit = useCallback(() => {
+    clearStoredExam();
+    setQuitOpen(false);
+    setConfirmOpen(false);
+    setPaper([]);
+    setResponses({});
+    setStartedAt(0);
+    setIndex(0);
+    setPhase('intro');
+  }, []);
 
   const handleSubmit = useCallback(() => {
     if (submittingRef.current || activeState === null || paper.length === 0) return;
@@ -264,27 +291,15 @@ export default function MockExam() {
         </Button>
         {previous.length > 0 ? (
           <section aria-labelledby="mock-previous">
-            <h2 id="mock-previous" className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted">
-              {t('dash.history.title')}
+            <h2
+              id="mock-previous"
+              className="px-4 pb-1.5 text-[13px] font-medium uppercase tracking-wide text-fg-muted"
+            >
+              {t('mock.intro.recent')}
             </h2>
             <ul className="divide-y divide-line rounded-xl bg-surface-raised px-4">
               {previous.map((m) => (
-                <li key={m.id}>
-                  <Link
-                    to={`/review/${m.id}`}
-                    className="flex min-h-touch w-full items-center justify-between gap-3 py-2.5 text-start"
-                  >
-                    <span className="text-[15px] text-fg">
-                      {formatDate(m.finishedAt, { day: 'numeric', month: 'long' })}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <span className={`text-[15px] font-medium tabular-nums ${m.passed ? 'text-correct' : 'text-wrong'}`}>
-                        {t('common.of', { current: formatNumber(m.correct), total: formatNumber(m.total) })}
-                      </span>
-                      <span className="text-xs text-fg-muted">{t(m.passed ? 'mock.passed' : 'mock.failed')}</span>
-                    </span>
-                  </Link>
-                </li>
+                <MockAttemptRow key={m.id} mock={m} state={activeState} />
               ))}
             </ul>
           </section>
@@ -310,13 +325,20 @@ export default function MockExam() {
       {/* Top bar: progress, unanswered count, timer, always-available submit. */}
       <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div className="flex flex-col gap-1">
-          <span className="text-sm font-medium text-fg">{t('q.progress', { current: index + 1, total: paper.length })}</span>
+          <span className="text-sm font-medium text-fg">
+            {t('q.progress', { current: index + 1, total: paper.length })}
+          </span>
           {unansweredCount > 0 && (
             <span className="text-xs text-fg-muted">{t('mock.unanswered', { count: unansweredCount })}</span>
           )}
-          <Button variant="ghost" className="justify-start text-accent" onClick={() => setConfirmOpen(true)}>
-            {t('mock.submitExam')}
-          </Button>
+          <div className="flex flex-wrap gap-x-2">
+            <Button variant="ghost" className="justify-start text-accent" onClick={() => setConfirmOpen(true)}>
+              {t('mock.submitExam')}
+            </Button>
+            <Button variant="ghost" className="justify-start text-fg-muted" onClick={() => setQuitOpen(true)}>
+              {t('mock.quit')}
+            </Button>
+          </div>
         </div>
         <ExamTimer startedAt={startedAt} durationMs={MOCK_DURATION_MS} onExpire={handleSubmit} />
       </div>
@@ -344,7 +366,7 @@ export default function MockExam() {
                 isCurrent
                   ? 'border-accent bg-accent text-accent-fg'
                   : answered
-                    ? 'border-line bg-surface-raised text-fg'
+                    ? 'border-accent/50 bg-accent-soft font-semibold text-accent'
                     : 'border-line bg-surface text-fg-muted',
               ].join(' ')}
             >
@@ -368,7 +390,9 @@ export default function MockExam() {
 
         {translationLocale !== null && translation !== undefined && (
           <TranslationBlock locale={translationLocale} className="mt-3 rounded-lg bg-surface-raised p-3 text-sm">
-            <span className="sr-only">{t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}</span>
+            <span className="sr-only">
+              {t('a11y.translationBlock', { language: LOCALE_INFO[translationLocale].endonym })}
+            </span>
             <p>{translation.question}</p>
           </TranslationBlock>
         )}
@@ -390,7 +414,9 @@ export default function MockExam() {
                 onClick={() => handleSelect(key)}
                 className={[
                   'min-h-touch rounded-xl border px-4 py-3 text-start transition-colors',
-                  isSelected ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-fg hover:bg-surface-raised',
+                  isSelected
+                    ? 'border-accent bg-accent text-accent-fg'
+                    : 'border-line bg-surface text-fg hover:bg-surface-raised',
                 ].join(' ')}
               >
                 <span className="block">{currentQuestion.options[key]}</span>
@@ -429,6 +455,38 @@ export default function MockExam() {
         leaveLabel={t('session.leave')}
         stayLabel={t('mock.leave.stay')}
       />
+
+      {quitOpen && (
+        <div className="fixed inset-0 z-10 flex items-end justify-center bg-fg/40 p-4" role="presentation">
+          <div
+            ref={quitDialogRef}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="mock-quit-title"
+            aria-describedby="mock-quit-body"
+            data-testid="mock-quit"
+            className="w-full max-w-md rounded-xl bg-surface-raised p-4 shadow-lg outline-none"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setQuitOpen(false);
+            }}
+          >
+            <p id="mock-quit-title" className="font-semibold text-fg">
+              {t('mock.quit.title')}
+            </p>
+            <p id="mock-quit-body" className="mt-1 text-sm text-fg-muted">
+              {t('mock.quit.body')}
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setQuitOpen(false)}>
+                {t('mock.leave.stay')}
+              </Button>
+              <Button variant="secondary" className="font-semibold text-wrong" onClick={handleQuit}>
+                {t('mock.quit.confirm')}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {confirmOpen && (
         <div className="fixed inset-0 z-10 flex items-end justify-center bg-fg/40 p-4" role="presentation">

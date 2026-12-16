@@ -1,9 +1,9 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createElement, type ReactNode } from 'react';
+import { createElement, useState, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { QuestionCard, isPanelQuestion } from './QuestionCard';
 import { I18nProvider } from '@/i18n/useT';
@@ -159,7 +159,7 @@ describe('localization: UI direction is independent of translation direction', (
 
     // Answers in translation would give away the meaning the user is learning,
     // so nothing is translated until they ask.
-    const show = await screen.findByRole('button', { name: 'Show translation' });
+    const show = await screen.findByRole('button', { name: /: Show translation$/ });
     expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(0);
 
     await user.click(show);
@@ -169,7 +169,7 @@ describe('localization: UI direction is independent of translation direction', (
     }
     expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(1 + OPTION_KEYS.length);
 
-    await user.click(screen.getByRole('button', { name: 'Hide translation' }));
+    await user.click(screen.getByRole('button', { name: /: Hide translation$/ }));
     expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(0);
   });
 
@@ -182,7 +182,7 @@ describe('localization: UI direction is independent of translation direction', (
     await waitFor(() =>
       expect(document.querySelectorAll('[data-translation-locale]')).toHaveLength(1 + OPTION_KEYS.length),
     );
-    expect(screen.queryByRole('button', { name: 'Show translation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /: Show translation$/ })).not.toBeInTheDocument();
   });
 
   it('pins the question and its open translation, but not the answers, in one sticky block', async () => {
@@ -209,7 +209,7 @@ describe('localization: UI direction is independent of translation direction', (
     await freshStore({ translation: 'off', recallFirst: false });
     renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
 
-    expect(screen.queryByRole('button', { name: 'Show translation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /: Show translation$/ })).not.toBeInTheDocument();
     expect(document.querySelector('[data-translation-locale]')).toBeNull();
   });
 });
@@ -226,7 +226,7 @@ describe('hint ladder', () => {
     expect(screen.getByTestId('hint-text')).toHaveTextContent('Denk an das Ende eines Krieges.');
     expect(screen.queryByText(/This is a .* question/)).not.toBeInTheDocument();
 
-    const show = await screen.findByRole('button', { name: 'Show translation' });
+    const show = await screen.findByRole('button', { name: /: Show translation$/ });
     const hintSection = (): HTMLElement => screen.getByTestId('hint-text').parentElement as HTMLElement;
     expect(hintSection().querySelector('[data-translation-locale]')).toBeNull();
     await user.click(show);
@@ -334,5 +334,102 @@ describe('picture-panel questions', () => {
       (q) => q.image === undefined && OPTION_KEYS.every((k) => /^\d+$/.test(q.options[k].trim())),
     );
     for (const q of numericNoImage) expect(isPanelQuestion(q)).toBe(false);
+  });
+});
+
+describe('drill tools', () => {
+  it('opens the note from its tool, saves it as a line named by the note, says so, and returns focus', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+
+    const tool = screen.getByRole('button', { name: 'Note' });
+    expect(tool).toHaveAttribute('aria-expanded', 'false');
+    await user.click(tool);
+    expect(tool).toHaveAttribute('aria-expanded', 'true');
+    const field = screen.getByRole('textbox', { name: 'Note' });
+    expect(field).toHaveFocus();
+    await user.type(field, 'Grundgesetz 1949');
+    await user.click(screen.getByRole('button', { name: 'Save note' }));
+
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(await screen.findByRole('button', { name: /^Note:\s*Grundgesetz 1949$/ })).toBeInTheDocument();
+    expect(screen.getByText('Note saved')).toBeInTheDocument();
+    await waitFor(() => expect(tool).toHaveFocus());
+  });
+
+  it('leaves Enter on "Again in 3" to that button instead of going to Next', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const wrong = OPTION_KEYS.find((k) => k !== prose.solution)!;
+    let next = 0;
+    renderCard(
+      <QuestionCard
+        question={prose}
+        answered
+        chosen={wrong}
+        onAnswer={() => undefined}
+        onNext={() => (next += 1)}
+        requeueState="offer"
+        onRequeue={() => undefined}
+      />,
+    );
+    const again = screen.getByRole('button', { name: 'Ask me this again in 3 questions' });
+    again.focus();
+    fireEvent.keyDown(again, { key: 'Enter' });
+    expect(next).toBe(0);
+    const nextButton = screen.getByRole('button', { name: 'Next' });
+    nextButton.focus();
+    fireEvent.keyDown(nextButton, { key: 'Enter' });
+    expect(next).toBe(1);
+  });
+
+  it('opens the hint warning from the tool, then stops toggling once a hint is used', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    const view = render(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: <QuestionCard question={prose} hintsUsed={0} onHint={() => undefined} onAnswer={() => undefined} />,
+      }),
+    );
+    const tool = screen.getByRole('button', { name: 'Hint' });
+    expect(tool).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/will not count as mastered/)).toBeNull();
+    await user.click(tool);
+    expect(tool).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText(/will not count as mastered/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show hint 1 of 3' })).toBeInTheDocument();
+
+    view.rerender(
+      createElement(I18nProvider, {
+        initialLocale: 'en',
+        children: <QuestionCard question={prose} hintsUsed={1} onHint={() => undefined} onAnswer={() => undefined} />,
+      }),
+    );
+    expect(tool).not.toHaveAttribute('aria-expanded');
+    expect(tool).toHaveAttribute('aria-disabled', 'true');
+    await user.click(tool);
+    expect(screen.getByTestId('hint-text')).toBeInTheDocument();
+  });
+
+  it('moves focus into the hint panel when the last hint removes its button', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    function Stateful(): ReactNode {
+      const [used, setUsed] = useState(2);
+      return <QuestionCard question={prose!} hintsUsed={used} onHint={() => setUsed((n) => n + 1)} onAnswer={() => undefined} />;
+    }
+    renderCard(<Stateful />);
+    await user.click(screen.getByRole('button', { name: 'Show hint 3 of 3' }));
+    expect(screen.queryByRole('button', { name: /Show hint/ })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Hint' })).toHaveFocus();
   });
 });
