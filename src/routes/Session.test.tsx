@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement, StrictMode } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -319,6 +319,57 @@ describe('finishing the queue', () => {
     const result = useAppStore.getState().sessions[0];
     expect(result?.total).toBe(questions.length);
     expect(result?.correct).toBe(questions.length);
+  });
+});
+
+describe('the summary counts questions, and only real recalls are right', () => {
+  it('a missed question retried right, and one picked after "Show the answer", are both missed', async () => {
+    const level = firstLevel();
+    const questions = questionsOf(level);
+    const [missedThenRetried, copied] = questions;
+    if (missedThenRetried === undefined || copied === undefined) throw new Error('short level');
+    const user = userEvent.setup();
+    renderLevel(level.id);
+
+    // Answer every slot in queue order: the retry ("again in 3") is one more slot.
+    let answeredSlots = 0;
+    while (!useSessionStore.getState().finished) {
+      const slot = useSessionStore.getState().slots[useSessionStore.getState().index];
+      const question = slot === undefined ? undefined : questionById(slot.questionId);
+      if (slot === undefined || question === undefined) throw new Error('no slot');
+      await screen.findByText(question.question);
+      if (question.id === copied.id) {
+        // All three hints: the last one shows the answer.
+        act(() => {
+          for (let i = 0; i < 3; i += 1) useSessionStore.getState().useHint();
+        });
+      }
+      const wrongFirstTime = question.id === missedThenRetried.id && !slot.requeue;
+      await answerCurrent(user, question, !wrongFirstTime);
+      if (wrongFirstTime) act(() => useSessionStore.getState().requeueCurrent());
+      answeredSlots += 1;
+      const last = useSessionStore.getState().index === useSessionStore.getState().slots.length - 1;
+      await user.click(screen.getByRole('button', { name: last ? 'Finish' : 'Next' }));
+    }
+    expect(answeredSlots).toBe(questions.length + 1);
+
+    await screen.findByText('Session complete');
+    const total = questions.length;
+    expect(screen.getByText(`${total - 2} of ${total} correct`)).toBeInTheDocument();
+    expect(screen.queryByText('Every single one correct.')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Drill the 2 you missed' })).toHaveAttribute(
+      'href',
+      `/drill/run?scope=ids&ids=${missedThenRetried.id},${copied.id}`,
+    );
+    // The ladder agrees: those two are Missed, the rest right once.
+    expect(screen.getByTestId('summary-right')).toHaveTextContent(`${total - 2} right once`);
+    await waitFor(() => {
+      const progress = useAppStore.getState().progress;
+      expect(progress[missedThenRetried.id]?.consecutiveCorrect).toBe(0);
+      expect(progress[missedThenRetried.id]?.seen).toBe(2);
+      expect(progress[copied.id]?.consecutiveCorrect).toBe(0);
+      expect(progress[copied.id]?.wrong).toBe(1);
+    });
   });
 });
 

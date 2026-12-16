@@ -1,15 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { AnswerRecord, QuestionProgress } from '@/types';
 import { masteryOf } from './mastery';
-import {
-  accuracy,
-  applyAnswerRecord,
-  emptyProgress,
-  recordAnswer,
-  setFlag,
-  setNote,
-} from './progressModel';
-import { DEFAULT_EASE, MINUTE_MS } from './scheduler';
+import { accuracy, applyAnswerRecord, emptyProgress, recordAnswer, setFlag, setNote } from './progressModel';
+import { DAY_MS, DEFAULT_EASE, MINUTE_MS } from './scheduler';
 
 /** Fixed clock: 2026-05-04T07:30:00Z. */
 const T0 = Date.UTC(2026, 4, 4, 7, 30, 0);
@@ -68,18 +61,60 @@ describe('recordAnswer', () => {
 
   it('resets the streak to 0 on a wrong answer and rebuilds it afterwards', () => {
     let p = correctAt(emptyProgress(T0), T0);
-    p = correctAt(p, T0 + 1000);
-    p = correctAt(p, T0 + 2000);
+    p = correctAt(p, T0 + DAY_MS);
+    p = correctAt(p, T0 + 2 * DAY_MS);
     expect(p.consecutiveCorrect).toBe(3);
 
-    p = wrongAt(p, T0 + 3000);
+    p = wrongAt(p, T0 + 3 * DAY_MS);
     expect(p.consecutiveCorrect).toBe(0);
     expect(p.seen).toBe(4);
     expect(p.correct).toBe(3);
     expect(p.wrong).toBe(1);
 
-    p = correctAt(p, T0 + 4000);
+    p = correctAt(p, T0 + 3 * DAY_MS + 1000);
     expect(p.consecutiveCorrect).toBe(1);
+  });
+
+  it('holds the streak on a clean answer that comes too soon after the previous one', () => {
+    let p = correctAt(emptyProgress(T0), T0);
+    p = correctAt(p, T0 + 10 * MINUTE_MS);
+    expect(p.consecutiveCorrect).toBe(1);
+    expect(p.correct).toBe(2);
+    // ...and the question is not due again until it can be a spaced answer.
+    expect(p.dueAt).toBeGreaterThanOrEqual(T0 + 10 * MINUTE_MS + DAY_MS);
+    p = correctAt(p, p.dueAt);
+    expect(p.consecutiveCorrect).toBe(2);
+  });
+
+  it('a hinted right answer counts as right but resets the clean streak', () => {
+    let p = correctAt(emptyProgress(T0), T0);
+    p = correctAt(p, T0 + DAY_MS, 2);
+    expect(p.consecutiveCorrect).toBe(0);
+    expect(p.correct).toBe(2);
+    expect(p.wrong).toBe(0);
+  });
+
+  it('an answer picked after the answer was shown counts as wrong', () => {
+    const p = correctAt(correctAt(emptyProgress(T0), T0), T0 + DAY_MS, 3);
+    expect(p.consecutiveCorrect).toBe(0);
+    expect(p.correct).toBe(1);
+    expect(p.wrong).toBe(1);
+    expect(p.dueAt).toBe(T0 + DAY_MS + 10 * MINUTE_MS);
+  });
+
+  it('a same-session retry is recorded as seen but moves neither streak, ease nor due date', () => {
+    const missed = wrongAt(emptyProgress(T0), T0);
+    const retried = recordAnswer(missed, { correct: true, hintsUsed: 0, now: T0 + MINUTE_MS, retry: true });
+    expect(retried.seen).toBe(2);
+    expect(retried.correct).toBe(1);
+    expect(retried.consecutiveCorrect).toBe(0);
+    expect(masteryOf(retried)).toBe('learning');
+    expect(retried.ease).toBe(missed.ease);
+    expect(retried.dueAt).toBe(missed.dueAt);
+    // A retry missed again does not pay the ease penalty twice.
+    const again = recordAnswer(missed, { correct: false, hintsUsed: 0, now: T0 + MINUTE_MS, retry: true });
+    expect(again.ease).toBe(missed.ease);
+    expect(again.wrong).toBe(2);
   });
 
   it('accumulates hintsUsed and never silently zeroes it', () => {
@@ -90,11 +125,11 @@ describe('recordAnswer', () => {
     p = wrongAt(p, T0 + 2000, 0);
     expect(p.hintsUsed).toBe(3);
     p = correctAt(p, T0 + 3000, 0);
-    p = correctAt(p, T0 + 4000, 0);
-    // Two clean answers, but the hint debt stands: familiar, not mastered.
+    p = correctAt(p, T0 + 3000 + DAY_MS, 0);
+    // The counter keeps the lifetime total; mastery reads the clean streak.
     expect(p.consecutiveCorrect).toBe(2);
     expect(p.hintsUsed).toBe(3);
-    expect(masteryOf(p)).toBe('familiar');
+    expect(masteryOf(p)).toBe('mastered');
   });
 
   it('sanitises a nonsensical hint count', () => {

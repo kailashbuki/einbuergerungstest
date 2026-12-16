@@ -15,11 +15,11 @@
 // ours.
 
 import { create } from 'zustand';
-import { seededRng } from '@/lib/scheduler';
+import { ANSWER_SHOWN_HINTS, seededRng } from '@/lib/scheduler';
 import { OPTION_KEYS, type AnswerRecord, type OptionKey, type QuestionId, type SessionMode } from '@/types';
 
-/** Hint ladder length: category → eliminate two → show the answer. */
-export const MAX_HINTS = 3;
+/** Hint ladder length: category → eliminate two → show the answer. The last step is where an answer stops counting as recalled. */
+export const MAX_HINTS = ANSWER_SHOWN_HINTS;
 
 /** `fb.requeue` promises "again in 3 questions", so that is where the retry lands. */
 export const REQUEUE_GAP = 3;

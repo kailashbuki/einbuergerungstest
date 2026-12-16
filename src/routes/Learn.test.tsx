@@ -218,16 +218,20 @@ describe('Learn — weak spots', () => {
     expect(screen.getByRole('link', { name: /Review due questions/ })).toHaveAttribute('href', '/drill/run?scope=due&size=10');
   });
 
-  it('counts a nemesis that was answered right last time on the Missed tab', () => {
+  it('a nemesis answered right since leaves Nemesis, so the Missed badge matches the dashboard', () => {
     const deck = activeDeck('BW');
     useAppStore.setState({
-      progress: { [deck[0]!.id]: entry({ seen: 4, wrong: 3, correct: 1, consecutiveCorrect: 1 }) },
+      progress: {
+        [deck[0]!.id]: entry({ seen: 4, wrong: 3, correct: 1, consecutiveCorrect: 1 }),
+        [deck[1]!.id]: entry({ seen: 3, wrong: 3, correct: 0, consecutiveCorrect: 0 }),
+      },
     });
     renderLearn();
+    // Only the still-missed one: the same count as the dashboard's Missed step.
     expect(tab(/^Missed/)).toHaveTextContent('Missed 1');
     fireEvent.click(tab(/^Missed/));
     expect(within(screen.getByTestId('set-nemesis')).getByText('1')).toBeInTheDocument();
-    expect(within(screen.getByTestId('set-missed')).queryByRole('link')).toBeNull();
+    expect(within(screen.getByTestId('set-missed')).getByText('1')).toBeInTheDocument();
   });
 
   it('keeps the tab in the URL, so Back from a drill lands on it', () => {
@@ -405,7 +409,7 @@ describe('Level tile — honest "cleared"', () => {
         </I18nProvider>
       </MemoryRouter>,
     );
-    expect(screen.getByTestId('level-right')).toHaveTextContent('4 mastered · 1 right once · need 9 to clear');
+    expect(screen.getByTestId('level-right')).toHaveTextContent('4 mastered · 1 right once · 4 more to clear');
   });
 
   it('says Passed and how many to review when a past run cleared it but fewer are right now', () => {

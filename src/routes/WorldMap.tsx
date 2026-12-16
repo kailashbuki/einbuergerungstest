@@ -111,7 +111,8 @@ export default function WorldMap() {
   const missedIds = deck.filter((q) => masteryOf(progress[q.id]) === 'learning').map((q) => q.id);
   const nemesisIds = buildNemesis(deck, progress, deck.length).map((q) => q.id);
   const flaggedIds = deck.filter((q) => progress[q.id]?.flagged === true).map((q) => q.id);
-  // The tab counts both of its rows, each question once.
+  // The tab counts both of its rows, each question once. Nemesis only holds
+  // questions still missed, so this is the Missed count the dashboard links here with.
   const missedTab = new Set([...missedIds, ...nemesisIds]).size;
   const missed = missedIds.length;
   const nemesis = nemesisIds.length;

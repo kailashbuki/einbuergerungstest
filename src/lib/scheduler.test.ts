@@ -14,7 +14,11 @@ import {
   MIN_EASE,
   NEMESIS_WRONG_THRESHOLD,
   buildDrill,
+  ANSWER_SHOWN_HINTS,
+  answerOutcome,
   buildNemesis,
+  scheduleAnswer,
+  SPACED_REVIEW_MS,
   dueQuestions,
   isDue,
   nextEase,
@@ -43,22 +47,47 @@ describe('nextInterval / schedule', () => {
     expect(p1.dueAt).toBe(T0 + 10 * MINUTE_MS);
     expect(nextInterval(p1, true)).toBe(DAY_MS);
 
+    // Ten minutes later: same-day reinforcement. The streak holds at 1 and the
+    // question comes back a day out, so the next answer is a spaced one.
     const t2 = p1.dueAt;
     const p2 = recordAnswer(p1, { correct: true, hintsUsed: 0, now: t2 });
+    expect(p2.consecutiveCorrect).toBe(1);
+    expect(p2.ease).toBe(p1.ease);
     expect(p2.dueAt).toBe(t2 + DAY_MS);
-    expect(nextInterval(p2, true)).toBe(3 * DAY_MS);
 
     const t3 = p2.dueAt;
     const p3 = recordAnswer(p2, { correct: true, hintsUsed: 0, now: t3 });
-    expect(p3.dueAt).toBe(t3 + 3 * DAY_MS);
+    expect(p3.consecutiveCorrect).toBe(2);
+    expect(p3.dueAt).toBe(t3 + DAY_MS);
+    expect(nextInterval(p3, true)).toBe(3 * DAY_MS);
 
-    // Past the ladder: previous interval (3d) x the new ease (~2.70).
-    expect(p3.ease).toBeCloseTo(DEFAULT_EASE + 3 * EASE_BONUS, 10);
-    const grownEase = p3.ease + EASE_BONUS;
+    const t4 = p3.dueAt;
+    const p4 = recordAnswer(p3, { correct: true, hintsUsed: 0, now: t4 });
+    expect(p4.dueAt).toBe(t4 + 3 * DAY_MS);
+
+    // Past the ladder: previous interval (3d) x the new ease (~2.70). The
+    // held answer at ten minutes did not raise the ease.
+    expect(p4.ease).toBeCloseTo(DEFAULT_EASE + 3 * EASE_BONUS, 10);
+    const grownEase = p4.ease + EASE_BONUS;
     expect(grownEase).toBeCloseTo(2.7, 10);
-    expect(nextInterval(p3, true)).toBe(Math.round(3 * DAY_MS * grownEase));
-    expect(nextInterval(p3, true)).toBeGreaterThan(3 * DAY_MS);
-    expect(nextInterval(p3, true) / DAY_MS).toBeCloseTo(8.1, 3);
+    expect(nextInterval(p4, true)).toBe(Math.round(3 * DAY_MS * grownEase));
+    expect(nextInterval(p4, true) / DAY_MS).toBeCloseTo(8.1, 3);
+  });
+
+  it('lengthens a streak past 1 only about a day after the previous answer', () => {
+    const p1 = recordAnswer(undefined, { correct: true, hintsUsed: 0, now: T0 });
+    expect(scheduleAnswer(p1, 'clean', T0 + SPACED_REVIEW_MS - 1).consecutiveCorrect).toBe(1);
+    expect(scheduleAnswer(p1, 'clean', T0 + SPACED_REVIEW_MS).consecutiveCorrect).toBe(2);
+    expect(SPACED_REVIEW_MS).toBeGreaterThanOrEqual(16 * 60 * MINUTE_MS);
+    expect(SPACED_REVIEW_MS).toBeLessThanOrEqual(DAY_MS);
+  });
+
+  it('classifies answers: right without hints, right with one or two, or missed', () => {
+    expect(answerOutcome(true, 0)).toBe('clean');
+    expect(answerOutcome(true, 1)).toBe('hinted');
+    expect(answerOutcome(true, ANSWER_SHOWN_HINTS - 1)).toBe('hinted');
+    expect(answerOutcome(true, ANSWER_SHOWN_HINTS)).toBe('missed');
+    expect(answerOutcome(false, 0)).toBe('missed');
   });
 
   it('brings a freshly learned question back inside the same day', () => {
@@ -257,6 +286,15 @@ describe('buildNemesis', () => {
   it('is empty when nothing has been missed three times', () => {
     expect(buildNemesis(DECK, {})).toHaveLength(0);
     expect(buildNemesis(DECK, { [idAt(0)]: prog({ seen: 2, wrong: 2, lastSeen: T0 }) })).toHaveLength(0);
+  });
+
+  it('drops a question once it has been answered right again: Nemesis stays inside Missed', () => {
+    const progress: ProgressMap = {
+      [idAt(0)]: prog({ seen: 6, correct: 3, wrong: 3, consecutiveCorrect: 1, lastSeen: T0 }),
+      [idAt(1)]: prog({ seen: 8, correct: 5, wrong: 3, consecutiveCorrect: 2, lastSeen: T0 }),
+      [idAt(2)]: prog({ seen: 4, correct: 1, wrong: 3, consecutiveCorrect: 0, lastSeen: T0 }),
+    };
+    expect(ids(buildNemesis(DECK, progress))).toEqual([idAt(2)]);
   });
 
   it('breaks ties on accuracy and respects size', () => {

@@ -11,10 +11,8 @@
 // returns a blind-guess score, and that must never be shown as a prediction.
 
 import { useT } from '@/i18n/useT';
-import { outlookFor, type Readiness, type ReadinessBand } from '@/lib/readiness';
+import { isPredictedToPass, outlookFor, type Readiness } from '@/lib/readiness';
 import type { MockResult } from '@/types';
-
-const READY_BANDS: readonly ReadinessBand[] = ['ready', 'solid'];
 
 /**
  * The expected score in whole questions. Rounded, except that a score under
@@ -46,8 +44,9 @@ export interface ReadinessCardProps {
 
 export function ReadinessCard({ readiness, sessionsToReady, lastMock }: ReadinessCardProps) {
   const { t, formatNumber } = useT();
-  const { score, outOf, passMark, band, passChance } = readiness;
-  const ready = READY_BANDS.includes(band);
+  const { score, outOf, passMark, passChance } = readiness;
+  // The same "ready" as the title above the card and the sessions-to-ready line.
+  const ready = isPredictedToPass(passChance);
 
   const fraction = clampFraction(passChance);
   const outlookText = t(`dash.outlook.${outlookFor(passChance)}`);

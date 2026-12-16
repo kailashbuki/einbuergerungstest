@@ -24,11 +24,12 @@ export interface HintPanelProps {
 /**
  * The three-step hint ladder.
  *
- * Each step costs more than the last and the cost is permanent: the app store
- * accumulates `hintsUsed` for the question's whole lifetime and `masteryOf`
- * refuses ★★★ to any question with a non-zero count. That is why
- * `hint.noMastery` is shown *before* the first hint is taken and not as an
- * apology afterwards — the user has to be able to decline an irreversible trade.
+ * Each step costs more than the last: any hint resets the question's clean
+ * streak, so it takes two later answers without hints (a day apart) to be
+ * mastered, and an answer picked after step 3 has shown it counts as wrong (see
+ * `recordAnswer`). That is why `hint.noMastery` is shown *before* the first
+ * hint is taken and not as an apology afterwards — the user has to be able to
+ * decline the trade.
  *
  * Step 2's elimination is derived from the question id (see `eliminatedOptions`),
  * so the same two options disappear every time. Re-rolling for a kinder hint is

@@ -2,9 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { QuestionProgress, SessionResult } from '@/types';
 import { allLevels } from './curriculum';
 import { activeDeck } from './deck';
-import { lastAnswersForLevel, levelProgress, nextAction } from './nextStep';
+import { bestAnswersForLevel, levelProgress, nextAction } from './nextStep';
 import { emptyProgress, type ProgressMap } from './progressModel';
-import { READY_SCORE } from './readiness';
 import { DEFAULT_DRILL_SIZE } from './scheduler';
 
 const T0 = Date.UTC(2026, 5, 10, 18, 0, 0);
@@ -23,7 +22,7 @@ const MASTERED = prog({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: T0
 /* ───────────────────────────── nextAction ───────────────────────────── */
 
 describe('nextAction', () => {
-  const base = { answered: 40, dueCount: 0, score: 15, recommended: second, firstLevel: first };
+  const base = { answered: 40, dueCount: 0, predictedToPass: false, recommended: second, firstLevel: first };
 
   it('starts the first level when nothing has been answered', () => {
     expect(nextAction({ ...base, answered: 0, recommended: undefined })).toEqual({ kind: 'start', level: first });
@@ -31,7 +30,7 @@ describe('nextAction', () => {
 
   it('puts due reviews ahead of new material and ahead of a mock, even when ready', () => {
     expect(nextAction({ ...base, dueCount: 1 }).kind).toBe('review');
-    expect(nextAction({ ...base, dueCount: 1, score: 30 }).kind).toBe('review');
+    expect(nextAction({ ...base, dueCount: 1, predictedToPass: true }).kind).toBe('review');
   });
 
   it('offers one drill of reviews now and says how many are still waiting', () => {
@@ -39,12 +38,12 @@ describe('nextAction', () => {
     expect(nextAction({ ...base, dueCount: 3 })).toEqual({ kind: 'review', now: 3, waiting: 0 });
   });
 
-  it('continues with the recommended level below the ready score', () => {
-    expect(nextAction({ ...base, score: READY_SCORE - 0.01 })).toEqual({ kind: 'continue', level: second });
+  it('continues with the recommended level until predicted to pass', () => {
+    expect(nextAction({ ...base, predictedToPass: false })).toEqual({ kind: 'continue', level: second });
   });
 
-  it('switches to a mock exam exactly at the ready score', () => {
-    expect(nextAction({ ...base, score: READY_SCORE })).toEqual({ kind: 'mock' });
+  it('switches to a mock exam once predicted to pass', () => {
+    expect(nextAction({ ...base, predictedToPass: true })).toEqual({ kind: 'mock' });
   });
 
   it('suggests a mock once there is no level left to play', () => {
@@ -106,13 +105,60 @@ describe('levelProgress', () => {
   });
 });
 
-describe('lastAnswersForLevel', () => {
-  it('takes the most recent session for that level only', () => {
-    const mk = (id: string, levelId: string, finishedAt: number) =>
-      ({ id, levelId, finishedAt, answers: [{ questionId: id }] }) as unknown as SessionResult;
-    const sessions = [mk('old', 'x', 1), mk('new', 'x', 3), mk('other', 'y', 9)];
-    expect(lastAnswersForLevel(sessions, 'x')?.[0]?.questionId).toBe('new');
-    expect(lastAnswersForLevel(sessions, 'z')).toBeUndefined();
+describe('bestAnswersForLevel', () => {
+  const level = { id: 'x', questionIds: ['q1', 'q2', 'q3', 'q4'] };
+  const mk = (
+    id: string,
+    levelId: string,
+    finishedAt: number,
+    right: readonly string[],
+    wrong: readonly string[] = [],
+  ) =>
+    ({
+      id,
+      levelId,
+      finishedAt,
+      answers: [
+        ...right.map((questionId) => ({ questionId, chosen: 'a', correct: true, hintsUsed: 0, ms: 1 })),
+        ...wrong.map((questionId) => ({ questionId, chosen: 'b', correct: false, hintsUsed: 0, ms: 1 })),
+      ],
+    }) as unknown as SessionResult;
+
+  it('takes the run that got the most of the level right, not the latest', () => {
+    const full = mk('full', 'x', 1, ['q1', 'q2', 'q3'], ['q4']);
+    const replay = mk('replay', 'x', 5, ['q1'], ['q2']);
+    const best = bestAnswersForLevel([full, replay, mk('other', 'y', 9, ['q1', 'q2', 'q3', 'q4'])], level);
+    expect(best).toBe(full.answers);
+    expect(bestAnswersForLevel([full], { id: 'z', questionIds: ['q1'] })).toBeUndefined();
+  });
+
+  it('prefers the latest of equally good runs', () => {
+    const a = mk('a', 'x', 1, ['q1', 'q2']);
+    const b = mk('b', 'x', 2, ['q3', 'q4']);
+    expect(bestAnswersForLevel([b, a], level)).toBe(b.answers);
+  });
+
+  it('keeps a level cleared after a short replay that went badly', () => {
+    const progressAll: ProgressMap = Object.fromEntries(
+      first.questionIds.map((id) => [
+        id,
+        prog({ seen: 1, correct: 1, consecutiveCorrect: 1, lastSeen: T0, dueAt: T0 + 1 }),
+      ]),
+    );
+    const full = mk('full', first.id, 1, first.questionIds);
+    // A later replay misses two; live progress now has them wrong.
+    const [m1, m2] = first.questionIds;
+    const replay = mk('replay', first.id, 5, [], [m1!, m2!]);
+    const live: ProgressMap = {
+      ...progressAll,
+      [m1!]: prog({ seen: 2, correct: 1, wrong: 1, lastSeen: T0, dueAt: T0 + 1 }),
+      [m2!]: prog({ seen: 2, correct: 1, wrong: 1, lastSeen: T0, dueAt: T0 + 1 }),
+    };
+    // Drop enough live progress that only the full run can clear it.
+    const weak: ProgressMap = Object.fromEntries(
+      Object.entries(live).map(([id, p]) => [id, { ...p, consecutiveCorrect: 0 }]),
+    );
+    expect(levelProgress(STATE, weak, [full, replay]).clearedCount).toBe(1);
   });
 });
 

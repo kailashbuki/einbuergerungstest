@@ -29,20 +29,12 @@ import { isCategoryId, type CategoryId } from '@/data/categories';
 import { activeDeck, questionById } from '@/lib/deck';
 import { allLevels, levelById, nextLevel, worldById, worldOfLevel } from '@/lib/curriculum';
 import type { StateCode } from '@/data/states';
-import { CLEAR_THRESHOLD, isLevelCleared, masteryCountsOf, masteryOf } from '@/lib/mastery';
+import { CLEAR_THRESHOLD, isLevelCleared, masteryCountsOf, masteryOf, sessionTally } from '@/lib/mastery';
 import { LadderBar } from '@/components/charts/LadderBar';
 import type { ProgressMap } from '@/lib/progressModel';
 import { DEFAULT_DRILL_SIZE, buildDrill, buildNemesis, dueForReview, seededRng } from '@/lib/scheduler';
 import { useActiveState, useAppStore, useHydrated, useProgress } from '@/store';
-import {
-  canRequeue,
-  correctCount,
-  currentSlot,
-  currentStreak,
-  sessionAnswers,
-  useSessionStore,
-  xpFor,
-} from '@/store/session';
+import { canRequeue, currentSlot, currentStreak, sessionAnswers, useSessionStore, xpFor } from '@/store/session';
 import type { Level, OptionKey, Question, QuestionId, SessionResult } from '@/types';
 
 /* ──────────────────────────── drill parameters ──────────────────────────── */
@@ -409,8 +401,9 @@ export default function Session(): ReactNode {
     const correct = key === q.solution;
     sessionState.submit(key, correct);
     // Exactly one `answer()` per answer event. It owns the scheduler update,
-    // the practice-day streak and the sync outbox.
-    void useAppStore.getState().answer(q.id, { correct, hintsUsed: current.hintsUsed });
+    // the practice-day streak and the sync outbox. A retry ("again in 3") is
+    // flagged so it cannot count as a recall.
+    void useAppStore.getState().answer(q.id, { correct, hintsUsed: current.hintsUsed, retry: current.requeue });
   }, []);
 
   const onHint = useCallback(() => useSessionStore.getState().useHint(), []);
@@ -716,11 +709,12 @@ function Summary({ level, onAgain }: SummaryProps): ReactNode {
   const state = useSessionStore();
 
   const answers = sessionAnswers(state);
-  const correct = correctCount(state);
-  const total = answers.length;
+  // By question, not by attempt, and only clean answers are right: a miss put
+  // right on its retry, a hinted answer or one copied after "Show the answer"
+  // is missed — exactly what the ladder below moves to Missed.
+  const { right: correct, total, missedIds: missed } = sessionTally(answers);
   const accuracy = total === 0 ? 0 : correct / total;
   const xp = xpFor(answers);
-  const missed = [...new Set(answers.filter((a) => !a.correct).map((a) => a.questionId))];
 
   const levelCounts = level !== undefined ? masteryCountsOf(level.questionIds, progress) : null;
   const cleared =

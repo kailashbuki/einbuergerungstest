@@ -6,16 +6,22 @@
 // both the tests and the sync layer's last-write-wins merge predictable.
 
 import type { AnswerRecord, QuestionId, QuestionProgress } from '@/types';
-import { DEFAULT_EASE, schedule } from './scheduler';
+import { answerOutcome, DEFAULT_EASE, scheduleAnswer } from './scheduler';
 
 /** Shape of `ProgressDoc['progress']`, re-exported so the engine has one name for it. */
 export type ProgressMap = Readonly<Record<QuestionId, QuestionProgress>>;
 
 export interface AnswerInput {
   readonly correct: boolean;
-  /** Hints revealed for *this* attempt. Accumulated, never reset — see `mastery.ts`. */
+  /** Hints revealed for *this* attempt. Added to the lifetime `hintsUsed` counter. */
   readonly hintsUsed: number;
   readonly now: number;
+  /**
+   * The same-session retry of a question just missed ("again in 3"). Recorded
+   * as seen, but it neither lengthens the streak nor moves the schedule — see
+   * `scheduleAnswer`.
+   */
+  readonly retry?: boolean;
 }
 
 function nonNegativeInt(value: number): number {
@@ -43,12 +49,20 @@ export function emptyProgress(now: number): QuestionProgress {
 /**
  * Fold one answer into a progress row.
  *
- * `consecutiveCorrect` is the streak that drives both the SM-2-lite ladder and
- * the mastery buckets: it increments on a correct answer and resets to 0 on a
- * wrong one. `hintsUsed` accumulates for the lifetime of the question — that is
- * deliberate, because "used a hint" must permanently block ★★★ until the user
- * re-earns it by answering cleanly... which they cannot, by design. Hints are a
- * safety net with a real cost.
+ * `consecutiveCorrect` is the *clean* streak that drives both the SM-2-lite
+ * ladder and the mastery buckets (see `scheduleAnswer` for every case):
+ *
+ * - a clean right answer lengthens it — past 1 only when it comes about a day
+ *   after the previous answer, so "mastered" (2) means remembered overnight;
+ * - a right answer after one or two hints resets it: hints buy a correct
+ *   answer, not mastery, and two later clean answers earn it back;
+ * - a wrong answer, or a "right" one picked after the answer was shown
+ *   (`ANSWER_SHOWN_HINTS`), resets it and counts as wrong;
+ * - a same-session retry leaves it where it was.
+ *
+ * `correct` / `wrong` count answers by that same reading, so a copied answer
+ * is a wrong one. `hintsUsed` stays a lifetime counter (the sync merge maxes
+ * it); mastery no longer reads it.
  *
  * `prev` may be `undefined` so callers can fold over an answer log without
  * pre-seeding the map.
@@ -56,13 +70,15 @@ export function emptyProgress(now: number): QuestionProgress {
 export function recordAnswer(prev: QuestionProgress | undefined, input: AnswerInput): QuestionProgress {
   const base = prev ?? emptyProgress(input.now);
   const hints = nonNegativeInt(input.hintsUsed);
-  const { ease, dueAt } = schedule(base, input.correct, input.now);
+  const outcome = answerOutcome(input.correct, hints);
+  const right = outcome !== 'missed';
+  const { ease, dueAt, consecutiveCorrect } = scheduleAnswer(base, outcome, input.now, input.retry === true);
 
   return {
     seen: base.seen + 1,
-    correct: base.correct + (input.correct ? 1 : 0),
-    wrong: base.wrong + (input.correct ? 0 : 1),
-    consecutiveCorrect: input.correct ? base.consecutiveCorrect + 1 : 0,
+    correct: base.correct + (right ? 1 : 0),
+    wrong: base.wrong + (right ? 0 : 1),
+    consecutiveCorrect,
     hintsUsed: base.hintsUsed + hints,
     lastSeen: input.now,
     ease,

@@ -31,6 +31,21 @@ export const EASE_PENALTY = 0.2;
  */
 export const LEARNING_STEPS_MS: readonly number[] = [10 * MINUTE_MS, 1 * DAY_MS, 3 * DAY_MS];
 
+/**
+ * How long after the previous answer a clean correct answer must come to
+ * lengthen the streak past its first step. A streak of two is "mastered", and
+ * two right answers ten minutes apart only show short-term memory; the second
+ * has to survive a night. "About a day", with a few hours' slack so studying
+ * at 7 pm after 9 pm the evening before still counts.
+ */
+export const SPACED_REVIEW_MS = 20 * HOUR_MS;
+
+/**
+ * Hint step at which the answer itself is on screen (`hint.3.title`, "Show the
+ * answer"). Picking the right option after that is copying, not recalling.
+ */
+export const ANSWER_SHOWN_HINTS = 3;
+
 /** Candidates study for weeks, not years — never park a question beyond this. */
 export const MAX_INTERVAL_MS = 180 * DAY_MS;
 
@@ -93,6 +108,61 @@ export function nextInterval(prev: QuestionProgress, correct: boolean): number {
 /** The `{ ease, dueAt }` pair `recordAnswer` writes back onto the progress row. */
 export function schedule(prev: QuestionProgress, correct: boolean, now: number): ScheduleOutcome {
   return { ease: nextEase(prev, correct), dueAt: now + nextInterval(prev, correct) };
+}
+
+/**
+ * What one answer showed, which is what the schedule and the streak respond to:
+ *
+ * - `clean`  — right, without a hint;
+ * - `hinted` — right after one or two hints: the user got there, but not on
+ *   their own, so it neither lengthens the clean streak nor counts as a miss;
+ * - `missed` — wrong, or "right" only after the answer was shown.
+ */
+export type AnswerOutcome = 'clean' | 'hinted' | 'missed';
+
+export function answerOutcome(correct: boolean, hintsUsed: number): AnswerOutcome {
+  const hints = Number.isFinite(hintsUsed) ? Math.max(0, Math.trunc(hintsUsed)) : 0;
+  if (!correct || hints >= ANSWER_SHOWN_HINTS) return 'missed';
+  return hints > 0 ? 'hinted' : 'clean';
+}
+
+export interface AnswerSchedule extends ScheduleOutcome {
+  readonly consecutiveCorrect: number;
+}
+
+/**
+ * The scheduler and streak update for one answer. `retry` marks the second
+ * attempt at a question missed earlier in the *same* session ("again in 3"):
+ * three questions later the answer is still on the user's mind, so a right
+ * retry is practice, not evidence of recall, and moves nothing.
+ *
+ * - `missed` → streak 0, back to the first step; the ease drops, except on a
+ *   retry (the miss that caused the retry already paid for it).
+ * - `hinted` → streak 0, first step, ease unchanged. Mastery is re-earned with
+ *   two later clean answers.
+ * - `clean` on a retry → streak, ease and due date unchanged.
+ * - `clean` from a streak of 0 → streak 1 and the usual ladder step.
+ * - `clean` from a streak of 1+ → lengthens the streak only when it comes at
+ *   least {@link SPACED_REVIEW_MS} after the previous answer. Sooner, the
+ *   streak and ease hold and the question is due again no sooner than a day
+ *   out, so the next due review is a spaced one.
+ */
+export function scheduleAnswer(
+  prev: QuestionProgress,
+  outcome: AnswerOutcome,
+  now: number,
+  retry = false,
+): AnswerSchedule {
+  const ease = clampEase(prev.ease);
+  const streak = Math.max(0, Math.trunc(Number.isFinite(prev.consecutiveCorrect) ? prev.consecutiveCorrect : 0));
+  if (outcome === 'missed') {
+    return { ease: retry ? ease : nextEase(prev, false), dueAt: now + firstStep(), consecutiveCorrect: 0 };
+  }
+  if (outcome === 'hinted') return { ease, dueAt: now + firstStep(), consecutiveCorrect: 0 };
+  if (retry) return { ease, dueAt: prev.dueAt, consecutiveCorrect: streak };
+  const spaced = streak === 0 || now - prev.lastSeen >= SPACED_REVIEW_MS;
+  if (!spaced) return { ease, dueAt: Math.max(prev.dueAt, now + DAY_MS), consecutiveCorrect: streak };
+  return { ...schedule(prev, true, now), consecutiveCorrect: streak + 1 };
 }
 
 /** Never-seen questions are always due; seen ones once `dueAt` has passed. */
@@ -257,8 +327,14 @@ export function buildDrill(
 }
 
 /**
- * The Nemesis queue: only questions missed at least `NEMESIS_WRONG_THRESHOLD`
- * times, worst first. Empty is a valid (and celebrated) result.
+ * The Nemesis queue: questions missed at least `NEMESIS_WRONG_THRESHOLD`
+ * times *and still missed* (the last answer was not a clean right one), worst
+ * first. Empty is a valid (and celebrated) result.
+ *
+ * "Still missed" keeps Nemesis inside the Missed step of the ladder: a
+ * question the user has since got right stops being a nemesis, and the Learn
+ * tab's Missed badge, its Nemesis row and the dashboard's Missed count are all
+ * counts of the same questions.
  */
 export function buildNemesis(
   deck: readonly Question[],
@@ -273,7 +349,7 @@ export function buildNemesis(
     if (seenIds.has(q.id)) continue;
     seenIds.add(q.id);
     const p = progress[q.id];
-    if (p === undefined || p.wrong < NEMESIS_WRONG_THRESHOLD) continue;
+    if (p === undefined || p.wrong < NEMESIS_WRONG_THRESHOLD || p.consecutiveCorrect > 0) continue;
     candidates.push({ q, p });
   }
 

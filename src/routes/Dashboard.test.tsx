@@ -345,6 +345,48 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Very likely to pass$/);
   });
 
+  it('is ready when the title says "Likely to pass", even below a score of 21: mock, green ring, no sessions line', () => {
+    const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
+    const some = Object.fromEntries(
+      [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
+    );
+    const r = readinessScore(STATE, some, NOW);
+    expect(r.score).toBeLessThan(READY_SCORE);
+    expect(outlookFor(r.passChance)).toBe('likely');
+    useAppStore.setState({ progress: some });
+    renderDashboard();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Likely to pass$/);
+    expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
+    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
+    expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
+    expect(screen.getByText('You are ready now.')).toBeInTheDocument();
+  });
+
+  it('is not ready at "Could go either way": keep learning, accent ring, sessions to go', () => {
+    const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
+    const some = Object.fromEntries(
+      [...federalQuestions().slice(0, 90), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
+    );
+    expect(outlookFor(readinessScore(STATE, some, NOW).passChance)).toBe('tossUp');
+    useAppStore.setState({ progress: some });
+    renderDashboard();
+    expect(screen.queryByRole('link', { name: /Take a mock exam/ })).toBeNull();
+    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-accent');
+    expect(screen.getByText(/sessions to exam-ready/)).toBeInTheDocument();
+  });
+
+  it('ages the prediction: two months away from a deck mastered once is no longer "Very likely"', () => {
+    const all = Object.fromEntries(
+      [...federalQuestions(), ...stateQuestions(STATE)].map((q) => [
+        q.id,
+        progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY }),
+      ]),
+    );
+    useAppStore.setState({ progress: all });
+    renderDashboard(NOW + 60 * DAY);
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent(/^Very likely to pass$/);
+  });
+
   it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
     renderDashboard();
     expect(screen.queryByRole('region', { name: 'Where your points are' })).toBeNull();
