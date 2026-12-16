@@ -66,7 +66,8 @@ describe('MockExam', () => {
   it('starts the exam from the intro and shows no correct/incorrect feedback after answering', async () => {
     render(<TestApp />);
 
-    expect(screen.getByText('Real exam conditions')).toBeInTheDocument();
+    expect(screen.getByText('Under the same conditions as the official test')).toBeInTheDocument();
+    expect(screen.getByText('The questions are in German only, as in the official test.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start exam' }));
 
     const optionA = await screen.findByRole('button', { name: 'Option A' });
