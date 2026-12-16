@@ -38,6 +38,14 @@ const LAZY_I18N_GLOB_IGNORES = [
   // No `questions.de` exists — German is the source text, not a translation —
   // so all 7 of these are genuinely optional and stay wildcarded.
   'assets/questions.??-*.js',
+  // The per-language help texts (src/data/help/<lang>.json, ~412 KB gzipped for
+  // all 7). German help is imported statically by src/lib/deck.ts and lives in
+  // that chunk; the other seven are `import()`ed by src/i18n/index.ts for the
+  // chosen translation language only. They used to be emitted as bare
+  // `en-<hash>.js`, `tr-<hash>.js`, … — matched by neither this list nor the
+  // runtime rule — so every visitor precached all seven. `chunkFileNames` below
+  // now names them `help.<lang>`, which both of those can see.
+  'assets/help.??-*.js',
 ];
 
 // The Firebase *SDK* is forced into one predictably-named chunk so the service
@@ -72,7 +80,15 @@ const DEFERRED_GLOB_IGNORES = [
   ...LAZY_I18N_GLOB_IGNORES,
   `assets/${FIREBASE_CHUNK}-*.js`,
   'img/*',
+  // The Arabic and Devanagari webfonts (~100 KB). `unicode-range` already means
+  // a browser only fetches one when the page shows that script, so precaching
+  // them made everyone download both for the few who read Arabic or Hindi.
+  // Runtime-cached instead — see the font rule below.
+  'fonts/*',
 ];
+
+/** The 7 lazily-loaded help-text languages; German is bundled, see above. */
+const LAZY_HELP_LANGS = /\/src\/data\/help\/(en|tr|ru|fr|ar|uk|hi)\.json$/;
 
 export default defineConfig({
   base: BASE_PATH,
@@ -90,7 +106,9 @@ export default defineConfig({
         name: 'Einbürgerungstest',
         short_name: 'Einbürgerung',
         description: 'Study for the German naturalization test — all 16 Bundesländer, offline-first.',
-        theme_color: '#0f766e',
+        // Same as the light-scheme <meta name="theme-color"> in index.html and as
+        // `background_color`: the installed app's title bar matches the page.
+        theme_color: '#f4f6f8',
         background_color: '#f4f6f8',
         start_url: BASE_PATH,
         scope: BASE_PATH,
@@ -106,9 +124,9 @@ export default defineConfig({
       },
       workbox: {
         // Precached: the app shell, the eagerly-bundled questions.json, the
-        // English UI strings, the icons, and the two self-hosted non-Latin
-        // webfonts. That is the set needed to open the app and study the 417
-        // text-only questions with no network at all.
+        // English and German UI strings, and the icons. That is the set needed
+        // to open the app and study the 417 text-only questions with no network
+        // at all.
         globPatterns: ['**/*.{js,css,html,woff2,jpg,png,svg,ico}'],
         globIgnores: DEFERRED_GLOB_IGNORES,
         navigateFallback: `${BASE_PATH}index.html`,
@@ -119,6 +137,13 @@ export default defineConfig({
         // installed PWA can be days. `clientsClaim` makes the new worker adopt
         // the open page, which is what actually delivers the update.
         clientsClaim: true,
+        // Activate a new build as soon as it is installed. Without this the
+        // worker only activated on a SKIP_WAITING message nothing ever sent (with
+        // `injectRegister: false` the plugin leaves this off), so an update
+        // waited for every window of the app to be closed — for an installed PWA,
+        // indefinitely. The open page is then reloaded at a safe moment, never
+        // mid-session: see src/lib/pwaUpdate.ts.
+        skipWaiting: true,
         runtimeCaching: [
           {
             // The 42 question images.
@@ -164,12 +189,24 @@ export default defineConfig({
             // and question-translation chunks (questions.tr-*.js, ...).
             // CacheFirst: once a user picks a language, cache it indefinitely
             // so offline works for it too, without ever precaching all 7+7.
-            urlPattern: ({ url }: { url: URL }) =>
-              /\/(ui|questions)\.[a-z]{2}-[\w-]+\.js$/.test(url.pathname),
+            // Help-text chunks (help.en-*.js, ...) share the rule and the cache.
+            urlPattern: ({ url }: { url: URL }) => /\/(ui|questions|help)\.[a-z]{2}-[\w-]+\.js$/.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'i18n-lazy-locales',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              // 7 UI + 7 question + 7 help chunks, with room for a stale build's.
+              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // The Arabic and Devanagari webfonts, fetched by the browser only when
+            // a page contains that script, then kept for offline use.
+            urlPattern: ({ url }: { url: URL }) => /\/fonts\/[\w-]+\.woff2$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'webfonts',
+              expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 365 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
@@ -193,6 +230,13 @@ export default defineConfig({
         manualChunks(id: string) {
           if (/node_modules\/(@firebase|firebase)\//.test(id)) return FIREBASE_CHUNK;
           return undefined;
+        },
+        // Name the lazy help texts `help.<lang>` so the precache can exclude them
+        // (see LAZY_I18N_GLOB_IGNORES). Renaming only — not `manualChunks`, which
+        // also changes how Rollup emits the JSON and made each chunk ~8% bigger.
+        chunkFileNames(chunk) {
+          const help = chunk.facadeModuleId === null ? null : LAZY_HELP_LANGS.exec(chunk.facadeModuleId);
+          return help ? `assets/help.${help[1]}-[hash].js` : 'assets/[name]-[hash].js';
         },
       },
     },

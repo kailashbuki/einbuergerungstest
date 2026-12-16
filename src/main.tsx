@@ -6,6 +6,7 @@ import App from './App';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { applyDocumentDir, detectUiLocale } from '@/i18n/index';
 import { isNative } from '@/config/paths';
+import { applyUpdateIfSafe, markUpdateReady } from '@/lib/pwaUpdate';
 import '@/styles/index.css';
 
 // Apply <html lang|dir> synchronously, before the first paint, so there is
@@ -22,7 +23,24 @@ applyDocumentDir(detectUiLocale());
 // Consequence worth knowing: the app-update path differs by target. The web gets
 // the new build on the next visit via the worker; a store build only updates when
 // the user installs a new version.
-if (!isNative) registerSW({ immediate: true });
+//
+// The worker activates a new build as soon as it is downloaded (`skipWaiting`
+// in vite.config.ts) — without that, it waited for every window of the app to
+// close, which for an installed PWA can be never. `onNeedReload` then fires in
+// the page that is still running the old build; `pwaUpdate.ts` decides when
+// reloading it is safe. Never mid-level, mid-drill or mid-exam.
+if (!isNative) {
+  registerSW({
+    immediate: true,
+    onNeedReload: () => {
+      markUpdateReady();
+      if (document.visibilityState === 'hidden') applyUpdateIfSafe(window.location.pathname);
+    },
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') applyUpdateIfSafe(window.location.pathname);
+  });
+}
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {
