@@ -45,7 +45,6 @@ export function HintPanel({
 }: HintPanelProps): ReactNode {
   const { t } = useT();
   const exhausted = hintsUsed >= MAX_HINTS;
-  const struck = eliminatedOptions(question.id, question.solution, hintsUsed);
   const sectionRef = useRef<HTMLElement>(null);
   const refocus = useRef(false);
   useEffect(() => {
@@ -124,7 +123,12 @@ export function HintPanel({
             <p>
               <b className="me-1 font-semibold text-accent">{t('hint.counter', { current: 2, total: MAX_HINTS })}</b>
               {t('hint.2.done')}{' '}
-              <span data-testid="hint-eliminated">{struck.map((key) => key.toUpperCase()).join(', ')}</span>
+              <span data-testid="hint-eliminated">
+                {/* The two struck at step 2, even once step 3 strikes the last one too. */}
+                {eliminatedOptions(question.id, question.solution, 2)
+                  .map((key) => key.toUpperCase())
+                  .join(', ')}
+              </span>
             </p>
           ) : null}
 

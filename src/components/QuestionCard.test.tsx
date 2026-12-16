@@ -529,3 +529,15 @@ describe('after answering', () => {
     expect(screen.queryByRole('button', { name: 'Flag this question' })).toBeNull();
   });
 });
+
+describe('hint step 2 line', () => {
+  it('names the same two struck options after step 3 as at step 2', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    renderCard(<QuestionCard question={prose} hintsUsed={3} onHint={() => undefined} onAnswer={() => undefined} />);
+    const two = eliminatedOptions(prose.id, prose.solution, 2).map((k) => k.toUpperCase()).join(', ');
+    expect(screen.getByTestId('hint-eliminated')).toHaveTextContent(two);
+    expect(two.split(', ')).toHaveLength(2);
+  });
+});
