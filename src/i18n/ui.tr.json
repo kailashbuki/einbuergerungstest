@@ -434,5 +434,7 @@
   "dash.streak.best.one": "En iyi: {count} gün",
   "worlds.subtitle.one": "{total} seviyeden {cleared} tamamlandı",
   "session.title.due": "Tekrar",
-  "drill.size.short": "tur başı"
+  "drill.size.short": "tur başı",
+  "dash.hero.chance": "geçme şansı",
+  "dash.hero.expected": "{total} sorudan yaklaşık {score} doğru · {mark} gerekli"
 }

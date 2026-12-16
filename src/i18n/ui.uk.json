@@ -434,5 +434,7 @@
   "dash.streak.best.one": "Рекорд: {count} дн.",
   "worlds.subtitle.one": "{cleared} з {total} рівня пройдено",
   "session.title.due": "Повторення",
-  "drill.size.short": "за раз"
+  "drill.size.short": "за раз",
+  "dash.hero.chance": "шанс скласти",
+  "dash.hero.expected": "Приблизно {score} з {total} правильно · потрібно {mark}"
 }

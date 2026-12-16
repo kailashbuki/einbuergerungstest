@@ -1,17 +1,17 @@
-// The dashboard's hero: the predicted score out of 33 as a ring, one status pill
-// saying whether that would pass, and how far there is still to go.
+// The dashboard's hero: the chance of passing the real exam today, as a ring
+// and a percentage, with the whole-number score it comes from underneath.
+//
+// WHY A CHANCE. "30.6 of 33" asks the reader to know that 17 passes and to
+// make sense of a fraction of a question. "98% chance to pass" answers the
+// question they have. Near the pass mark it stays honest: a predicted 17.2
+// reads as roughly even odds, not as "would pass".
 //
 // FORM. A single ratio against a limit is a meter. The ring is decorative
 // (aria-hidden); the same facts are a progressbar and a sentence for assistive
-// tech, and the number and pill carry them visibly.
-//
-// HONESTY. "Would pass" only in the ready bands, i.e. comfortably above the pass
-// mark; between 17 and the ready score it says "Borderline". The score is one
-// decimal, never rounded to whole points: 16.6 shown as "17" would contradict
-// the pill. The band is never colour-alone: a glyph and a word ride with it.
+// tech. The band is the page title, so it is not repeated here.
 //
 // The caller owns the empty state: with nothing answered the engine still
-// returns 8.25/33 (a blind guess), and that must never be shown as a prediction.
+// returns a blind-guess score, and that must never be shown as a prediction.
 
 import { useT } from '@/i18n/useT';
 import type { Readiness, ReadinessBand } from '@/lib/readiness';
@@ -19,13 +19,19 @@ import type { MockResult } from '@/types';
 
 const READY_BANDS: readonly ReadinessBand[] = ['ready', 'solid'];
 
-/** Pill tint and glyph colour per band. Text stays AA on its tint. */
-const PILL: Readonly<Record<ReadinessBand, { readonly pill: string; readonly glyph: string }>> = {
-  notReady: { pill: 'bg-wrong/10 text-fg', glyph: 'text-wrong' },
-  borderline: { pill: 'bg-caution/10 text-fg', glyph: 'text-caution' },
-  ready: { pill: 'bg-correct/10 text-correct', glyph: 'text-correct' },
-  solid: { pill: 'bg-correct/10 text-correct', glyph: 'text-correct' },
-};
+/** Never "0%" or "100%": the model is an estimate, and the exam is a draw. */
+const MIN_SHOWN = 0.01;
+const MAX_SHOWN = 0.99;
+
+/**
+ * The expected score in whole questions. Rounded, except that a score under
+ * the pass mark never rounds up onto it: "about 17 right · 17 needed" over a
+ * 16.6 would claim a pass the chance beside it does not.
+ */
+export function wholeScore(score: number, passMark: number): number {
+  const rounded = Math.round(score);
+  return score < passMark ? Math.min(rounded, passMark - 1) : rounded;
+}
 
 const RING = 84;
 const STROKE = 9;
@@ -37,31 +43,6 @@ function clampFraction(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-function BandGlyph({ ready, className }: { readonly ready: boolean; readonly className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {ready ? (
-        <path d="M5 12.5l4.5 4.5L19 7.5" />
-      ) : (
-        <>
-          <path d="M12 6v7" />
-          <path d="M12 17.5h.01" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 export interface ReadinessCardProps {
   readonly readiness: Readiness;
   /** From `estimatedSessionsToReady`; `null` when already ready or not estimable. */
@@ -71,16 +52,19 @@ export interface ReadinessCardProps {
 }
 
 export function ReadinessCard({ readiness, sessionsToReady, lastMock }: ReadinessCardProps) {
-  const { t, formatNumber } = useT();
-  const { score, outOf, passMark, band } = readiness;
+  const { t, formatNumber, formatPercent } = useT();
+  const { score, outOf, passMark, band, passChance } = readiness;
   const ready = READY_BANDS.includes(band);
-  const style = PILL[band];
 
-  const fraction = clampFraction(score / outOf);
-  const scoreText = formatNumber(score, { maximumFractionDigits: 1 });
-  const outOfText = t('dash.readiness.outOf', { score: scoreText, total: formatNumber(outOf) });
-  const statusText = ready ? t('dash.hero.wouldPass') : t(`dash.readiness.band.${band}`);
-  const neededText = t('dash.hero.needed', { mark: formatNumber(passMark) });
+  const fraction = clampFraction(passChance);
+  const shown = Math.min(MAX_SHOWN, Math.max(MIN_SHOWN, fraction));
+  const chanceText = formatPercent(shown);
+  const chanceLabel = t('dash.hero.chance');
+  const expectedText = t('dash.hero.expected', {
+    score: formatNumber(wholeScore(score, passMark)),
+    total: formatNumber(outOf),
+    mark: formatNumber(passMark),
+  });
 
   const toReadyText =
     sessionsToReady !== null
@@ -114,30 +98,22 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
               strokeWidth={STROKE}
               strokeLinecap="round"
               strokeDasharray={`${(C * fraction).toFixed(1)} ${C.toFixed(1)}`}
-              className="stroke-accent"
+              className={ready ? 'stroke-correct' : 'stroke-accent'}
               data-testid="readiness-arc"
             />
           ) : null}
         </svg>
 
         <div className="min-w-0">
-          {/* The full "19.4 of 33" sentence is the progressbar's text; visually, a hero figure. */}
-          <p className="flex items-baseline gap-1.5" aria-hidden="true">
-            <span className="text-[34px] font-bold leading-none tabular-nums text-fg">{scoreText}</span>
-            <span className="text-lg font-medium text-fg-muted">
-              {t('dash.hero.ofTotal', { total: formatNumber(outOf) })}
-            </span>
+          {/* Visually a hero figure; the progressbar below carries it for assistive tech. */}
+          <p aria-hidden="true" data-testid="readiness-chance">
+            <span className="text-[34px] font-bold leading-none tabular-nums text-fg">{chanceText}</span>
+            <span className="ms-1.5 text-[15px] font-medium text-fg-muted">{chanceLabel}</span>
           </p>
-          <p
-            data-testid="readiness-pill"
-            data-band={band}
-            className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium ${style.pill}`}
-          >
-            <BandGlyph ready={ready} className={`h-3.5 w-3.5 shrink-0 ${style.glyph}`} />
-            {/* The page title already names the band; the pill says what passing takes. */}
-            <span>{neededText}</span>
+          <p className="mt-1.5 text-[13px] tabular-nums text-fg" data-testid="readiness-expected">
+            {expectedText}
           </p>
-          <p className="mt-1 text-[13px] text-fg-muted">{toReadyText}</p>
+          <p className="mt-0.5 text-[13px] text-fg-muted">{toReadyText}</p>
           {lastMock !== undefined ? (
             <p className="text-[13px] text-fg-muted" data-testid="readiness-last-mock">
               {t('dash.hero.lastMock', {
@@ -153,16 +129,16 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
       </div>
 
       <p className="sr-only">
-        {t('a11y.chartDescription', { description: `${outOfText}. ${statusText}. ${neededText}.` })}
+        {t('a11y.chartDescription', { description: `${chanceText} ${chanceLabel}. ${expectedText}.` })}
       </p>
       <p
         className="sr-only"
         role="progressbar"
-        aria-label={t('a11y.progressBar', { percent: Math.round(fraction * 100) })}
+        aria-label={chanceLabel}
         aria-valuemin={0}
-        aria-valuemax={outOf}
-        aria-valuenow={score}
-        aria-valuetext={outOfText}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(shown * 100)}
+        aria-valuetext={`${chanceText} ${chanceLabel}`}
       />
     </section>
   );

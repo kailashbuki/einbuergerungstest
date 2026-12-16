@@ -434,5 +434,7 @@
   "dash.streak.best.one": "Beste: {count} Tag",
   "worlds.subtitle.one": "{cleared} von {total} Level geschafft",
   "session.title.due": "Wiederholen",
-  "drill.size.short": "pro Übung"
+  "drill.size.short": "pro Übung",
+  "dash.hero.chance": "Chance zu bestehen",
+  "dash.hero.expected": "Etwa {score} von {total} richtig · {mark} nötig"
 }

@@ -103,7 +103,6 @@ beforeEach(async () => {
 const STATE: StateCode = 'BW';
 const NOW = new Date(2026, 8, 24, 12, 0, 0).getTime();
 const DAY = 86_400_000;
-const EN = 'en-US';
 
 function progressEntry(over: Partial<QuestionProgress>): QuestionProgress {
   return {
@@ -250,13 +249,13 @@ describe('Dashboard with seeded progress', () => {
     const expected = readinessScore(STATE, progress);
     renderDashboard();
 
+    const percent = Math.round(Math.min(0.99, Math.max(0.01, expected.passChance)) * 100);
     const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuenow', String(expected.score));
-    expect(bar).toHaveAttribute('aria-valuemax', String(expected.outOf));
-    const scoreText = new Intl.NumberFormat(EN, { maximumFractionDigits: 1 }).format(expected.score);
-    expect(screen.getByText(scoreText)).toBeInTheDocument();
-    // The band is the page title, so the pill under the score only says what passing takes.
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${expected.passMark} needed$`));
+    expect(bar).toHaveAttribute('aria-valuenow', String(percent));
+    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(`${percent}%`);
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(
+      `About ${Math.round(expected.score)} of 33 right · ${expected.passMark} needed`,
+    );
   });
 
   it('titles the page with the readiness band, then the Bundesland and how many have been seen', () => {
@@ -413,7 +412,7 @@ describe('Dashboard with seeded progress', () => {
 
     // readiness, streak, mock trend. The question rows are text, not a chart.
     expect(all.length).toBeGreaterThanOrEqual(3);
-    expect(all.some((text) => text.includes(`${PASS_MARK} needed`))).toBe(true);
+    expect(all.some((text) => text.includes(`${PASS_MARK} needed`) && text.includes('chance to pass'))).toBe(true);
     expect(all.some((text) => text.includes('Practised today'))).toBe(true);
     expect(container.querySelectorAll('svg[aria-hidden="true"]').length).toBeGreaterThan(0);
   });
@@ -441,9 +440,10 @@ describe('Dashboard and existing users’ stored data', () => {
     expect(Object.keys(before.progress)).toHaveLength(60);
 
     renderDashboard();
+    const { passChance } = readinessScore(STATE, before.progress);
     expect(screen.getByRole('progressbar')).toHaveAttribute(
       'aria-valuenow',
-      String(readinessScore(STATE, before.progress).score),
+      String(Math.round(Math.min(0.99, Math.max(0.01, passChance)) * 100)),
     );
     fireEvent.click(screen.getByRole('link', { name: /Review due questions/ }));
 

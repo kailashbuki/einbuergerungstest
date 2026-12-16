@@ -434,5 +434,7 @@
   "dash.streak.best.one": "Record : {count} jour",
   "worlds.subtitle.one": "{cleared} sur {total} niveau réussi",
   "session.title.due": "Révision",
-  "drill.size.short": "par série"
+  "drill.size.short": "par série",
+  "dash.hero.chance": "de chances de réussir",
+  "dash.hero.expected": "Environ {score} sur {total} justes · {mark} requises"
 }

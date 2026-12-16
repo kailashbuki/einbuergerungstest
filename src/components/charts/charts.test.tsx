@@ -62,36 +62,38 @@ describe('ReadinessCard', () => {
     return renderChart(<ReadinessCard readiness={borderline} sessionsToReady={4} lastMock={mock(25)} {...over} />);
   }
 
-  it('shows the score to one decimal, never rounded up across the pass mark', () => {
-    renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
-    expect(screen.getByText('16.6')).toBeInTheDocument();
-    expect(screen.queryByText('17')).toBeNull();
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(/^17 needed$/);
-  });
-
-  it('colours the pill green only in the ready bands, and says "Would pass" only to screen readers there', () => {
-    // The band itself is the Dashboard's title; the pill shows only the pass mark.
-    const { unmount } = renderCard({ readiness: { ...borderline, score: 23, band: 'ready' } });
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${PASS_MARK} needed$`));
-    expect(screen.getByTestId('readiness-pill').className).toContain('text-correct');
-    expect(screen.getByText(/^Chart: .*Would pass/)).toHaveClass('sr-only');
+  it('leads with the chance to pass, never 0% or 100%', () => {
+    const { unmount } = renderCard({ readiness: { ...borderline, passChance: 0.8361 } });
+    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^84%\s*chance to pass$/);
     unmount();
-    renderCard();
-    expect(screen.getByTestId('readiness-pill')).toHaveTextContent(new RegExp(`^${PASS_MARK} needed$`));
-    expect(screen.getByText(/^Chart: .*Borderline/)).toHaveClass('sr-only');
-    expect(screen.queryByText(/Would pass/)).toBeNull();
-    expect(screen.getByTestId('readiness-pill').className).not.toContain('text-correct');
+    const second = renderCard({ readiness: { ...borderline, passChance: 0.9996 } });
+    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^99%/);
+    second.unmount();
+    renderCard({ readiness: { ...borderline, passChance: 0.0001 } });
+    expect(screen.getByTestId('readiness-chance')).toHaveTextContent(/^1%/);
   });
 
-  it('fills the ring by the score’s share of 33, and draws no arc at zero', () => {
-    const { unmount } = renderCard();
+  it('gives the score in whole questions, never rounded up onto the pass mark', () => {
+    const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 16 of 33 right · 17 needed$/);
+    expect(screen.queryByText(/16\.6/)).toBeNull();
+    unmount();
+    renderCard({ readiness: { ...borderline, score: 30.6, band: 'solid' } });
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 31 of 33 right/);
+  });
+
+  it('fills the ring by the chance to pass, green only in the ready bands, and draws no arc at zero', () => {
     const C = 2 * Math.PI * 37.5;
-    expect(screen.getByTestId('readiness-arc').getAttribute('stroke-dasharray')).toBe(
-      `${((C * 19.4) / 33).toFixed(1)} ${C.toFixed(1)}`,
-    );
+    const { unmount } = renderCard({ readiness: { ...borderline, passChance: 0.5 } });
+    const arc = screen.getByTestId('readiness-arc');
+    expect(arc.getAttribute('stroke-dasharray')).toBe(`${(C * 0.5).toFixed(1)} ${C.toFixed(1)}`);
+    expect(arc).toHaveClass('stroke-accent');
     expect(screen.getByTestId('readiness-ring')).toHaveAttribute('aria-hidden', 'true');
     unmount();
-    renderCard({ readiness: { ...borderline, score: 0, band: 'notReady' } });
+    const ready = renderCard({ readiness: { ...borderline, score: 23, band: 'ready', passChance: 0.97 } });
+    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
+    ready.unmount();
+    renderCard({ readiness: { ...borderline, passChance: 0 } });
     expect(screen.queryByTestId('readiness-arc')).toBeNull();
   });
 
@@ -118,14 +120,14 @@ describe('ReadinessCard', () => {
   });
 
   it('exposes a progressbar and a text alternative carrying the same conclusion', () => {
-    renderCard();
-    const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuemax', '33');
-    expect(bar).toHaveAttribute('aria-valuenow', '19.4');
+    renderCard({ readiness: { ...borderline, passChance: 0.6234 } });
+    const bar = screen.getByRole('progressbar', { name: 'chance to pass' });
+    expect(bar).toHaveAttribute('aria-valuemax', '100');
+    expect(bar).toHaveAttribute('aria-valuenow', '62');
+    expect(bar).toHaveAttribute('aria-valuetext', '62% chance to pass');
     const [description] = chartDescriptions();
-    expect(description).toContain('19.4 of 33');
-    expect(description).toContain(`${PASS_MARK} needed`);
-    expect(description).toContain('Borderline');
+    expect(description).toContain('62% chance to pass');
+    expect(description).toContain(`About 19 of 33 right · ${PASS_MARK} needed`);
   });
 });
 

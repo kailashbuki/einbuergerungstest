@@ -434,5 +434,7 @@
   "dash.streak.best.one": "Best: {count} day",
   "worlds.subtitle.one": "{cleared} of {total} level cleared",
   "session.title.due": "Review",
-  "drill.size.short": "per drill"
+  "drill.size.short": "per drill",
+  "dash.hero.chance": "chance to pass",
+  "dash.hero.expected": "About {score} of {total} right · {mark} needed"
 }

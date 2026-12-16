@@ -79,8 +79,7 @@ function round2(value: number): number {
 export function questionProbability(progress: QuestionProgress | undefined): number {
   if (progress === undefined || progress.seen === 0) return BUCKET_PROBABILITY.new;
   const base = BUCKET_PROBABILITY[masteryOf(progress)];
-  const smoothed =
-    (progress.correct + HISTORY_PSEUDO_COUNT * base) / (progress.seen + HISTORY_PSEUDO_COUNT);
+  const smoothed = (progress.correct + HISTORY_PSEUDO_COUNT * base) / (progress.seen + HISTORY_PSEUDO_COUNT);
   const blended = (1 - HISTORY_WEIGHT) * base + HISTORY_WEIGHT * smoothed;
   return clamp(blended, MIN_PROBABILITY, MAX_PROBABILITY);
 }
@@ -126,6 +125,54 @@ export interface Readiness {
   readonly stateComponent: number;
   /** 0–1. Reaches 1 when every active-deck question has been answered at least twice. */
   readonly confidence: number;
+  /**
+   * 0–1: the chance of at least `PASS_MARK` right on a real paper, i.e. 30
+   * federal and 3 state questions drawn at random, each answered right with
+   * its own `questionProbability`. Rounded to 4dp.
+   */
+  readonly passChance: number;
+}
+
+/**
+ * How many are right when `draw` of these questions are picked at random
+ * (without replacement) and each is answered right with its own probability.
+ * Index = number right, 0…draw.
+ *
+ * Exact, not sampled: `f[j][s]` sums, over every subset of `j` questions seen
+ * so far, the chance that `s` of them are right. Each row of `f[draw]` adds up
+ * to the number of such subsets, so dividing by the row total gives the
+ * distribution for a uniformly drawn paper. 300 × 30 × 30 steps at most.
+ */
+export function drawnCorrectDistribution(probabilities: readonly number[], draw: number): number[] {
+  const k = Math.min(draw, probabilities.length);
+  const f: number[][] = Array.from({ length: k + 1 }, () => new Array<number>(k + 1).fill(0));
+  f[0]![0] = 1;
+  probabilities.forEach((p, i) => {
+    for (let j = Math.min(i, k - 1); j >= 0; j -= 1) {
+      const row = f[j]!;
+      const next = f[j + 1]!;
+      for (let right = j; right >= 0; right -= 1) {
+        const v = row[right]!;
+        if (v === 0) continue;
+        next[right + 1]! += v * p;
+        next[right]! += v * (1 - p);
+      }
+    }
+  });
+  const last = f[k]!;
+  const total = last.reduce((sum, v) => sum + v, 0);
+  return total === 0 ? last : last.map((v) => v / total);
+}
+
+/** Chance of at least `mark` right from two independent draws. */
+export function chanceAtLeast(a: readonly number[], b: readonly number[], mark: number): number {
+  let chance = 0;
+  a.forEach((pa, i) => {
+    b.forEach((pb, j) => {
+      if (i + j >= mark) chance += pa * pb;
+    });
+  });
+  return clamp(chance, 0, 1);
 }
 
 /**
@@ -153,6 +200,12 @@ export function readinessScore(state: StateCode, progress: ProgressMap): Readine
   const federalComponent = meanProbability(federalQuestions(), progress) * FEDERAL_WEIGHT;
   const stateComponent = meanProbability(stateQuestions(state), progress) * STATE_WEIGHT;
   const score = clamp(round2(federalComponent + stateComponent), 0, OUT_OF);
+  const probabilities = (questions: readonly Question[]) => questions.map((q) => questionProbability(progress[q.id]));
+  const passChance = chanceAtLeast(
+    drawnCorrectDistribution(probabilities(federalQuestions()), FEDERAL_WEIGHT),
+    drawnCorrectDistribution(probabilities(stateQuestions(state)), STATE_WEIGHT),
+    PASS_MARK,
+  );
   return {
     score,
     outOf: OUT_OF,
@@ -161,6 +214,7 @@ export function readinessScore(state: StateCode, progress: ProgressMap): Readine
     federalComponent: round2(federalComponent),
     stateComponent: round2(stateComponent),
     confidence: round2(confidenceOf(activeDeck(state), progress)),
+    passChance: Math.round(passChance * 10_000) / 10_000,
   };
 }
 

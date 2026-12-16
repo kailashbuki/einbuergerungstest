@@ -8,6 +8,8 @@ import {
   PASS_MARK,
   READY_SCORE,
   bandFor,
+  chanceAtLeast,
+  drawnCorrectDistribution,
   estimatedSessionsToReady,
   pointsPerQuestion,
   pointsToGain,
@@ -133,10 +135,7 @@ describe('readinessScore', () => {
   });
 
   it('changes with the selected state while federal progress stays put', () => {
-    const progress = mapFor(
-      [...FEDERAL_IDS, ...stateQuestions('BY').map((q) => q.id)],
-      mastered(),
-    );
+    const progress = mapFor([...FEDERAL_IDS, ...stateQuestions('BY').map((q) => q.id)], mastered());
     const bavaria = readinessScore('BY', progress);
     const baden = readinessScore('BW', progress);
 
@@ -217,7 +216,13 @@ describe('points to gain', () => {
   it('adds up, over the whole cold deck, to exactly the gap between 8.25 and a fully mastered score', () => {
     const deck = activeDeck('BW');
     const fromCold = pointsToGain(deck, {});
-    const target = readinessScore('BW', mapFor(deck.map((q) => q.id), mastered())).score;
+    const target = readinessScore(
+      'BW',
+      mapFor(
+        deck.map((q) => q.id),
+        mastered(),
+      ),
+    ).score;
     expect(fromCold).toBeCloseTo(target - readinessScore('BW', {}).score, 1);
   });
 
@@ -230,5 +235,70 @@ describe('points to gain', () => {
   it('counts a question once even if it is passed twice', () => {
     const [q] = federalQuestions();
     expect(pointsToGain([q!, q!], {})).toBeCloseTo(questionGain(q!, {}), 10);
+  });
+});
+
+describe('pass chance', () => {
+  const close = (actual: readonly number[], expected: readonly number[]) =>
+    actual.forEach((v, i) => expect(v).toBeCloseTo(expected[i]!, 10));
+
+  it('is the binomial when every question is equally likely', () => {
+    close(drawnCorrectDistribution(new Array(10).fill(0.5), 3), [1 / 8, 3 / 8, 3 / 8, 1 / 8]);
+  });
+
+  it('draws without replacement: which questions come up matters', () => {
+    // Two known, two not; a paper of two. Both known in 1 of 6 papers.
+    close(drawnCorrectDistribution([1, 1, 0, 0], 2), [1 / 6, 4 / 6, 1 / 6]);
+    close(drawnCorrectDistribution([1, 0], 1), [0.5, 0.5]);
+  });
+
+  it('adds up to one on a full-size pool', () => {
+    const probs = FEDERAL_IDS.map((_, i) => (i % 7) / 7);
+    const dist = drawnCorrectDistribution(probs, 30);
+    expect(dist).toHaveLength(31);
+    expect(dist.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 10);
+  });
+
+  it('counts exactly the pass mark as a pass', () => {
+    // Two coin flips: at least one right 3 in 4, both right 1 in 4.
+    expect(chanceAtLeast([0.5, 0.5], [0.5, 0.5], 1)).toBeCloseTo(0.75, 10);
+    expect(chanceAtLeast([0.5, 0.5], [0.5, 0.5], 2)).toBeCloseTo(0.25, 10);
+    expect(chanceAtLeast([0.5, 0.5], [0.5, 0.5], 0)).toBeCloseTo(1, 10);
+  });
+
+  it('counts the three Bundesland questions on the paper', () => {
+    const half = mapFor(FEDERAL_IDS.slice(0, 150), mastered());
+    const withState = {
+      ...half,
+      ...mapFor(
+        stateQuestions('BW').map((q) => q.id),
+        mastered(),
+      ),
+    };
+    expect(readinessScore('BW', withState).passChance).toBeGreaterThan(readinessScore('BW', half).passChance + 0.05);
+  });
+
+  it('is next to nothing for a blind guesser, and near certain once everything is mastered', () => {
+    expect(readinessScore('BW', {}).passChance).toBeLessThan(0.005);
+    const all = mapFor(
+      activeDeck('BW').map((q) => q.id),
+      mastered(),
+    );
+    expect(readinessScore('BW', all).passChance).toBeGreaterThan(0.99);
+    expect(readinessScore('BW', all).passChance).toBeLessThanOrEqual(1);
+  });
+
+  it('sits near even odds when the predicted score sits on the pass mark, and only rises with mastery', () => {
+    let previous = -1;
+    let nearMark: number | null = null;
+    for (let n = 0; n <= FEDERAL_IDS.length; n += 10) {
+      const r = readinessScore('BW', mapFor(FEDERAL_IDS.slice(0, n), mastered()));
+      expect(r.passChance).toBeGreaterThanOrEqual(previous);
+      previous = r.passChance;
+      if (nearMark === null && r.score >= PASS_MARK - 0.5) nearMark = r.passChance;
+    }
+    expect(nearMark).not.toBeNull();
+    expect(nearMark!).toBeGreaterThan(0.3);
+    expect(nearMark!).toBeLessThan(0.7);
   });
 });
