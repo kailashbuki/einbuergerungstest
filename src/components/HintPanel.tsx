@@ -61,7 +61,7 @@ export function HintPanel({
         onHint();
       }}
       disabled={disabled}
-      className="-my-2 inline-flex min-h-touch items-center font-semibold text-accent disabled:opacity-50"
+      className="mt-1 inline-flex min-h-[40px] items-center rounded-lg bg-accent px-3.5 text-sm font-semibold text-accent-fg disabled:opacity-50"
     >
       {t('hint.reveal', { current: hintsUsed + 1, total: MAX_HINTS })}
     </button>
@@ -91,9 +91,10 @@ export function HintPanel({
       <div className="min-w-0 flex-1 space-y-1.5">
         {/* The warning has to precede the first hint: after the tap the damage is done. */}
         {hintsUsed === 0 ? (
-          <p>
-            <span className="text-fg-muted">{t('hint.noMastery')}</span> {next}
-          </p>
+          <>
+            <p className="text-fg-muted">{t('hint.noMastery')}</p>
+            <div>{next}</div>
+          </>
         ) : null}
 
         {/* aria-live, and present before it fills, so each step is announced without moving focus. */}

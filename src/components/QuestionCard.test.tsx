@@ -380,35 +380,52 @@ describe('drill tools', () => {
     expect(next).toBe(1);
   });
 
-  it('opens the hint warning from the tool, then stops toggling once a hint is used', async () => {
+  it('opens the warning on the first tap of Hint, and gives the next hint on every tap after', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
     const user = userEvent.setup();
-    const view = render(
-      createElement(I18nProvider, {
-        initialLocale: 'en',
-        children: <QuestionCard question={prose} hintsUsed={0} onHint={() => undefined} onAnswer={() => undefined} />,
-      }),
-    );
+    function Stateful(): ReactNode {
+      const [used, setUsed] = useState(0);
+      return (
+        <QuestionCard question={prose!} hintsUsed={used} onHint={() => setUsed((n) => n + 1)} onAnswer={() => undefined} />
+      );
+    }
+    renderCard(<Stateful />);
     const tool = screen.getByRole('button', { name: 'Hint' });
-    expect(tool).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText(/will not count as mastered/)).toBeNull();
-    await user.click(tool);
-    expect(tool).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(/will not count as mastered/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show hint 1 of 3' })).toBeInTheDocument();
 
-    view.rerender(
-      createElement(I18nProvider, {
-        initialLocale: 'en',
-        children: <QuestionCard question={prose} hintsUsed={1} onHint={() => undefined} onAnswer={() => undefined} />,
-      }),
-    );
-    expect(tool).not.toHaveAttribute('aria-expanded');
+    await user.click(tool);
+    expect(screen.getByText(/will not count as mastered/)).toBeInTheDocument();
+    expect(screen.queryByTestId('hint-step-1')).toBeNull();
+
+    // The second tap is a hint, not a close.
+    await user.click(tool);
+    expect(screen.getByTestId('hint-step-1')).toBeInTheDocument();
+    expect(screen.queryByText(/will not count as mastered/)).toBeNull();
+
+    await user.click(tool);
+    expect(screen.getByTestId('hint-eliminated')).toBeInTheDocument();
+    await user.click(tool);
     expect(tool).toHaveAttribute('aria-disabled', 'true');
     await user.click(tool);
-    expect(screen.getByTestId('hint-text')).toBeInTheDocument();
+    expect(screen.getByTestId('hint-step-1')).toBeInTheDocument();
+  });
+
+  it('gives no hint from the tool once the question is answered', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    const user = userEvent.setup();
+    let hints = 0;
+    renderCard(
+      <QuestionCard question={prose} answered chosen={prose.solution} hintsUsed={0} onHint={() => (hints += 1)} onAnswer={() => undefined} />,
+    );
+    const tool = screen.getByRole('button', { name: 'Hint' });
+    expect(tool).toHaveAttribute('aria-disabled', 'true');
+    await user.click(tool);
+    await user.click(tool);
+    expect(hints).toBe(0);
   });
 
   it('moves focus into the hint panel when the last hint removes its button', async () => {

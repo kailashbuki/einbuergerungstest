@@ -420,13 +420,15 @@ export function QuestionCard({
           {hintsEnabled ? (
             <ToolButton
               label={t('hint.button')}
-              // Once a hint is used it stays on screen: it cannot be un-seen, so
-              // the tool stops being a toggle.
-              expanded={hintsUsed === 0 ? hintOpen : undefined}
-              lockedOn={hintsUsed > 0}
+              // First tap opens the panel with the warning; every further tap is
+              // the next hint, as people expect from a Hint button. A hint cannot
+              // be un-seen, so the tool never closes the panel.
+              lockedOn={hintOpen}
+              disabledLook={hintsUsed >= MAX_HINTS || answered}
               badge={lifetimeHints > 0 ? lifetimeHints : undefined}
               onClick={() => {
-                if (hintsUsed === 0) setHintOpenFor(hintOpen ? null : question.id);
+                if (!hintOpen) setHintOpenFor(question.id);
+                else if (hintsUsed < MAX_HINTS && !answered) onHint?.();
               }}
             >
               <BulbIcon />
@@ -555,6 +557,7 @@ function ToolButton({
   pressed,
   expanded,
   lockedOn = false,
+  disabledLook = false,
   badge,
   buttonRef,
   onClick,
@@ -567,6 +570,8 @@ function ToolButton({
   readonly expanded?: boolean | undefined;
   /** Shown as on, but no longer a toggle. */
   readonly lockedOn?: boolean;
+  /** Nothing more to give (all hints used, or answered). */
+  readonly disabledLook?: boolean;
   /** A small count on the icon, e.g. hints used on this question before. */
   readonly badge?: number | undefined;
   readonly buttonRef?: Ref<HTMLButtonElement>;
@@ -583,7 +588,7 @@ function ToolButton({
       aria-label={ariaLabel}
       aria-pressed={pressed}
       aria-expanded={expanded}
-      aria-disabled={lockedOn ? true : undefined}
+      aria-disabled={disabledLook ? true : undefined}
       className={[
         'relative flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-accent transition-colors',
         on ? 'bg-accent-soft ring-[1.5px] ring-inset ring-accent' : 'bg-surface-raised',
