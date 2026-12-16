@@ -68,10 +68,10 @@ export function AnswerButton({
 }: AnswerButtonProps): ReactNode {
   const { t } = useT();
   const letter = optionKey.toUpperCase();
-  // Once answered, an option that is neither right nor chosen is dimmed and
-  // loses its translation: the eye goes to the two that matter.
+  // Every option keeps its translation, dimmed ones too: after answering, the
+  // wrong options' meanings are part of what there is to learn.
   const sub =
-    visual !== 'muted' && translated !== null && translationLocale !== null
+    translated !== null && translationLocale !== null
       ? { text: translated, locale: translationLocale }
       : null;
   const showTranslation = sub !== null;

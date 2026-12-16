@@ -470,14 +470,15 @@ describe('after answering', () => {
   }
   const row = (key: OptionKey): HTMLElement => document.querySelector(`[data-option="${key}"]`) as HTMLElement;
 
-  it('dims the other options and drops their translation; "your answer" rides on the translation line', async () => {
+  it('dims the other options but keeps every translation; "your answer" rides on the translation line', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     const { wrong, others } = await answeredCard('fr');
     await waitFor(() => expect(row(prose.solution).querySelector('[data-translation-locale="fr"]')).not.toBeNull());
     for (const key of others) {
       expect(row(key)).toHaveAttribute('data-visual', 'muted');
-      expect(row(key).querySelector('[data-translation-locale]')).toBeNull();
+      // The wrong options' meanings are worth reading too.
+      expect(row(key).querySelector('[data-translation-locale="fr"]')).not.toBeNull();
     }
     const sub = within(row(wrong)).getByTestId('answer-sub');
     expect(sub.querySelector('[data-translation-locale="fr"]')).not.toBeNull();
