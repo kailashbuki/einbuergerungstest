@@ -51,11 +51,12 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
 
   const fraction = clampFraction(passChance);
   const outlookText = t(`dash.outlook.${outlookFor(passChance)}`);
-  const expectedText = t('dash.hero.expected', {
+  const rightText = t('dash.hero.right', {
     score: formatNumber(wholeScore(score, passMark)),
     total: formatNumber(outOf),
-    mark: formatNumber(passMark),
   });
+  const neededText = t('dash.hero.needed', { mark: formatNumber(passMark) });
+  const expectedText = `${rightText} · ${neededText}`;
 
   const toReadyText =
     sessionsToReady !== null
@@ -97,8 +98,9 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
 
         <div className="min-w-0">
           <p className="text-[17px] font-semibold leading-snug tabular-nums text-fg" data-testid="readiness-expected">
-            {expectedText}
+            {rightText}
           </p>
+          <p className="text-[15px] text-fg">{neededText}</p>
           <p className="mt-0.5 text-[13px] text-fg-muted">{toReadyText}</p>
           {lastMock !== undefined ? (
             <p className="text-[13px] text-fg-muted" data-testid="readiness-last-mock">

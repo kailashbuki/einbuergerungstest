@@ -251,9 +251,9 @@ describe('Dashboard with seeded progress', () => {
 
     // No percentage anywhere: the chance is a label in the title, not a figure.
     expect(screen.getByRole('region', { name: 'Predicted score' }).textContent).not.toMatch(/%/);
-    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(
-      `About ${Math.round(expected.score)} of 33 right · ${expected.passMark} needed`,
-    );
+    const expectedLine = screen.getByTestId('readiness-expected');
+    expect(expectedLine).toHaveTextContent(`About ${Math.round(expected.score)} of 33 right`);
+    expect(expectedLine.nextElementSibling).toHaveTextContent(`${expected.passMark} needed`);
   });
 
   it('titles the page with the pass outlook in words, then the Bundesland and how many have been seen', () => {

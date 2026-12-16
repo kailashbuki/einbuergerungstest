@@ -430,10 +430,10 @@
   "worlds.subtitle.one": "{cleared} von {total} Level geschafft",
   "session.title.due": "Wiederholen",
   "drill.size.short": "pro Übung",
-  "dash.hero.expected": "Etwa {score} von {total} richtig · {mark} nötig",
   "dash.outlook.veryLikely": "Sehr wahrscheinlich bestanden",
   "dash.outlook.likely": "Wahrscheinlich bestanden",
   "dash.outlook.tossUp": "Könnte knapp werden",
   "dash.outlook.unlikely": "Eher nicht bestanden",
-  "dash.outlook.notYet": "Noch nicht bereit"
+  "dash.outlook.notYet": "Noch nicht bereit",
+  "dash.hero.right": "Etwa {score} von {total} richtig"
 }

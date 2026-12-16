@@ -69,7 +69,9 @@ describe('ReadinessCard', () => {
 
   it('gives the score in whole questions, never rounded up onto the pass mark', () => {
     const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
-    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 16 of 33 right · 17 needed$/);
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 16 of 33 right$/);
+    // The pass mark on its own line, so it never wraps mid-phrase.
+    expect(screen.getByTestId('readiness-expected').nextElementSibling).toHaveTextContent(/^17 needed$/);
     expect(screen.queryByText(/16\.6/)).toBeNull();
     unmount();
     renderCard({ readiness: { ...borderline, score: 30.6, band: 'solid' } });

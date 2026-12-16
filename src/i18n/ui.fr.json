@@ -430,10 +430,10 @@
   "worlds.subtitle.one": "{cleared} sur {total} niveau réussi",
   "session.title.due": "Révision",
   "drill.size.short": "par série",
-  "dash.hero.expected": "Environ {score} sur {total} justes · {mark} requises",
   "dash.outlook.veryLikely": "Réussite très probable",
   "dash.outlook.likely": "Réussite probable",
   "dash.outlook.tossUp": "Ça peut se jouer à peu",
   "dash.outlook.unlikely": "Réussite peu probable",
-  "dash.outlook.notYet": "Pas encore prêt"
+  "dash.outlook.notYet": "Pas encore prêt",
+  "dash.hero.right": "Environ {score} sur {total} justes"
 }

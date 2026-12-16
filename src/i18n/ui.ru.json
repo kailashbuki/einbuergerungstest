@@ -430,10 +430,10 @@
   "worlds.subtitle.one": "Пройдено уровней: {cleared} из {total}",
   "session.title.due": "Повторение",
   "drill.size.short": "за раз",
-  "dash.hero.expected": "Примерно {score} из {total} верно · нужно {mark}",
   "dash.outlook.veryLikely": "Почти наверняка сдадите",
   "dash.outlook.likely": "Скорее всего сдадите",
   "dash.outlook.tossUp": "Шансы примерно равны",
   "dash.outlook.unlikely": "Скорее не сдадите",
-  "dash.outlook.notYet": "Пока не готовы"
+  "dash.outlook.notYet": "Пока не готовы",
+  "dash.hero.right": "Примерно {score} из {total} верно"
 }
