@@ -628,3 +628,41 @@ describe('the session bar', () => {
     expect(screen.getByTestId('session-tally')).toHaveTextContent('1 missed');
   });
 });
+
+describe('mastered questions in a level', () => {
+  it('open straight on the question, with no reversal card first', async () => {
+    const level = firstLevel();
+    const questions = questionsOf(level);
+    const now = Date.now();
+    useAppStore.setState({
+      progress: Object.fromEntries(
+        questions.map((q) => [
+          q.id,
+          {
+            seen: 2,
+            correct: 2,
+            wrong: 0,
+            consecutiveCorrect: 2,
+            hintsUsed: 0,
+            lastSeen: now,
+            ease: 2.5,
+            dueAt: now + 86_400_000,
+            flagged: false,
+            note: '',
+            updatedAt: now,
+          },
+        ]),
+      ),
+    });
+    renderLevel(level.id);
+    // Whichever question comes first, its four options are on screen as answers.
+    await waitFor(() => {
+      const shown = questions.find((q) => screen.queryByText(q.question) !== null);
+      expect(shown).toBeDefined();
+      for (const key of ['a', 'b', 'c', 'd'] as const) {
+        expect(screen.getByText(shown!.options[key]).closest('button')).not.toBeNull();
+      }
+    });
+    expect(screen.queryByText('Which question does this fact answer?')).toBeNull();
+  });
+});

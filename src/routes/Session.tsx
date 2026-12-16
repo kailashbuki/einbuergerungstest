@@ -18,9 +18,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { FeynmanCard } from '@/components/FeynmanCard';
 import { FlagButton } from '@/components/FlagButton';
-import { QuestionCard, useQuestionTranslations } from '@/components/QuestionCard';
+import { QuestionCard } from '@/components/QuestionCard';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LeaveConfirm } from '@/components/LeaveConfirm';
@@ -205,8 +204,6 @@ export default function Session(): ReactNode {
 
   const hydrated = useHydrated();
   const activeState = useActiveState();
-  const progress = useProgress();
-
   const mode = levelId !== undefined ? 'learn' : 'drill';
 
   const level: Level | undefined =
@@ -426,24 +423,6 @@ export default function Session(): ReactNode {
     else state.pause();
   }, []);
 
-  /* ───────────────── Feynman reversal for mastered questions ─────────────── */
-  // A retention check, not a graded answer: the reversal runs *before* the real
-  // question, and the real question still produces the only `answer()` call.
-  const [reversalDone, setReversalDone] = useState<readonly number[]>([]);
-  const { locale: translationLocale, translations } = useQuestionTranslations();
-
-  const showReversal =
-    mode === 'learn' &&
-    slot !== undefined &&
-    !slot.answered &&
-    !slot.requeue &&
-    !reversalDone.includes(index) &&
-    masteryOf(progress[slot.questionId]) === 'mastered';
-
-  const dismissReversal = useCallback(() => {
-    setReversalDone((done) => (done.includes(index) ? done : [...done, index]));
-  }, [index]);
-
   /* ─────────────────────────── quit / pause ─────────────────────────────── */
 
   const [confirmQuit, setConfirmQuit] = useState(false);
@@ -508,7 +487,6 @@ export default function Session(): ReactNode {
         level={level}
         onAgain={() => {
           committedRef.current = false;
-          setReversalDone([]);
           setReplay((n) => n + 1);
         }}
       />
@@ -572,7 +550,7 @@ export default function Session(): ReactNode {
                 <path d="M9 6v12M15 6v12" />
               </IconTextButton>
             ) : null}
-            {!paused && !showReversal ? <FlagButton questionId={question.id} /> : null}
+            {!paused ? <FlagButton questionId={question.id} /> : null}
           </span>
         </div>
 
@@ -640,14 +618,6 @@ export default function Session(): ReactNode {
           <p className="text-fg-muted">{t('q.progress', { current, total })}</p>
           <Button onClick={onPauseToggle}>{t('session.resume')}</Button>
         </section>
-      ) : showReversal ? (
-        <FeynmanCard
-          key={`reversal-${index}`}
-          question={question}
-          translation={translations === null ? undefined : translations[question.id]}
-          translationLocale={translationLocale}
-          onSelfAssess={dismissReversal}
-        />
       ) : (
         <QuestionCard
           // Remounting per slot resets the card's own local state (explanation
