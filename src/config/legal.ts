@@ -10,7 +10,7 @@
 export const LEGAL = {
   name: 'Kailash Budhathoki' as string | null,
   /** Street and number, postcode and town, country: one line each. */
-  address: null as readonly string[] | null,
+  address: ['Aixerstr. 7', '72072 Tübingen', 'Deutschland'] as readonly string[] | null,
   email: 'kailash.buki@gmail.com',
   donate: 'https://paypal.me/kailashbuki',
   /** When the privacy policy below was last changed. */
