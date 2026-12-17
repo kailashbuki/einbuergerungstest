@@ -406,5 +406,6 @@
   "dash.streak.mockDays": "Bu günlerin {count} gününde deneme sınavı",
   "dash.readiness.question": "Bugün sınava girsen geçer miydin?",
   "dash.mocks.title": "Deneme sınavları",
-  "dash.mocks.scale": "{total} üzerinden puan, geçme notu {mark}"
+  "dash.mocks.scale": "{total} üzerinden puan, geçme notu {mark}",
+  "about.analytics": "Ziyaretler GoatCounter ile çerez kullanılmadan anonim olarak sayılır: görüntülenen ekran, geldiğiniz site, ülke, tarayıcı ve ekran boyutu. Cevaplarınız ve ilerlemeniz asla gönderilmez. İzlenmemeyi isteyen tarayıcılar sayılmaz."
 }

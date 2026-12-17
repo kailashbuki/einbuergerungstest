@@ -1,6 +1,7 @@
 import { lazy, Suspense, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
-import { BASE_PATH } from '@/config/paths';
+import { BASE_PATH, isNative } from '@/config/paths';
+import { countView } from '@/lib/analytics';
 import { I18nContext, I18nProvider, useT } from '@/i18n/useT';
 import { detectUiLocale } from '@/i18n/index';
 import { Layout } from '@/components/Layout';
@@ -98,7 +99,20 @@ router.subscribe((state) => {
   if (pathname === lastPathname) return;
   lastPathname = pathname;
   applyUpdateIfSafe(pathname);
+  countView(pathname, analyticsEnv());
 });
+
+// Anonymous visit counts, live site only; see `lib/analytics.ts` for exactly what is sent.
+function analyticsEnv() {
+  return {
+    production: import.meta.env.PROD,
+    native: isNative,
+    hostname: window.location.hostname,
+    doNotTrack: navigator.doNotTrack,
+    globalPrivacyControl: (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl,
+  };
+}
+countView(router.state.location.pathname, analyticsEnv());
 
 /** Router-relative pathname, live. For chrome rendered outside the route tree. */
 function useRouterPathname(): string {

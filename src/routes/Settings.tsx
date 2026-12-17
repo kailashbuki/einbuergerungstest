@@ -289,6 +289,7 @@ export default function Settings() {
         <div className="space-y-2 rounded-xl bg-surface-raised p-4 text-sm text-fg-muted">
           <p data-testid="about-disclaimer">{t('about.disclaimer')}</p>
           <p data-testid="about-source">{t('about.source')}</p>
+          <p data-testid="about-analytics">{t('about.analytics')}</p>
         </div>
       </Section>
 

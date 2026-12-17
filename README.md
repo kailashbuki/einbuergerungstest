@@ -234,6 +234,17 @@ merge is commutative and idempotent, with property tests asserting both. See
 `src/lib/sync/merge.ts` and its tests, which include two-device divergence cases
 proving no progress is ever lost.
 
+## Visitor analytics
+
+The live site counts visits anonymously with [GoatCounter](https://www.goatcounter.com)
+(dashboard: https://einbt.goatcounter.com). `src/lib/analytics.ts` sends, per
+screen, only the screen's path (ids replaced, query dropped), on the first screen
+the referring site's origin, and the screen size; GoatCounter adds country and
+browser from the request. No cookies or local storage, no third-party script,
+nothing about answers or progress. It counts only on `einbt.de`, in production,
+outside the native app, and not when the browser sends Global Privacy Control
+or Do Not Track. Settings → About says the same to users.
+
 ## Testing
 
 ```bash

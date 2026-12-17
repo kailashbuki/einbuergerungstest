@@ -418,5 +418,6 @@
   "dash.streak.mockDays.one": "Examen blanc {count} de ces jours",
   "dash.readiness.question": "Réussirais-tu aujourd’hui ?",
   "dash.mocks.title": "Examens blancs",
-  "dash.mocks.scale": "Score sur {total}, seuil de réussite {mark}"
+  "dash.mocks.scale": "Score sur {total}, seuil de réussite {mark}",
+  "about.analytics": "Les visites sont comptées de façon anonyme avec GoatCounter, sans cookies : l’écran consulté, le site d’où vous venez, le pays, le navigateur et la taille de l’écran. Vos réponses et votre progression ne sont jamais envoyées. Les navigateurs qui refusent le suivi ne sont pas comptés."
 }

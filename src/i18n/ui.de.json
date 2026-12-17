@@ -418,5 +418,6 @@
   "dash.streak.mockDays.one": "Probeprüfung an {count} dieser Tage",
   "dash.readiness.question": "Würdest du heute bestehen?",
   "dash.mocks.title": "Prüfungssimulationen",
-  "dash.mocks.scale": "Punkte von {total}, bestanden ab {mark}"
+  "dash.mocks.scale": "Punkte von {total}, bestanden ab {mark}",
+  "about.analytics": "Besuche werden anonym mit GoatCounter gezählt, ohne Cookies: die aufgerufene Seite, die Website, von der du kommst, Land, Browser und Bildschirmgröße. Deine Antworten und dein Fortschritt werden nie übertragen. Browser, die kein Tracking wünschen, werden nicht gezählt."
 }
