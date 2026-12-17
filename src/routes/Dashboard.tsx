@@ -33,14 +33,7 @@ import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
-import {
-  estimatedSessionsToReady,
-  isPredictedToPass,
-  OUT_OF,
-  outlookFor,
-  PASS_MARK,
-  readinessScore,
-} from '@/lib/readiness';
+import { estimatedSessionsToReady, isPredictedToPass, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -78,18 +71,23 @@ function Group({
   );
 }
 
-/** The large title and the line under it, shared by every state of the page. */
-function DashTitle({
-  title,
-  subtitle,
-  outlook,
-}: {
-  readonly title: string;
-  readonly subtitle?: ReactNode;
-  readonly outlook?: string;
-}) {
+/**
+ * The large title, the app's name, as on every tab screen ("Learn", "Mock
+ * exam"); the line under it changes with the state of the page. Whether the
+ * user would pass is the readiness card's own heading.
+ */
+function DashTitle({ subtitle }: { readonly subtitle?: ReactNode }) {
   const { t } = useT();
-  return <PageTitle brand={t('app.name')} title={title} subtitle={subtitle} titleProps={{ 'data-outlook': outlook }} />;
+  return (
+    <PageTitle
+      title={
+        <span lang="de" dir="ltr" data-testid="brand">
+          {t('app.name')}
+        </span>
+      }
+      subtitle={subtitle}
+    />
+  );
 }
 
 /** A quiet link for a group header, with a 44px hit area that overhangs it. */
@@ -244,7 +242,7 @@ function DashboardSkeleton() {
   const { t } = useT();
   return (
     <PageColumn className="space-y-4" aria-busy="true">
-      <DashTitle title={t('nav.dashboard')} />
+      <DashTitle />
       <p className="sr-only">{t('common.loading')}</p>
       {/* Deliberately no numbers: showing a returning user "0 / 33" for one
           frame, before IndexedDB has been read, would be a real bug. The
@@ -270,7 +268,7 @@ function Welcome({
   const props = useActionProps(action);
   return (
     <PageColumn className="space-y-4">
-      <DashTitle title={t('dash.empty.eyebrow')} subtitle={<bdi>{stateName}</bdi>} />
+      <DashTitle subtitle={<bdi>{stateName}</bdi>} />
       <section aria-labelledby="dash-welcome" className="rounded-xl bg-surface-raised p-4">
         <h2 id="dash-welcome" className="text-[22px] font-bold leading-snug text-fg">
           {t('dash.empty.title', { mark: formatNumber(PASS_MARK), total: formatNumber(OUT_OF) })}
@@ -360,7 +358,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   if (state === null || derived === null) {
     return (
       <PageColumn className="space-y-3">
-        <DashTitle title={t('nav.dashboard')} subtitle={t('dash.readiness.empty')} />
+        <DashTitle subtitle={t('dash.readiness.empty')} />
         <Link
           to="/settings"
           className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl bg-accent-fill px-4 py-2 text-sm font-medium text-accent-fill-fg"
@@ -384,10 +382,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   return (
     <PageColumn className="space-y-4">
-      {/* The title answers "would I pass?" in words; the card under it gives the score behind it. */}
       <DashTitle
-        title={t(`dash.outlook.${outlookFor(derived.readiness.passChance)}`)}
-        outlook={outlookFor(derived.readiness.passChance)}
         subtitle={
           <>
             <bdi>{stateName}</bdi> · {/* Seen = answered at least once: everything but the "not tried" step. */}

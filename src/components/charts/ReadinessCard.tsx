@@ -1,5 +1,5 @@
-// The dashboard's hero, under a title that says in words whether the user
-// would pass (see `outlookFor`): the score behind that verdict in whole
+// The dashboard's hero. Its heading says in words whether the user would pass
+// (see `outlookFor`); under it, the score behind that verdict in whole
 // questions, how far there is to go, and the last mock.
 //
 // WHY NO PERCENTAGE. The pass chance rests on hand-set per-question
@@ -45,11 +45,12 @@ export interface ReadinessCardProps {
 export function ReadinessCard({ readiness, sessionsToReady, lastMock }: ReadinessCardProps) {
   const { t, formatNumber } = useT();
   const { score, outOf, passMark, passChance } = readiness;
-  // The same "ready" as the title above the card and the sessions-to-ready line.
+  // The same "ready" as the heading and the sessions-to-ready line.
   const ready = isPredictedToPass(passChance);
 
   const fraction = clampFraction(passChance);
-  const outlookText = t(`dash.outlook.${outlookFor(passChance)}`);
+  const outlook = outlookFor(passChance);
+  const outlookText = t(`dash.outlook.${outlook}`);
   const rightText = t('dash.hero.right', {
     score: formatNumber(wholeScore(score, passMark)),
     total: formatNumber(outOf),
@@ -66,10 +67,11 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
 
   return (
     <section aria-labelledby="dash-readiness" className="rounded-xl bg-surface-raised p-4">
-      <h2 id="dash-readiness" className="sr-only">
-        {t('dash.readiness.predicted')}
+      {/* "Would I pass?", answered in words; the ring and lines below give the score behind it. */}
+      <h2 id="dash-readiness" data-outlook={outlook} className="text-[22px] font-bold leading-snug text-fg">
+        {outlookText}
       </h2>
-      <div className="flex items-center gap-4">
+      <div className="mt-3 flex items-center gap-4">
         <svg
           width={RING}
           height={RING}

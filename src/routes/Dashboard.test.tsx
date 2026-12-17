@@ -166,6 +166,10 @@ async function selectState(): Promise<void> {
   await useAppStore.getState().patchSettings({ state: STATE, onboarded: true });
 }
 
+/** The readiness card's heading: whether the user would pass, in words. */
+const verdict = (): HTMLElement => document.getElementById('dash-readiness')!;
+const readinessCard = (): HTMLElement => verdict().closest('section')!;
+
 function renderDashboard(now: number = NOW, locale: 'en' | 'de' = 'en') {
   return render(
     <I18nProvider initialLocale={locale}>
@@ -203,24 +207,20 @@ describe('Dashboard with zero progress', () => {
     await selectState();
   });
 
-  it('names the app over the title, in German, since there is no app bar', () => {
+  it('titles the page with the app name, in German, like the other tab screens', () => {
     renderDashboard();
-    const brand = screen.getByTestId('brand');
-    expect(brand).toHaveTextContent(/^Einbürgerungstest$/);
-    expect(brand).toHaveAttribute('lang', 'de');
-    // Above the title, not part of it.
-    expect(
-      brand.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent('Einbürgerungstest');
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent(/^Einbürgerungstest$/);
+    expect(within(h1).getByTestId('brand')).toHaveAttribute('lang', 'de');
   });
 
   it('shows one welcome instead of a wall of zeros or a fake 8.25 / 33', () => {
     const { container } = renderDashboard();
 
     expect(screen.getByText('Let’s get you to 17 of 33.')).toBeInTheDocument();
-    // No band before any answer: the title is a welcome, not a verdict.
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Welcome$/);
+    // No verdict before any answer.
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Einbürgerungstest$/);
+    expect(document.getElementById('dash-readiness')).toBeNull();
     // `readinessScore` returns 8.25/33 at zero progress; that must not surface.
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(container.textContent).not.toMatch(/NaN|Infinity|8\.25/);
@@ -240,7 +240,7 @@ describe('Dashboard with zero progress', () => {
     });
     renderDashboard();
     expect(screen.queryByText('Let’s get you to 17 of 33.')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent(/^Welcome$/);
+    expect(verdict()).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Mock exam history' })).toBeInTheDocument();
     expect(screen.getByText('Practice streak')).toBeInTheDocument();
   });
@@ -309,20 +309,23 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
 
     // No percentage anywhere: the chance is a label in the title, not a figure.
-    expect(screen.getByRole('region', { name: 'Predicted score' }).textContent).not.toMatch(/%/);
+    expect(readinessCard().textContent).not.toMatch(/%/);
     const expectedLine = screen.getByTestId('readiness-expected');
     expect(expectedLine).toHaveTextContent(`About ${Math.round(expected.score)} of 33 right`);
     expect(expectedLine.nextElementSibling).toHaveTextContent(`${expected.passMark} needed`);
   });
 
-  it('titles the page with the pass outlook in words, then the Bundesland and how many have been seen', () => {
+  it('heads the readiness card with the pass outlook in words; under the title, the Bundesland and how many seen', () => {
     const { passChance } = readinessScore(STATE, progress);
     // Seeded: below the pass mark, with some chance left.
     expect(outlookFor(passChance)).toBe('unlikely');
     renderDashboard();
+    expect(verdict()).toHaveAttribute('data-outlook', 'unlikely');
+    expect(verdict()).toHaveTextContent(/^Unlikely to pass$/);
+    expect(verdict().tagName).toBe('H2');
+    expect(readinessCard()).toHaveAccessibleName('Unlikely to pass');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveAttribute('data-outlook', 'unlikely');
-    expect(h1).toHaveTextContent(/^Unlikely to pass$/);
+    expect(h1).toHaveTextContent(/^Einbürgerungstest$/);
     const sub = h1.nextElementSibling!;
     // Seeded: 50 federal and all 10 Bundesland questions answered.
     expect(sub).toHaveTextContent(/^Baden-Württemberg · 60 of 310 seen$/);
@@ -335,7 +338,7 @@ describe('Dashboard with seeded progress', () => {
     expect(action).toHaveTextContent(/^Review due questions$/);
     expect(action.className).toContain('min-h-[50px]');
     expect(action).toHaveAccessibleDescription(/now/);
-    const hero = screen.getByRole('region', { name: 'Predicted score' });
+    const hero = readinessCard();
     expect(hero.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -361,7 +364,7 @@ describe('Dashboard with seeded progress', () => {
 
   it('shows the latest mock from this Bundesland next to the prediction, not a later one from elsewhere', () => {
     renderDashboard();
-    const card = screen.getByRole('region', { name: 'Predicted score' });
+    const card = readinessCard();
     // m3 (Bayern) is newer, but m2 is the latest comparable attempt.
     expect(within(card).getByTestId('readiness-last-mock')).toHaveTextContent('Last mock: 26 of 33 · Passed');
     expect(within(card).queryByText(/20 of 33/)).toBeNull();
@@ -401,10 +404,10 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(readinessScore(STATE, all).passChance).toBeGreaterThanOrEqual(0.95);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Very likely to pass$/);
+    expect(verdict()).toHaveTextContent(/^Very likely to pass$/);
   });
 
-  it('is ready when the title says "Likely to pass", even below a score of 21: mock, green ring, no sessions line', () => {
+  it('is ready when the card says "Likely to pass", even below a score of 21: mock, green ring, no sessions line', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const some = Object.fromEntries(
       [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
@@ -414,7 +417,7 @@ describe('Dashboard with seeded progress', () => {
     expect(outlookFor(r.passChance)).toBe('likely');
     useAppStore.setState({ progress: some });
     renderDashboard();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Likely to pass$/);
+    expect(verdict()).toHaveTextContent(/^Likely to pass$/);
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
     expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
@@ -443,7 +446,7 @@ describe('Dashboard with seeded progress', () => {
     );
     useAppStore.setState({ progress: all });
     renderDashboard(NOW + 60 * DAY);
-    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent(/^Very likely to pass$/);
+    expect(verdict()).not.toHaveTextContent(/^Very likely to pass$/);
   });
 
   it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
@@ -555,7 +558,7 @@ describe('Dashboard and existing users’ stored data', () => {
 describe('Dashboard with no state selected', () => {
   it('sends the user to settings instead of rendering a meaningless meter', () => {
     renderDashboard();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Einbürgerungstest$/);
     expect(screen.getByText('Answer a few questions to see your predicted score.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('progressbar')).toBeNull();
