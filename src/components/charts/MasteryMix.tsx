@@ -32,7 +32,7 @@ export function MasteryMix({ counts }: { readonly counts: MasteryCounts }) {
       <div className="mt-1.5">
         <LadderBar counts={counts} testId="mastery-bar" />
       </div>
-      <ul className="mt-2 space-y-0.5">
+      <ul className="mt-2">
         {ORDER.map((step) => (
           <li key={step} data-step={step} className="flex items-center gap-2 text-[13px] leading-5">
             <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-sm ${LADDER_FILL[step]}`} />
