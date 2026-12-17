@@ -380,14 +380,18 @@ export default function MockExam() {
     >
       <h1 className="sr-only">{t('mock.title')}</h1>
 
-      {/* Top bar: submit, the timer, and the question strip. Leaving is at the foot, away from
-          the thumb's path to Submit. */}
+      {/* Top bar: leave and submit at either end of one row, the timer between them, then the
+          question strip. Leave is muted and at the start, Submit in the accent at the end, so
+          the two never read as one action; each asks for confirmation anyway. */}
       <div className="top-0 z-10 shrink-0 border-b border-line bg-surface [@media(min-height:560px)]:sticky">
         <div className="mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 px-4 pt-2">
+          <Button variant="ghost" tone="muted" flush onClick={() => setQuitOpen(true)}>
+            {t('mock.quit')}
+          </Button>
+          <ExamTimer startedAt={startedAt} durationMs={MOCK_DURATION_MS} onExpire={handleSubmit} />
           <Button variant="ghost" tone="accent" flush className="font-semibold" onClick={() => setConfirmOpen(true)}>
             {t('mock.submitExam')}
           </Button>
-          <ExamTimer startedAt={startedAt} durationMs={MOCK_DURATION_MS} onExpire={handleSubmit} />
         </div>
 
         {/* Question jump strip — a plain group of buttons, not `tablist`/`tab`: those roles imply
@@ -501,11 +505,6 @@ export default function MockExam() {
               {t('q.next')}
             </Button>
           )}
-        </div>
-        <div className="mt-2">
-          <Button variant="ghost" tone="muted" flush onClick={() => setQuitOpen(true)}>
-            {t('mock.quit')}
-          </Button>
         </div>
       </div>
     </div>

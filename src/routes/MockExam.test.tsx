@@ -334,6 +334,20 @@ describe('MockExam — looks like the rest of the app', () => {
     expect(submit).not.toHaveClass('text-fg');
   });
 
+  it('keeps Leave exam on the top row with Submit exam: Leave muted at the start, Submit at the end', async () => {
+    await startExam();
+    const leave = screen.getByRole('button', { name: 'Leave exam' });
+    const submit = screen.getAllByRole('button', { name: 'Submit exam' })[0]!;
+    expect(screen.getAllByRole('button', { name: 'Leave exam' })).toHaveLength(1);
+    expect(leave.parentElement).toBe(submit.parentElement);
+    expect(leave.compareDocumentPosition(submit) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(leave).toHaveClass('text-fg-muted');
+    // Above the question, not at the foot.
+    expect(
+      leave.compareDocumentPosition(screen.getByRole('button', { name: 'Next' })) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('marks the chosen option with the accent-soft fill, not a solid accent', async () => {
     await startExam();
     const option = screen.getByRole('button', { name: /^Option C / });
