@@ -8,7 +8,7 @@
  * placeholder, and `legalDetailsComplete()` is false.
  */
 export const LEGAL = {
-  name: null as string | null,
+  name: 'Kailash Budhathoki' as string | null,
   /** Street and number, postcode and town, country: one line each. */
   address: null as readonly string[] | null,
   email: 'kailash.buki@gmail.com',
