@@ -33,7 +33,16 @@ import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
-import { estimatedSessionsToReady, isPredictedToPass, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
+import {
+  estimatedSessionsToReady,
+  isPredictedToPass,
+  OUT_OF,
+  outlookFor,
+  PASS_MARK,
+  readinessScore,
+} from '@/lib/readiness';
+import { LEGAL } from '@/config/legal';
+import { buttonClassName } from '@/components/ui/Button';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -323,6 +332,32 @@ export interface DashboardProps {
   readonly now?: number;
 }
 
+/**
+ * A quiet donation request at the very bottom of the dashboard, only once the
+ * readiness verdict is "Very likely to pass": the app has done its job by then,
+ * and nobody still studying is asked for anything.
+ */
+function SupportFooter() {
+  const { t } = useT();
+  return (
+    <section
+      aria-label={t('about.donate')}
+      data-testid="support-footer"
+      className="rounded-xl bg-surface-raised p-4 text-center"
+    >
+      <p className="text-[15px] text-fg-muted">{t('dash.support')}</p>
+      <a
+        href={LEGAL.donate}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonClassName('secondary', 'mt-3 w-full', { tone: 'accent' })}
+      >
+        {t('about.donate')}
+      </a>
+    </section>
+  );
+}
+
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
   const { t } = useT();
   const hydrated = useHydrated();
@@ -408,6 +443,8 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <ActionButton {...actionProps} />
 
       <Activity mocks={mocks} ownMocks={ownMocks} state={state} streakDays={streakDays} now={now} />
+
+      {outlookFor(derived.readiness.passChance) === 'veryLikely' ? <SupportFooter /> : null}
     </PageColumn>
   );
 }

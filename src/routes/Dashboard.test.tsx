@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Dashboard from './Dashboard';
@@ -413,6 +413,32 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(readinessScore(STATE, all).passChance).toBeGreaterThanOrEqual(0.95);
     expect(verdict()).toHaveAccessibleName('Very likely to pass');
+  });
+
+  it('asks for a donation at the bottom only once the verdict is "Very likely to pass"', () => {
+    const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
+    const all = Object.fromEntries([...federalQuestions(), ...stateQuestions(STATE)].map((q) => [q.id, mastered]));
+    expect(outlookFor(readinessScore(STATE, all, NOW).passChance)).toBe('veryLikely');
+    useAppStore.setState({ progress: all });
+    renderDashboard();
+    const footer = screen.getByTestId('support-footer');
+    expect(within(footer).getByRole('link', { name: 'Support this project' })).toHaveAttribute(
+      'href',
+      'https://paypal.me/kailashbuki',
+    );
+    // Last on the page, after the activity.
+    const column = footer.parentElement!;
+    expect(column.lastElementChild).toBe(footer);
+    cleanup();
+
+    // "Likely" is not enough.
+    const some = Object.fromEntries(
+      [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
+    );
+    expect(outlookFor(readinessScore(STATE, some, NOW).passChance)).toBe('likely');
+    useAppStore.setState({ progress: some });
+    renderDashboard();
+    expect(screen.queryByTestId('support-footer')).toBeNull();
   });
 
   it('is ready when the card says "Likely to pass", even below a score of 21: mock, green gauge, no sessions line', () => {
