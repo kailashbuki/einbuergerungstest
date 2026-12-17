@@ -1,0 +1,3 @@
+# Ask all crawlers to stay off the whole site.
+User-agent: *
+Disallow: /
