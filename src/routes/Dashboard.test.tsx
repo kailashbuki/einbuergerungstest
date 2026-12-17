@@ -311,8 +311,8 @@ describe('Dashboard with seeded progress', () => {
     // No percentage anywhere: the chance is a label in the title, not a figure.
     expect(readinessCard().textContent).not.toMatch(/%/);
     const expectedLine = screen.getByTestId('readiness-expected');
-    expect(expectedLine).toHaveTextContent(`About ${Math.round(expected.score)} of 33 right`);
-    expect(screen.getByTestId('readiness-bar')).toHaveTextContent(`${expected.passMark} needed`);
+    expect(expectedLine).toHaveTextContent(new RegExp(`^${Math.round(expected.score)}\\s*of 33 right$`));
+    expect(screen.getByTestId('readiness-needed')).toHaveTextContent(`${expected.passMark} needed`);
   });
 
   it('heads the readiness card with the pass outlook in words; the Bundesland under the title, seen in the card', () => {
@@ -366,12 +366,10 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByText(`About ${sessions} sessions to exam-ready`)).toBeInTheDocument();
   });
 
-  it('shows the latest mock from this Bundesland next to the prediction, not a later one from elsewhere', () => {
+  it('leaves mocks out of the readiness card: the mock history lists them', () => {
     renderDashboard();
-    const card = readinessCard();
-    // m3 (Bayern) is newer, but m2 is the latest comparable attempt.
-    expect(within(card).getByTestId('readiness-last-mock')).toHaveTextContent(/^Last mock: 26 of 33\s*Passed$/);
-    expect(within(card).queryByText(/20 of 33/)).toBeNull();
+    expect(within(readinessCard()).queryByText(/Last mock|26 of 33|20 of 33/)).toBeNull();
+    expect(screen.getByRole('region', { name: 'Mock exam history' })).toBeInTheDocument();
   });
 
   it('offers one drill of due reviews first, with the backlog stated', () => {
@@ -411,7 +409,7 @@ describe('Dashboard with seeded progress', () => {
     expect(verdict()).toHaveTextContent(/^Very likely to pass$/);
   });
 
-  it('is ready when the card says "Likely to pass", even below a score of 21: mock, green bar, no sessions line', () => {
+  it('is ready when the card says "Likely to pass", even below a score of 21: mock, green gauge, no sessions line', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const some = Object.fromEntries(
       [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
@@ -423,12 +421,12 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(verdict()).toHaveTextContent(/^Likely to pass$/);
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
-    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-correct');
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-correct');
     expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
   });
 
-  it('is not ready at "Could go either way": keep learning, accent bar, sessions to go', () => {
+  it('is not ready at "Could go either way": keep learning, accent gauge, sessions to go', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const some = Object.fromEntries(
       [...federalQuestions().slice(0, 90), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
@@ -437,7 +435,7 @@ describe('Dashboard with seeded progress', () => {
     useAppStore.setState({ progress: some });
     renderDashboard();
     expect(screen.queryByRole('link', { name: /Take a mock exam/ })).toBeNull();
-    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-accent');
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-accent');
     expect(screen.getByText(/sessions to exam-ready/)).toBeInTheDocument();
   });
 
@@ -550,7 +548,7 @@ describe('Dashboard and existing users’ stored data', () => {
     renderDashboard();
     const { score, passMark } = readinessScore(STATE, before.progress);
     expect(screen.getByTestId('readiness-expected')).toHaveTextContent(
-      `About ${Math.min(Math.round(score), passMark - 1)} of 33 right`,
+      new RegExp(`^${Math.min(Math.round(score), passMark - 1)}\\s*of 33 right$`),
     );
     fireEvent.click(screen.getByRole('link', { name: /Review due questions/ }));
 

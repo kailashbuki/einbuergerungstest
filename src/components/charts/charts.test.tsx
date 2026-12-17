@@ -2,7 +2,7 @@
 // StreakStrip (`dayKey`); this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -16,6 +16,7 @@ import {
   currentStreak,
   practisedDays,
 } from './index';
+import { gaugeArc, gaugePoint } from './ReadinessCard';
 
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -46,24 +47,13 @@ function chartDescriptions(): readonly string[] {
 
 describe('ReadinessCard', () => {
   const borderline: Readiness = { ...readinessScore('BW', {}), score: 19.4, band: 'borderline' };
-  const mock = (correct: number): MockResult => ({
-    id: 'm',
-    state: 'BW',
-    startedAt: 0,
-    finishedAt: 1,
-    durationMs: 1,
-    answers: [],
-    correct,
-    total: 33,
-    passed: correct >= PASS_MARK,
-  });
 
   function renderCard(over: Partial<Parameters<typeof ReadinessCard>[0]> = {}) {
     return renderChart(
       <ReadinessCard
         readiness={borderline}
         sessionsToReady={4}
-        lastMock={mock(25)}
+
         seen={60}
         deckSize={310}
         {...over}
@@ -71,35 +61,56 @@ describe('ReadinessCard', () => {
     );
   }
 
-  it('shows no percentage: the chance is only a shape in the ring', () => {
+  it('shows no percentage: the chance is only words in the heading', () => {
     renderCard({ readiness: { ...borderline, passChance: 0.8361 } });
     expect(screen.getByRole('region').textContent).not.toMatch(/%|84/);
   });
 
-  it('gives the score in whole questions, never rounded up onto the pass mark', () => {
+  it('gives the score in whole questions inside the gauge, never rounded up onto the pass mark', () => {
     const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
-    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 16 of 33 right$/);
-    // The pass mark labels its tick on the bar, as one phrase.
-    expect(within(screen.getByTestId('readiness-bar')).getByText(/^17 needed$/)).toHaveClass('whitespace-nowrap');
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^16\s*of 33 right$/);
+    expect(screen.getByTestId('readiness-gauge')).toContainElement(screen.getByTestId('readiness-expected'));
+    // The pass mark labels its tick, as one phrase.
+    expect(screen.getByTestId('readiness-needed')).toHaveTextContent(/^17 needed$/);
+    expect(screen.getByTestId('readiness-needed')).toHaveClass('whitespace-nowrap');
     expect(screen.queryByText(/16\.6/)).toBeNull();
     unmount();
     renderCard({ readiness: { ...borderline, score: 30.6, band: 'solid' } });
-    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 31 of 33 right/);
+    expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^31\s*of 33 right$/);
   });
 
-  it('fills a 0–33 bar to the expected score, ticks the pass mark, and is green only when ready', () => {
+  it('fills the gauge from 0 to the expected score, tints the pass zone, ticks the mark, green only when ready', () => {
     const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady', passChance: 0.5 } });
-    const bar = screen.getByTestId('readiness-bar');
-    expect(bar).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('readiness-gauge')).toHaveAttribute('aria-hidden', 'true');
     // 16 whole questions of 33, never rounded onto the mark.
-    expect(screen.getByTestId('readiness-fill').style.width).toBe(`${((100 * 16) / 33).toFixed(1)}%`);
-    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-accent');
-    expect(screen.getByTestId('readiness-tick').style.insetInlineStart).toBe(`${((100 * 17) / 33).toFixed(1)}%`);
-    expect(bar).toHaveTextContent(/^0\s*17 needed\s*33$/);
+    expect(screen.getByTestId('readiness-fill')).toHaveAttribute('d', gaugeArc(0, 16, 33));
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-accent');
+    expect(screen.getByTestId('readiness-zone')).toHaveAttribute('d', gaugeArc(17, 33, 33));
+    const tick = screen.getByTestId('readiness-tick');
+    const at = gaugePoint(17, 33);
+    // The tick crosses the arc at the mark: its two ends lie either side of that point, on the same ray.
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((k) => Number(tick.getAttribute(k)));
+    expect((x1! + x2!) / 2).toBeCloseTo(at.x, 0);
+    expect((y1! + y2!) / 2).toBeCloseTo(at.y, 0);
+    expect(screen.getByTestId('readiness-gauge')).toHaveTextContent(/0/);
+    expect(screen.getByTestId('readiness-gauge')).toHaveTextContent(/33$/);
     unmount();
-    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 } });
-    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-correct');
-    expect(screen.getByTestId('readiness-fill').style.width).toBe(`${((100 * 31) / 33).toFixed(1)}%`);
+    const ready = renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 } });
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-correct');
+    expect(screen.getByTestId('readiness-fill')).toHaveAttribute('d', gaugeArc(0, 31, 33));
+    ready.unmount();
+    // Nothing expected right: no fill at all (a round cap would draw a dot).
+    renderCard({ readiness: { ...borderline, score: 0.2, band: 'notReady', passChance: 0 } });
+    expect(screen.queryByTestId('readiness-fill')).toBeNull();
+  });
+
+  it('puts 0 at the left end and 33 at the right end of the arc', () => {
+    expect(gaugePoint(0, 33).x).toBeLessThan(gaugePoint(33, 33).x);
+    expect(gaugePoint(0, 33).y).toBeCloseTo(gaugePoint(33, 33).y, 5);
+    // Halfway is the top.
+    expect(gaugePoint(16.5, 33).y).toBeLessThan(gaugePoint(0, 33).y);
+    expect(gaugePoint(-5, 33)).toEqual(gaugePoint(0, 33));
+    expect(gaugePoint(40, 33)).toEqual(gaugePoint(33, 33));
   });
 
   it('says how many questions have been seen, with the sessions to go while not ready', () => {
@@ -110,25 +121,10 @@ describe('ReadinessCard', () => {
     expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^310 of 310 seen$/);
   });
 
-  it('puts the last mock on its own row under the prediction, linking to its review', () => {
+  it('has no last-mock row: the mock history further down lists it', () => {
     renderCard();
-    const row = screen.getByTestId('readiness-last-mock');
-    expect(row).toHaveTextContent(/^Last mock: 25 of 33\s*Passed$/);
-    expect(row.tagName).toBe('A');
-    expect(row.getAttribute('href')).toMatch(/^\/review\/.+/);
-    expect(row).toHaveClass('border-t');
-    expect(screen.getByText('Passed')).toHaveClass('text-correct');
-    // Its own row, last, after the prediction's lines.
-    expect(row.previousElementSibling).toBe(screen.getByTestId('readiness-seen'));
-    expect(row.nextElementSibling?.className).toBe('sr-only');
-  });
-
-  it('marks a failed last mock in red, even when the prediction is ready', () => {
-    renderCard({
-      readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 },
-      lastMock: { ...mock(25), correct: 1, passed: false },
-    });
-    expect(screen.getByText('Not passed')).toHaveClass('text-wrong');
+    expect(screen.queryByTestId('readiness-last-mock')).toBeNull();
+    expect(screen.getByRole('region').textContent).not.toMatch(/Last mock/);
   });
 
   it('says nothing more than the heading once ready: no "You are ready now", no sessions line', () => {
@@ -136,11 +132,6 @@ describe('ReadinessCard', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/^Very likely to pass$/);
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
     expect(screen.queryByText(/ready now/)).toBeNull();
-  });
-
-  it('leaves the last-mock line out when no mock has been taken', () => {
-    renderCard({ lastMock: undefined });
-    expect(screen.queryByTestId('readiness-last-mock')).toBeNull();
   });
 
   it('states the sessions to go', () => {

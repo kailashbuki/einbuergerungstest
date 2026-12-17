@@ -387,7 +387,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <ReadinessCard
         readiness={derived.readiness}
         sessionsToReady={derived.sessionsToReady}
-        lastMock={ownMocks[ownMocks.length - 1]}
         seen={derived.answered}
         deckSize={deck.length}
       />
