@@ -5,13 +5,13 @@
  * "Gesamtfragenkatalog zum Test Leben in Deutschland und zum Einbürgerungstest"
  * and writes src/data/verification-report.json.
  *
- * IMPORTANT FINDING ABOUT THE OFFICIAL PDF (see report `method.caveats`):
- * the official catalogue contains the questions and the option sets but it does
- * NOT contain an answer key — all 1800 checkboxes are the identical empty glyph
- * (Wingdings2 U+F0A3, or U+25A1 for the questions added in the 2024/25 revision).
- * Question and option TEXT is therefore verified against the authoritative
- * source; the CORRECT ANSWER is verified against a consensus of three
- * independent secondary answer keys, matched back onto the official option text.
+ * Both halves come from the BAMF itself:
+ *   - question and option TEXT from the official PDF catalogue, which has no
+ *     answer key (all 1800 checkboxes are the identical empty glyph);
+ *   - the CORRECT ANSWER from the BAMF's Online-Testcenter (oet.bamf.de), which
+ *     marks it on every question page; see `official-answers.ts`. Its options
+ *     are checked against the PDF's for the same Aufgabe before its answer is
+ *     used, so the two official sources must agree before anything is trusted.
  *
  * Usage:
  *   tsx scripts/verify-questions.ts             # verify from cache in /tmp/eb-cache (no network)
@@ -22,9 +22,11 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { answersFingerprint, fetchOfficialAnswers, type OfficialAnswer, type OfficialAnswers } from './official-answers';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -33,18 +35,11 @@ const REPORT = join(REPO, 'src/data/verification-report.json');
 
 const CACHE = '/tmp/eb-cache';
 const PDF = '/tmp/bamf.pdf';
-const DIR_SD = '/tmp/src_sd';
-const DIR_AB = '/tmp/src_ab';
-const FILE_WM = '/tmp/webmansa.ts';
+const ANSWERS = join(CACHE, 'official-answers.json');
 
 const OFFICIAL_PDF_URL =
   'https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/' +
   'gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=23';
-const SD_BASE = 'https://raw.githubusercontent.com/sdrahan/einbuergerungstest-answers/master';
-const AB_BASE = 'https://raw.githubusercontent.com/abdullahbutt/leben-in-deutschland-test/english';
-const WM_URL =
-  'https://raw.githubusercontent.com/webmansa/german-citizenship-test-data/main/questions.ts';
-
 const LETTERS = ['a', 'b', 'c', 'd'] as const;
 type Letter = (typeof LETTERS)[number];
 
@@ -63,14 +58,6 @@ const SECTION_TO_CODE: Record<string, StateCode> = {
   'Schleswig-Holstein': 'SH', Thüringen: 'TH',
 };
 
-/** slug used by both secondary answer-key sources -> our state code */
-const SLUG_TO_CODE: Record<string, StateCode> = {
-  'baden-wuerttemberg': 'BW', bayern: 'BY', berlin: 'BE', brandenburg: 'BB',
-  bremen: 'HB', hamburg: 'HH', hessen: 'HE', 'mecklenburg-vorpommern': 'MV',
-  niedersachsen: 'NI', 'nordrhein-westfalen': 'NW', 'rheinland-pfalz': 'RP',
-  saarland: 'SL', sachsen: 'SN', 'sachsen-anhalt': 'ST',
-  'schleswig-holstein': 'SH', thueringen: 'TH',
-};
 
 // ---------------------------------------------------------------- types
 
@@ -94,17 +81,6 @@ interface OfficialQuestion {
   question: string;
   options: string[];
   hasImage: boolean;
-}
-
-interface AnswerRecord {
-  question: string;
-  answer: string;
-  options?: string[];
-}
-
-interface SourceAnswers {
-  federal: Record<string, AnswerRecord>;
-  state: Record<string, Record<string, AnswerRecord>>;
 }
 
 interface Consensus {
@@ -347,121 +323,75 @@ function extractOfficial(): { stats: Record<string, unknown>; questions: Officia
   return { stats, questions: JSON.parse(readFileSync(join(CACHE, 'official.json'), 'utf8')) };
 }
 
-function download(): void {
+async function download(): Promise<void> {
   mkdirSync(CACHE, { recursive: true });
   curl(OFFICIAL_PDF_URL, PDF);
-  mkdirSync(DIR_SD, { recursive: true });
-  for (const slug of ['index', ...Object.keys(SLUG_TO_CODE)]) {
-    curl(`${SD_BASE}/${slug}.html`, join(DIR_SD, `${slug}.html`));
+  const answers = await fetchOfficialAnswers({ log: (m) => console.error(`[testcenter] ${m}`) });
+  writeFileSync(ANSWERS, `${JSON.stringify(answers, null, 2)}\n`);
+}
+
+function loadAnswers(): OfficialAnswers {
+  if (!existsSync(ANSWERS)) {
+    throw new Error(`official answers not cached at ${ANSWERS}; re-run with --refresh`);
   }
-  mkdirSync(DIR_AB, { recursive: true });
-  const abFiles = [
-    'questions-001-050', 'questions-051-100', 'questions-101-150',
-    'questions-151-200', 'questions-201-250', 'questions-251-300',
-    ...Object.keys(SLUG_TO_CODE),
+  return JSON.parse(readFileSync(ANSWERS, 'utf8')) as OfficialAnswers;
+}
+
+/**
+ * The PDF option index of the Testcenter's correct answer, or null when the two
+ * official sources do not list the same four options for this Aufgabe (then
+ * neither is trusted for the answer, and the question is reported).
+ */
+function officialIndex(answer: OfficialAnswer, pdf: OfficialQuestion): number | null {
+  if (answer.options.length !== 4 || pdf.options.length !== 4) return null;
+  // Pair the four options in passes, strictest first, so an option that is the
+  // same text pins its partner before any looser rule runs: identical up to
+  // formatting; then the same words in another order or with ASCII umlauts;
+  // then, among what is left, the clearly closest (the two BAMF publications
+  // differ in small spellings: "selbständig"/"selbstständig", "der"/"von Juden",
+  // "Einwanderer"/"Einwanderinnen und Einwanderer").
+  const pairOf: (number | undefined)[] = [undefined, undefined, undefined, undefined];
+  const taken = new Set<number>();
+  const passes: ((x: string, y: string) => boolean)[] = [
+    (x, y) => ['identical', 'formatting', 'image-label'].includes(classify(x, y)),
+    (x, y) => classify(x, y) !== 'content',
   ];
-  for (const f of abFiles) curl(`${AB_BASE}/${f}.md`, join(DIR_AB, `${f}.md`));
-  curl(WM_URL, FILE_WM);
-}
-
-// ---------------------------------------------------------------- answer-key parsers
-
-function stripTags(s: string): string {
-  return norm(
-    s.replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-      .replace(/&szlig;/g, 'ß').replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö')
-      .replace(/&uuml;/g, 'ü').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö')
-      .replace(/&Uuml;/g, 'Ü'),
-  );
-}
-
-/** sdrahan/einbuergerungstest-answers: archived einbuergerungstest-online.de pages */
-function parseSdrahan(): SourceAnswers {
-  const res: SourceAnswers = { federal: {}, state: {} };
-  if (!existsSync(DIR_SD)) return res;
-  for (const file of readdirSync(DIR_SD).filter((f) => f.endsWith('.html'))) {
-    const base = file.slice(0, -5);
-    if (base !== 'index' && !(base in SLUG_TO_CODE)) continue;
-    const s = readFileSync(join(DIR_SD, file), 'utf8');
-    const re =
-      /Frage\s*№\s*(\d+)\s*:?\s*<\/span>\s*<strong[^>]*>([\s\S]*?)<\/strong>[\s\S]*?<ul>([\s\S]*?)<\/ul>/g;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(s)) !== null) {
-      const lis = [...m[3].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
-        .map((x) => stripTags(x[1])).filter(Boolean);
-      if (lis.length !== 1) continue; // only the marked-correct answer is listed
-      const rec: AnswerRecord = { question: stripTags(m[2]), answer: lis[0] };
-      const n = Number(m[1]);
-      if (base === 'index') {
-        if (n <= 300) res.federal[n] = rec;
-      } else {
-        const code = SLUG_TO_CODE[base];
-        (res.state[code] ??= {})[n] = rec;
+  for (const pass of passes) {
+    for (const [i, option] of answer.options.entries()) {
+      if (pairOf[i] !== undefined) continue;
+      const hits = [0, 1, 2, 3].filter((j) => !taken.has(j) && pass(option, pdf.options[j]!));
+      if (hits.length === 1) {
+        pairOf[i] = hits[0];
+        taken.add(hits[0]!);
       }
     }
   }
-  return res;
+  // What is left is paired as a whole: the assignment with the highest total
+  // likeness, if every pair in it is alike and no other assignment comes close.
+  const left = [0, 1, 2, 3].filter((i) => pairOf[i] === undefined);
+  const free = [0, 1, 2, 3].filter((j) => !taken.has(j));
+  if (left.length > 0) {
+    const ranked = permutations(free)
+      .map((perm) => {
+        const sims = left.map((i, k) => sim(answer.options[i]!, pdf.options[perm[k]!]!));
+        return { perm, total: sims.reduce((x, y) => x + y, 0), worst: Math.min(...sims) };
+      })
+      .sort((x, y) => y.total - x.total);
+    const [best, next] = ranked;
+    if (best === undefined || best.worst < NEAR_SAME) return null;
+    if (next !== undefined && best.total - next.total < 0.15) return null;
+    left.forEach((i, k) => (pairOf[i] = best.perm[k]));
+  }
+  return pairOf[answer.correct] ?? null;
 }
 
-/** abdullahbutt/leben-in-deutschland-test: markdown tables, correct row marked ✅ */
-function parseAbdullah(): SourceAnswers {
-  const res: SourceAnswers = { federal: {}, state: {} };
-  if (!existsSync(DIR_AB)) return res;
-  for (const file of readdirSync(DIR_AB).filter((f) => f.endsWith('.md')).sort()) {
-    const base = file.slice(0, -3);
-    const isFederal = base.startsWith('questions-');
-    if (!isFederal && !(base in SLUG_TO_CODE)) continue;
-    const s = `\n${readFileSync(join(DIR_AB, file), 'utf8')}`;
-    const chunks = s.split(/\n#{3,}\s+(?:Question|Frage)\s+(\d+)[^\n]*\n/);
-    for (let i = 1; i < chunks.length - 1; i += 2) {
-      const n = Number(chunks[i]);
-      const body = chunks[i + 1];
-      const mq = body.match(/\*\*(?:🇩🇪\s*)?(?:Deutsch:?)?\*\*\s*(.+)/);
-      const question = mq ? norm(mq[1]) : '';
-      const options: string[] = [];
-      let correct: string | null = null;
-      for (const row of body.matchAll(/^\|\s*(✅|○|☑|✔|\s*)\s*\|([^|]*)\|/gm)) {
-        let t = norm(row[2]);
-        if (t === '' || t === '---' || t.toLowerCase() === 'deutsch') continue;
-        t = t.replace(/^\*\*(.*)\*\*$/, '$1').trim();
-        options.push(t);
-        if (/[✅☑✔]/.test(row[1])) correct = t;
-      }
-      if (correct === null || options.length !== 4) continue;
-      const rec: AnswerRecord = { question, answer: correct, options };
-      if (isFederal) res.federal[n] = rec;
-      else (res.state[SLUG_TO_CODE[base]] ??= {})[n > 300 ? n - 300 : n] = rec;
-    }
-  }
-  return res;
+function permutations(xs: readonly number[]): number[][] {
+  if (xs.length <= 1) return [[...xs]];
+  return xs.flatMap((x, i) => permutations([...xs.slice(0, i), ...xs.slice(i + 1)]).map((rest) => [x, ...rest]));
 }
 
-/** webmansa/german-citizenship-test-data: a TypeScript array, executed via node */
-function parseWebmansa(): SourceAnswers {
-  const res: SourceAnswers = { federal: {}, state: {} };
-  if (!existsSync(FILE_WM)) return res;
-  let src = readFileSync(FILE_WM, 'utf8');
-  src = src.replace('export interface', '// interface')
-    .replace(/\/\/\s*interface Question \{[\s\S]*?\n\}/, '')
-    .replace('export const questions: Question[] =', 'const questions =');
-  const jsPath = join(CACHE, '_webmansa.mjs');
-  mkdirSync(CACHE, { recursive: true });
-  writeFileSync(jsPath, `${src}\nconsole.log(JSON.stringify(questions));\n`);
-  const arr = JSON.parse(sh('node', [jsPath])) as Array<{
-    id: number; question: string; answers: string[]; correctAnswer: number;
-  }>;
-  for (const it of arr) {
-    if (it.id > 300) continue; // state blocks in this source cover Berlin only
-    res.federal[it.id] = {
-      question: norm(it.question),
-      options: it.answers.map(norm),
-      answer: norm(it.answers[it.correctAnswer]),
-    };
-  }
-  return res;
-}
+/** How alike two leftover options must be to count as the same one, worded slightly differently. */
+const NEAR_SAME = 0.6;
 
 // ---------------------------------------------------------------- answer resolution
 
@@ -470,7 +400,7 @@ function parseWebmansa(): SourceAnswers {
  * Exact key or exact token-set equality wins outright — required for option
  * sets that differ in a single token ("mindestens 18 Jahre alt" vs
  * "... 21 Jahre alt"), where the margin rule would otherwise reject the match.
- * A containment rule covers options the secondary sources abbreviate.
+ * A containment rule covers options worded slightly differently.
  */
 function matchAnswerToOptions(answer: string, options: string[], thresh = 0.62): number | null {
   let exact = options.map((o, i) => [o, i] as const).filter(([o]) => key(o) === key(answer));
@@ -489,44 +419,6 @@ function matchAnswerToOptions(answer: string, options: string[], thresh = 0.62):
   if (scored[0][0] < thresh) return null;
   if (scored.length > 1 && scored[0][0] - scored[1][0] < 0.06) return null;
   return scored[0][1];
-}
-
-/**
- * Map one secondary-source record onto an official question and resolve the
- * correct option index. Candidate questions are collected (not reduced to the
- * single best) because the catalogue contains near-duplicate stems whose option
- * sets differ — e.g. "Eine Richterin/ein Richter gehört in Deutschland zur ..."
- * appears twice with "Judikative." and "rechtsprechenden Gewalt." variants.
- */
-function resolveAnswer(
-  pool: OfficialQuestion[], rec: AnswerRecord,
-): { official: OfficialQuestion | null; index: number | null } {
-  const qk = key(rec.question);
-  let cands = pool.filter((q) => key(q.question) === qk);
-  if (cands.length === 0) {
-    cands = pool
-      .map((q) => [sim(rec.question, q.question), q] as const)
-      .filter(([s]) => s >= 0.74)
-      .sort((a, b) => b[0] - a[0])
-      .slice(0, 4)
-      .map(([, q]) => q);
-  }
-  if (cands.length === 0) return { official: null, index: null };
-  if (cands.length > 1 && rec.options) {
-    const ok = rec.options.map(key).sort().join('|');
-    const f = cands.filter((q) => q.options.map(key).sort().join('|') === ok);
-    if (f.length) cands = f;
-  }
-  if (cands.length > 1) {
-    const scored = cands.map((q) => {
-      const i = matchAnswerToOptions(rec.answer, q.options, 0.6);
-      return [i === null ? 0 : sim(rec.answer, q.options[i]), q] as const;
-    }).sort((a, b) => b[0] - a[0]);
-    if (scored[0][0] < 0.62) return { official: null, index: null };
-    cands = [scored[0][1]];
-  }
-  const q = cands[0];
-  return { official: q, index: matchAnswerToOptions(rec.answer, q.options) };
 }
 
 // ---------------------------------------------------------------- pairing
@@ -634,11 +526,11 @@ function textSeverity(cls: DiffClass, ours: string, official: string): 'major' |
 
 // ---------------------------------------------------------------- main
 
-function main(): void {
+async function main(): Promise<void> {
   const refresh = process.argv.includes('--refresh');
   const caveats: string[] = [];
 
-  if (refresh) download();
+  if (refresh) await download();
 
   // ---- official catalogue
   const { stats, questions: official } = extractOfficial();
@@ -653,56 +545,26 @@ function main(): void {
     stateOfficial.set(code, arr);
   }
 
-  // ---- secondary answer keys
-  const sources: Record<string, SourceAnswers> = {
-    'sdrahan/einbuergerungstest-answers': parseSdrahan(),
-    'abdullahbutt/leben-in-deutschland-test': parseAbdullah(),
-    'webmansa/german-citizenship-test-data': parseWebmansa(),
-  };
-  writeFileSync(join(CACHE, 'answers.json'), JSON.stringify(sources));
-
-  // ---- consensus on the correct option INDEX of each official question
-  const votes = new Map<string, Map<number, number>>();
-  const bySource = new Map<string, Record<string, number>>();
-  let unresolved = 0;
-  for (const [name, data] of Object.entries(sources)) {
-    for (const rec of Object.values(data.federal)) {
-      const { official: q, index } = resolveAnswer(federalOfficial, rec);
-      if (!q || index === null) { unresolved++; continue; }
-      const k = `F:${q.aufgabe}`;
-      const m = votes.get(k) ?? new Map<number, number>();
-      m.set(index, (m.get(index) ?? 0) + 1);
-      votes.set(k, m);
-      (bySource.get(k) ?? bySource.set(k, {}).get(k)!)[name] = index;
-    }
-    for (const [code, qs] of Object.entries(data.state)) {
-      const pool = stateOfficial.get(code as StateCode) ?? [];
-      for (const rec of Object.values(qs)) {
-        const { official: q, index } = resolveAnswer(pool, rec);
-        if (!q || index === null) { unresolved++; continue; }
-        const k = `${code}:${q.aufgabe}`;
-        const m = votes.get(k) ?? new Map<number, number>();
-        m.set(index, (m.get(index) ?? 0) + 1);
-        votes.set(k, m);
-        (bySource.get(k) ?? bySource.set(k, {}).get(k)!)[name] = index;
-      }
-    }
-  }
+  // ---- the official answers, checked against the PDF's options for the same Aufgabe
+  const answers = loadAnswers();
   const consensus = new Map<string, Consensus>();
-  const disagreements: string[] = [];
-  for (const [k, m] of votes) {
-    const entries = [...m.entries()].sort((a, b) => b[1] - a[1]);
-    const total = entries.reduce((s, e) => s + e[1], 0);
-    if (entries.length > 1) disagreements.push(k);
-    consensus.set(k, {
-      index: entries[0][0], votes: entries[0][1], total,
-      unanimous: entries.length === 1, bySource: bySource.get(k) ?? {},
-    });
+  const sourceDisagreements: string[] = [];
+  const record = (k: string, answer: OfficialAnswer, pdf: OfficialQuestion | undefined): void => {
+    const index = pdf === undefined ? null : officialIndex(answer, pdf);
+    if (index === null) {
+      sourceDisagreements.push(k);
+      return;
+    }
+    consensus.set(k, { index, votes: 1, total: 1, unanimous: true, bySource: { 'bamf-online-testcenter': index } });
+  };
+  for (const a of answers.federal) record(`F:${a.aufgabe}`, a, federalOfficial.find((q) => q.aufgabe === a.aufgabe));
+  for (const code of STATE_CODES) {
+    const own = answers.states[code] ?? [];
+    if (own.length !== 10) caveats.push(`The Testcenter gave ${own.length} answers for ${code}, not 10.`);
+    for (const a of own) record(`${code}:${a.aufgabe}`, a, stateOfficial.get(code)?.find((q) => q.aufgabe === a.aufgabe));
   }
-  writeFileSync(
-    join(CACHE, 'consensus.json'),
-    JSON.stringify(Object.fromEntries([...consensus].map(([k, v]) => [k, v]))),
-  );
+  if (answers.federal.length !== 300) caveats.push(`The Testcenter gave ${answers.federal.length} federal answers, not 300.`);
+  writeFileSync(join(CACHE, 'consensus.json'), JSON.stringify(Object.fromEntries(consensus)));
 
   // ---- our dataset
   const ours: OurQuestion[] = JSON.parse(readFileSync(QUESTIONS, 'utf8'));
@@ -738,7 +600,6 @@ function main(): void {
   let contentTextDiffs = 0;
   const unverifiedIds: string[] = [];
   const imageDependent: string[] = [];
-  const singleSource: string[] = [];
   const federalOrderDeviations: string[] = [];
   const stateOrderDeviations: string[] = [];
   const missing: string[] = [];
@@ -824,12 +685,11 @@ function main(): void {
       findings.push({
         id: q.id, severity: 'major', kind: 'solution',
         ours: `${q.solution} = ${norm(q.options[q.solution])}`,
-        official: '(no answer could be resolved for this question)',
-        note: 'No secondary source answer could be matched onto this official question.',
+        official: '(no official answer could be resolved for this question)',
+        note: 'The Testcenter and the PDF do not list the same options for this Aufgabe, or the Testcenter lacks it.',
       });
       continue;
     }
-    if (c.total === 1) singleSource.push(q.id);
     const correctText = o.options[c.index];
     const idx = matchAnswerToOptions(correctText, LETTERS.map((l) => q.options[l]));
     if (idx === null) {
@@ -849,7 +709,7 @@ function main(): void {
         ours: `${q.solution} = ${norm(q.options[q.solution])}`,
         official: `${LETTERS[idx]} = ${norm(correctText)}`,
         note: `${stripNotes(o.question)} — official Aufgabe ${o.aufgabe}`
-          + `${o.section ? ` (${o.section})` : ''}; consensus ${c.votes}/${c.total} sources.`,
+          + `${o.section ? ` (${o.section})` : ''}; answer from the BAMF Online-Testcenter.`,
       });
     }
   }
@@ -879,17 +739,14 @@ function main(): void {
 
   // ---- caveats
   caveats.push(
-    'The official BAMF catalogue contains NO answer key: all 1800 checkboxes are the identical '
-    + 'empty glyph (Wingdings2 U+F0A3, or U+25A1 for the ten questions added in the 2024/25 '
-    + 'revision), confirmed both by font/codepoint inspection and by rendering pages to PNG. '
-    + 'Question and option TEXT is therefore verified against the authoritative source, but the '
-    + 'CORRECT ANSWER is verified against a consensus of three independent secondary answer keys '
-    + 'whose answers were matched back onto the official option text (not by question number, '
-    + 'because every source numbers the catalogue differently).',
-    'The secondary DE/EN catalogue PDF (ashwinambatwar/Einburgerungstest) does mark answers, but '
-    + 'only as filled checkbox IMAGES with identical XObject hashes, so the marking is not '
-    + 'text-extractable without pixel analysis. It is also Stand 19.03.2017 and covers only 6 '
-    + 'states, so it was not used as a consensus source.',
+    'The official BAMF PDF catalogue contains NO answer key: all 1800 checkboxes are the identical '
+    + 'empty glyph. Correct answers therefore come from the BAMF Online-Testcenter '
+    + `(${answers.source}), which marks the correct option on each `
+    + 'question page, and are used only where its four options match the PDF\'s for the same Aufgabe.',
+    sourceDisagreements.length > 0
+      ? `${sourceDisagreements.length} Aufgaben where the Testcenter and the PDF do not list the same `
+        + `options, so no answer was taken: ${sourceDisagreements.slice(0, 20).join(', ')}.`
+      : 'For every Aufgabe the Testcenter lists the same four options as the PDF.',
     `${formatting.formatting} option/stem differences are formatting-only (whitespace, quotes, `
     + `dashes, trailing period) and ${formatting['gender-order']} are gender-doublet word-order `
     + 'differences: our dataset uses the older masculine-first style ("den Regierungschef / die '
@@ -897,21 +754,9 @@ function main(): void {
     + 'Regierungschef"). These are counted, not listed as findings.',
     `${formatting['image-label']} option strings are bare digits ("1") where the catalogue prints `
     + '"Bild 1"; treated as a presentation convention, not a content difference.',
-    `${imageDependent.length} questions answer with a picture number rather than text. Their `
-    + 'solutions are only correct if our bundled image assets are in the same order as the '
-    + 'images in the official catalogue. That ordering could NOT be verified from text and has '
-    + 'not been checked against the image files.',
-    `${singleSource.length} questions are backed by only one of the three answer sources `
-    + `(${singleSource.slice(0, 15).join(', ')}) — these are the questions added in the 2024/25 `
-    + 'catalogue revision, which the older answer keys do not cover.',
-    unresolved > 0
-      ? `${unresolved} secondary-source records could not be mapped onto an official question `
-        + '(source-specific wording or questions dropped from the 2025 catalogue); they simply '
-        + 'did not contribute votes.'
-      : 'All secondary-source records were mapped onto official questions.',
-    'Time-sensitive content is not verifiable from a static catalogue: the '
-    + '"Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler" question is answered '
-    + 'differently by all three sources. Only the official 2025 option set constrains it.',
+    `${imageDependent.length} questions answer with a picture number. The official answer gives the `
+    + 'right panel number, but our answer is only right if our bundled images show the panels in the '
+    + 'same order as the official ones, which has not been checked against the image files.',
   );
 
   const report = {
@@ -920,9 +765,8 @@ function main(): void {
       sources: [
         `${OFFICIAL_PDF_URL} (official BAMF Gesamtfragenkatalog, Stand 07.05.2025, 191 pages, `
         + 'authoritative for question and option TEXT; contains no answer key)',
-        `${SD_BASE}/*.html (answer key 1: archived einbuergerungstest-online.de result pages)`,
-        `${AB_BASE}/*.md (answer key 2: DE/EN markdown tables, correct row marked)`,
-        `${WM_URL} (answer key 3: TypeScript question array with correctAnswer index)`,
+        `${answers.source} (official BAMF Online-Testcenter; `
+        + 'authoritative for the CORRECT ANSWER, marked on each question page)',
       ],
       extractionTool:
         'pdfplumber character-level extraction; lines reconstructed by grouping chars on '
@@ -932,7 +776,7 @@ function main(): void {
         + 'takes the better of a character-level and a sorted-word-bag Ratcliff/Obershelp ratio.',
       federalQuestionsExtracted: stats.federal as number,
       confidence: 'high for extraction and for question/option text; '
-        + 'medium-high for correct answers (three-source consensus, not the official key); '
+        + 'high for correct answers (the BAMF Online-Testcenter, cross-checked against the PDF options); '
         + 'not established for the ordering of image assets',
       caveats,
     },
@@ -953,11 +797,15 @@ function main(): void {
       federalAufgabeSequential: stats.federalSequential as boolean,
       consensusEntries: consensus.size,
       consensusUnanimous: [...consensus.values()].filter((c) => c.unanimous).length,
-      sourceDisagreements: disagreements,
-      unmappedSourceRecords: unresolved,
+      sourceDisagreements,
+      // What the official sources looked like this run: the weekly watch
+      // compares these, so a change on the BAMF's side is never missed.
+      fingerprints: {
+        pdfSha256: createHash('sha256').update(readFileSync(PDF)).digest('hex'),
+        answersSha256: answersFingerprint(answers),
+      },
       formattingOnlyDifferences: formatting,
       imageDependentSolutions: imageDependent,
-      singleSourceSolutions: singleSource,
       solutionUnverified: unverifiedIds,
       pairing: 'bijective: every official question paired with exactly one of ours',
     },
@@ -1133,4 +981,4 @@ function buildAdjudications(
   return out;
 }
 
-main();
+await main();

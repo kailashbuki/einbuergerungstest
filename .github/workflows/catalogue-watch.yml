@@ -1,0 +1,121 @@
+name: Watch the official catalogue
+
+# Once a week, fetch the BAMF's own two sources (the PDF catalogue for the
+# question text, the Online-Testcenter for the correct answers), re-verify the
+# whole dataset against them, and open an issue if anything changed or any of
+# our answers no longer matches. It never edits the dataset and never deploys.
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays, 05:17 UTC
+  workflow_dispatch: {}
+
+# Read-only by default; only the `report` job, which runs no project code and
+# no npm lifecycle scripts, may open issues (the same split as deploy.yml).
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.watch.outputs.changed }}
+      title: ${{ steps.watch.outputs.title }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The PDF extractor. A venv, because the runner's system Python refuses
+      # global installs (PEP 668); the version is pinned for reproducible text.
+      - name: Install pdfplumber
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pdfplumber==0.11.5
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Keep the committed report as the baseline
+        run: cp src/data/verification-report.json "$RUNNER_TEMP/baseline.json"
+
+      # About 480 sequential requests to oet.bamf.de with a pause between them.
+      - name: Fetch both official sources and re-verify
+        run: npx tsx scripts/verify-questions.ts --refresh
+
+      - name: Compare with what is committed
+        id: watch
+        run: npx tsx scripts/watch-catalogue.ts --baseline "$RUNNER_TEMP/baseline.json" --out "$RUNNER_TEMP/watch" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: catalogue-watch
+          path: |
+            ${{ runner.temp }}/watch
+            src/data/verification-report.json
+            /tmp/eb-cache/official-answers.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+  report:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Fetch the issue body
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: catalogue-watch
+          path: evidence
+
+      - name: Open an issue, unless one is already open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ needs.check.outputs.title }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create catalogue-watch --color B60205 --description "The official BAMF catalogue changed" 2>/dev/null || true
+          body="$(find evidence -name issue.md | head -1)"
+          printf '\n---\nRun: %s (the evidence is attached to it)\n' "$RUN_URL" >> "$body"
+          existing="$(gh issue list --label catalogue-watch --state open --json number -q '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$body"
+          else
+            gh issue create --title "$TITLE" --label catalogue-watch --body-file "$body"
+          fi
+
+  # A watch that silently stops working is worse than none: if the BAMF moves
+  # or redesigns a page, the check fails, and that gets an issue of its own.
+  report-failure:
+    needs: check
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue about the broken watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create catalogue-watch --color B60205 --description "The official BAMF catalogue changed" 2>/dev/null || true
+          title="Catalogue watch failed: the official sources could not be checked"
+          existing="$(gh issue list --label catalogue-watch --state open --search "in:title \"Catalogue watch failed\"" --json number -q '.[0].number')"
+          body="The weekly check could not fetch or read the BAMF's sources (the PDF or oet.bamf.de may have moved or changed layout). Until it is fixed, a change to the questions would go unnoticed. Run: $RUN_URL"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --label catalogue-watch --body "$body"; fi

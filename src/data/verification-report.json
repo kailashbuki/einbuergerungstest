@@ -1,24 +1,19 @@
 {
-  "generatedAt": "2026-09-24T07:24:52.982Z",
+  "generatedAt": "2026-12-17T06:50:54.709Z",
   "method": {
     "sources": [
       "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=23 (official BAMF Gesamtfragenkatalog, Stand 07.05.2025, 191 pages, authoritative for question and option TEXT; contains no answer key)",
-      "https://raw.githubusercontent.com/sdrahan/einbuergerungstest-answers/master/*.html (answer key 1: archived einbuergerungstest-online.de result pages)",
-      "https://raw.githubusercontent.com/abdullahbutt/leben-in-deutschland-test/english/*.md (answer key 2: DE/EN markdown tables, correct row marked)",
-      "https://raw.githubusercontent.com/webmansa/german-citizenship-test-data/main/questions.ts (answer key 3: TypeScript question array with correctAnswer index)"
+      "https://oet.bamf.de/ords/oetut/f?p=514:1:::::: (official BAMF Online-Testcenter; authoritative for the CORRECT ANSWER, marked on each question page)"
     ],
     "extractionTool": "pdfplumber character-level extraction; lines reconstructed by grouping chars on round(top/3.0), options split on the checkbox glyphs U+F0A3 and U+25A1, questions delimited by bold \"Aufgabe N\" lines and sections by \"Fragen für das Bundesland ...\" headings. Text comparison uses NFC + typographic normalisation and a similarity that takes the better of a character-level and a sorted-word-bag Ratcliff/Obershelp ratio.",
     "federalQuestionsExtracted": 300,
-    "confidence": "high for extraction and for question/option text; medium-high for correct answers (three-source consensus, not the official key); not established for the ordering of image assets",
+    "confidence": "high for extraction and for question/option text; high for correct answers (the BAMF Online-Testcenter, cross-checked against the PDF options); not established for the ordering of image assets",
     "caveats": [
-      "The official BAMF catalogue contains NO answer key: all 1800 checkboxes are the identical empty glyph (Wingdings2 U+F0A3, or U+25A1 for the ten questions added in the 2024/25 revision), confirmed both by font/codepoint inspection and by rendering pages to PNG. Question and option TEXT is therefore verified against the authoritative source, but the CORRECT ANSWER is verified against a consensus of three independent secondary answer keys whose answers were matched back onto the official option text (not by question number, because every source numbers the catalogue differently).",
-      "The secondary DE/EN catalogue PDF (ashwinambatwar/Einburgerungstest) does mark answers, but only as filled checkbox IMAGES with identical XObject hashes, so the marking is not text-extractable without pixel analysis. It is also Stand 19.03.2017 and covers only 6 states, so it was not used as a consensus source.",
+      "The official BAMF PDF catalogue contains NO answer key: all 1800 checkboxes are the identical empty glyph. Correct answers therefore come from the BAMF Online-Testcenter (https://oet.bamf.de/ords/oetut/f?p=514:1::::::), which marks the correct option on each question page, and are used only where its four options match the PDF's for the same Aufgabe.",
+      "For every Aufgabe the Testcenter lists the same four options as the PDF.",
       "149 option/stem differences are formatting-only (whitespace, quotes, dashes, trailing period) and 261 are gender-doublet word-order differences: our dataset uses the older masculine-first style (\"den Regierungschef / die Regierungschefin\") where the 2025 catalogue uses feminine-first (\"die Regierungschefin/den Regierungschef\"). These are counted, not listed as findings.",
       "72 option strings are bare digits (\"1\") where the catalogue prints \"Bild 1\"; treated as a presentation convention, not a content difference.",
-      "36 questions answer with a picture number rather than text. Their solutions are only correct if our bundled image assets are in the same order as the images in the official catalogue. That ordering could NOT be verified from text and has not been checked against the image files.",
-      "11 questions are backed by only one of the three answer sources (F025, F071, F075, F120, F157, F198, F211, F225, F233, F261, F282) — these are the questions added in the 2024/25 catalogue revision, which the older answer keys do not cover.",
-      "67 secondary-source records could not be mapped onto an official question (source-specific wording or questions dropped from the 2025 catalogue); they simply did not contribute votes.",
-      "Time-sensitive content is not verifiable from a static catalogue: the \"Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler\" question is answered differently by all three sources. Only the official 2025 option set constrains it."
+      "36 questions answer with a picture number. The official answer gives the right panel number, but our answer is only right if our bundled images show the panels in the same order as the official ones, which has not been checked against the image files."
     ]
   },
   "summary": {
@@ -54,12 +49,12 @@
     "questionsWithWrongOptionCount": 0,
     "federalAufgabeSequential": true,
     "consensusEntries": 460,
-    "consensusUnanimous": 458,
-    "sourceDisagreements": [
-      "BB:1",
-      "F:72"
-    ],
-    "unmappedSourceRecords": 67,
+    "consensusUnanimous": 460,
+    "sourceDisagreements": [],
+    "fingerprints": {
+      "pdfSha256": "edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9",
+      "answersSha256": "1f69f1211c4291f268bbacd4068f82403c3aa61a043cf2b5200798f546e5e3d3"
+    },
     "formattingOnlyDifferences": {
       "formatting": 149,
       "gender-order": 261,
@@ -102,19 +97,6 @@
       "SH08",
       "TH01",
       "TH08"
-    ],
-    "singleSourceSolutions": [
-      "F025",
-      "F071",
-      "F075",
-      "F120",
-      "F157",
-      "F198",
-      "F211",
-      "F225",
-      "F233",
-      "F261",
-      "F282"
     ],
     "solutionUnverified": [],
     "pairing": "bijective: every official question paired with exactly one of ours"

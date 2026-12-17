@@ -22,7 +22,9 @@
     "typecheck": "tsc --noEmit",
     "lint:i18n": "tsx scripts/lint-i18n.ts",
     "build:questions": "tsx scripts/build-questions.ts",
-    "build:questions:offline": "tsx scripts/build-questions.ts --offline"
+    "build:questions:offline": "tsx scripts/build-questions.ts --offline",
+    "verify:questions": "tsx scripts/verify-questions.ts",
+    "watch:catalogue": "tsx scripts/watch-catalogue.ts"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",

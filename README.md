@@ -257,24 +257,23 @@ real exam.
 script's `PATCHES` table, which is guarded by a content fingerprint so a patch
 can never silently mis-apply if upstream text shifts.
 
-`scripts/verify-questions.ts` checks the dataset against the official BAMF
-catalogue; its output is `src/data/verification-report.json`. What it found:
+`scripts/verify-questions.ts` checks the dataset against the BAMF's own two
+sources; its output is `src/data/verification-report.json`. What it found:
 
-- **Question and option text is verified against the official catalogue.**
-- **The official catalogue contains no answer key.** All 1800 of its checkboxes
-  are the same empty glyph. Correct answers are therefore verified against a
-  three-source consensus matched onto the official option *text* — 460/460 got a
-  consensus, 458 unanimous. Confidence in the text is high; confidence in the
-  answers is medium-high, not certain.
+- **Question and option text is verified against the official PDF catalogue.**
+- **Correct answers are verified against the BAMF's Online-Testcenter**
+  (oet.bamf.de), which marks the right option on every question page; the PDF
+  itself has no answer key (all 1800 checkboxes are the same empty glyph). An
+  answer is only used where the Testcenter lists the same four options as the
+  PDF for that Aufgabe. All 460 answers match it.
 - **Our `number` field is a dataset index, not the official *Aufgabe* number.**
   The federal ordering is a full permutation of the catalogue's. No screen
   claims "question 42 of the official catalogue", and none should.
-- **36 picture questions are unverifiable.** Their answer is a panel number
-  ("Bild 1"), so they are only correct if the bundled images sit in the same
-  order as the catalogue's. `BB01` is the one place two answer sources actively
-  disagree and is the most likely image-ordering error.
-- **`F072` (the current Bundeskanzler) is time-sensitive** by nature and will
-  need revisiting after a federal election.
+- **36 picture questions depend on our images.** Their answer is a panel number
+  ("Bild 1"); the number is the official one, but it is only right if our
+  bundled images show the panels in the official order, which nothing checks.
+- **Time-sensitive answers** (the current Bundeskanzler) are covered by the
+  weekly watch below: the Testcenter is updated by the BAMF when they change.
 - Three places keep **our** wording over the catalogue's on purpose:
   `F179.a` (the catalogue itself misspells *Niedersachsen*), and `BB07.c` /
   `HE07.a`, where the catalogue prints a bare "Brandenburg." / "Frankfurt." that
@@ -292,6 +291,20 @@ Other known gaps:
   catalogue (we are masculine-first, it is feminine-first) are a deliberate
   non-fix: cosmetic, and a bulk rewrite of German text is far likelier to
   introduce a defect than to fix one.
+
+### Keeping the questions current
+
+`.github/workflows/catalogue-watch.yml` runs every Monday (and on demand). It
+fetches both official sources, re-runs the verifier, and compares the result
+with what is committed: `scripts/watch-catalogue.ts` diffs the Testcenter's
+answers Aufgabe by Aufgabe against `scripts/data/official-answers.json`, checks
+the PDF's fingerprint, and flags any of our answers that no longer matches the
+official one. On a change it opens (or comments on) an issue labelled
+`catalogue-watch`; if the sources cannot be read at all, it opens one saying so.
+It never edits the dataset or deploys. After a reviewed update, run
+`npm run verify:questions -- --refresh`, then `npm run watch:catalogue -- --accept`,
+and commit the snapshot with the report. GitHub pauses scheduled workflows after
+60 days without commits; re-enable it in the Actions tab if that happens.
 
 ## Deployment
 

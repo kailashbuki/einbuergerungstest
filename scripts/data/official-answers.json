@@ -1,0 +1,6020 @@
+{
+  "source": "https://oet.bamf.de/ords/oetut/f?p=514:1::::::",
+  "fetchedAt": "2026-12-17T06:46:40.686Z",
+  "federal": [
+    {
+      "aufgabe": 1,
+      "oetId": "17412",
+      "code": "ET5024a_Meinungsfreiheit",
+      "options": [
+        "hier Religionsfreiheit gilt.",
+        "die Menschen Steuern zahlen.",
+        "die Menschen das Wahlrecht haben.",
+        "hier Meinungsfreiheit gilt."
+      ],
+      "correct": 3,
+      "stemImage": "17412"
+    },
+    {
+      "aufgabe": 2,
+      "oetId": "17361",
+      "code": "ET8184a_Religionsunterricht",
+      "options": [
+        "Geschichtsunterricht teilnimmt.",
+        "Religionsunterricht teilnimmt.",
+        "Politikunterricht teilnimmt.",
+        "Sprachunterricht teilnimmt."
+      ],
+      "correct": 1,
+      "stemImage": "17361"
+    },
+    {
+      "aufgabe": 3,
+      "oetId": "17449",
+      "code": "ET2002b_Rechtsstaat",
+      "options": [
+        "Alle Einwohner / Einwohnerinnen und der Staat müssen sich an die Gesetze halten.",
+        "Der Staat muss sich nicht an die Gesetze halten.",
+        "Nur Deutsche müssen die Gesetze befolgen.",
+        "Die Gerichte machen die Gesetze."
+      ],
+      "correct": 0,
+      "stemImage": "17449"
+    },
+    {
+      "aufgabe": 4,
+      "oetId": "17432",
+      "code": "ET2009a_Grundrechte",
+      "options": [
+        "Waffenbesitz",
+        "Faustrecht",
+        "Meinungsfreiheit",
+        "Selbstjustiz"
+      ],
+      "correct": 2,
+      "stemImage": "17432"
+    },
+    {
+      "aufgabe": 5,
+      "oetId": "17592",
+      "code": "ET1257a_Wahlen_frei",
+      "options": [
+        "Man darf Geld annehmen, wenn man dafür einen bestimmten Kandidaten / eine bestimmte Kandidatin wählt.",
+        "Nur Personen, die noch nie im Gefängnis waren, dürfen wählen.",
+        "Der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
+        "Alle wahlberechtigten Personen müssen wählen."
+      ],
+      "correct": 2,
+      "stemImage": "17592"
+    },
+    {
+      "aufgabe": 6,
+      "oetId": "17452",
+      "code": "ET2011a_Verfassung",
+      "options": [
+        "Volksgesetz",
+        "Bundesgesetz",
+        "Deutsches Gesetz",
+        "Grundgesetz"
+      ],
+      "correct": 3,
+      "stemImage": "17452"
+    },
+    {
+      "aufgabe": 7,
+      "oetId": "17430",
+      "code": "ET2009e_Grundrechte_Verfassung",
+      "options": [
+        "Glaubens- und Gewissensfreiheit.",
+        "Unterhaltung.",
+        "Arbeit.",
+        "Wohnung."
+      ],
+      "correct": 0,
+      "stemImage": "17430"
+    },
+    {
+      "aufgabe": 8,
+      "oetId": "17431",
+      "code": "ET2009b_Grundrechte",
+      "options": [
+        "Die Würde des Menschen ist unantastbar.",
+        "Alle sollen gleich viel Geld haben.",
+        "Jeder Mensch darf seine Meinung sagen.",
+        "Alle sind vor dem Gesetz gleich."
+      ],
+      "correct": 1,
+      "stemImage": "17431"
+    },
+    {
+      "aufgabe": 9,
+      "oetId": "17359",
+      "code": "ET9503a_Grundrecht_Asyl",
+      "options": [
+        "Schutz der Familie",
+        "Menschenwürde",
+        "Asyl",
+        "Meinungsfreiheit"
+      ],
+      "correct": 2,
+      "stemImage": "17359"
+    },
+    {
+      "aufgabe": 10,
+      "oetId": "17381",
+      "code": "ET2014a_Strafe",
+      "options": [
+        "die Prügelstrafe",
+        "die Folter",
+        "die Todesstrafe",
+        "die Geldstrafe"
+      ],
+      "correct": 3,
+      "stemImage": "17381"
+    },
+    {
+      "aufgabe": 11,
+      "oetId": "17382",
+      "code": "ET2011b_Verfassung",
+      "options": [
+        "Grundgesetz",
+        "Bundesverfassung",
+        "Gesetzbuch",
+        "Verfassungsvertrag"
+      ],
+      "correct": 0,
+      "stemImage": "17382"
+    },
+    {
+      "aufgabe": 12,
+      "oetId": "17450",
+      "code": "ET5051a_Abschaffung_Grundrechte",
+      "options": [
+        "Ja, wenn mehr als die Hälfte der Abgeordneten im Bundestag dafür sind.",
+        "Ja, aber dazu müssen zwei Drittel der Abgeordneten im Bundestag dafür sein.",
+        "Nein, denn die Pressefreiheit ist ein Grundrecht. Sie kann nicht abgeschafft werden.",
+        "Nein, denn nur der Bundesrat kann die Pressefreiheit abschaffen."
+      ],
+      "correct": 2,
+      "stemImage": "17450"
+    },
+    {
+      "aufgabe": 13,
+      "oetId": "17240",
+      "code": "ET1240a_Begriff_Opposition",
+      "options": [
+        "die regierenden Parteien.",
+        "die Fraktion mit den meisten Abgeordneten.",
+        "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten.",
+        "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
+      ],
+      "correct": 3,
+      "stemImage": "17240"
+    },
+    {
+      "aufgabe": 14,
+      "oetId": "17415",
+      "code": "ET2021a_Meinungsfreiheit",
+      "options": [
+        "Passanten auf der Straße beschimpfen darf",
+        "meine Meinung im Internet äußern kann",
+        "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
+        "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche"
+      ],
+      "correct": 1,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 15,
+      "oetId": "17414",
+      "code": "ET2083a_Zwangsarbeit",
+      "options": [
+        "Militärdienst",
+        "Zwangsarbeit",
+        "freie Berufswahl",
+        "Arbeit im Ausland"
+      ],
+      "correct": 1,
+      "stemImage": "17414"
+    },
+    {
+      "aufgabe": 16,
+      "oetId": "17451",
+      "code": "ET2018a_Meinungsfreiheit",
+      "options": [
+        "bei der öffentlichen Verbreitung falscher Behauptungen über einzelne Personen",
+        "bei Meinungsäußerungen über die Bundesregierung",
+        "bei Diskussionen über Religionen",
+        "bei Kritik am Staat"
+      ],
+      "correct": 0,
+      "stemImage": "17451"
+    },
+    {
+      "aufgabe": 17,
+      "oetId": "17358",
+      "code": "ET1105a_GG_Diskriminierung",
+      "options": [
+        "Meinungsfreiheit der Einwohner und Einwohnerinnen.",
+        "Petitionen der Bürger und Bürgerinnen.",
+        "Versammlungsfreiheit der Einwohner und Einwohnerinnen.",
+        "Ungleichbehandlung der Bürger und Bürgerinnen durch den Staat."
+      ],
+      "correct": 3,
+      "stemImage": "17358"
+    },
+    {
+      "aufgabe": 18,
+      "oetId": "17380",
+      "code": "ET2015a_GG_Art_1",
+      "options": [
+        "die Unantastbarkeit der Menschenwürde",
+        "das Recht auf Leben",
+        "Religionsfreiheit",
+        "Meinungsfreiheit"
+      ],
+      "correct": 0,
+      "stemImage": "17380"
+    },
+    {
+      "aufgabe": 19,
+      "oetId": "17413",
+      "code": "ET2101a_Freizuegigkeit",
+      "options": [
+        "Man darf sich seinen Wohnort selbst aussuchen.",
+        "Man kann seinen Beruf wechseln.",
+        "Man darf sich für eine andere Religion entscheiden.",
+        "Man darf sich in der Öffentlichkeit nur leicht bekleidet bewegen."
+      ],
+      "correct": 0,
+      "stemImage": "17413"
+    },
+    {
+      "aufgabe": 20,
+      "oetId": "17360",
+      "code": "ET8188b_Partei_verfassungswidrig",
+      "options": [
+        "tolerant.",
+        "rechtsstaatlich orientiert.",
+        "gesetzestreu.",
+        "verfassungswidrig."
+      ],
+      "correct": 3,
+      "stemImage": "17360"
+    },
+    {
+      "aufgabe": 21,
+      "oetId": "17213",
+      "code": "ET7009a_Wappen_BRD",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 0,
+      "stemImage": "17213"
+    },
+    {
+      "aufgabe": 22,
+      "oetId": "17274",
+      "code": "ET2003a_Staatsform_Republik",
+      "options": [
+        "Monarchie",
+        "Diktatur",
+        "Republik",
+        "Fürstentum"
+      ],
+      "correct": 2,
+      "stemImage": "17274"
+    },
+    {
+      "aufgabe": 23,
+      "oetId": "17563",
+      "code": "ET1275b_Arbeit_Erwerbstaetige",
+      "options": [
+        "in kleinen Familienunternehmen beschäftigt.",
+        "ehrenamtlich für ein Bundesland tätig.",
+        "selbständig mit einer eigenen Firma tätig.",
+        "bei einer Firma oder Behörde beschäftigt."
+      ],
+      "correct": 3,
+      "stemImage": "17563"
+    },
+    {
+      "aufgabe": 24,
+      "oetId": "17273",
+      "code": "ET2006a_Bundeslaender_Anzahl",
+      "options": [
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "correct": 2,
+      "stemImage": "17273"
+    },
+    {
+      "aufgabe": 25,
+      "oetId": "17272",
+      "code": "ET2507a_Bundeslaender",
+      "options": [
+        "Elsass-Lothringen",
+        "Nordrhein-Westfalen",
+        "Mecklenburg-Vorpommern",
+        "Sachsen-Anhalt"
+      ],
+      "correct": 0,
+      "stemImage": "17272"
+    },
+    {
+      "aufgabe": 26,
+      "oetId": "17220",
+      "code": "ET6028a_Staatsform_BRD",
+      "options": [
+        "eine kommunistische Republik.",
+        "ein demokratischer und sozialer Bundesstaat.",
+        "eine kapitalistische und soziale Monarchie.",
+        "ein sozialer und sozialistischer Bundesstaat."
+      ],
+      "correct": 1,
+      "stemImage": "17220"
+    },
+    {
+      "aufgabe": 27,
+      "oetId": "17270",
+      "code": "ET2012a_Bundesstaat",
+      "options": [
+        "ein sozialistischer Staat.",
+        "ein Bundesstaat.",
+        "eine Diktatur.",
+        "eine Monarchie."
+      ],
+      "correct": 1,
+      "stemImage": "17270"
+    },
+    {
+      "aufgabe": 28,
+      "oetId": "17209",
+      "code": "ET5016b_Volk_Regierung",
+      "options": [
+        "das Militär",
+        "die Wirtschaft",
+        "das wahlberechtigte Volk",
+        "die Verwaltung"
+      ],
+      "correct": 2,
+      "stemImage": "17209"
+    },
+    {
+      "aufgabe": 29,
+      "oetId": "17228",
+      "code": "ET2062a_Wappentier_BRD",
+      "options": [
+        "Löwe",
+        "Adler",
+        "Bär",
+        "Pferd"
+      ],
+      "correct": 1,
+      "stemImage": "17228"
+    },
+    {
+      "aufgabe": 30,
+      "oetId": "17230",
+      "code": "ET1103a_Merkmale_DemLDratie",
+      "options": [
+        "regelmäßige Wahlen",
+        "Pressezensur",
+        "Meinungsfreiheit",
+        "verschiedene Parteien"
+      ],
+      "correct": 1,
+      "stemImage": "17230"
+    },
+    {
+      "aufgabe": 31,
+      "oetId": "17265",
+      "code": "ET1074a_Koalition",
+      "options": [
+        "Einheit.",
+        "Koalition.",
+        "Ministerium.",
+        "Fraktion."
+      ],
+      "correct": 1,
+      "stemImage": "17265"
+    },
+    {
+      "aufgabe": 32,
+      "oetId": "17264",
+      "code": "ET1078a_Presse",
+      "options": [
+        "Gesetzgebung",
+        "Regierung",
+        "Presse",
+        "Rechtsprechung"
+      ],
+      "correct": 2,
+      "stemImage": "17264"
+    },
+    {
+      "aufgabe": 33,
+      "oetId": "17262",
+      "code": "ET1161a_Verhaeltnis_Staat_Kirche",
+      "options": [
+        "sind Staat und Religionsgemeinschaften voneinander getrennt.",
+        "bilden die Religionsgemeinschaften den Staat.",
+        "ist der Staat abhängig von den Religionsgemeinschaften.",
+        "bilden Staat und Religionsgemeinschaften eine Einheit."
+      ],
+      "correct": 0,
+      "stemImage": "17262"
+    },
+    {
+      "aufgabe": 34,
+      "oetId": "17207",
+      "code": "ET6036a_BRD_Staatsform",
+      "options": [
+        "eine Demokratie",
+        "ein Rechtsstaat",
+        "eine Monarchie",
+        "ein Sozialstaat"
+      ],
+      "correct": 2,
+      "stemImage": "17207"
+    },
+    {
+      "aufgabe": 35,
+      "oetId": "17224",
+      "code": "ET4010a_Sozialabgaben",
+      "options": [
+        "Kirchensteuern",
+        "Sozialabgaben",
+        "Spendengeldern",
+        "Vereinsbeiträgen"
+      ],
+      "correct": 1,
+      "stemImage": "17224"
+    },
+    {
+      "aufgabe": 36,
+      "oetId": "17233",
+      "code": "ET2008a_Soziale_Sicherheit",
+      "options": [
+        "die Krankenversicherung",
+        "die Autoversicherung",
+        "die Gebäudeversicherung",
+        "die Haftpflichtversicherung"
+      ],
+      "correct": 0,
+      "stemImage": "17233"
+    },
+    {
+      "aufgabe": 37,
+      "oetId": "17271",
+      "code": "ET2007a_Ministerpraesident_BL",
+      "options": [
+        "Erster Minister/ Erste Ministerin",
+        "Premierminister/ Premierministerin",
+        "Senator/ Senatorin",
+        "Ministerpräsident/ Ministerpräsidentin"
+      ],
+      "correct": 3,
+      "stemImage": "17271"
+    },
+    {
+      "aufgabe": 38,
+      "oetId": "17227",
+      "code": "ET2095b_Staatsstrukturprinzip_Foederalismus",
+      "options": [
+        "Staatenverbund.",
+        "Bundesstaat.",
+        "Staatenbund.",
+        "Zentralstaat."
+      ],
+      "correct": 1,
+      "stemImage": "17227"
+    },
+    {
+      "aufgabe": 39,
+      "oetId": "17232",
+      "code": "ET2034a_Bundeslaender",
+      "options": [
+        "einen eigenen Außenminister / eine eigene Außenministerin",
+        "eine eigene Währung",
+        "eine eigene Armee",
+        "eine eigene Regierung"
+      ],
+      "correct": 3,
+      "stemImage": "17232"
+    },
+    {
+      "aufgabe": 40,
+      "oetId": "17239",
+      "code": "ET1030a_Nationalhymne",
+      "options": [
+        "Völker, hört die Signale ...",
+        "Einigkeit und Recht und Freiheit ...",
+        "Freude schöner Götterfunken ...",
+        "Deutschland einig Vaterland ..."
+      ],
+      "correct": 1,
+      "stemImage": "17239"
+    },
+    {
+      "aufgabe": 41,
+      "oetId": "17237",
+      "code": "ET0008a_DemLDratie_mehrere_Parteien",
+      "options": [
+        "weil dadurch die unterschiedlichen Meinungen der Bürger und Bürgerinnen vertreten werden",
+        "damit Bestechung in der Politik begrenzt wird",
+        "um politische Demonstrationen zu verhindern",
+        "um wirtschaftlichen Wettbewerb anzuregen"
+      ],
+      "correct": 0,
+      "stemImage": "17237"
+    },
+    {
+      "aufgabe": 42,
+      "oetId": "17269",
+      "code": "ET2029a_Gesetze",
+      "options": [
+        "die Regierung",
+        "das Parlament",
+        "die Gerichte",
+        "die Polizei"
+      ],
+      "correct": 1,
+      "stemImage": "17269"
+    },
+    {
+      "aufgabe": 43,
+      "oetId": "17236",
+      "code": "ET1166a_Partei_verfassungsfeindlich",
+      "options": [
+        "wenn ihr Wahlkampf zu teuer ist",
+        "wenn sie gegen die Verfassung kämpft",
+        "wenn sie Kritik am Staatsoberhaupt äußert",
+        "wenn ihr Programm eine neue Richtung vorschlägt"
+      ],
+      "correct": 1,
+      "stemImage": "17236"
+    },
+    {
+      "aufgabe": 44,
+      "oetId": "17433",
+      "code": "ET1072a_direkte_Wahl",
+      "options": [
+        "Abgeordnete des EU-Parlaments",
+        "den Bundespräsidenten / die Bundespräsidentin",
+        "Landtagsabgeordnete",
+        "Bundestagsabgeordnete"
+      ],
+      "correct": 1,
+      "stemImage": "17433"
+    },
+    {
+      "aufgabe": 45,
+      "oetId": "17231",
+      "code": "ET4009a_Pflegeversicherung_Sozialversicherung",
+      "options": [
+        "Sozialversicherung",
+        "Unfallversicherung",
+        "Hausratversicherung",
+        "Haftpflicht- und Feuerversicherung"
+      ],
+      "correct": 0,
+      "stemImage": "17231"
+    },
+    {
+      "aufgabe": 46,
+      "oetId": "17206",
+      "code": "ET9504a_Staatsaufgaben",
+      "options": [
+        "Er baut Straßen und Schulen.",
+        "Er verkauft Lebensmittel und Kleidung.",
+        "Er versorgt alle Einwohner und Einwohnerinnen kostenlos mit Zeitungen.",
+        "Er produziert Autos und Busse."
+      ],
+      "correct": 0,
+      "stemImage": "17206"
+    },
+    {
+      "aufgabe": 47,
+      "oetId": "17259",
+      "code": "ET9504b_Staatsaufgaben",
+      "options": [
+        "Er bezahlt für alle Staatsangehörigen Urlaubsreisen.",
+        "Er zahlt Kindergeld.",
+        "Er unterstützt Museen.",
+        "Er fördert Sportler und Sportlerinnen."
+      ],
+      "correct": 0,
+      "stemImage": "17259"
+    },
+    {
+      "aufgabe": 48,
+      "oetId": "17258",
+      "code": "ET9506a_Verfassungsorgane",
+      "options": [
+        "der Bundesrat",
+        "der Bundespräsident / die Bundespräsidentin",
+        "die Bürgerversammlung",
+        "die Regierung"
+      ],
+      "correct": 2,
+      "stemImage": "17258"
+    },
+    {
+      "aufgabe": 49,
+      "oetId": "17208",
+      "code": "ET6008a_Bildung_Laender",
+      "options": [
+        "die Lehrer und Lehrerinnen",
+        "die Bundesländer",
+        "das Familienministerium",
+        "die Universitäten"
+      ],
+      "correct": 1,
+      "stemImage": "17208"
+    },
+    {
+      "aufgabe": 50,
+      "oetId": "17225",
+      "code": "ET3031a_Marktwirtschaft",
+      "options": [
+        "freie Zentralwirtschaft.",
+        "soziale Marktwirtschaft.",
+        "gelenkte Zentralwirtschaft.",
+        "Planwirtschaft."
+      ],
+      "correct": 1,
+      "stemImage": "17225"
+    },
+    {
+      "aufgabe": 51,
+      "oetId": "17229",
+      "code": "ET1134b_DemLDratie_wann",
+      "options": [
+        "Menschen sich kritisch über die Regierung äußern können.",
+        "Bürger friedlich demonstrieren gehen dürfen.",
+        "Menschen von einer Privatpolizei ohne Grund verhaftet werden.",
+        "jemand ein Verbrechen begeht und deshalb verhaftet wird."
+      ],
+      "correct": 2,
+      "stemImage": "17229"
+    },
+    {
+      "aufgabe": 52,
+      "oetId": "17226",
+      "code": "ET2102a_Staatsstrukturprinzip2",
+      "options": [
+        "Volke aus.",
+        "Bundestag aus.",
+        "preußischen König aus.",
+        "Bundesverfassungsgericht aus."
+      ],
+      "correct": 0,
+      "stemImage": "17226"
+    },
+    {
+      "aufgabe": 53,
+      "oetId": "17235",
+      "code": "ET2002a_Rechtsstaat",
+      "options": [
+        "Der Staat hat Recht.",
+        "Es gibt nur rechte Parteien.",
+        "Die Bürger und Bürgerinnen entscheiden über Gesetze.",
+        "Der Staat muss die Gesetze einhalten."
+      ],
+      "correct": 3,
+      "stemImage": "17235"
+    },
+    {
+      "aufgabe": 54,
+      "oetId": "17238",
+      "code": "ET1056a_Gewaltenteilung",
+      "options": [
+        "Legislative",
+        "Judikative",
+        "Exekutive",
+        "Direktive"
+      ],
+      "correct": 3,
+      "stemImage": "17238"
+    },
+    {
+      "aufgabe": 55,
+      "oetId": "17234",
+      "code": "ET1058a_Bild_Bundestag",
+      "options": [
+        "den Bundestagssitz in Berlin",
+        "das Bundesverfassungsgericht in Karlsruhe",
+        "das Bundesratsgebäude in Berlin",
+        "das Bundeskanzleramt in Berlin"
+      ],
+      "correct": 0,
+      "stemImage": "17234"
+    },
+    {
+      "aufgabe": 56,
+      "oetId": "17222",
+      "code": "ET4030a_Ordnungsamt_Kommune",
+      "options": [
+        "Pfarramt",
+        "Ordnungsamt",
+        "Finanzamt",
+        "Auswärtiges Amt"
+      ],
+      "correct": 1,
+      "stemImage": "17222"
+    },
+    {
+      "aufgabe": 57,
+      "oetId": "17266",
+      "code": "ET1241a_Vorsitzender_Bundestag",
+      "options": [
+        "der / die älteste Abgeordnete im Parlament",
+        "der Ministerpräsident / die Ministerpräsidentin des größten Bundeslandes",
+        "ein ehemaliger Bundeskanzler / eine ehemalige Bundeskanzlerin",
+        "ein Abgeordneter / eine Abgeordnete der stärksten Fraktion"
+      ],
+      "correct": 3,
+      "stemImage": "17266"
+    },
+    {
+      "aufgabe": 58,
+      "oetId": "17268",
+      "code": "ET2032a_Minister",
+      "options": [
+        "der Präsident / die Präsidentin des Bundesverfassungsgerichtes",
+        "der Bundespräsident / die Bundespräsidentin",
+        "der Bundesratspräsident / die Bundesratspräsidentin",
+        "der Bundestagspräsident / die Bundestagspräsidentin"
+      ],
+      "correct": 1,
+      "stemImage": "17268"
+    },
+    {
+      "aufgabe": 59,
+      "oetId": "17275",
+      "code": "ET1170a_juedische_Geschichte",
+      "options": [
+        "vor etwa 300 Jahren",
+        "vor etwa 700 Jahren",
+        "vor etwa 1150 Jahren",
+        "vor etwa 1700 Jahren"
+      ],
+      "correct": 3,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 60,
+      "oetId": "17205",
+      "code": "ET1145a_BT_BR_Legislative",
+      "options": [
+        "Exekutive.",
+        "Legislative.",
+        "Direktive.",
+        "Judikative."
+      ],
+      "correct": 1,
+      "stemImage": "17205"
+    },
+    {
+      "aufgabe": 61,
+      "oetId": "17276",
+      "code": "ET1163b_Bedeutung_Volkssouveraenitaet",
+      "options": [
+        "Der König / die Königin herrscht über das Volk.",
+        "Das Bundesverfassungsgericht steht über der Verfassung.",
+        "Die Interessenverbände üben die Souveränität zusammen mit der Regierung aus.",
+        "Die Staatsgewalt geht vom Volke aus."
+      ],
+      "correct": 3,
+      "stemImage": "17276"
+    },
+    {
+      "aufgabe": 62,
+      "oetId": "17223",
+      "code": "ET4024a_Begriff_Landtagswahl",
+      "options": [
+        "Kommunalwahl.",
+        "Landtagswahl.",
+        "Europawahl.",
+        "Bundestagswahl."
+      ],
+      "correct": 1,
+      "stemImage": "17223"
+    },
+    {
+      "aufgabe": 63,
+      "oetId": "17204",
+      "code": "ET1146a_was_nicht_Exekutive",
+      "options": [
+        "die Polizei",
+        "die Gerichte",
+        "das Finanzamt",
+        "die Ministerien"
+      ],
+      "correct": 1,
+      "stemImage": "17204"
+    },
+    {
+      "aufgabe": 64,
+      "oetId": "17221",
+      "code": "ET5003a_Bund_Land_Kommune",
+      "options": [
+        "vier Besatzungszonen.",
+        "einen Oststaat und einen Weststaat.",
+        "16 Kantone.",
+        "Bund, Länder und Kommunen."
+      ],
+      "correct": 3,
+      "stemImage": "17221"
+    },
+    {
+      "aufgabe": 65,
+      "oetId": "17267",
+      "code": "ET1057a_Aufgaben_Bundestag",
+      "options": [
+        "Gesetze zu entwerfen.",
+        "die Bundesregierung zu kontrollieren.",
+        "den Bundeskanzler / die Bundeskanzlerin zu wählen.",
+        "das Bundeskabinett zu bilden."
+      ],
+      "correct": 3,
+      "stemImage": "17267"
+    },
+    {
+      "aufgabe": 66,
+      "oetId": "17219",
+      "code": "ET8205a_juedische_Gemeinden",
+      "options": [
+        "Berlin und München",
+        "Hamburg und Essen",
+        "Nürnberg und Stuttgart",
+        "Worms und Speyer"
+      ],
+      "correct": 0,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 67,
+      "oetId": "17211",
+      "code": "ET4032a_Bildungspolitik_Bundeslaender",
+      "options": [
+        "Verteidigungspolitik",
+        "Außenpolitik",
+        "Wirtschaftspolitik",
+        "Schulpolitik"
+      ],
+      "correct": 3,
+      "stemImage": "17211"
+    },
+    {
+      "aufgabe": 68,
+      "oetId": "17257",
+      "code": "ET9522a_Staat_Schulwesen",
+      "options": [
+        "weil es in Deutschland nur staatliche Schulen gibt",
+        "weil alle Schüler und Schülerinnen einen Schulabschluss haben müssen",
+        "weil es in den Bundesländern verschiedene Schulen gibt",
+        "weil es nach dem Grundgesetz seine Aufgabe ist"
+      ],
+      "correct": 3,
+      "stemImage": "17257"
+    },
+    {
+      "aufgabe": 69,
+      "oetId": "17210",
+      "code": "ET5004a_Bund_Land_Kommune",
+      "options": [
+        "Stadträte",
+        "Landräte",
+        "Gemeinden",
+        "Bezirksämter"
+      ],
+      "correct": 2,
+      "stemImage": "17210"
+    },
+    {
+      "aufgabe": 70,
+      "oetId": "17212",
+      "code": "ET9509a_Bundespraesident_Heinemann",
+      "options": [
+        "Er / Sie führt die Regierungsgeschäfte.",
+        "Er / Sie kontrolliert die Regierungspartei.",
+        "Er / Sie wählt die Minister / Ministerinnen aus.",
+        "Er / Sie schlägt den Kanzler / die Kanzlerin zur Wahl vor."
+      ],
+      "correct": 3,
+      "stemImage": "17212"
+    },
+    {
+      "aufgabe": 71,
+      "oetId": "17647",
+      "code": "ET1286a_Aufenthalt_Bundeskanzler",
+      "options": [
+        "in Bonn, weil sich dort das Bundeskanzleramt und der Bundestag befinden.",
+        "auf Schloss Meseberg, dem Gästehaus der Bundesregierung, um Staatsgäste zu empfangen.",
+        "auf Schloss Bellevue, dem Amtssitz des Bundespräsidenten / der Bundespräsidentin, um Staatsgäste zu empfangen.",
+        "in Berlin, weil sich dort das Bundeskanzleramt und der Bundestag befinden."
+      ],
+      "correct": 3,
+      "stemImage": "17647"
+    },
+    {
+      "aufgabe": 72,
+      "oetId": "17640",
+      "code": "ET2022a_Bundeskanzler_Name",
+      "options": [
+        "Gerhard Schröder",
+        "Angela Merkel",
+        "Ursula von der Leyen",
+        "Friedrich Merz"
+      ],
+      "correct": 3,
+      "stemImage": "17640"
+    },
+    {
+      "aufgabe": 73,
+      "oetId": "17218",
+      "code": "ET4003a_Bundestag_Parteien",
+      "options": [
+        "CDU/CSU und AfD.",
+        "Die Linke und Bündnis 90/Die Grünen.",
+        "Bündnis 90/Die Grünen und SPD.",
+        "Die Linke und CDU/CSU."
+      ],
+      "correct": 0,
+      "stemImage": "17218"
+    },
+    {
+      "aufgabe": 74,
+      "oetId": "17634",
+      "code": "ET2026a_Parlament_Bundestag",
+      "options": [
+        "Bundesversammlung",
+        "Volkskammer",
+        "Bundestag",
+        "Bundesgerichtshof"
+      ],
+      "correct": 2,
+      "stemImage": "17634"
+    },
+    {
+      "aufgabe": 75,
+      "oetId": "17241",
+      "code": "ET1128a_Staatsoberhaupt_Koehler",
+      "options": [
+        "Frank-Walter Steinmeier",
+        "Bärbel Bas",
+        "Bodo Ramelow",
+        "Joachim Gauck"
+      ],
+      "correct": 0,
+      "stemImage": "17241"
+    },
+    {
+      "aufgabe": 76,
+      "oetId": "17654",
+      "code": "ET4044a_CDU_Abkuerzung",
+      "options": [
+        "Christliche Deutsche Union",
+        "Club Deutscher Unternehmer",
+        "Christlicher Deutscher Umweltschutz",
+        "Christlich Demokratische Union"
+      ],
+      "correct": 3,
+      "stemImage": "17654"
+    },
+    {
+      "aufgabe": 77,
+      "oetId": "17656",
+      "code": "ET3049a_Bundeswehr",
+      "options": [
+        "die deutsche Polizei",
+        "ein deutscher Hafen",
+        "eine deutsche Bürgerinitiative",
+        "die deutsche Armee"
+      ],
+      "correct": 3,
+      "stemImage": "17656"
+    },
+    {
+      "aufgabe": 78,
+      "oetId": "17649",
+      "code": "ET4059a_SPD_Abkuerzung",
+      "options": [
+        "Sozialistische Partei Deutschlands",
+        "Sozialpolitische Partei Deutschlands",
+        "Sozialdemokratische Partei Deutschlands",
+        "Sozialgerechte Partei Deutschlands"
+      ],
+      "correct": 2,
+      "stemImage": "17649"
+    },
+    {
+      "aufgabe": 79,
+      "oetId": "17217",
+      "code": "ET4049a_FDP_Abkuerzung",
+      "options": [
+        "Friedliche Demonstrative Partei",
+        "Freie Deutschland Partei",
+        "Führende Demokratische Partei",
+        "Freie Demokratische Partei"
+      ],
+      "correct": 3,
+      "stemImage": "17217"
+    },
+    {
+      "aufgabe": 80,
+      "oetId": "17646",
+      "code": "ET8155a_Bundesverfassungsgericht",
+      "options": [
+        "Oberlandesgericht",
+        "Amtsgericht",
+        "Bundesverfassungsgericht",
+        "Verwaltungsgericht"
+      ],
+      "correct": 2,
+      "stemImage": "17646"
+    },
+    {
+      "aufgabe": 81,
+      "oetId": "17633",
+      "code": "ET2027a_Bundeskanzlerwahl",
+      "options": [
+        "der Bundesrat",
+        "die Bundesversammlung",
+        "das Volk",
+        "der Bundestag"
+      ],
+      "correct": 3,
+      "stemImage": "17633"
+    },
+    {
+      "aufgabe": 82,
+      "oetId": "17658",
+      "code": "ET1244a_Vorsitz_Bundeskabinett",
+      "options": [
+        "der Bundestagspräsident / die Bundestagspräsidentin",
+        "der Bundespräsident / die Bundespräsidentin",
+        "der Bundesratspräsident / die Bundesratspräsidentin",
+        "der Bundeskanzler / die Bundeskanzlerin"
+      ],
+      "correct": 3,
+      "stemImage": "17658"
+    },
+    {
+      "aufgabe": 83,
+      "oetId": "17626",
+      "code": "ET2027b_Bundeskanzlerwahl",
+      "options": [
+        "das Volk",
+        "die Bundesversammlung",
+        "der Bundestag",
+        "die Bundesregierung"
+      ],
+      "correct": 2,
+      "stemImage": "17626"
+    },
+    {
+      "aufgabe": 84,
+      "oetId": "17625",
+      "code": "ET3032a_Bundespraesident_Aufgabe",
+      "options": [
+        "regiert das Land.",
+        "entwirft die Gesetze.",
+        "repräsentiert das Land.",
+        "überwacht die Einhaltung der Gesetze."
+      ],
+      "correct": 2,
+      "stemImage": "17625"
+    },
+    {
+      "aufgabe": 85,
+      "oetId": "17657",
+      "code": "ET2033b_Bundesrat_BL",
+      "options": [
+        "die Abgeordneten des Bundestages",
+        "die Minister und Ministerinnen der Bundesregierung",
+        "die Regierungsvertreter der Bundesländer",
+        "die Parteimitglieder"
+      ],
+      "correct": 2,
+      "stemImage": "17657"
+    },
+    {
+      "aufgabe": 86,
+      "oetId": "17632",
+      "code": "ET2031a_Bundespraesident",
+      "options": [
+        "die Bundesversammlung",
+        "der Bundesrat",
+        "das Bundesparlament",
+        "das Bundesverfassungsgericht"
+      ],
+      "correct": 0,
+      "stemImage": "17632"
+    },
+    {
+      "aufgabe": 87,
+      "oetId": "17639",
+      "code": "ET2023a_Staatsoberhaupt",
+      "options": [
+        "der Bundeskanzler / die Bundeskanzlerin",
+        "der Bundespräsident / die Bundespräsidentin",
+        "der Bundesratspräsident / die Bundesratspräsidentin",
+        "der Bundestagspräsident / die Bundestagspräsidentin"
+      ],
+      "correct": 1,
+      "stemImage": "17639"
+    },
+    {
+      "aufgabe": 88,
+      "oetId": "17635",
+      "code": "ET6033a_Opposition",
+      "options": [
+        "kontrolliert die Regierung.",
+        "entscheidet, wer Bundesminister / Bundesministerin wird.",
+        "bestimmt, wer im Bundesrat sitzt.",
+        "schlägt die Regierungschefs / Regierungschefinnen der Länder vor."
+      ],
+      "correct": 0,
+      "stemImage": "17635"
+    },
+    {
+      "aufgabe": 89,
+      "oetId": "17648",
+      "code": "ET4073a_Fraktion_Begriff",
+      "options": [
+        "Verband",
+        "Ältestenrat",
+        "Fraktion",
+        "Opposition"
+      ],
+      "correct": 2,
+      "stemImage": "17648"
+    },
+    {
+      "aufgabe": 90,
+      "oetId": "17631",
+      "code": "ET2033a_Bundesrat",
+      "options": [
+        "den Bundesrat.",
+        "die Bundesversammlung.",
+        "den Bundestag.",
+        "die Bundesregierung."
+      ],
+      "correct": 0,
+      "stemImage": "17631"
+    },
+    {
+      "aufgabe": 91,
+      "oetId": "17641",
+      "code": "ET0012a_Regierungswechsel_Bundesland",
+      "options": [
+        "schwieriger, wenn sich dadurch die Mehrheit im Bundestag ändert.",
+        "leichter, wenn dadurch neue Parteien in den Bundesrat kommen.",
+        "schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird.",
+        "leichter, wenn es sich um ein reiches Bundesland handelt."
+      ],
+      "correct": 2,
+      "stemImage": "17641"
+    },
+    {
+      "aufgabe": 92,
+      "oetId": "17655",
+      "code": "ET5697a_Abkuerzung_CSU",
+      "options": [
+        "Christlich Sichere Union",
+        "Christlich Süddeutsche Union",
+        "Christlich Sozialer Unternehmerverband",
+        "Christlich Soziale Union"
+      ],
+      "correct": 3,
+      "stemImage": "17655"
+    },
+    {
+      "aufgabe": 93,
+      "oetId": "17608",
+      "code": "ET1256a_Zweitstimme_Bedeutung",
+      "options": [
+        "weniger Erststimmen kann sie haben.",
+        "mehr Direktkandidaten der Partei ziehen ins Parlament ein.",
+        "größer ist das Risiko, eine Koalition bilden zu müssen.",
+        "mehr Sitze erhält die Partei im Parlament."
+      ],
+      "correct": 3,
+      "stemImage": "17608"
+    },
+    {
+      "aufgabe": 94,
+      "oetId": "17591",
+      "code": "ET4008a_Alter_Wahl",
+      "options": [
+        "16",
+        "18",
+        "21",
+        "23"
+      ],
+      "correct": 1,
+      "stemImage": "17591"
+    },
+    {
+      "aufgabe": 95,
+      "oetId": "17659",
+      "code": "ET1044f_Schulpflicht",
+      "options": [
+        "Wahlpflicht",
+        "Schulpflicht",
+        "Schweigepflicht",
+        "Religionspflicht"
+      ],
+      "correct": 1,
+      "stemImage": "17659"
+    },
+    {
+      "aufgabe": 96,
+      "oetId": "17586",
+      "code": "ET4019b_Holocaustleugnung",
+      "options": [
+        "Kürzung sozialer Leistungen",
+        "bis zu 100 Sozialstunden",
+        "gar nicht, Holocaustleugnung ist erlaubt",
+        "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe"
+      ],
+      "correct": 3,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 97,
+      "oetId": "17587",
+      "code": "ET4009c_Sozialversicherung_Beitrag",
+      "options": [
+        "Sozialversicherung",
+        "Sozialhilfe",
+        "Kindergeld",
+        "Wohngeld"
+      ],
+      "correct": 0,
+      "stemImage": "17587"
+    },
+    {
+      "aufgabe": 98,
+      "oetId": "17260",
+      "code": "ET1265a_Wechsel_Fraktion",
+      "options": [
+        "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen.",
+        "kann die Regierung ihre Mehrheit verlieren.",
+        "muss der Bundespräsident / die Bundespräsidentin zuvor sein / ihr Einverständnis geben.",
+        "dürfen die Wähler / Wählerinnen dieser Abgeordneten noch einmal wählen."
+      ],
+      "correct": 1,
+      "stemImage": "17260"
+    },
+    {
+      "aufgabe": 99,
+      "oetId": "17588",
+      "code": "ET4009b_Sozialversicherung_Geld",
+      "options": [
+        "Arbeitgeber / Arbeitgeberinnen und Arbeitnehmer / Arbeitnehmerinnen",
+        "nur Arbeitnehmer / Arbeitnehmerinnen",
+        "alle Staatsangehörigen",
+        "nur Arbeitgeber / Arbeitgeberinnen"
+      ],
+      "correct": 0,
+      "stemImage": "17588"
+    },
+    {
+      "aufgabe": 100,
+      "oetId": "17263",
+      "code": "ET3303a_Sozialversicherung_nicht",
+      "options": [
+        "die Lebensversicherung",
+        "die gesetzliche Rentenversicherung",
+        "die Arbeitslosenversicherung",
+        "die Pflegeversicherung"
+      ],
+      "correct": 0,
+      "stemImage": "17263"
+    },
+    {
+      "aufgabe": 101,
+      "oetId": "17589",
+      "code": "ET1141a_Definition_Gewerkschaften",
+      "options": [
+        "Jugendlichen.",
+        "Arbeitnehmer und Arbeitnehmerinnen.",
+        "Rentner und Rentnerinnen.",
+        "Arbeitgeber und Arbeitgeberinnen."
+      ],
+      "correct": 1,
+      "stemImage": "17589"
+    },
+    {
+      "aufgabe": 102,
+      "oetId": "17624",
+      "code": "ET1236a_Bundesverdienstkreuz",
+      "options": [
+        "Bundesverdienstkreuz",
+        "Bundesadler",
+        "Vaterländischen Verdienstorden",
+        "Ehrentitel \"Held der Deutschen Demokratischen Republik\""
+      ],
+      "correct": 0,
+      "stemImage": "17624"
+    },
+    {
+      "aufgabe": 103,
+      "oetId": "17261",
+      "code": "ET1263a_Ampelkoalition",
+      "options": [
+        "der Bundestagsfraktionen von CDU und CSU",
+        "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung",
+        "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung",
+        "der Bundestagsfraktionen von CDU und SPD"
+      ],
+      "correct": 1,
+      "stemImage": "17261"
+    },
+    {
+      "aufgabe": 104,
+      "oetId": "17590",
+      "code": "ET1139b_Kuendigung_Arbeistsstelle",
+      "options": [
+        "Die Frau ist lange krank und arbeitsunfähig.",
+        "Die Frau kam oft zu spät zur Arbeit.",
+        "Die Frau erledigt private Sachen während der Arbeitszeit.",
+        "Die Frau bekommt ein Kind und ihr Chef weiß das."
+      ],
+      "correct": 3,
+      "stemImage": "17590"
+    },
+    {
+      "aufgabe": 105,
+      "oetId": "17585",
+      "code": "ET5043a_Wahlhelfer_Aufgabe",
+      "options": [
+        "Sie helfen alten Menschen bei der Stimmabgabe in der Wahlkabine.",
+        "Sie schreiben die Wahlbenachrichtigungen vor der Wahl.",
+        "Sie geben Zwischenergebnisse an die Medien weiter.",
+        "Sie zählen die Stimmen nach dem Ende der Wahl."
+      ],
+      "correct": 3,
+      "stemImage": "17585"
+    },
+    {
+      "aufgabe": 106,
+      "oetId": "17584",
+      "code": "ET5043b_Wahlhelfer_Aufgabe",
+      "options": [
+        "Sie helfen Kindern und alten Menschen beim Wählen.",
+        "Sie schreiben Karten und Briefe mit der Angabe des Wahllokals.",
+        "Sie geben Zwischenergebnisse an Journalisten weiter.",
+        "Sie zählen die Stimmen nach dem Ende der Wahl."
+      ],
+      "correct": 3,
+      "stemImage": "17584"
+    },
+    {
+      "aufgabe": 107,
+      "oetId": "17610",
+      "code": "ET2025a_Legislaturperiode",
+      "options": [
+        "2 Jahre",
+        "4 Jahre",
+        "6 Jahre",
+        "8 Jahre"
+      ],
+      "correct": 1,
+      "stemImage": "17610"
+    },
+    {
+      "aufgabe": 108,
+      "oetId": "17598",
+      "code": "ET4029a_Wahl_Buerger_18Jahre",
+      "options": [
+        "in der Bundesrepublik Deutschland wohnt und wählen möchte.",
+        "Bürger / Bürgerin der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.",
+        "seit mindestens 3 Jahren in der Bundesrepublik Deutschland lebt.",
+        "Bürger / Bürgerin der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist."
+      ],
+      "correct": 1,
+      "stemImage": "17598"
+    },
+    {
+      "aufgabe": 109,
+      "oetId": "17612",
+      "code": "ET2025c_Rhythmus_Bundestagswahlen",
+      "options": [
+        "alle drei Jahre",
+        "alle vier Jahre",
+        "alle fünf Jahre",
+        "alle sechs Jahre"
+      ],
+      "correct": 1,
+      "stemImage": "17612"
+    },
+    {
+      "aufgabe": 110,
+      "oetId": "17611",
+      "code": "ET2025b_Legislaturperiode",
+      "options": [
+        "2 Jahre",
+        "3 Jahre",
+        "4 Jahre",
+        "5 Jahre"
+      ],
+      "correct": 2,
+      "stemImage": "17611"
+    },
+    {
+      "aufgabe": 111,
+      "oetId": "17602",
+      "code": "ET3084a_Israelkritik",
+      "options": [
+        "die Politik Israels öffentlich kritisieren",
+        "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
+        "eine Diskussion über die Politik Israels",
+        "der öffentliche Aufruf zur Vernichtung Israels"
+      ],
+      "correct": 3,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 112,
+      "oetId": "17615",
+      "code": "ET4018a_Wahlen_frei_geheim",
+      "options": [
+        "speziell.",
+        "geheim.",
+        "berufsbezogen.",
+        "geschlechtsabhängig."
+      ],
+      "correct": 1,
+      "stemImage": "17615"
+    },
+    {
+      "aufgabe": 113,
+      "oetId": "17613",
+      "code": "ET2087b_Mehrheitswahlrecht",
+      "options": [
+        "die meisten Stimmen bekommt.",
+        "die meisten Männer mehrheitlich gewählt haben.",
+        "die meisten Stimmen bei den Arbeitern / Arbeiterinnen bekommen hat.",
+        "die meisten Erststimmen für ihren Kanzlerkandidaten / ihre Kanzlerkandidatin erhalten hat."
+      ],
+      "correct": 0,
+      "stemImage": "17613"
+    },
+    {
+      "aufgabe": 114,
+      "oetId": "17596",
+      "code": "ET5013a_Wahlteilnahme_Buergerrecht",
+      "options": [
+        "eine Pflicht.",
+        "ein Recht.",
+        "ein Zwang.",
+        "eine Last."
+      ],
+      "correct": 1,
+      "stemImage": "17596"
+    },
+    {
+      "aufgabe": 115,
+      "oetId": "17614",
+      "code": "ET3082a_aktives_Wahlrecht",
+      "options": [
+        "Man kann gewählt werden.",
+        "Man muss wählen gehen.",
+        "Man kann wählen.",
+        "Man muss zur Auszählung der Stimmen gehen."
+      ],
+      "correct": 2,
+      "stemImage": "17614"
+    },
+    {
+      "aufgabe": 116,
+      "oetId": "17594",
+      "code": "ET8089a_aktives_Wahlrecht",
+      "options": [
+        "aktive Wahlkampagne.",
+        "aktives Wahlverfahren.",
+        "aktiver Wahlkampf.",
+        "aktives Wahlrecht."
+      ],
+      "correct": 3,
+      "stemImage": "17594"
+    },
+    {
+      "aufgabe": 117,
+      "oetId": "17605",
+      "code": "ET3035a_fuenf_Prozent_Huerde",
+      "options": [
+        "3%",
+        "4%",
+        "5%",
+        "6%"
+      ],
+      "correct": 2,
+      "stemImage": "17605"
+    },
+    {
+      "aufgabe": 118,
+      "oetId": "17600",
+      "code": "ET4026a_Makkabi",
+      "options": [
+        "nur Deutsche",
+        "nur Israelis",
+        "nur religiöse Menschen",
+        "alle Menschen"
+      ],
+      "correct": 3,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 119,
+      "oetId": "17601",
+      "code": "ET3085a_frei_Wahlen",
+      "options": [
+        "Alle verurteilten Straftäter / Straftäterinnen dürfen nicht wählen.",
+        "Wenn ich wählen gehen möchte, muss mein Arbeitgeber / meine Arbeitgeberin mir frei geben.",
+        "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte.",
+        "Ich kann frei entscheiden, wo ich wählen gehen möchte."
+      ],
+      "correct": 2,
+      "stemImage": "17601"
+    },
+    {
+      "aufgabe": 120,
+      "oetId": "17607",
+      "code": "ET2087a_Mehrheitswahlrecht",
+      "options": [
+        "Zensuswahlrecht.",
+        "Dreiklassenwahlrecht.",
+        "Mehrheits- und Verhältniswahlrecht.",
+        "allgemeines Männerwahlrecht."
+      ],
+      "correct": 2,
+      "stemImage": "17607"
+    },
+    {
+      "aufgabe": 121,
+      "oetId": "17595",
+      "code": "ET8086a_fuenf_Prozent_Huerde",
+      "options": [
+        "5%-Hürde.",
+        "Zulassungsgrenze.",
+        "Basiswert.",
+        "Richtlinie."
+      ],
+      "correct": 0,
+      "stemImage": "17595"
+    },
+    {
+      "aufgabe": 122,
+      "oetId": "17603",
+      "code": "ET3038a_Wahlprinzipien",
+      "options": [
+        "frei, gleich, geheim.",
+        "offen, sicher, frei.",
+        "geschlossen, gleich, sicher.",
+        "sicher, offen, freiwillig."
+      ],
+      "correct": 0,
+      "stemImage": "17603"
+    },
+    {
+      "aufgabe": 123,
+      "oetId": "17604",
+      "code": "ET3035b_Fuenf_Prozent_Huerde",
+      "options": [
+        "Abstimmungsregelung im Bundestag für kleine Parteien",
+        "Anwesenheitskontrolle im Bundestag für Abstimmungen",
+        "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen",
+        "Anwesenheitskontrolle im Bundesrat für Abstimmungen"
+      ],
+      "correct": 2,
+      "stemImage": "17604"
+    },
+    {
+      "aufgabe": 124,
+      "oetId": "17597",
+      "code": "ET4038b_Bundestagswahl_Parlament",
+      "options": [
+        "des Bundeskanzlers / der Bundeskanzlerin.",
+        "der Parlamente der Länder.",
+        "des Parlaments für Deutschland.",
+        "des Bundespräsidenten / der Bundespräsidentin."
+      ],
+      "correct": 2,
+      "stemImage": "17597"
+    },
+    {
+      "aufgabe": 125,
+      "oetId": "17606",
+      "code": "ET0004a_Funktion_Wahlen",
+      "options": [
+        "die Bürger und Bürgerinnen zu zwingen, ihre Stimme abzugeben.",
+        "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen.",
+        "im Land bestehende Gesetze beizubehalten.",
+        "den Armen mehr Macht zu geben."
+      ],
+      "correct": 1,
+      "stemImage": "17606"
+    },
+    {
+      "aufgabe": 126,
+      "oetId": "17599",
+      "code": "ET4027a_Begriff_Wahlbenachrichtigung",
+      "options": [
+        "eine Wahlbenachrichtigung von der Gemeinde",
+        "eine Wahlerlaubnis vom Bundespräsidenten / von der Bundespräsidentin",
+        "eine Benachrichtigung von der Bundesversammlung",
+        "eine Benachrichtigung vom Pfarramt"
+      ],
+      "correct": 0,
+      "stemImage": "17599"
+    },
+    {
+      "aufgabe": 127,
+      "oetId": "17593",
+      "code": "ET9508a_Fuenf_Prozent_Huerde",
+      "options": [
+        "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben.",
+        "die Bürger und Bürgerinnen bei vielen kleinen Parteien die Orientierung verlieren können.",
+        "viele kleine Parteien die Regierungsbildung erschweren.",
+        "die kleinen Parteien nicht so viel Geld haben, um die Politiker und Politikerinnen zu bezahlen."
+      ],
+      "correct": 2,
+      "stemImage": "17593"
+    },
+    {
+      "aufgabe": 128,
+      "oetId": "17609",
+      "code": "ET1052a_Abgeordnete",
+      "options": [
+        "Abgeordnete.",
+        "Kanzler / Kanzlerinnen.",
+        "Botschafter / Botschafterinnen.",
+        "Ministerpräsidenten / Ministerpräsidentinnen."
+      ],
+      "correct": 0,
+      "stemImage": "17609"
+    },
+    {
+      "aufgabe": 129,
+      "oetId": "17616",
+      "code": "ET4038a_Volk_Wahl_Bundestag",
+      "options": [
+        "der Bundeskanzler / die Bundeskanzlerin.",
+        "der Ministerpräsident / die Ministerpräsidentin eines Bundeslandes.",
+        "der Bundestag.",
+        "der Bundespräsident / die Bundespräsidentin."
+      ],
+      "correct": 2,
+      "stemImage": "17616"
+    },
+    {
+      "aufgabe": 130,
+      "oetId": "17617",
+      "code": "ET5700b_Erststimme_Wahlen",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 0,
+      "stemImage": "17617"
+    },
+    {
+      "aufgabe": 131,
+      "oetId": "17623",
+      "code": "ET4042a_Buergermeister",
+      "options": [
+        "der Leiter / die Leiterin einer Schule.",
+        "der Chef / die Chefin einer Bank.",
+        "das Oberhaupt einer Gemeinde.",
+        "der / die Vorsitzende einer Partei."
+      ],
+      "correct": 2,
+      "stemImage": "17623"
+    },
+    {
+      "aufgabe": 132,
+      "oetId": "17620",
+      "code": "ET5039c_Ehrenamt_Begriff",
+      "options": [
+        "Sie arbeiten als Soldaten / Soldatinnen.",
+        "Sie arbeiten freiwillig und unbezahlt in Vereinen und Verbänden.",
+        "Sie arbeiten in der Bundesregierung.",
+        "Sie arbeiten in einem Krankenhaus und verdienen dabei Geld."
+      ],
+      "correct": 1,
+      "stemImage": "17620"
+    },
+    {
+      "aufgabe": 133,
+      "oetId": "17618",
+      "code": "ET1124a_Briefwahl",
+      "options": [
+        "Der Ehemann wählt für seine Frau mit.",
+        "Man kann durch Briefwahl seine Stimme abgeben.",
+        "Man kann am Wahltag telefonisch seine Stimme abgeben.",
+        "Kinder ab dem Alter von 14 Jahren dürfen wählen."
+      ],
+      "correct": 1,
+      "stemImage": "17618"
+    },
+    {
+      "aufgabe": 134,
+      "oetId": "17621",
+      "code": "ET4035a_Buergerinitiative",
+      "options": [
+        "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative.",
+        "Ich werde Mitglied in einem Sportverein und trainiere Radfahren.",
+        "Ich wende mich an das Finanzamt, weil ich als Steuerzahler / Steuerzahlerin ein Recht auf die Buslinie habe.",
+        "Ich schreibe einen Brief an das Forstamt der Gemeinde."
+      ],
+      "correct": 0,
+      "stemImage": "17621"
+    },
+    {
+      "aufgabe": 135,
+      "oetId": "17622",
+      "code": "ET4012a_Vertretung_Gewerkschaften",
+      "options": [
+        "große Unternehmen",
+        "kleine Unternehmen",
+        "Selbständige",
+        "Arbeitnehmer und Arbeitnehmerinnen"
+      ],
+      "correct": 3,
+      "stemImage": "17622"
+    },
+    {
+      "aufgabe": 136,
+      "oetId": "17651",
+      "code": "ET4037b_Arbeitsgericht",
+      "options": [
+        "falscher Nebenkostenabrechnung.",
+        "ungerechtfertigter Kündigung durch Ihren Chef / Ihre Chefin.",
+        "Problemen mit den Nachbarn / Nachbarinnen.",
+        "Schwierigkeiten nach einem Verkehrsunfall."
+      ],
+      "correct": 1,
+      "stemImage": "17651"
+    },
+    {
+      "aufgabe": 137,
+      "oetId": "17650",
+      "code": "ET4037a_Zustaendigkeit_Arbeitsgericht",
+      "options": [
+        "das Familiengericht",
+        "das Strafgericht",
+        "das Arbeitsgericht",
+        "das Amtsgericht"
+      ],
+      "correct": 2,
+      "stemImage": "17650"
+    },
+    {
+      "aufgabe": 138,
+      "oetId": "17644",
+      "code": "ET4021a_Anwalt_Kuendigung",
+      "options": [
+        "weiter arbeiten und freundlich zum Chef / zur Chefin sein",
+        "ein Mahnverfahren gegen den Arbeitgeber / die Arbeitgeberin führen",
+        "Kündigungsschutzklage erheben",
+        "den Arbeitgeber / die Arbeitgeberin bei der Polizei anzeigen"
+      ],
+      "correct": 2,
+      "stemImage": "17644"
+    },
+    {
+      "aufgabe": 139,
+      "oetId": "17630",
+      "code": "ET5032c_Prozess_Gericht",
+      "options": [
+        "zu einer anderen Religion übertritt.",
+        "eine Straftat begangen hat und angeklagt wird.",
+        "eine andere Meinung als die der Regierung vertritt.",
+        "sein Auto falsch geparkt hat und es abgeschleppt wird."
+      ],
+      "correct": 1,
+      "stemImage": "17630"
+    },
+    {
+      "aufgabe": 140,
+      "oetId": "17636",
+      "code": "ET5035a_Schoeffe_Aufgabe",
+      "options": [
+        "entscheidet mit Richtern / Richterinnen über Schuld und Strafe.",
+        "gibt Bürgern / Bürgerinnen rechtlichen Rat.",
+        "stellt Urkunden aus.",
+        "verteidigt den Angeklagten / die Angeklagte."
+      ],
+      "correct": 0,
+      "stemImage": "17636"
+    },
+    {
+      "aufgabe": 141,
+      "oetId": "17652",
+      "code": "ET5030a_Anwalt_Begriff",
+      "options": [
+        "ein Rechtsanwalt / eine Rechtsanwältin",
+        "ein Richter / eine Richterin",
+        "ein Schöffe / eine Schöffin",
+        "ein Staatsanwalt / eine Staatsanwältin"
+      ],
+      "correct": 0,
+      "stemImage": "17652"
+    },
+    {
+      "aufgabe": 142,
+      "oetId": "17637",
+      "code": "ET5038a_Richter_Begriff",
+      "options": [
+        "vertritt Bürger und Bürgerinnen vor einem Gericht.",
+        "arbeitet an einem Gericht und spricht Urteile.",
+        "ändert Gesetze.",
+        "betreut Jugendliche vor Gericht."
+      ],
+      "correct": 1,
+      "stemImage": "17637"
+    },
+    {
+      "aufgabe": 143,
+      "oetId": "17628",
+      "code": "ET1143a_Richter_Judikative",
+      "options": [
+        "Judikative.",
+        "Exekutive.",
+        "Operative.",
+        "Legislative."
+      ],
+      "correct": 0,
+      "stemImage": "17628"
+    },
+    {
+      "aufgabe": 144,
+      "oetId": "17627",
+      "code": "ET1143b_Richter_Judikative",
+      "options": [
+        "vollziehenden Gewalt.",
+        "rechtsprechenden Gewalt.",
+        "planenden Gewalt.",
+        "gesetzgebenden Gewalt."
+      ],
+      "correct": 1,
+      "stemImage": "17627"
+    },
+    {
+      "aufgabe": 145,
+      "oetId": "17638",
+      "code": "ET1143d_Richter_Judikative",
+      "options": [
+        "Judikative",
+        "Exekutive",
+        "Presse",
+        "Legislative"
+      ],
+      "correct": 0,
+      "stemImage": "17638"
+    },
+    {
+      "aufgabe": 146,
+      "oetId": "17653",
+      "code": "ET5032a_Prozess_Begriff",
+      "options": [
+        "Programm",
+        "Prozedur",
+        "Protokoll",
+        "Prozess"
+      ],
+      "correct": 3,
+      "stemImage": "17653"
+    },
+    {
+      "aufgabe": 147,
+      "oetId": "17629",
+      "code": "ET1143c_Richter_Judikative",
+      "options": [
+        "Deutschland regieren",
+        "Recht sprechen",
+        "Pläne erstellen",
+        "Gesetze erlassen"
+      ],
+      "correct": 1,
+      "stemImage": "17629"
+    },
+    {
+      "aufgabe": 148,
+      "oetId": "17643",
+      "code": "ET4056a_Polizei",
+      "options": [
+        "das Land zu verteidigen",
+        "die Bürgerinnen und Bürger abzuhören",
+        "die Gesetze zu beschließen",
+        "die Einhaltung von Gesetzen zu überwachen"
+      ],
+      "correct": 3,
+      "stemImage": "17643"
+    },
+    {
+      "aufgabe": 149,
+      "oetId": "17645",
+      "code": "ET2058a_Antisemitismus",
+      "options": [
+        "ein jüdisches Fest besuchen",
+        "die israelische Regierung kritisieren",
+        "den Holocaust leugnen",
+        "gegen Juden Fußball spielen"
+      ],
+      "correct": 2,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 150,
+      "oetId": "17642",
+      "code": "ET2058c_Schoeffen_Wer",
+      "options": [
+        "der Stellvertreter / die Stellvertreterin des Stadtoberhaupts.",
+        "ein ehrenamtlicher Richter / eine ehrenamtliche Richterin.",
+        "ein Mitglied eines Gemeinderats.",
+        "eine Person, die Jura studiert hat."
+      ],
+      "correct": 1,
+      "stemImage": "17642"
+    },
+    {
+      "aufgabe": 151,
+      "oetId": "17446",
+      "code": "ET5670a_Mauerbau_wer",
+      "options": [
+        "Großbritannien",
+        "die DDR",
+        "die Bundesrepublik Deutschland",
+        "die USA"
+      ],
+      "correct": 1,
+      "stemImage": "17446"
+    },
+    {
+      "aufgabe": 152,
+      "oetId": "17357",
+      "code": "ET1011a_Daten_Hitler_NSDAP",
+      "options": [
+        "1918 bis 1923",
+        "1932 bis 1950",
+        "1933 bis 1945",
+        "1945 bis 1989"
+      ],
+      "correct": 2,
+      "stemImage": "17357"
+    },
+    {
+      "aufgabe": 153,
+      "oetId": "17333",
+      "code": "ET4070a_8_ Mai_1945",
+      "options": [
+        "Tod Adolf Hitlers",
+        "Beginn des Berliner Mauerbaus",
+        "Wahl von Konrad Adenauer zum Bundeskanzler",
+        "Ende des Zweiten Weltkriegs in Europa"
+      ],
+      "correct": 3,
+      "stemImage": "17333"
+    },
+    {
+      "aufgabe": 154,
+      "oetId": "17331",
+      "code": "ET6013a_Ende_Zweiter_WK",
+      "options": [
+        "1933",
+        "1945",
+        "1949",
+        "1961"
+      ],
+      "correct": 1,
+      "stemImage": "17331"
+    },
+    {
+      "aufgabe": 155,
+      "oetId": "17334",
+      "code": "ET1011b_Daten_Hitler",
+      "options": [
+        "1888 bis 1918",
+        "1921 bis 1934",
+        "1933 bis 1945",
+        "1949 bis 1963"
+      ],
+      "correct": 2,
+      "stemImage": "17334"
+    },
+    {
+      "aufgabe": 156,
+      "oetId": "17310",
+      "code": "ET1002a_Reichskanzler",
+      "options": [
+        "1923",
+        "1927",
+        "1933",
+        "1936"
+      ],
+      "correct": 2,
+      "stemImage": "17310"
+    },
+    {
+      "aufgabe": 157,
+      "oetId": "17549",
+      "code": "ET1003a_NS_Diktatur",
+      "options": [
+        "eine Diktatur.",
+        "einen demokratischen Staat.",
+        "eine Monarchie.",
+        "ein Fürstentum."
+      ],
+      "correct": 0,
+      "stemImage": "17549"
+    },
+    {
+      "aufgabe": 158,
+      "oetId": "17307",
+      "code": "ET2064a_NS_Begriff_Diktatur",
+      "options": [
+        "Diktatur.",
+        "Demokratie.",
+        "Monarchie.",
+        "Räterepublik."
+      ],
+      "correct": 0,
+      "stemImage": "17307"
+    },
+    {
+      "aufgabe": 159,
+      "oetId": "17332",
+      "code": "ET5014a_Wahlrecht_NS",
+      "options": [
+        "freie Wahlen",
+        "Pressezensur",
+        "willkürliche Verhaftungen",
+        "Verfolgung der Juden"
+      ],
+      "correct": 0,
+      "stemImage": "17332"
+    },
+    {
+      "aufgabe": 160,
+      "oetId": "17308",
+      "code": "ET1009a_Jahreszahlen_2_WK",
+      "options": [
+        "der Erste Weltkrieg",
+        "der Zweite Weltkrieg",
+        "der Vietnamkrieg",
+        "der Golfkrieg"
+      ],
+      "correct": 1,
+      "stemImage": "17308"
+    },
+    {
+      "aufgabe": 161,
+      "oetId": "17354",
+      "code": "ET1006a_Kennzeichen_NS",
+      "options": [
+        "des staatlichen Rassismus",
+        "der Meinungsfreiheit",
+        "der allgemeinen Religionsfreiheit",
+        "der Entwicklung der Demokratie"
+      ],
+      "correct": 0,
+      "stemImage": "17354"
+    },
+    {
+      "aufgabe": 162,
+      "oetId": "17306",
+      "code": "ET8131a_Stauffenberg_Attentat",
+      "options": [
+        "eine Goldmedaille bei den Olympischen Spielen 1936.",
+        "den Bau des Reichstagsgebäudes.",
+        "den Aufbau der Wehrmacht.",
+        "das Attentat auf Hitler am 20. Juli 1944."
+      ],
+      "correct": 3,
+      "stemImage": "17306"
+    },
+    {
+      "aufgabe": 163,
+      "oetId": "17330",
+      "code": "ET8009b_Reichsprogromnacht",
+      "options": [
+        "1925",
+        "1930",
+        "1938",
+        "1945"
+      ],
+      "correct": 2,
+      "stemImage": "17330"
+    },
+    {
+      "aufgabe": 164,
+      "oetId": "17309",
+      "code": "ET1008a_9_11_1938",
+      "options": [
+        "Mit dem Angriff auf Polen beginnt der Zweite Weltkrieg.",
+        "Die Nationalsozialisten verlieren eine Wahl und lösen den Reichstag auf.",
+        "Jüdische Geschäfte und Synagogen werden durch Nationalsozialisten und ihre Anhänger zerstört.",
+        "Hitler wird Reichspräsident und lässt alle Parteien verbieten."
+      ],
+      "correct": 2,
+      "stemImage": "17309"
+    },
+    {
+      "aufgabe": 165,
+      "oetId": "17426",
+      "code": "ET1064a_erster_Bundeskanzler",
+      "options": [
+        "Konrad Adenauer",
+        "Kurt Georg Kiesinger",
+        "Helmut Schmidt",
+        "Willy Brandt"
+      ],
+      "correct": 0,
+      "stemImage": "17426"
+    },
+    {
+      "aufgabe": 166,
+      "oetId": "17465",
+      "code": "ET3327a_Montagsdemo_Wir_sind_das_Volk",
+      "options": [
+        "beim Arbeiteraufstand 1953 in der DDR",
+        "bei den Demonstrationen 1968 in der Bundesrepublik Deutschland",
+        "bei den Anti-Atomkraft-Demonstrationen 1985 in der Bundesrepublik Deutschland",
+        "bei den Montagsdemonstrationen 1989 in der DDR"
+      ],
+      "correct": 3,
+      "stemImage": "17465"
+    },
+    {
+      "aufgabe": 167,
+      "oetId": "17355",
+      "code": "ET1012a_Alliierte",
+      "options": [
+        "Sowjetunion, Großbritannien, Polen, Schweden",
+        "Frankreich, Sowjetunion, Italien, Japan",
+        "USA, Sowjetunion, Spanien, Portugal",
+        "USA, Sowjetunion, Großbritannien, Frankreich"
+      ],
+      "correct": 3,
+      "stemImage": "17355"
+    },
+    {
+      "aufgabe": 168,
+      "oetId": "17425",
+      "code": "ET1065a_Besatzungsmaechte",
+      "options": [
+        "USA",
+        "Sowjetunion",
+        "Frankreich",
+        "Japan"
+      ],
+      "correct": 3,
+      "stemImage": "17425"
+    },
+    {
+      "aufgabe": 169,
+      "oetId": "17375",
+      "code": "ET1015a_Gruendung_BRD",
+      "options": [
+        "1939",
+        "1945",
+        "1949",
+        "1951"
+      ],
+      "correct": 2,
+      "stemImage": "17375"
+    },
+    {
+      "aufgabe": 170,
+      "oetId": "17290",
+      "code": "ET8134b_Parteienverbot_Nationalsozialismus",
+      "options": [
+        "das Verbot von Parteien",
+        "das Recht zur freien Entfaltung der Persönlichkeit",
+        "Pressefreiheit",
+        "den Schutz der Menschenwürde"
+      ],
+      "correct": 0,
+      "stemImage": "17290"
+    },
+    {
+      "aufgabe": 171,
+      "oetId": "17394",
+      "code": "ET6031a_Marktwirtschaft",
+      "options": [
+        "steuert sich allein nach Angebot und Nachfrage.",
+        "wird vom Staat geplant und gesteuert, Angebot und Nachfrage werden nicht berücksichtigt.",
+        "richtet sich nach der Nachfrage im Ausland.",
+        "richtet sich nach Angebot und Nachfrage, aber der Staat sorgt für einen sozialen Ausgleich."
+      ],
+      "correct": 3,
+      "stemImage": "17394"
+    },
+    {
+      "aufgabe": 172,
+      "oetId": "17409",
+      "code": "ET1154a_DDR_Besatzungszone",
+      "options": [
+        "amerikanischen Besatzungszone",
+        "französischen Besatzungszone",
+        "britischen Besatzungszone",
+        "sowjetischen Besatzungszone"
+      ],
+      "correct": 3,
+      "stemImage": "17409"
+    },
+    {
+      "aufgabe": 173,
+      "oetId": "17429",
+      "code": "ET1095a_BRD_Gruendungsmitglied_EU",
+      "options": [
+        "des Nordatlantikpakts (NATO).",
+        "der Vereinten Nationen (VN).",
+        "der Europäischen Union (EU).",
+        "des Warschauer Pakts."
+      ],
+      "correct": 2,
+      "stemImage": "17429"
+    },
+    {
+      "aufgabe": 174,
+      "oetId": "17447",
+      "code": "ET1017a_Gruendung_DDR",
+      "options": [
+        "1947",
+        "1949",
+        "1953",
+        "1956"
+      ],
+      "correct": 1,
+      "stemImage": "17447"
+    },
+    {
+      "aufgabe": 175,
+      "oetId": "17445",
+      "code": "ET1012e_Besatzungszonen",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "stemImage": "17445"
+    },
+    {
+      "aufgabe": 176,
+      "oetId": "17379",
+      "code": "ET1012c_Besatzungszonen_Karte",
+      "options": [
+        "1=Großbritannien, 2=Sowjetunion, 3=Frankreich, 4=USA",
+        "1=Sowjetunion, 2=Großbritannien, 3=USA, 4=Frankreich",
+        "1=Großbritannien, 2=Sowjetunion, 3=USA, 4=Frankreich",
+        "1=Großbritannien, 2=USA, 3=Sowjetunion, 4=Frankreich"
+      ],
+      "correct": 2,
+      "stemImage": "17379"
+    },
+    {
+      "aufgabe": 177,
+      "oetId": "17376",
+      "code": "ET6051a_vier_Sektoren_Berlin",
+      "options": [
+        "München",
+        "Berlin",
+        "Dresden",
+        "Frankfurt/Oder"
+      ],
+      "correct": 1,
+      "stemImage": "17376"
+    },
+    {
+      "aufgabe": 178,
+      "oetId": "17395",
+      "code": "ET1184a_Luftbruecke_Grund",
+      "options": [
+        "Für Frankreich war eine Versorgung der West-Berliner Bevölkerung mit dem Flugzeug kostengünstiger.",
+        "Die amerikanischen Soldaten / Soldatinnen hatten beim Landtransport Angst vor Überfällen.",
+        "Für Großbritannien war die Versorgung über die Luftbrücke schneller.",
+        "Die Sowjetunion unterbrach den gesamten Verkehr auf dem Landwege."
+      ],
+      "correct": 3,
+      "stemImage": "17395"
+    },
+    {
+      "aufgabe": 179,
+      "oetId": "17427",
+      "code": "ET2067a_Bedingungslose_Kapitulation",
+      "options": [
+        "mit dem Tod Adolf Hitlers",
+        "durch die bedingungslose Kapitulation Deutschlands",
+        "mit dem Rückzug der Deutschen aus den besetzten Gebieten",
+        "durch eine Revolution in Deutschland"
+      ],
+      "correct": 1,
+      "stemImage": "17427"
+    },
+    {
+      "aufgabe": 180,
+      "oetId": "17378",
+      "code": "ET7015a_Adenauer_1_BK",
+      "options": [
+        "Ludwig Erhard.",
+        "Willy Brandt.",
+        "Konrad Adenauer.",
+        "Gerhard Schröder."
+      ],
+      "correct": 2,
+      "stemImage": "17378"
+    },
+    {
+      "aufgabe": 181,
+      "oetId": "17428",
+      "code": "ET2061a_Kniefall",
+      "options": [
+        "Er hat sich den ehemaligen Alliierten unterworfen.",
+        "Er bat Polen und die polnischen Juden um Vergebung.",
+        "Er zeigte seine Demut vor dem Warschauer Pakt.",
+        "Er sprach ein Gebet am Grab des Unbekannten Soldaten."
+      ],
+      "correct": 1,
+      "stemImage": "17428"
+    },
+    {
+      "aufgabe": 182,
+      "oetId": "17411",
+      "code": "ET1100a_juedisches_Gebetshaus",
+      "options": [
+        "Basilika",
+        "Moschee",
+        "Synagoge",
+        "Kirche"
+      ],
+      "correct": 2,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 183,
+      "oetId": "17377",
+      "code": "ET8072a_Wirtschaftswunder",
+      "options": [
+        "40er Jahre",
+        "50er Jahre",
+        "70er Jahre",
+        "80er Jahre"
+      ],
+      "correct": 1,
+      "stemImage": "17377"
+    },
+    {
+      "aufgabe": 184,
+      "oetId": "17444",
+      "code": "ET1014a_Existenzrecht_Israels",
+      "options": [
+        "eine Resolution der Vereinten Nationen",
+        "ein Beschluss des Zionistenkongresses",
+        "ein Vorschlag der Bundesregierung",
+        "ein Vorschlag der UdSSR"
+      ],
+      "correct": 0,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 185,
+      "oetId": "17410",
+      "code": "ET1151a_Begriff_Eiserner_Vorhang",
+      "options": [
+        "des Warschauer Pakts gegen den Westen",
+        "Norddeutschlands gegen Süddeutschland",
+        "Nazi-Deutschlands gegen die Alliierten",
+        "Europas gegen die USA"
+      ],
+      "correct": 0,
+      "stemImage": "17410"
+    },
+    {
+      "aufgabe": 186,
+      "oetId": "17393",
+      "code": "ET6062a_17_Juni_DDR_BRD",
+      "options": [
+        "1. Mai",
+        "17. Juni",
+        "20. Juli",
+        "9. November"
+      ],
+      "correct": 1,
+      "stemImage": "17393"
+    },
+    {
+      "aufgabe": 187,
+      "oetId": "17536",
+      "code": "ET3341a_Flagge_DDR",
+      "options": [
+        "Preußen",
+        "Bundesrepublik Deutschland",
+        "\"Drittes Reich\"",
+        "DDR"
+      ],
+      "correct": 3,
+      "stemImage": "17536"
+    },
+    {
+      "aufgabe": 188,
+      "oetId": "17479",
+      "code": "ET1024a_Bau_Mauer",
+      "options": [
+        "1953",
+        "1956",
+        "1959",
+        "1961"
+      ],
+      "correct": 3,
+      "stemImage": "17479"
+    },
+    {
+      "aufgabe": 189,
+      "oetId": "17519",
+      "code": "ET5082a_Mauer_Daten",
+      "options": [
+        "1919",
+        "1933",
+        "1961",
+        "1990"
+      ],
+      "correct": 2,
+      "stemImage": "17519"
+    },
+    {
+      "aufgabe": 190,
+      "oetId": "17483",
+      "code": "ET1018a_Abkuerzung_DDR",
+      "options": [
+        "Dritter Deutscher Rundfunk",
+        "Die Deutsche Republik",
+        "Dritte Deutsche Republik",
+        "Deutsche Demokratische Republik"
+      ],
+      "correct": 3,
+      "stemImage": "17483"
+    },
+    {
+      "aufgabe": 191,
+      "oetId": "17482",
+      "code": "ET1027a_Oeffnung_Mauer",
+      "options": [
+        "1987",
+        "1989",
+        "1992",
+        "1995"
+      ],
+      "correct": 1,
+      "stemImage": "17482"
+    },
+    {
+      "aufgabe": 192,
+      "oetId": "17535",
+      "code": "ET3054a_Brandenburg_DDR",
+      "options": [
+        "Brandenburg",
+        "Bayern",
+        "Saarland",
+        "Hessen"
+      ],
+      "correct": 0,
+      "stemImage": "17535"
+    },
+    {
+      "aufgabe": 193,
+      "oetId": "17448",
+      "code": "ET1034a_Berlin_Mauer",
+      "options": [
+        "ohne Bürgermeister.",
+        "ein eigener Staat.",
+        "durch eine Mauer geteilt.",
+        "nur mit dem Flugzeug erreichbar."
+      ],
+      "correct": 2,
+      "stemImage": "17448"
+    },
+    {
+      "aufgabe": 194,
+      "oetId": "17481",
+      "code": "ET1028a_3_10",
+      "options": [
+        "Einheit.",
+        "Nation.",
+        "Bundesländer.",
+        "Städte."
+      ],
+      "correct": 0,
+      "stemImage": "17481"
+    },
+    {
+      "aufgabe": 195,
+      "oetId": "17520",
+      "code": "ET3058a_SachsenA_DDR",
+      "options": [
+        "Hessen",
+        "Sachsen-Anhalt",
+        "Nordrhein-Westfalen",
+        "Saarland"
+      ],
+      "correct": 1,
+      "stemImage": "17520"
+    },
+    {
+      "aufgabe": 196,
+      "oetId": "17463",
+      "code": "ET9212c_Wende_Bedeutung",
+      "options": [
+        "von einer Diktatur zur Demokratie.",
+        "von einer liberalen Marktwirtschaft zum Sozialismus.",
+        "von einer Monarchie zur Sozialdemokratie.",
+        "von einem religiösen Staat zu einem kommunistischen Staat."
+      ],
+      "correct": 0,
+      "stemImage": "17463"
+    },
+    {
+      "aufgabe": 197,
+      "oetId": "17534",
+      "code": "ET3059a_Thueringen_DDR",
+      "options": [
+        "Thüringen",
+        "Hessen",
+        "Bayern",
+        "Bremen"
+      ],
+      "correct": 0,
+      "stemImage": "17534"
+    },
+    {
+      "aufgabe": 198,
+      "oetId": "17517",
+      "code": "ET3055a_Sachsen_DDR",
+      "options": [
+        "Bayern",
+        "Niedersachsen",
+        "Sachsen",
+        "Baden-Württemberg"
+      ],
+      "correct": 2,
+      "stemImage": "17517"
+    },
+    {
+      "aufgabe": 199,
+      "oetId": "17550",
+      "code": "ET1097a_Stasi",
+      "options": [
+        "das Parlament.",
+        "das Ministerium für Staatssicherheit.",
+        "eine regierende Partei.",
+        "das Ministerium für Volksbildung."
+      ],
+      "correct": 1,
+      "stemImage": "17550"
+    },
+    {
+      "aufgabe": 200,
+      "oetId": "17516",
+      "code": "ET3057a_Meckl_Vorp_DDR",
+      "options": [
+        "Hessen",
+        "Schleswig-Holstein",
+        "Mecklenburg-Vorpommern",
+        "Saarland"
+      ],
+      "correct": 2,
+      "stemImage": "17516"
+    },
+    {
+      "aufgabe": 201,
+      "oetId": "17500",
+      "code": "ET4071a_Bundeslaender_DDR",
+      "options": [
+        "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg",
+        "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen",
+        "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen",
+        "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg"
+      ],
+      "correct": 1,
+      "stemImage": "17500"
+    },
+    {
+      "aufgabe": 202,
+      "oetId": "17537",
+      "code": "ET1150a_DDR_Ostblock",
+      "options": [
+        "zu den Westmächten",
+        "zum Warschauer Pakt",
+        "zur NATO",
+        "zu den blockfreien Staaten"
+      ],
+      "correct": 1,
+      "stemImage": "17537"
+    },
+    {
+      "aufgabe": 203,
+      "oetId": "17551",
+      "code": "ET1053a_Planwirtschaft",
+      "options": [
+        "Marktwirtschaft",
+        "Planwirtschaft",
+        "Angebot und Nachfrage",
+        "Kapitalismus"
+      ],
+      "correct": 1,
+      "stemImage": "17551"
+    },
+    {
+      "aufgabe": 204,
+      "oetId": "17552",
+      "code": "ET1032a_Wiedervereinigung",
+      "options": [
+        "Die Bundesrepublik hat die DDR besetzt.",
+        "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten.",
+        "Die westlichen Bundesländer sind der DDR beigetreten.",
+        "Die DDR hat die Bundesrepublik Deutschland besetzt."
+      ],
+      "correct": 1,
+      "stemImage": "17552"
+    },
+    {
+      "aufgabe": 205,
+      "oetId": "17498",
+      "code": "ET8119b_neue_Bundeslaender_EU",
+      "options": [
+        "zur Europäischen Union.",
+        "zum Warschauer Pakt.",
+        "zur OPEC.",
+        "zur Europäischen Verteidigungsgemeinschaft."
+      ],
+      "correct": 0,
+      "stemImage": "17498"
+    },
+    {
+      "aufgabe": 206,
+      "oetId": "17499",
+      "code": "ET8053a_Stolpersteine",
+      "options": [
+        "an berühmte deutsche Politikerinnen und Politiker",
+        "an die Opfer des Nationalsozialismus",
+        "an Verkehrstote",
+        "an bekannte jüdische Musiker"
+      ],
+      "correct": 1,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 207,
+      "oetId": "17501",
+      "code": "ET3090a_DDR_Warschauer_Pakt",
+      "options": [
+        "in der NATO",
+        "im Rheinbund",
+        "im Warschauer Pakt",
+        "im Europabündnis"
+      ],
+      "correct": 2,
+      "stemImage": "17501"
+    },
+    {
+      "aufgabe": 208,
+      "oetId": "17484",
+      "code": "ET4060a_Stasi",
+      "options": [
+        "der Geheimdienst im \"Dritten Reich\"",
+        "eine berühmte deutsche Gedenkstätte",
+        "der Geheimdienst der DDR",
+        "ein deutscher Sportverein während des Zweiten Weltkrieges"
+      ],
+      "correct": 2,
+      "stemImage": "17484"
+    },
+    {
+      "aufgabe": 209,
+      "oetId": "17518",
+      "code": "ET7011a_Wappen_DDR",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 3,
+      "stemImage": "17518"
+    },
+    {
+      "aufgabe": 210,
+      "oetId": "17538",
+      "code": "ET1098a_17_Juni_1953",
+      "options": [
+        "der feierliche Beitritt zum Warschauer Pakt",
+        "landesweite Streiks und ein Volksaufstand",
+        "der 1. SED-Parteitag",
+        "der erste Besuch Fidel Castros"
+      ],
+      "correct": 1,
+      "stemImage": "17538"
+    },
+    {
+      "aufgabe": 211,
+      "oetId": "17480",
+      "code": "ET1029a_Ostvertraege_Brandt",
+      "options": [
+        "Helmut Kohl",
+        "Willy Brandt",
+        "Michail Gorbatschow",
+        "Ludwig Erhard"
+      ],
+      "correct": 1,
+      "stemImage": "17480"
+    },
+    {
+      "aufgabe": 212,
+      "oetId": "17278",
+      "code": "ET1040a_BRD_Abkuerzung",
+      "options": [
+        "Bundesstaat Deutschland",
+        "Bundesländer Deutschland",
+        "Bundesrepublik Deutschland",
+        "Bundesbezirk Deutschland"
+      ],
+      "correct": 2,
+      "stemImage": "17278"
+    },
+    {
+      "aufgabe": 213,
+      "oetId": "17553",
+      "code": "ET1036a_Einwohnerzahl_Dtl",
+      "options": [
+        "70 Millionen",
+        "78 Millionen",
+        "84 Millionen",
+        "90 Millionen"
+      ],
+      "correct": 2,
+      "stemImage": "17553"
+    },
+    {
+      "aufgabe": 214,
+      "oetId": "17280",
+      "code": "ET1037a_Farben_Flagge_Dtl",
+      "options": [
+        "schwarz-rot-gold",
+        "rot-weiß-schwarz",
+        "schwarz-rot-grün",
+        "schwarz-gelb-rot"
+      ],
+      "correct": 0,
+      "stemImage": "17280"
+    },
+    {
+      "aufgabe": 215,
+      "oetId": "17281",
+      "code": "ET1123a_Kanzler_Einheit_Kohl",
+      "options": [
+        "Gerhard Schröder",
+        "Helmut Kohl",
+        "Konrad Adenauer",
+        "Helmut Schmidt"
+      ],
+      "correct": 1,
+      "stemImage": "17281"
+    },
+    {
+      "aufgabe": 216,
+      "oetId": "17255",
+      "code": "ET3351a_Bundesadler-Bundestag",
+      "options": [
+        "der Bundesadler.",
+        "die Fahne der Stadt Berlin.",
+        "der Reichsadler.",
+        "die Reichskrone."
+      ],
+      "correct": 0,
+      "stemImage": "17255"
+    },
+    {
+      "aufgabe": 217,
+      "oetId": "17356",
+      "code": "ET5317b_Bestehen_DDR",
+      "options": [
+        "1919 bis 1927",
+        "1933 bis 1945",
+        "1945 bis 1961",
+        "1949 bis 1990"
+      ],
+      "correct": 3,
+      "stemImage": "17356"
+    },
+    {
+      "aufgabe": 218,
+      "oetId": "17277",
+      "code": "ET1067a_neue_Bundeslaender",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct": 1,
+      "stemImage": "17277"
+    },
+    {
+      "aufgabe": 219,
+      "oetId": "17279",
+      "code": "ET1039a_Jahreszahl_Grenzen_Dtl",
+      "options": [
+        "1933",
+        "1949",
+        "1971",
+        "1990"
+      ],
+      "correct": 3,
+      "stemImage": "17279"
+    },
+    {
+      "aufgabe": 220,
+      "oetId": "17554",
+      "code": "ET1153b_27_Januar_Gedenktag",
+      "options": [
+        "an das Ende des Zweiten Weltkrieges",
+        "an die Verabschiedung des Grundgesetzes",
+        "an die Wiedervereinigung Deutschlands",
+        "an die Opfer des Nationalsozialismus (Tag der Befreiung des Vernichtungslagers Auschwitz)"
+      ],
+      "correct": 3,
+      "stemImage": "17554"
+    },
+    {
+      "aufgabe": 221,
+      "oetId": "17398",
+      "code": "ET3383a_Schengen-Reisen",
+      "options": [
+        "Deutsche können in viele Länder Europas ohne Passkontrolle reisen.",
+        "Alle Menschen können ohne Personenkontrolle in Deutschland einreisen.",
+        "Deutsche können ohne Passkontrolle in jedes Land reisen.",
+        "Deutsche können in jedem Land mit dem Euro bezahlen."
+      ],
+      "correct": 0,
+      "stemImage": "17398"
+    },
+    {
+      "aufgabe": 222,
+      "oetId": "17294",
+      "code": "ET3042b_Nachbarland_Schweiz",
+      "options": [
+        "Ungarn",
+        "Portugal",
+        "Spanien",
+        "Schweiz"
+      ],
+      "correct": 3,
+      "stemImage": "17294"
+    },
+    {
+      "aufgabe": 223,
+      "oetId": "17397",
+      "code": "ET3042e_Nachbarland_Polen",
+      "options": [
+        "Rumänien",
+        "Bulgarien",
+        "Polen",
+        "Griechenland"
+      ],
+      "correct": 2,
+      "stemImage": "17397"
+    },
+    {
+      "aufgabe": 224,
+      "oetId": "17313",
+      "code": "ET1041a_Abk_EU",
+      "options": [
+        "Europäische Unternehmen",
+        "Europäische Union",
+        "Einheitliche Union",
+        "Euro Union"
+      ],
+      "correct": 1,
+      "stemImage": "17313"
+    },
+    {
+      "aufgabe": 225,
+      "oetId": "17399",
+      "code": "ET2070a_deutschsprachige_Bevoelkerung",
+      "options": [
+        "Tschechien",
+        "Norwegen",
+        "Spanien",
+        "Österreich"
+      ],
+      "correct": 3,
+      "stemImage": "17399"
+    },
+    {
+      "aufgabe": 226,
+      "oetId": "17315",
+      "code": "ET8312a_EU_Flagge",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "stemImage": "17315"
+    },
+    {
+      "aufgabe": 227,
+      "oetId": "17293",
+      "code": "ET3042d_Nachbarland_Daenemark",
+      "options": [
+        "Finnland",
+        "Dänemark",
+        "Norwegen",
+        "Schweden"
+      ],
+      "correct": 1,
+      "stemImage": "17293"
+    },
+    {
+      "aufgabe": 228,
+      "oetId": "17464",
+      "code": "ET3391a_DDR-BRD-Beitritt",
+      "options": [
+        "NATO-Osterweiterung",
+        "EU-Osterweiterung",
+        "Deutsche Wiedervereinigung",
+        "Europäische Gemeinschaft"
+      ],
+      "correct": 2,
+      "stemImage": "17464"
+    },
+    {
+      "aufgabe": 229,
+      "oetId": "17396",
+      "code": "ET3042f_Nachbarland_Luxemburg",
+      "options": [
+        "Spanien",
+        "Bulgarien",
+        "Norwegen",
+        "Luxemburg"
+      ],
+      "correct": 3,
+      "stemImage": "17396"
+    },
+    {
+      "aufgabe": 230,
+      "oetId": "17316",
+      "code": "ET8059a_Europaeisches_Parlament_Wahlzyklus",
+      "options": [
+        "5 Jahre.",
+        "6 Jahre.",
+        "7 Jahre.",
+        "8 Jahre."
+      ],
+      "correct": 0,
+      "stemImage": "17316"
+    },
+    {
+      "aufgabe": 231,
+      "oetId": "17295",
+      "code": "ET2068a_Europaeische_Integration",
+      "options": [
+        "Damit sind amerikanische Einwanderer in Europa gemeint.",
+        "Der Begriff meint den Einwanderungsstopp nach Europa.",
+        "Damit sind europäische Auswanderer in den USA gemeint.",
+        "Der Begriff meint den Zusammenschluss europäischer Staaten zur EU."
+      ],
+      "correct": 3,
+      "stemImage": "17295"
+    },
+    {
+      "aufgabe": 232,
+      "oetId": "17337",
+      "code": "ET3305a_Europawahl_Wer_Was",
+      "options": [
+        "die Europäische Kommission",
+        "die Länder, die in die EU eintreten dürfen",
+        "die Abgeordneten des Europäischen Parlaments",
+        "die europäische Verfassung"
+      ],
+      "correct": 2,
+      "stemImage": "17337"
+    },
+    {
+      "aufgabe": 233,
+      "oetId": "17338",
+      "code": "ET3042g_Nachbarland_Tschechien",
+      "options": [
+        "Tschechien",
+        "Bulgarien",
+        "Griechenland",
+        "Portugal"
+      ],
+      "correct": 0,
+      "stemImage": "17338"
+    },
+    {
+      "aufgabe": 234,
+      "oetId": "17311",
+      "code": "ET1079a_Strassburg",
+      "options": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Straßburg"
+      ],
+      "correct": 3,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 235,
+      "oetId": "17314",
+      "code": "ET9511a_EU_Frieden",
+      "options": [
+        "Freundschaft zwischen England und Deutschland",
+        "Reisefreiheit in alle Länder der EU",
+        "Frieden und Sicherheit in den Ländern der EU",
+        "einheitliche Feiertage in den Ländern der EU"
+      ],
+      "correct": 2,
+      "stemImage": "17314"
+    },
+    {
+      "aufgabe": 236,
+      "oetId": "17312",
+      "code": "ET1042a_Anzahl_Mitgliedstaaten_EU",
+      "options": [
+        "21",
+        "23",
+        "25",
+        "27"
+      ],
+      "correct": 3,
+      "stemImage": "17312"
+    },
+    {
+      "aufgabe": 237,
+      "oetId": "17335",
+      "code": "ET3092d_ Roemische Vertraege",
+      "options": [
+        "Beitritt Deutschlands zur NATO",
+        "Gründung der Europäischen Wirtschaftsgemeinschaft (EWG)",
+        "Verpflichtung Deutschlands zu Reparationsleistungen",
+        "Festlegung der Oder-Neiße-Linie als Ostgrenze"
+      ],
+      "correct": 1,
+      "stemImage": "17335"
+    },
+    {
+      "aufgabe": 238,
+      "oetId": "17291",
+      "code": "ET8060a_Arbeitsorte_Europaeisches_Parlament",
+      "options": [
+        "Paris, London und Den Haag",
+        "Straßburg, Luxemburg und Brüssel",
+        "Rom, Bern und Wien",
+        "Bonn, Zürich und Mailand"
+      ],
+      "correct": 1,
+      "stemImage": "17291"
+    },
+    {
+      "aufgabe": 239,
+      "oetId": "17336",
+      "code": "ET3092a_ Roemische Vertraege",
+      "options": [
+        "durch die \"Hamburger Verträge\"",
+        "durch die \"Römischen Verträge\"",
+        "durch die \"Pariser Verträge\"",
+        "durch die \"Londoner Verträge\""
+      ],
+      "correct": 1,
+      "stemImage": "17336"
+    },
+    {
+      "aufgabe": 240,
+      "oetId": "17292",
+      "code": "ET3077a_Euro_Einfuehrung",
+      "options": [
+        "1995",
+        "1998",
+        "2002",
+        "2005"
+      ],
+      "correct": 2,
+      "stemImage": "17292"
+    },
+    {
+      "aufgabe": 241,
+      "oetId": "17523",
+      "code": "ET3256a_Elterngeld-Antrag",
+      "options": [
+        "Sie muss an ihre Krankenkasse schreiben.",
+        "Sie muss einen Antrag bei der Elterngeldstelle stellen.",
+        "Sie muss nichts tun, denn sie bekommt automatisch Elterngeld.",
+        "Sie muss das Arbeitsamt um Erlaubnis bitten."
+      ],
+      "correct": 1,
+      "stemImage": "17523"
+    },
+    {
+      "aufgabe": 242,
+      "oetId": "17540",
+      "code": "ET3200a_Kindergarten",
+      "options": [
+        "der Staat",
+        "die Bundesländer",
+        "die Eltern/die Erziehungsberechtigten",
+        "die Schulen"
+      ],
+      "correct": 2,
+      "stemImage": "17540"
+    },
+    {
+      "aufgabe": 243,
+      "oetId": "17660",
+      "code": "ET3279a_Demonstrationssrecht",
+      "options": [
+        "Sie müssen die Demonstration anmelden.",
+        "Sie müssen nichts tun. Man darf in Deutschland jederzeit überall demonstrieren.",
+        "Sie können gar nichts tun, denn Demonstrationen sind in Deutschland grundsätzlich verboten.",
+        "Maik und Sybille müssen einen neuen Verein gründen, weil nur Vereine demonstrieren dürfen."
+      ],
+      "correct": 0,
+      "stemImage": "17660"
+    },
+    {
+      "aufgabe": 244,
+      "oetId": "17487",
+      "code": "ET4033a_Schulabschluesse_Bezeichnungen",
+      "options": [
+        "das Abitur",
+        "ein Diplom",
+        "die Prokura",
+        "eine Gesellenprüfung"
+      ],
+      "correct": 0,
+      "stemImage": "17487"
+    },
+    {
+      "aufgabe": 245,
+      "oetId": "17521",
+      "code": "ET3067a_Paar_Minderjährig",
+      "options": [
+        "Hans (20 Jahre) und Marie (19 Jahre)",
+        "Tom (20 Jahre) und Klaus (45 Jahre)",
+        "Sofie (35 Jahre) und Lisa (40 Jahre)",
+        "Anne (13 Jahre) und Tim (25 Jahre)"
+      ],
+      "correct": 3,
+      "stemImage": "17521"
+    },
+    {
+      "aufgabe": 246,
+      "oetId": "17202",
+      "code": "ET3000a_Volljaehrigkeit",
+      "options": [
+        "16",
+        "18",
+        "19",
+        "21"
+      ],
+      "correct": 1,
+      "stemImage": "17202"
+    },
+    {
+      "aufgabe": 247,
+      "oetId": "17466",
+      "code": "ET3210a_Mutterschutz",
+      "options": [
+        "Elternzeit",
+        "Mutterschutz",
+        "Geburtsvorbereitung",
+        "Wochenbett"
+      ],
+      "correct": 1,
+      "stemImage": "17466"
+    },
+    {
+      "aufgabe": 248,
+      "oetId": "17488",
+      "code": "ET3005a_Kindererziehung",
+      "options": [
+        "des Staates.",
+        "der Eltern.",
+        "der Großeltern.",
+        "der Schulen."
+      ],
+      "correct": 1,
+      "stemImage": "17488"
+    },
+    {
+      "aufgabe": 249,
+      "oetId": "17503",
+      "code": "ET1051a_Kindererziehung",
+      "options": [
+        "der Staat",
+        "die Eltern",
+        "die Verwandten",
+        "die Schulen"
+      ],
+      "correct": 1,
+      "stemImage": "17503"
+    },
+    {
+      "aufgabe": 250,
+      "oetId": "17502",
+      "code": "ET2511a_Bildung_Berufserfolg",
+      "options": [
+        "katholisch ist.",
+        "gut ausgebildet ist.",
+        "eine Frau ist.",
+        "Mitglied einer Partei ist."
+      ],
+      "correct": 1,
+      "stemImage": "17502"
+    },
+    {
+      "aufgabe": 251,
+      "oetId": "17577",
+      "code": "ET3008a_Kind_schlagen",
+      "options": [
+        "geht das niemanden etwas an.",
+        "geht das nur die Familie etwas an.",
+        "kann man dafür nicht bestraft werden.",
+        "kann man dafür bestraft werden."
+      ],
+      "correct": 3,
+      "stemImage": "17577"
+    },
+    {
+      "aufgabe": 252,
+      "oetId": "17569",
+      "code": "ET3080a_Bigamie",
+      "options": [
+        "darf man zur gleichen Zeit nur mit einem Partner / einer Partnerin verheiratet sein.",
+        "kann man mehrere Ehepartner / Ehepartnerinnen gleichzeitig haben.",
+        "darf man nicht wieder heiraten, wenn man einmal verheiratet war.",
+        "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist."
+      ],
+      "correct": 0,
+      "stemImage": "17569"
+    },
+    {
+      "aufgabe": 253,
+      "oetId": "17570",
+      "code": "ET3033a_Einwohnermeldeamt",
+      "options": [
+        "beim Einwohnermeldeamt",
+        "beim Standesamt",
+        "beim Ordnungsamt",
+        "beim Gewerbeamt"
+      ],
+      "correct": 0,
+      "stemImage": "17570"
+    },
+    {
+      "aufgabe": 254,
+      "oetId": "17580",
+      "code": "ET8043b_Trennungsjahr",
+      "options": [
+        "Der Scheidungsprozess dauert ein Jahr",
+        "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich",
+        "Das Besuchsrecht für die Kinder gilt ein Jahr",
+        "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich"
+      ],
+      "correct": 3,
+      "stemImage": "17580"
+    },
+    {
+      "aufgabe": 255,
+      "oetId": "17524",
+      "code": "ET1046a_Jugendamt",
+      "options": [
+        "Ordnungsamt.",
+        "Schulamt.",
+        "Jugendamt.",
+        "Gesundheitsamt."
+      ],
+      "correct": 2,
+      "stemImage": "17524"
+    },
+    {
+      "aufgabe": 256,
+      "oetId": "17581",
+      "code": "ET8033a_Gewerbeschein",
+      "options": [
+        "eine Erlaubnis der Polizei",
+        "eine Genehmigung einer Partei",
+        "eine Genehmigung des Einwohnermeldeamts",
+        "eine Gaststättenerlaubnis von der zuständigen Behörde"
+      ],
+      "correct": 3,
+      "stemImage": "17581"
+    },
+    {
+      "aufgabe": 257,
+      "oetId": "17468",
+      "code": "ET8192c_Abendgymnasium",
+      "options": [
+        "einer Hochschule.",
+        "einem Abendgymnasium.",
+        "einer Hauptschule.",
+        "einer Privatuniversität."
+      ],
+      "correct": 1,
+      "stemImage": "17468"
+    },
+    {
+      "aufgabe": 258,
+      "oetId": "17574",
+      "code": "ET8067b_Rechte_des_Jugendamts",
+      "options": [
+        "Es entscheidet, welche Schule das Kind besucht.",
+        "Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen.",
+        "Es bezahlt das Kindergeld an die Eltern.",
+        "Es kontrolliert, ob das Kind einen Kindergarten besucht."
+      ],
+      "correct": 1,
+      "stemImage": "17574"
+    },
+    {
+      "aufgabe": 259,
+      "oetId": "17504",
+      "code": "ET8129b_BIZ",
+      "options": [
+        "Rentenberechnung.",
+        "Lehrstellensuche.",
+        "Steuererklärung.",
+        "Krankenversicherung."
+      ],
+      "correct": 1,
+      "stemImage": "17504"
+    },
+    {
+      "aufgabe": 260,
+      "oetId": "17485",
+      "code": "ET8137a_Anwesenheitspflicht_Schule",
+      "options": [
+        "Recht auf unbegrenzte Freizeit.",
+        "Wahlfreiheit für alle Fächer.",
+        "Anspruch auf Schulgeld.",
+        "Anwesenheitspflicht."
+      ],
+      "correct": 3,
+      "stemImage": "17485"
+    },
+    {
+      "aufgabe": 261,
+      "oetId": "17467",
+      "code": "ET8192d_Abitur_Abendgymnasium",
+      "options": [
+        "einer Hochschule",
+        "einem Abendgymnasium",
+        "einer Hauptschule",
+        "einer Privatuniversität"
+      ],
+      "correct": 1,
+      "stemImage": "17467"
+    },
+    {
+      "aufgabe": 262,
+      "oetId": "17203",
+      "code": "ET2065a_Antidiskriminierungsgebot",
+      "options": [
+        "Niemand darf z.B. wegen einer Behinderung benachteiligt werden.",
+        "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen.",
+        "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
+        "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
+      ],
+      "correct": 0,
+      "stemImage": "17203"
+    },
+    {
+      "aufgabe": 263,
+      "oetId": "17576",
+      "code": "ET5042b_Strafmuendigkeit_Bedeutung",
+      "options": [
+        "werden bestraft.",
+        "werden wie Erwachsene behandelt.",
+        "teilen die Strafe mit ihren Eltern.",
+        "werden nicht bestraft."
+      ],
+      "correct": 0,
+      "stemImage": "17576"
+    },
+    {
+      "aufgabe": 264,
+      "oetId": "17530",
+      "code": "ET8167a_Karneval",
+      "options": [
+        "am Rosenmontag",
+        "am Maifeiertag",
+        "beim Oktoberfest",
+        "an Pfingsten"
+      ],
+      "correct": 0,
+      "stemImage": "17530"
+    },
+    {
+      "aufgabe": 265,
+      "oetId": "17572",
+      "code": "ET6019a_Heirat_Standesamt",
+      "options": [
+        "zum Einwohnermeldeamt",
+        "zum Ordnungsamt",
+        "zur Agentur für Arbeit",
+        "zum Standesamt"
+      ],
+      "correct": 3,
+      "stemImage": "17572"
+    },
+    {
+      "aufgabe": 266,
+      "oetId": "17564",
+      "code": "ET3219a_Nachtruhe",
+      "options": [
+        "wenn die Sonne untergeht",
+        "wenn die Nachbarn schlafen gehen",
+        "um 0 Uhr, Mitternacht",
+        "um 22 Uhr"
+      ],
+      "correct": 3,
+      "stemImage": "17564"
+    },
+    {
+      "aufgabe": 267,
+      "oetId": "17575",
+      "code": "ET5105a_Tochter_Rechte",
+      "options": [
+        "Sie müssen die Entscheidung der volljährigen Tochter respektieren.",
+        "Sie haben das Recht, die Tochter in die elterliche Wohnung zurückzuholen.",
+        "Sie können zur Polizei gehen und die Tochter anzeigen.",
+        "Sie suchen einen anderen Mann für die Tochter."
+      ],
+      "correct": 0,
+      "stemImage": "17575"
+    },
+    {
+      "aufgabe": 268,
+      "oetId": "17539",
+      "code": "ET3265a_Fuehrerschein-Fremdsprachen",
+      "options": [
+        "Sie muss mindestens zehn Jahre in Deutschland leben, bevor sie den Führerschein machen kann.",
+        "Wenn sie kein Deutsch kann, darf sie keinen Führerschein haben.",
+        "Sie muss den Führerschein in dem Land machen, in dem man ihre Sprache spricht.",
+        "Sie kann die Theorie-Prüfung vielleicht in ihrer Muttersprache machen. Es gibt mehr als zehn Sprachen zur Auswahl."
+      ],
+      "correct": 3,
+      "stemImage": "17539"
+    },
+    {
+      "aufgabe": 269,
+      "oetId": "17522",
+      "code": "ET5345a_Kindergartenplatz",
+      "options": [
+        "monatliches Taschengeld.",
+        "einen Platz in einem Sportverein.",
+        "einen Kindergartenplatz.",
+        "einen Ferienpass."
+      ],
+      "correct": 2,
+      "stemImage": "17522"
+    },
+    {
+      "aufgabe": 270,
+      "oetId": "17505",
+      "code": "ET4061a_VHS",
+      "options": [
+        "für den Religionsunterricht.",
+        "nur für Jugendliche.",
+        "zur Weiterbildung.",
+        "nur für Rentner und Rentnerinnen."
+      ],
+      "correct": 2,
+      "stemImage": "17505"
+    },
+    {
+      "aufgabe": 271,
+      "oetId": "17532",
+      "code": "ET3045a_Weihnachtsbaum",
+      "options": [
+        "bunte Eier verstecken",
+        "einen Tannenbaum schmücken",
+        "sich mit Masken und Kostümen verkleiden",
+        "Kürbisse vor die Tür stellen"
+      ],
+      "correct": 1,
+      "stemImage": "17532"
+    },
+    {
+      "aufgabe": 272,
+      "oetId": "17582",
+      "code": "ET6048a_Lebensform",
+      "options": [
+        "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen.",
+        "Zwei Frauen leben zusammen.",
+        "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen.",
+        "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
+      ],
+      "correct": 3,
+      "stemImage": "17582"
+    },
+    {
+      "aufgabe": 273,
+      "oetId": "17583",
+      "code": "ET6045a_Erziehungsprobleme",
+      "options": [
+        "zum Arzt / zur Ärztin.",
+        "zum Gesundheitsamt.",
+        "zum Einwohnermeldeamt.",
+        "zum Jugendamt."
+      ],
+      "correct": 3,
+      "stemImage": "17583"
+    },
+    {
+      "aufgabe": 274,
+      "oetId": "17557",
+      "code": "ET5069b_Briefgeheimnis",
+      "options": [
+        "das Schweigerecht",
+        "das Briefgeheimnis",
+        "die Schweigepflicht",
+        "die Meinungsfreiheit"
+      ],
+      "correct": 1,
+      "stemImage": "17557"
+    },
+    {
+      "aufgabe": 275,
+      "oetId": "17571",
+      "code": "ET6022a_Scheidung_Anwalt",
+      "options": [
+        "die Einwilligung der Eltern",
+        "ein Attest eines Arztes / einer Ärztin",
+        "die Einwilligung der Kinder",
+        "die Unterstützung eines Anwalts / einer Anwältin"
+      ],
+      "correct": 3,
+      "stemImage": "17571"
+    },
+    {
+      "aufgabe": 276,
+      "oetId": "17541",
+      "code": "ET4039a_Beschwerde_Behoerdenleiter",
+      "options": [
+        "Ich kann nichts tun.",
+        "Ich muss mir diese Behandlung gefallen lassen.",
+        "Ich drohe der Person.",
+        "Ich kann mich beim Behördenleiter / bei der Behördenleiterin beschweren."
+      ],
+      "correct": 3,
+      "stemImage": "17541"
+    },
+    {
+      "aufgabe": 277,
+      "oetId": "17567",
+      "code": "ET1137a_Diskriminierung_Muetter_Beruf",
+      "options": [
+        "kein Englisch spricht.",
+        "zu hohe Gehaltsvorstellungen hat.",
+        "keine Erfahrungen in diesem Beruf hat.",
+        "Mutter ist."
+      ],
+      "correct": 3,
+      "stemImage": "17567"
+    },
+    {
+      "aufgabe": 278,
+      "oetId": "17256",
+      "code": "ET0002b_Diskriminierung_Behinderung",
+      "options": [
+        "im Rollstuhl sitzt.",
+        "keine Erfahrung hat.",
+        "zu hohe Gehaltsvorstellungen hat.",
+        "kein Englisch spricht."
+      ],
+      "correct": 0,
+      "stemImage": "17256"
+    },
+    {
+      "aufgabe": 279,
+      "oetId": "17282",
+      "code": "ET5068b_Hausordnung",
+      "options": [
+        "Regeln für die Benutzung öffentlicher Verkehrsmittel.",
+        "alle Mieter und Mieterinnen im Haus.",
+        "Regeln, an die sich alle Bewohner und Bewohnerinnen halten müssen.",
+        "die Adresse des nächsten Ordnungsamtes."
+      ],
+      "correct": 2,
+      "stemImage": "17282"
+    },
+    {
+      "aufgabe": 280,
+      "oetId": "17555",
+      "code": "ET6002a_Steuerbescheid_Einspruch",
+      "options": [
+        "nichts machen.",
+        "den Bescheid wegwerfen.",
+        "Einspruch einlegen.",
+        "warten, bis ein anderer Bescheid kommt."
+      ],
+      "correct": 2,
+      "stemImage": "17555"
+    },
+    {
+      "aufgabe": 281,
+      "oetId": "17578",
+      "code": "ET1138c_Diskriminierung_Hautfarbe",
+      "options": [
+        "Meinungsfreiheit.",
+        "Gleichbehandlung.",
+        "Versammlungsfreiheit.",
+        "Freizügigkeit."
+      ],
+      "correct": 1,
+      "stemImage": "17578"
+    },
+    {
+      "aufgabe": 282,
+      "oetId": "17619",
+      "code": "ET5699b_Ehrenamt_Pflicht",
+      "options": [
+        "Vereinstrainer / Vereinstrainerin",
+        "Wahlhelfer / Wahlhelferin",
+        "Bibliotheksaufsicht",
+        "Lehrer / Lehrerin"
+      ],
+      "correct": 1,
+      "stemImage": "17619"
+    },
+    {
+      "aufgabe": 283,
+      "oetId": "17568",
+      "code": "ET4036a_Widerspruch_Behoerde",
+      "options": [
+        "Ich lasse die Rechnung liegen.",
+        "Ich lege Widerspruch bei der Behörde ein.",
+        "Ich schicke die Rechnung an die Behörde zurück.",
+        "Ich gehe mit der Rechnung zum Finanzamt."
+      ],
+      "correct": 1,
+      "stemImage": "17568"
+    },
+    {
+      "aufgabe": 284,
+      "oetId": "17486",
+      "code": "ET3212a_Bildung-Arbeitsmarkt-LLL",
+      "options": [
+        "Es ist egal, was man lernt.",
+        "Erwachsene müssen auch nach der Ausbildung immer weiter lernen.",
+        "Kinder lernen in der Schule alles, was im Beruf wichtig ist. Nach der Schule muss man nicht weiter lernen.",
+        "Alle müssen früher aufhören zu arbeiten, weil sich alles ändert."
+      ],
+      "correct": 1,
+      "stemImage": "17486"
+    },
+    {
+      "aufgabe": 285,
+      "oetId": "17661",
+      "code": "ET3293a_Pflicht_Angestellte",
+      "options": [
+        "Lohnsteuer",
+        "Beiträge zur Arbeitslosenversicherung",
+        "Beiträge zur Renten- und Krankenversicherung",
+        "Umsatzsteuer"
+      ],
+      "correct": 3,
+      "stemImage": "17661"
+    },
+    {
+      "aufgabe": 286,
+      "oetId": "17573",
+      "code": "ET8068a_Betriebsrat",
+      "options": [
+        "der Betriebsrat",
+        "der Betriebsprüfer / die Betriebsprüferin",
+        "die Betriebsgruppe",
+        "das Betriebsmanagement"
+      ],
+      "correct": 0,
+      "stemImage": "17573"
+    },
+    {
+      "aufgabe": 287,
+      "oetId": "17565",
+      "code": "ET8102a_Kuendigungsfrist",
+      "options": [
+        "die Gehaltszahlungen",
+        "die Arbeitszeit",
+        "die Kündigungsfrist",
+        "die Versícherungspflicht"
+      ],
+      "correct": 2,
+      "stemImage": "17565"
+    },
+    {
+      "aufgabe": 288,
+      "oetId": "17566",
+      "code": "ET1131e_Verantwortung_Israel",
+      "options": [
+        "aus der Mitgliedschaft in der Europäischen Union (EU)",
+        "aus den nationalsozialistischen Verbrechen gegen Juden",
+        "aus dem Grundgesetz der Bundesrepublik Deutschland",
+        "aus der christlichen Tradition"
+      ],
+      "correct": 1,
+      "stemImage": null
+    },
+    {
+      "aufgabe": 289,
+      "oetId": "17579",
+      "code": "ET1138a_Diskriminierung_Hautfarbe",
+      "options": [
+        "seine Deutschkenntnisse zu gering sind.",
+        "er zu hohe Gehaltsvorstellungen hat.",
+        "er eine dunkle Haut hat.",
+        "er keine Erfahrungen im Beruf hat."
+      ],
+      "correct": 2,
+      "stemImage": "17579"
+    },
+    {
+      "aufgabe": 290,
+      "oetId": "17556",
+      "code": "ET8050b_Ware_Reklamation",
+      "options": [
+        "eine Anzeige schreiben",
+        "den Fernseher reklamieren",
+        "das Gerät ungefragt austauschen",
+        "die Garantie verlängern"
+      ],
+      "correct": 1,
+      "stemImage": "17556"
+    },
+    {
+      "aufgabe": 291,
+      "oetId": "17546",
+      "code": "ET3236a_Steuererklaerung-Konfession",
+      "options": [
+        "es eine Kirchensteuer gibt, die an die Einkommen- und Lohnsteuer geknüpft ist.",
+        "das für die Statistik in Deutschland wichtig ist.",
+        "man mehr Steuern zahlen muss, wenn man nicht zu einer Kirche gehört.",
+        "die Kirche für die Steuererklärung verantwortlich ist."
+      ],
+      "correct": 0,
+      "stemImage": "17546"
+    },
+    {
+      "aufgabe": 292,
+      "oetId": "17283",
+      "code": "ET3237a_religioese-Toleranz",
+      "options": [
+        "Es dürfen keine Moscheen gebaut werden.",
+        "Alle Menschen glauben an Gott.",
+        "Jeder kann glauben, was er möchte.",
+        "Der Staat entscheidet, an welchen Gott die Menschen glauben."
+      ],
+      "correct": 2,
+      "stemImage": "17283"
+    },
+    {
+      "aufgabe": 293,
+      "oetId": "17529",
+      "code": "ET3040a_Osterbrauch",
+      "options": [
+        "Kürbisse vor die Tür stellen",
+        "einen Tannenbaum schmücken",
+        "Eier bemalen",
+        "Raketen in die Luft schießen"
+      ],
+      "correct": 2,
+      "stemImage": "17529"
+    },
+    {
+      "aufgabe": 294,
+      "oetId": "17515",
+      "code": "ET8130b_Pfingsten",
+      "options": [
+        "christlicher Feiertag.",
+        "deutscher Gedenktag.",
+        "internationaler Trauertag.",
+        "bayerischer Brauch."
+      ],
+      "correct": 0,
+      "stemImage": "17515"
+    },
+    {
+      "aufgabe": 295,
+      "oetId": "17533",
+      "code": "ET2104a_praegende_Religion",
+      "options": [
+        "der Hinduismus",
+        "das Christentum",
+        "der Buddhismus",
+        "der Islam"
+      ],
+      "correct": 1,
+      "stemImage": "17533"
+    },
+    {
+      "aufgabe": 296,
+      "oetId": "17531",
+      "code": "ET8138a_Adventszeit",
+      "options": [
+        "den Buß- und Bettag.",
+        "das Erntedankfest.",
+        "die Adventszeit.",
+        "Allerheiligen."
+      ],
+      "correct": 2,
+      "stemImage": "17531"
+    },
+    {
+      "aufgabe": 297,
+      "oetId": "17548",
+      "code": "ET5010a_Groesste_Gruppe_Migranten",
+      "options": [
+        "Italien",
+        "Polen",
+        "Marokko",
+        "Türkei"
+      ],
+      "correct": 3,
+      "stemImage": "17548"
+    },
+    {
+      "aufgabe": 298,
+      "oetId": "17547",
+      "code": "ET1120a_Migranten_DDR_1",
+      "options": [
+        "Vietnam, Polen, Mosambik.",
+        "Frankreich, Rumänien, Somalia.",
+        "Chile, Ungarn, Simbabwe.",
+        "Nordkorea, Mexiko, Ägypten."
+      ],
+      "correct": 0,
+      "stemImage": "17547"
+    },
+    {
+      "aufgabe": 299,
+      "oetId": "17289",
+      "code": "ET5008a_Begriff_Gastarbeiter",
+      "options": [
+        "Schwarzarbeiter / Schwarzarbeiterinnen.",
+        "Gastarbeiter / Gastarbeiterinnen.",
+        "Zeitarbeiter /Zeitarbeiterinnen.",
+        "Schichtarbeiter / Schichtarbeiterinnen."
+      ],
+      "correct": 1,
+      "stemImage": "17289"
+    },
+    {
+      "aufgabe": 300,
+      "oetId": "17288",
+      "code": "ET5009a_Erste_Gastarbeiter",
+      "options": [
+        "Italien",
+        "Spanien",
+        "Portugal",
+        "Türkei"
+      ],
+      "correct": 0,
+      "stemImage": "17288"
+    }
+  ],
+  "states": {
+    "BW": [
+      {
+        "aufgabe": 1,
+        "oetId": "17373",
+        "code": "ET2038a_Baden_Wuerttemberg_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17373"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17421",
+        "code": "ET3096g_Landkreis_Baden-Wuerttemberg",
+        "options": [
+          "Mecklenburgische Seenplatte",
+          "Neckar-Odenwald-Kreis",
+          "Nordfriesland",
+          "Altötting"
+        ],
+        "correct": 1,
+        "stemImage": "17421"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17388",
+        "code": "ET3097a_Wahlperiode_Landtag_Baden-Wuerttemberg",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17388"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17442",
+        "code": "ET3099a_Alter_Kommunalwahlen_Baden-Wuerttemberg",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17442"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17423",
+        "code": "ET4081a_Flagge_Baden_Wuerttemberg",
+        "options": [
+          "blau-weiß-rot",
+          "schwarz-gold",
+          "weiß-blau",
+          "grün-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17423"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17284",
+        "code": "ET4082a_lpb_Baden_Wuerttemberg",
+        "options": [
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale",
+          "bei der Landeszentrale für politische Bildung",
+          "bei den Kirchen"
+        ],
+        "correct": 2,
+        "stemImage": "17284"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17454",
+        "code": "ET5047a_Stuttgart_Hauptstadt",
+        "options": [
+          "Heidelberg.",
+          "Stuttgart.",
+          "Karlsruhe.",
+          "Mannheim."
+        ],
+        "correct": 1,
+        "stemImage": "17454"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17340",
+        "code": "ET5073a_BL_B_W_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17340"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17418",
+        "code": "ET5085a_Regierungschef_Baden_Wuerttemberg",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17418"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17216",
+        "code": "ET5099a_B_W_Minister",
+        "options": [
+          "Finanzminister/ Finanzministerin",
+          "Justizminister/ Justizministerin",
+          "Innenminister/ Innenministerin",
+          "Außenminister/ Außenministerin"
+        ],
+        "correct": 3,
+        "stemImage": "17216"
+      }
+    ],
+    "BY": [
+      {
+        "aufgabe": 1,
+        "oetId": "17371",
+        "code": "ET2041a_Bayern_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17371"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17478",
+        "code": "ET3096f_Regierungsbezirk_Bayern",
+        "options": [
+          "Prignitz",
+          "Rhein-Sieg-Kreis",
+          "Nordfriesland",
+          "Altötting"
+        ],
+        "correct": 3,
+        "stemImage": "17478"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17496",
+        "code": "ET3097b_Wahlperiode_Landtag_Bayern",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17496"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17441",
+        "code": "ET3099b_Alter_Kommunalwahlen_Bayern",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 2,
+        "stemImage": "17441"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17473",
+        "code": "ET4081b_Flagge_Bayern",
+        "options": [
+          "blau-weiß-rot",
+          "weiß-blau",
+          "grün-weiß-rot",
+          "schwarz-gelb"
+        ],
+        "correct": 1,
+        "stemImage": "17473"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17544",
+        "code": "ET4082b_lpb_Bayern",
+        "options": [
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Landeszentrale für politische Bildung",
+          "bei der Verbraucherzentrale",
+          "bei den Kirchen"
+        ],
+        "correct": 1,
+        "stemImage": "17544"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17455",
+        "code": "ET5046a_Muenchen_Hauptstadt",
+        "options": [
+          "Ingolstadt.",
+          "Regensburg.",
+          "Nürnberg.",
+          "München."
+        ],
+        "correct": 3,
+        "stemImage": "17455"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17339",
+        "code": "ET5074a_BL_Bayern_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17339"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17416",
+        "code": "ET5088a_Regierungschef_Bayern",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17416"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17250",
+        "code": "ET5099c_Bayern_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17250"
+      }
+    ],
+    "BE": [
+      {
+        "aufgabe": 1,
+        "oetId": "17370",
+        "code": "ET2042a_Berlin_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17370"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17326",
+        "code": "ET3096h_Bezirk_Berlin",
+        "options": [
+          "Altona",
+          "Prignitz",
+          "Pankow",
+          "Mecklenburgische Seenplatte"
+        ],
+        "correct": 2,
+        "stemImage": "17326"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17495",
+        "code": "ET3097c_Wahlperiode_Landtag_Berlin",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17495"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17490",
+        "code": "ET3099o_Alter_Kommunalwahlen_Berlin",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17490"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17472",
+        "code": "ET4081c_Flagge_Berlin",
+        "options": [
+          "blau-weiß-rot",
+          "weiß-rot",
+          "grün-weiß-rot",
+          "schwarz-gold"
+        ],
+        "correct": 1,
+        "stemImage": "17472"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17562",
+        "code": "ET4082c_lpb_Berlin",
+        "options": [
+          "beim Ordnungsamt der Gemeinde",
+          "bei den Kirchen",
+          "bei der Verbraucherzentrale",
+          "bei der Landeszentrale für politische Bildung"
+        ],
+        "correct": 3,
+        "stemImage": "17562"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17514",
+        "code": "ET3027a_Stadtstaat_Berlin",
+        "options": [
+          "Berlin",
+          "Saarland",
+          "Brandenburg",
+          "Hessen"
+        ],
+        "correct": 0,
+        "stemImage": "17514"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17437",
+        "code": "ET5097a_BL_Berlin_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17437"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17344",
+        "code": "ET5065a_Berlin_Bgm",
+        "options": [
+          "Ministerpräsident/ Ministerpräsidentin",
+          "Oberbürgermeister/ Oberbürgermeisterin",
+          "Präsident/ Präsidentin des Senats",
+          "Regierender Bürgermeister/ Regierende Bürgermeisterin"
+        ],
+        "correct": 3,
+        "stemImage": "17344"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17254",
+        "code": "ET5099d_Berlin_Minister",
+        "options": [
+          "Finanzsenator / Finanzsenatorin",
+          "Innensenator / Innensenatorin",
+          "Senator / Senatorin für Außenbeziehungen",
+          "Justizsenator / Justizsenatorin"
+        ],
+        "correct": 2,
+        "stemImage": "17254"
+      }
+    ],
+    "BB": [
+      {
+        "aufgabe": 1,
+        "oetId": "17369",
+        "code": "ET2043a_Brandenburg_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17369"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17512",
+        "code": "ET3096a_Landkreis_Brandenburg",
+        "options": [
+          "Prignitz",
+          "Rhein-Sieg-Kreis",
+          "Vogtlandkreis",
+          "Amberg-Sulzbach"
+        ],
+        "correct": 0,
+        "stemImage": "17512"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17494",
+        "code": "ET3097d_Wahlperiode_Landtag_Brandenburg",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17494"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17440",
+        "code": "ET3099c_Alter_Kommunalwahlen_Brandenburg",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17440"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17471",
+        "code": "ET4081d_Flagge_Brandenburg",
+        "options": [
+          "blau-weiß-rot",
+          "rot-weiß",
+          "grün-weiß-rot",
+          "schwarz-gelb"
+        ],
+        "correct": 1,
+        "stemImage": "17471"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17543",
+        "code": "ET4082d_lpb_Brandenburg",
+        "options": [
+          "bei den Kirchen",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Landeszentrale für politische Bildung",
+          "bei der Verbraucherzentrale"
+        ],
+        "correct": 2,
+        "stemImage": "17543"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17363",
+        "code": "ET5056a_Potsdam_Hauptstadt",
+        "options": [
+          "Potsdam.",
+          "Cottbus.",
+          "Brandenburg.",
+          "Frankfurt/Oder."
+        ],
+        "correct": 0,
+        "stemImage": "17363"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17323",
+        "code": "ET5075a_BL_Brandenburg_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17323"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17400",
+        "code": "ET5093a_Regierungschef_Brandenburg",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17400"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17249",
+        "code": "ET5099e_Brandenburg_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17249"
+      }
+    ],
+    "HB": [
+      {
+        "aufgabe": 1,
+        "oetId": "17368",
+        "code": "ET2044a_Bremen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17368"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17420",
+        "code": "ET3096i_Stadtteil_Bremen",
+        "options": [
+          "Altona",
+          "Hemelingen",
+          "Pankow",
+          "Babelsberg"
+        ],
+        "correct": 1,
+        "stemImage": "17420"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17493",
+        "code": "ET3097e_Wahlperiode_Landtag_Bremen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 1,
+        "stemImage": "17493"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17443",
+        "code": "ET3099d_Alter_Kommunalwahlen_Bremen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17443"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17325",
+        "code": "ET4081e_Flagge_Bremen",
+        "options": [
+          "blau-weiß-rot",
+          "rot-weiß",
+          "grün-weiß-rot",
+          "schwarz-gold"
+        ],
+        "correct": 1,
+        "stemImage": "17325"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17542",
+        "code": "ET4082e_lpb_Bremen",
+        "options": [
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Landeszentrale für politische Bildung",
+          "bei den Kirchen",
+          "bei der Verbraucherzentrale"
+        ],
+        "correct": 1,
+        "stemImage": "17542"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17513",
+        "code": "ET3060a_Stadtstaat_Bremen",
+        "options": [
+          "Bremen",
+          "München",
+          "Frankfurt",
+          "Erfurt"
+        ],
+        "correct": 0,
+        "stemImage": "17513"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17558",
+        "code": "ET5102a_BL_Bremen_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17558"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17435",
+        "code": "ET5064a_Bremen_Bgm",
+        "options": [
+          "Ministerpräsident/ Ministerpräsidentin",
+          "Erster Bürgermeister/ Erste Bürgermeisterin",
+          "Präsident/ Präsidentin des Senats",
+          "Regierender Bürgermeister/ Regierende Bürgermeisterin"
+        ],
+        "correct": 2,
+        "stemImage": "17435"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17251",
+        "code": "ET5099b_Bremen_Minister",
+        "options": [
+          "Senator / Senatorin für Außenbeziehungen",
+          "Finanzsenator / Finanzsenatorin",
+          "Justizsenator / Justizsenatorin",
+          "Innensenator / Innensenatorin"
+        ],
+        "correct": 0,
+        "stemImage": "17251"
+      }
+    ],
+    "HH": [
+      {
+        "aufgabe": 1,
+        "oetId": "17367",
+        "code": "ET2045a_Hamburg_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17367"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17408",
+        "code": "ET3096j_Bezirk_Hamburg",
+        "options": [
+          "Altona",
+          "Hemelingen",
+          "Pankow",
+          "Mecklenburgische Seenplatte"
+        ],
+        "correct": 0,
+        "stemImage": "17408"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17406",
+        "code": "ET3097f_Wahlperiode_Landtag_Hamburg",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17406"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17489",
+        "code": "ET3099p_Alter_Kommunalwahlen_Hamburg",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17489"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17422",
+        "code": "ET4081f_Flagge_Hamburg",
+        "options": [
+          "blau-weiß-rot",
+          "weiß-rot",
+          "grün-weiß-rot",
+          "schwarz-gelb"
+        ],
+        "correct": 1,
+        "stemImage": "17422"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17528",
+        "code": "ET4082f_lpb_Hamburg",
+        "options": [
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale",
+          "bei den Kirchen",
+          "bei der Landeszentrale für politische Bildung"
+        ],
+        "correct": 3,
+        "stemImage": "17528"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17328",
+        "code": "ET3026a_Stadtstaat_HH",
+        "options": [
+          "Hamburg",
+          "Sachsen",
+          "Bayern",
+          "Thüringen"
+        ],
+        "correct": 0,
+        "stemImage": "17328"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17436",
+        "code": "ET5098a_BL_Hamburg_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17436"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17345",
+        "code": "ET5063a_Hamburg_erster_Bgm",
+        "options": [
+          "Ministerpräsident / Ministerpräsidentin",
+          "Erster Bürgermeister / Erste Bürgermeisterin",
+          "Regierender Senator / Regierende Senatorin",
+          "Oberbürgermeister / Oberbürgermeisterin"
+        ],
+        "correct": 1,
+        "stemImage": "17345"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17243",
+        "code": "ET5099m_Hamburg_Minister",
+        "options": [
+          "Justizsenator / Justizsenatorin",
+          "Senator / Senatorin für Außenbeziehungen",
+          "Finanzsenator / Finanzsenatorin",
+          "Innensenator / Innensenatorin"
+        ],
+        "correct": 1,
+        "stemImage": "17243"
+      }
+    ],
+    "HE": [
+      {
+        "aufgabe": 1,
+        "oetId": "17353",
+        "code": "ET2046a_Hessen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17353"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17392",
+        "code": "ET3096k_Landkreis_Hessen",
+        "options": [
+          "Ammerland",
+          "Altötting",
+          "Prignitz",
+          "Main-Taunus-Kreis"
+        ],
+        "correct": 3,
+        "stemImage": "17392"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17476",
+        "code": "ET3097g_Wahlperiode_Landtag_Hessen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17476"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17404",
+        "code": "ET3099e_Alter_Kommunalwahlen_Hessen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 2,
+        "stemImage": "17404"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17324",
+        "code": "ET4081g_Flagge_Hessen",
+        "options": [
+          "blau-weiß-rot",
+          "rot-weiß",
+          "schwarz-gold",
+          "grün-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17324"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17318",
+        "code": "ET4082g_lpb_Hessen",
+        "options": [
+          "bei der Landeszentrale für politische Bildung",
+          "bei der Verbraucherzentrale",
+          "beim Ordnungsamt der Gemeinde",
+          "bei den Kirchen"
+        ],
+        "correct": 0,
+        "stemImage": "17318"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17559",
+        "code": "ET5052a_Wiesbaden_Hauptstadt",
+        "options": [
+          "Kassel.",
+          "Darmstadt.",
+          "Frankfurt.",
+          "Wiesbaden."
+        ],
+        "correct": 3,
+        "stemImage": "17559"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17342",
+        "code": "ET5071a_BL_Hessen_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17342"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17439",
+        "code": "ET5091a_Regierungschef_Hessen",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17439"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17253",
+        "code": "ET5099o_Hessen_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17253"
+      }
+    ],
+    "MV": [
+      {
+        "aufgabe": 1,
+        "oetId": "17352",
+        "code": "ET2047a_Mecklenburg-Vorpommern_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17352"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17511",
+        "code": "ET3096b_Landkreis_Mecklenburg-Vorpommern",
+        "options": [
+          "Prignitz",
+          "Mecklenburgische Seenplatte",
+          "Vogtlandkreis",
+          "Rhein-Sieg-Kreis"
+        ],
+        "correct": 1,
+        "stemImage": "17511"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17475",
+        "code": "ET3097h_Wahlperiode_Landtag_Mecklenburg-Vorpommern",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17475"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17526",
+        "code": "ET3099f_Alter_Kommunalwahlen_Mecklenburg-Vorpommern",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17526"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17304",
+        "code": "ET4081h_Flagge_Meck_Pom",
+        "options": [
+          "schwarz-rot-gold",
+          "blau-weiß-gelb-rot",
+          "grün-weiß-rot",
+          "schwarz-gelb"
+        ],
+        "correct": 1,
+        "stemImage": "17304"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17317",
+        "code": "ET4082h_lpb_Meck_Pom",
+        "options": [
+          "bei der Landeszentrale für politische Bildung",
+          "bei den Kirchen",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale"
+        ],
+        "correct": 0,
+        "stemImage": "17317"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17545",
+        "code": "ET5057a_Schwerin_Hauptstadt",
+        "options": [
+          "Greifswald.",
+          "Schwerin.",
+          "Rostock.",
+          "Wismar."
+        ],
+        "correct": 1,
+        "stemImage": "17545"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17434",
+        "code": "ET5076a_BL_Mecklenburg_Vor_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17434"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17387",
+        "code": "ET5094a_Regierungschef_Mecklenburg_Vorp",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17387"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17248",
+        "code": "ET5099f_Meck_Pom_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17248"
+      }
+    ],
+    "NI": [
+      {
+        "aufgabe": 1,
+        "oetId": "17351",
+        "code": "ET2048a_Niedersachsen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17351"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17497",
+        "code": "ET3096e_Landkreis_Niedersachsen",
+        "options": [
+          "Ammerland",
+          "Rhein-Sieg-Kreis",
+          "Nordfriesland",
+          "Vogtlandkreis"
+        ],
+        "correct": 0,
+        "stemImage": "17497"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17474",
+        "code": "ET3097i_Wahlperiode_Landtag_Niedersachsen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17474"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17525",
+        "code": "ET3099g_Alter_Kommunalwahlen_Niedersachsen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17525"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17303",
+        "code": "ET4081i_Flagge_Niedersachsen",
+        "options": [
+          "weiß-blau",
+          "schwarz-rot-gold",
+          "schwarz-gelb",
+          "blau-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17303"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17561",
+        "code": "ET4082i_lpb_Niedersachsen",
+        "options": [
+          "bei der Landeszentrale für politische Bildung",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale",
+          "bei den Kirchen"
+        ],
+        "correct": 0,
+        "stemImage": "17561"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17385",
+        "code": "ET5049a_Hannover_Hauptstadt",
+        "options": [
+          "Hannover.",
+          "Braunschweig.",
+          "Wolfsburg.",
+          "Osnabrück."
+        ],
+        "correct": 0,
+        "stemImage": "17385"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17322",
+        "code": "ET5077a_BL_Niedersachsen_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17322"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17417",
+        "code": "ET5086a_Regierungschef_Niedersachsen",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17417"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17245",
+        "code": "ET5099k_Niedersachsen_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17245"
+      }
+    ],
+    "NW": [
+      {
+        "aufgabe": 1,
+        "oetId": "17349",
+        "code": "ET2050a_Nordrhein-Westfalen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17349"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17327",
+        "code": "ET3096d_Landkreis_Nordrhein-Westfalen",
+        "options": [
+          "Ammerland",
+          "Rhein-Sieg-Kreis",
+          "Nordfriesland",
+          "Vogtlandkreis"
+        ],
+        "correct": 1,
+        "stemImage": "17327"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17477",
+        "code": "ET3097j_Wahlperiode_Landtag_Nordrhein-Westfalen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17477"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17509",
+        "code": "ET3099h_Alter_Kommunalwahlen_Nordrhein-Westfalen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17509"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17285",
+        "code": "ET4081p_Flagge_NRW",
+        "options": [
+          "rot-weiß",
+          "grün-weiß-rot",
+          "schwarz-gold",
+          "blau-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17285"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17300",
+        "code": "ET4082j_lpb_NRW",
+        "options": [
+          "bei den Kirchen",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale",
+          "bei der Landeszentrale für politische Bildung"
+        ],
+        "correct": 3,
+        "stemImage": "17300"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17456",
+        "code": "ET5045a_Duesseldorf_Hauptstadt",
+        "options": [
+          "Köln.",
+          "Bonn.",
+          "Düsseldorf.",
+          "Dortmund."
+        ],
+        "correct": 2,
+        "stemImage": "17456"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17341",
+        "code": "ET5072a_BL_NRW_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17341"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17403",
+        "code": "ET5089a_Regierungschef_NRW",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17403"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17246",
+        "code": "ET5099i_NRW_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17246"
+      }
+    ],
+    "RP": [
+      {
+        "aufgabe": 1,
+        "oetId": "17348",
+        "code": "ET2051a_Rheinland-Pfalz_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17348"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17374",
+        "code": "ET3096p_Landkreis_Rheinland_Pfalz",
+        "options": [
+          "Westerwaldkreis",
+          "Altötting",
+          "Emsland",
+          "Prignitz"
+        ],
+        "correct": 0,
+        "stemImage": "17374"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17462",
+        "code": "ET3097k_Wahlperiode_Landtag_Rheinland-Pfalz",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17462"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17424",
+        "code": "ET3099i_Alter_Kommunalwahlen_Rheinland-Pfalz",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 2,
+        "stemImage": "17424"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17302",
+        "code": "ET4081j_Flagge_Rheinland-Pfalz",
+        "options": [
+          "weiß-rot",
+          "schwarz-rot-gold",
+          "schwarz-gelb",
+          "grün-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17302"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17299",
+        "code": "ET4082k_lpb_Rheinland_Pfalz",
+        "options": [
+          "bei den Kirchen",
+          "bei der Verbraucherzentrale",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Landeszentrale für politische Bildung"
+        ],
+        "correct": 3,
+        "stemImage": "17299"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17383",
+        "code": "ET5053a_Mainz_Hauptstadt",
+        "options": [
+          "Mainz.",
+          "Kaiserslautern.",
+          "Ludwigshafen.",
+          "Koblenz."
+        ],
+        "correct": 0,
+        "stemImage": "17383"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17321",
+        "code": "ET5078a_BL_Rheinland-Pfalz_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17321"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17401",
+        "code": "ET5092a_Regierungschef_Rheinland_Pfalz",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17401"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17242",
+        "code": "ET5099n_Rheinland_Pfalz_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17242"
+      }
+    ],
+    "SL": [
+      {
+        "aufgabe": 1,
+        "oetId": "17347",
+        "code": "ET2052a_Saarland_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17347"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17407",
+        "code": "ET3096o_Landkreis_Saarland",
+        "options": [
+          "Mecklenburgische Seenplatte",
+          "Altötting",
+          "Neunkirchen",
+          "Rhein-Sieg-Kreis"
+        ],
+        "correct": 2,
+        "stemImage": "17407"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17405",
+        "code": "ET3097o_Wahlperiode_Landtag_Saarland",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17405"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17508",
+        "code": "ET3099j_Alter_Kommunalwahlen_Saarland",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 2,
+        "stemImage": "17508"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17301",
+        "code": "ET4081k_Flagge_Saarland",
+        "options": [
+          "weiß-blau",
+          "schwarz-rot-gold",
+          "schwarz-gelb",
+          "grün-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17301"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17470",
+        "code": "ET4082l_lpb_Saarland",
+        "options": [
+          "bei den Kirchen",
+          "bei der Landeszentrale für politische Bildung",
+          "bei der Verbraucherzentrale",
+          "beim Ordnungsamt der Gemeinde"
+        ],
+        "correct": 1,
+        "stemImage": "17470"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17362",
+        "code": "ET5058a_Saarbruecken_Hauptstadt",
+        "options": [
+          "Neunkirchen.",
+          "Homburg.",
+          "Saarbrücken.",
+          "Völklingen."
+        ],
+        "correct": 2,
+        "stemImage": "17362"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17320",
+        "code": "ET5079a_BL_Saarland_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17320"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17438",
+        "code": "ET5095a_Regierungschef_Saarland",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17438"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17247",
+        "code": "ET5099h_Saarland_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17247"
+      }
+    ],
+    "SN": [
+      {
+        "aufgabe": 1,
+        "oetId": "17350",
+        "code": "ET2049a_Sachsen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17350"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17390",
+        "code": "ET3096m_Landkreis_Sachsen",
+        "options": [
+          "Vogtlandkreis",
+          "Altötting",
+          "Uckermark",
+          "Nordfriesland"
+        ],
+        "correct": 0,
+        "stemImage": "17390"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17460",
+        "code": "ET3097l_Wahlperiode_Landtag_Sachsen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17460"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17507",
+        "code": "ET3099k_Alter_Kommunalwahlen_Sachsen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 2,
+        "stemImage": "17507"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17527",
+        "code": "ET4081l_Flagge_Sachsen",
+        "options": [
+          "blau-weiß-rot",
+          "weiß-grün",
+          "grün-weiß-rot",
+          "schwarz-gelb"
+        ],
+        "correct": 1,
+        "stemImage": "17527"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17296",
+        "code": "ET5650m_lpb_Sachsen",
+        "options": [
+          "bei der Landeszentrale für politische Bildung",
+          "beim Ordnungsamt der Gemeinde",
+          "bei den Kirchen",
+          "bei der Verbraucherzentrale"
+        ],
+        "correct": 0,
+        "stemImage": "17296"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17384",
+        "code": "ET5050a_Dresden_Hauptstadt",
+        "options": [
+          "Leipzig.",
+          "Dresden.",
+          "Chemnitz.",
+          "Zwickau."
+        ],
+        "correct": 1,
+        "stemImage": "17384"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17297",
+        "code": "ET5101a_BL_Sachsen_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17297"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17453",
+        "code": "ET5087a_Regierungschef_Sachsen",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17453"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17252",
+        "code": "ET5099p_Sachsen_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17252"
+      }
+    ],
+    "ST": [
+      {
+        "aufgabe": 1,
+        "oetId": "17346",
+        "code": "ET2053a_Sachsen-Anhalt_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17346"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17389",
+        "code": "ET3096n_Landkreis_Sachsen-Anhalt",
+        "options": [
+          "Ammerland",
+          "Altötting",
+          "Uckermark",
+          "Börde"
+        ],
+        "correct": 3,
+        "stemImage": "17389"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17459",
+        "code": "ET3097m_Wahlperiode_Landtag_Sachsen-Anhalt",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17459"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17506",
+        "code": "ET3099l_Alter_Kommunalwahlen_Sachsen-Anhalt",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17506"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17305",
+        "code": "ET4081m_Flagge_Sachsen_Anhalt",
+        "options": [
+          "blau-weiß-rot",
+          "gelb-schwarz",
+          "grün-weiß-rot",
+          "weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17305"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17469",
+        "code": "ET4082n_lpb_Sachsen_Anhalt",
+        "options": [
+          "bei den Kirchen",
+          "bei der Landeszentrale für politische Bildung",
+          "beim Ordnungsamt der Gemeinde",
+          "bei der Verbraucherzentrale"
+        ],
+        "correct": 1,
+        "stemImage": "17469"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17365",
+        "code": "ET5054a_Magdeburg_Hauptstadt",
+        "options": [
+          "Halle.",
+          "Dessau.",
+          "Magdeburg.",
+          "Wittenberg."
+        ],
+        "correct": 2,
+        "stemImage": "17365"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17343",
+        "code": "ET5070a_BL_Sachsen_Anhalt_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17343"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17402",
+        "code": "ET5090a_Regierungschef_Sachsen_Anhalt",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17402"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17244",
+        "code": "ET5099l_Sachsen_Anhalt_Minister",
+        "options": [
+          "Justizminister / Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17244"
+      }
+    ],
+    "SH": [
+      {
+        "aufgabe": 1,
+        "oetId": "17329",
+        "code": "ET2054a_Schleswig-Holstein_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "stemImage": "17329"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17510",
+        "code": "ET3096c_Landkreis_Schleswig-Holstein",
+        "options": [
+          "Ammerland",
+          "Mecklenburgische Seenplatte",
+          "Nordfriesland",
+          "Rhein-Sieg-Kreis"
+        ],
+        "correct": 2,
+        "stemImage": "17510"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17458",
+        "code": "ET3097n_Wahlperiode_Landtag_Schleswig-Holstein",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17458"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17492",
+        "code": "ET3099m_Alter_Kommunalwahlen_Schleswig-Holstein",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17492"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17287",
+        "code": "ET4081n_Flagge_Schleswig_Holstein",
+        "options": [
+          "weiß-blau",
+          "blau-weiß-rot",
+          "weiß-rot",
+          "grün-weiß-rot"
+        ],
+        "correct": 1,
+        "stemImage": "17287"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17457",
+        "code": "ET4082o_lpb_Schleswig_Holstein",
+        "options": [
+          "bei der Verbraucherzentrale",
+          "beim Ordnungsamt der Gemeinde",
+          "beim Landesbeauftragten für politische Bildung",
+          "bei den Kirchen"
+        ],
+        "correct": 2,
+        "stemImage": "17457"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17364",
+        "code": "ET5055a_Kiel_Hauptstadt",
+        "options": [
+          "Husum.",
+          "Flensburg.",
+          "Lübeck.",
+          "Kiel."
+        ],
+        "correct": 3,
+        "stemImage": "17364"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17319",
+        "code": "ET5080a_BL_Schleswig_Holstein_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "stemImage": "17319"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17419",
+        "code": "ET5084a_Regierungschef_Schleswig_Holstein",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17419"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17214",
+        "code": "ET5099j_Schleswig_Holstein_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17214"
+      }
+    ],
+    "TH": [
+      {
+        "aufgabe": 1,
+        "oetId": "17372",
+        "code": "ET2039a_Thueringen_Wappen",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3,
+        "stemImage": "17372"
+      },
+      {
+        "aufgabe": 2,
+        "oetId": "17391",
+        "code": "ET3096l_Landkreis_Thueringen",
+        "options": [
+          "Ammerland",
+          "Altötting",
+          "Nordfriesland",
+          "Wartburgkreis"
+        ],
+        "correct": 3,
+        "stemImage": "17391"
+      },
+      {
+        "aufgabe": 3,
+        "oetId": "17461",
+        "code": "ET3097p_Wahlperiode_Landtag_Thueringen",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2,
+        "stemImage": "17461"
+      },
+      {
+        "aufgabe": 4,
+        "oetId": "17491",
+        "code": "ET3099n_Alter_Kommunalwahlen_Thueringen",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correct": 1,
+        "stemImage": "17491"
+      },
+      {
+        "aufgabe": 5,
+        "oetId": "17286",
+        "code": "ET4081o_Flagge_Thueringen",
+        "options": [
+          "blau-weiß-rot",
+          "weiß-rot",
+          "grün-weiß-rot",
+          "schwarz-gold"
+        ],
+        "correct": 1,
+        "stemImage": "17286"
+      },
+      {
+        "aufgabe": 6,
+        "oetId": "17560",
+        "code": "ET4082p_lpb_Thueringen",
+        "options": [
+          "bei den Kirchen",
+          "bei der Verbraucherzentrale",
+          "bei der Landeszentrale für politische Bildung",
+          "beim Ordnungsamt der Gemeinde"
+        ],
+        "correct": 2,
+        "stemImage": "17560"
+      },
+      {
+        "aufgabe": 7,
+        "oetId": "17366",
+        "code": "ET5059a_Erfurt_Hauptstadt",
+        "options": [
+          "Eisenach.",
+          "Erfurt.",
+          "Gera.",
+          "Jena."
+        ],
+        "correct": 1,
+        "stemImage": "17366"
+      },
+      {
+        "aufgabe": 8,
+        "oetId": "17298",
+        "code": "ET5100a_BL_Thueringen_Karte",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "stemImage": "17298"
+      },
+      {
+        "aufgabe": 9,
+        "oetId": "17386",
+        "code": "ET5096a_Regierungschef_Thueringen",
+        "options": [
+          "Erster Minister/ Erste Ministerin",
+          "Premierminister/ Premierministerin",
+          "Bürgermeister/ Bürgermeisterin",
+          "Ministerpräsident/ Ministerpräsidentin"
+        ],
+        "correct": 3,
+        "stemImage": "17386"
+      },
+      {
+        "aufgabe": 10,
+        "oetId": "17215",
+        "code": "ET5099g_Thueringen_Minister",
+        "options": [
+          "Justizminister/ Justizministerin",
+          "Außenminister/ Außenministerin",
+          "Finanzminister/ Finanzministerin",
+          "Innenminister/ Innenministerin"
+        ],
+        "correct": 1,
+        "stemImage": "17215"
+      }
+    ]
+  }
+}
