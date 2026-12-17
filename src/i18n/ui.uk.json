@@ -19,7 +19,6 @@
   "ladder.right": "Правильно один раз: {count}",
   "ladder.missed": "З помилкою: {count}",
   "ladder.notTried": "Не розпочато: {count}",
-  "dash.streak.title": "Серія практики",
   "dash.streak.days": "{count} днів",
   "dash.streak.days.one": "{count} день",
   "dash.streak.days.few": "{count} дні",
@@ -30,7 +29,6 @@
   "dash.streak.best.one": "Рекорд: {count} день",
   "dash.streak.best.few": "Рекорд: {count} дні",
   "dash.streak.best.many": "Рекорд: {count} днів",
-  "dash.history.title": "Історія пробних екзаменів",
   "dash.history.empty": "Пробних екзаменів ще не було.",
   "dash.timeToReady.unknown": "Даних ще недостатньо",
   "dash.next.start": "Почати: {name}",
@@ -412,5 +410,10 @@
   "dash.verdict.toGo": "Ще близько {count} занять",
   "dash.verdict.toGo.one": "Ще близько {count} заняття",
   "dash.verdict.toGo.few": "Ще близько {count} занять",
-  "dash.verdict.toGo.many": "Ще близько {count} занять"
+  "dash.verdict.toGo.many": "Ще близько {count} занять",
+  "dash.activity.title": "Активність",
+  "dash.streak.mockDays": "Пробний екзамен у {count} з цих днів",
+  "dash.streak.mockDays.one": "Пробний екзамен в {count} з цих днів",
+  "dash.streak.mockDays.few": "Пробний екзамен у {count} з цих днів",
+  "dash.streak.mockDays.many": "Пробний екзамен у {count} з цих днів"
 }

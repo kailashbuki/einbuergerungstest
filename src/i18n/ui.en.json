@@ -19,12 +19,10 @@
   "ladder.right": "{count} right once",
   "ladder.missed": "{count} missed",
   "ladder.notTried": "{count} not tried",
-  "dash.streak.title": "Practice streak",
   "dash.streak.days": "{count} days",
   "dash.streak.today": "Practised today",
   "dash.streak.notToday": "Not practised today",
   "dash.streak.best": "Best: {count} days",
-  "dash.history.title": "Mock exam history",
   "dash.history.empty": "No mock exams yet.",
   "dash.timeToReady.unknown": "Not enough data yet",
   "dash.next.start": "Start: {name}",
@@ -415,5 +413,8 @@
   "dash.verdict.unlikely": "Unlikely",
   "dash.verdict.notYet": "Not yet",
   "dash.verdict.toGo": "About {count} sessions to go",
-  "dash.verdict.toGo.one": "About {count} session to go"
+  "dash.verdict.toGo.one": "About {count} session to go",
+  "dash.activity.title": "Activity",
+  "dash.streak.mockDays": "Mock exam on {count} of these days",
+  "dash.streak.mockDays.one": "Mock exam on {count} of these days"
 }

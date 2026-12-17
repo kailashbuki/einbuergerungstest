@@ -19,7 +19,6 @@
   "ladder.right": "صحيحة مرة: {count}",
   "ladder.missed": "خاطئة: {count}",
   "ladder.notTried": "لم تُجرَّب: {count}",
-  "dash.streak.title": "تتابع التدريب",
   "dash.streak.days": "{count} يوم",
   "dash.streak.days.zero": "{count} يوم",
   "dash.streak.days.one": "يوم واحد",
@@ -34,7 +33,6 @@
   "dash.streak.best.two": "الأفضل: يومان",
   "dash.streak.best.few": "الأفضل: {count} أيام",
   "dash.streak.best.many": "الأفضل: {count} يومًا",
-  "dash.history.title": "سجل الامتحانات التجريبية",
   "dash.history.empty": "لا توجد امتحانات تجريبية بعد.",
   "dash.timeToReady.unknown": "لا توجد بيانات كافية بعد",
   "dash.next.start": "ابدأ: {name}",
@@ -428,5 +426,12 @@
   "dash.verdict.toGo.one": "بقيت جلسة واحدة تقريبًا",
   "dash.verdict.toGo.two": "بقيت جلستان تقريبًا",
   "dash.verdict.toGo.few": "بقي نحو {count} جلسات",
-  "dash.verdict.toGo.many": "بقي نحو {count} جلسةً"
+  "dash.verdict.toGo.many": "بقي نحو {count} جلسةً",
+  "dash.activity.title": "النشاط",
+  "dash.streak.mockDays": "امتحان تجريبي في {count} من هذه الأيام",
+  "dash.streak.mockDays.zero": "لا امتحان تجريبي في هذه الأيام",
+  "dash.streak.mockDays.one": "امتحان تجريبي في يوم واحد من هذه الأيام",
+  "dash.streak.mockDays.two": "امتحان تجريبي في يومين من هذه الأيام",
+  "dash.streak.mockDays.few": "امتحان تجريبي في {count} من هذه الأيام",
+  "dash.streak.mockDays.many": "امتحان تجريبي في {count} من هذه الأيام"
 }

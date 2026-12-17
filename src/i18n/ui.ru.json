@@ -19,7 +19,6 @@
   "ladder.right": "Верно один раз: {count}",
   "ladder.missed": "С ошибкой: {count}",
   "ladder.notTried": "Не начато: {count}",
-  "dash.streak.title": "Серия занятий",
   "dash.streak.days": "{count} дней",
   "dash.streak.days.one": "{count} день",
   "dash.streak.days.few": "{count} дня",
@@ -30,7 +29,6 @@
   "dash.streak.best.one": "Рекорд: {count} день",
   "dash.streak.best.few": "Рекорд: {count} дня",
   "dash.streak.best.many": "Рекорд: {count} дней",
-  "dash.history.title": "История экзаменов",
   "dash.history.empty": "Пока нет пройденных экзаменов.",
   "dash.timeToReady.unknown": "Пока недостаточно данных",
   "dash.next.start": "Начать: {name}",
@@ -412,5 +410,10 @@
   "dash.verdict.toGo": "Ещё около {count} занятий",
   "dash.verdict.toGo.one": "Ещё около {count} занятия",
   "dash.verdict.toGo.few": "Ещё около {count} занятий",
-  "dash.verdict.toGo.many": "Ещё около {count} занятий"
+  "dash.verdict.toGo.many": "Ещё около {count} занятий",
+  "dash.activity.title": "Активность",
+  "dash.streak.mockDays": "Экзамен в {count} из этих дней",
+  "dash.streak.mockDays.one": "Экзамен в {count} из этих дней",
+  "dash.streak.mockDays.few": "Экзамен в {count} из этих дней",
+  "dash.streak.mockDays.many": "Экзамен в {count} из этих дней"
 }

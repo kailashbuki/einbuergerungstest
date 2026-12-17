@@ -19,12 +19,10 @@
   "ladder.right": "{count} einmal richtig",
   "ladder.missed": "{count} falsch",
   "ladder.notTried": "{count} nicht geübt",
-  "dash.streak.title": "Übungsserie",
   "dash.streak.days": "{count} Tage",
   "dash.streak.today": "Heute geübt",
   "dash.streak.notToday": "Heute noch nicht geübt",
   "dash.streak.best": "Rekord: {count} Tage",
-  "dash.history.title": "Prüfungsverlauf",
   "dash.history.empty": "Noch keine Prüfungssimulation.",
   "dash.timeToReady.unknown": "Noch nicht genug Daten",
   "dash.next.start": "Starten: {name}",
@@ -414,5 +412,8 @@
   "dash.verdict.unlikely": "Eher nicht",
   "dash.verdict.notYet": "Noch nicht",
   "dash.verdict.toGo": "Noch etwa {count} Runden",
-  "dash.verdict.toGo.one": "Noch etwa {count} Runde"
+  "dash.verdict.toGo.one": "Noch etwa {count} Runde",
+  "dash.activity.title": "Aktivität",
+  "dash.streak.mockDays": "Probeprüfung an {count} dieser Tage",
+  "dash.streak.mockDays.one": "Probeprüfung an {count} dieser Tage"
 }

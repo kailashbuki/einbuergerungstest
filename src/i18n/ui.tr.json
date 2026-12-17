@@ -19,12 +19,10 @@
   "ladder.right": "{count} bir kez doğru",
   "ladder.missed": "{count} yanlış",
   "ladder.notTried": "{count} denenmedi",
-  "dash.streak.title": "Çalışma serisi",
   "dash.streak.days": "{count} gün",
   "dash.streak.today": "Bugün çalıştın",
   "dash.streak.notToday": "Bugün çalışmadın",
   "dash.streak.best": "En iyi: {count} gün",
-  "dash.history.title": "Deneme sınavı geçmişi",
   "dash.history.empty": "Henüz deneme sınavı yok.",
   "dash.timeToReady.unknown": "Henüz yeterli veri yok",
   "dash.next.start": "Başla: {name}",
@@ -403,5 +401,7 @@
   "dash.verdict.tossUp": "Belirsiz",
   "dash.verdict.unlikely": "Pek olası değil",
   "dash.verdict.notYet": "Henüz değil",
-  "dash.verdict.toGo": "Yaklaşık {count} oturum kaldı"
+  "dash.verdict.toGo": "Yaklaşık {count} oturum kaldı",
+  "dash.activity.title": "Etkinlik",
+  "dash.streak.mockDays": "Bu günlerin {count} gününde deneme sınavı"
 }

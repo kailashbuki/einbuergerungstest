@@ -19,12 +19,10 @@
   "ladder.right": "{count} एक बार सही",
   "ladder.missed": "{count} गलत",
   "ladder.notTried": "{count} आज़माए नहीं",
-  "dash.streak.title": "अभ्यास स्ट्रीक",
   "dash.streak.days": "{count} दिन",
   "dash.streak.today": "आज अभ्यास हुआ",
   "dash.streak.notToday": "आज अभ्यास नहीं हुआ",
   "dash.streak.best": "सर्वश्रेष्ठ: {count} दिन",
-  "dash.history.title": "मॉक एग्जाम इतिहास",
   "dash.history.empty": "अभी तक कोई मॉक एग्जाम नहीं हुआ।",
   "dash.timeToReady.unknown": "अभी पर्याप्त डेटा नहीं है",
   "dash.next.start": "शुरू करें: {name}",
@@ -407,5 +405,7 @@
   "dash.verdict.tossUp": "कह नहीं सकते",
   "dash.verdict.unlikely": "मुश्किल",
   "dash.verdict.notYet": "अभी नहीं",
-  "dash.verdict.toGo": "लगभग {count} सत्र बाकी"
+  "dash.verdict.toGo": "लगभग {count} सत्र बाकी",
+  "dash.activity.title": "गतिविधि",
+  "dash.streak.mockDays": "इनमें से {count} दिन मॉक एग्जाम"
 }

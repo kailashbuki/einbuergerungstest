@@ -364,6 +364,28 @@ describe('StreakStrip', () => {
     expect(marks).toEqual(['false', 'false', 'false', 'false', 'true', 'true', 'true']);
   });
 
+  it('dots the days a mock exam was taken, within the week only, and counts them in the summary', () => {
+    const mock = (at: number) => ({ id: String(at), finishedAt: at }) as unknown as MockResult;
+    renderChart(
+      <StreakStrip
+        practiceDays={practiceDays}
+        today={today}
+        mocks={[mock(today), mock(today - 3 * day), mock(today - 20 * day)]}
+      />,
+    );
+    const dots = [...screen.getByRole('img').querySelectorAll('li')].map(
+      (li) => li.querySelector('[data-mock]') !== null,
+    );
+    expect(dots).toEqual([false, false, false, true, false, false, true]);
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('Mock exam on 2 of these days');
+  });
+
+  it('says nothing about mocks in the summary when none fall in the week', () => {
+    renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
+    expect(screen.getByRole('img').getAttribute('aria-label')).not.toContain('Mock exam');
+    expect(screen.getByRole('img').querySelectorAll('[data-mock]')).toHaveLength(0);
+  });
+
   it('exposes one text alternative for the whole strip', () => {
     renderChart(<StreakStrip practiceDays={practiceDays} today={today} />);
     const label = screen.getByRole('img').getAttribute('aria-label') ?? '';

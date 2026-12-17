@@ -19,12 +19,10 @@
   "ladder.right": "{count} justes une fois",
   "ladder.missed": "{count} ratées",
   "ladder.notTried": "{count} pas essayées",
-  "dash.streak.title": "Série d’entraînement",
   "dash.streak.days": "{count} jours",
   "dash.streak.today": "Entraînement fait aujourd’hui",
   "dash.streak.notToday": "Pas encore entraîné aujourd’hui",
   "dash.streak.best": "Record : {count} jours",
-  "dash.history.title": "Historique des examens blancs",
   "dash.history.empty": "Pas encore d’examen blanc.",
   "dash.timeToReady.unknown": "Pas encore assez de données",
   "dash.next.start": "Commencer : {name}",
@@ -414,5 +412,8 @@
   "dash.verdict.unlikely": "Peu probable",
   "dash.verdict.notYet": "Pas encore",
   "dash.verdict.toGo": "Encore environ {count} sessions",
-  "dash.verdict.toGo.one": "Encore environ {count} session"
+  "dash.verdict.toGo.one": "Encore environ {count} session",
+  "dash.activity.title": "Activité",
+  "dash.streak.mockDays": "Examen blanc {count} de ces jours",
+  "dash.streak.mockDays.one": "Examen blanc {count} de ces jours"
 }

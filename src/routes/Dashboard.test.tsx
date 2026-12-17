@@ -228,7 +228,7 @@ describe('Dashboard with zero progress', () => {
     expect(container.textContent).not.toMatch(/NaN|Infinity|8\.25/);
     // None of the data sections render for a user with no data.
     expect(screen.queryByText('Where your points are')).toBeNull();
-    expect(screen.queryByText('Mock exam history')).toBeNull();
+    expect(screen.queryByText('Activity')).toBeNull();
   });
 
   it('keeps the normal dashboard, streak and mocks included, when only another Bundesland’s questions were answered', () => {
@@ -243,8 +243,10 @@ describe('Dashboard with zero progress', () => {
     renderDashboard();
     expect(screen.queryByText('Let’s get you to 17 of 33.')).toBeNull();
     expect(verdict()).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Mock exam history' })).toBeInTheDocument();
-    expect(screen.getByText('Practice streak')).toBeInTheDocument();
+    const activity = screen.getByRole('region', { name: 'Activity' });
+    expect(within(activity).getByTestId('streak-row')).toBeInTheDocument();
+    // The Bayern mock, yesterday, is dotted on the week and listed under it.
+    expect(within(activity).getByTestId('streak-row').querySelectorAll('[data-mock="true"]')).toHaveLength(1);
   });
 
   it.each([
@@ -350,7 +352,7 @@ describe('Dashboard with seeded progress', () => {
 
   it('colours a passed attempt green and a failed one red in the history', () => {
     renderDashboard();
-    const history = screen.getByRole('region', { name: 'Mock exam history' });
+    const history = screen.getByRole('region', { name: 'Activity' });
     fireEvent.click(within(history).getByRole('button', { name: 'All 4 attempts' }));
     const row = (id: string) =>
       within(history)
@@ -371,7 +373,7 @@ describe('Dashboard with seeded progress', () => {
   it('leaves mocks out of the readiness card: the mock history lists them', () => {
     renderDashboard();
     expect(within(readinessCard()).queryByText(/Last mock|26 of 33|20 of 33/)).toBeNull();
-    expect(screen.getByRole('region', { name: 'Mock exam history' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Activity' })).toBeInTheDocument();
   });
 
   it('offers one drill of due reviews first, with the backlog stated', () => {
@@ -500,7 +502,7 @@ describe('Dashboard with seeded progress', () => {
 
   it('lists the three most recent attempts and discloses the rest', () => {
     renderDashboard();
-    const history = screen.getByRole('region', { name: 'Mock exam history' });
+    const history = screen.getByRole('region', { name: 'Activity' });
     const reviewLinks = () =>
       within(history)
         .getAllByRole('link')

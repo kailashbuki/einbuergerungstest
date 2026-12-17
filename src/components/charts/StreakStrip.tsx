@@ -1,4 +1,6 @@
-// Practice streak: the run in words, the best run, and the last seven days.
+// Practice streak, as the first row of the dashboard's Activity card: the run
+// in words, the best run, and the last seven days, with a dot under each day a
+// mock exam was taken (the attempts themselves are listed under it).
 //
 // FORM. Two states per day (practised or not) is status, not a scale, so this
 // is a row of seven day marks — not a calendar. The previous six-week grid spent
@@ -10,7 +12,8 @@
 // survives greyscale and CVD, and every mark shows its weekday initial.
 //
 // A11Y. One `role="img"` with a summary label instead of seven announced marks;
-// the streak and best run are visible as text, today is the ringed mark.
+// the streak and best run are visible as text, today is the ringed mark, and
+// the summary counts the mock days the dots stand for.
 
 import { useT } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -92,9 +95,11 @@ export interface StreakStripProps {
   readonly practiceDays: PracticeDays;
   /** Injectable so tests are not clock-dependent. */
   readonly today: number;
+  /** Mock exams, to dot the days they were taken on. */
+  readonly mocks?: readonly MockResult[];
 }
 
-export function StreakStrip({ practiceDays, today }: StreakStripProps) {
+export function StreakStrip({ practiceDays, today, mocks = [] }: StreakStripProps) {
   const { t, formatDate, formatList } = useT();
 
   const end = shiftDays(today, 0);
@@ -105,57 +110,61 @@ export function StreakStrip({ practiceDays, today }: StreakStripProps) {
   const current = currentStreak(practiceDays, today);
   const best = bestStreak(practiceDays);
   const todayText = t(practisedToday ? 'dash.streak.today' : 'dash.streak.notToday');
+  const mockDays = new Set(mocks.map((m) => dayKey(m.finishedAt)));
+  const mockDaysShown = days.filter((date) => mockDays.has(dayKey(date.getTime()))).length;
 
   const summary = formatList([
     t('dash.streak.days', { count: current }),
     t('dash.streak.best', { count: best }),
     todayText,
+    ...(mockDaysShown > 0 ? [t('dash.streak.mockDays', { count: mockDaysShown })] : []),
   ]);
 
   return (
-    <section aria-labelledby="dash-streak">
-      <h2 id="dash-streak" className="px-4 pb-1.5 pt-1 text-[13px] font-medium uppercase tracking-wide text-fg-muted">
-        {t('dash.streak.title')}
-      </h2>
-      <div className="flex min-h-touch items-center gap-3 rounded-xl bg-surface-raised px-4 py-3">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
-        >
-          <FlameIcon />
-        </span>
-        <p className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[15px] font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
-          <span className="block text-xs text-fg-muted">{t('dash.streak.best', { count: best })}</span>
-        </p>
+    <div className="flex min-h-touch items-center gap-3 py-3" data-testid="streak-row">
+      <span
+        aria-hidden="true"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
+      >
+        <FlameIcon />
+      </span>
+      <p className="min-w-0 flex-1 leading-tight">
+        <span className="block text-[15px] font-semibold text-fg">{t('dash.streak.days', { count: current })}</span>
+        <span className="block text-xs text-fg-muted">{t('dash.streak.best', { count: best })}</span>
+      </p>
 
-        <ol
-          role="img"
-          aria-label={t('a11y.chartDescription', { description: summary })}
-          className="flex shrink-0 gap-[3px]"
-        >
-          {days.map((date, i) => {
-            const practised = practiceDays[dayKey(date.getTime())] === true;
-            const isToday = i === VISIBLE_DAYS - 1;
-            return (
-              <li key={dayKey(date.getTime())} aria-hidden="true">
-                <span
-                  data-practised={practised ? 'true' : 'false'}
-                  data-today={isToday ? 'true' : undefined}
-                  className={[
-                    'flex h-[22px] w-[22px] items-center justify-center rounded-full text-[10px] font-semibold',
-                    practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
-                    isToday ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface-raised' : '',
-                  ].join(' ')}
-                >
-                  {formatDate(date, { weekday: 'narrow' })}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
+      <ol
+        role="img"
+        aria-label={t('a11y.chartDescription', { description: summary })}
+        className="flex shrink-0 gap-[3px]"
+      >
+        {days.map((date, i) => {
+          const key = dayKey(date.getTime());
+          const practised = practiceDays[key] === true;
+          const isToday = i === VISIBLE_DAYS - 1;
+          return (
+            <li key={key} aria-hidden="true" className="flex flex-col items-center gap-[5px]">
+              <span
+                data-practised={practised ? 'true' : 'false'}
+                data-today={isToday ? 'true' : undefined}
+                className={[
+                  'flex h-[22px] w-[22px] items-center justify-center rounded-full text-[10px] font-semibold',
+                  practised ? 'bg-accent text-accent-fg' : 'border border-line text-fg-muted',
+                  isToday ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface-raised' : '',
+                ].join(' ')}
+              >
+                {formatDate(date, { weekday: 'narrow' })}
+              </span>
+              {/* A mock that day; the space is kept either way so the marks line up. */}
+              <span
+                data-mock={mockDays.has(key) ? 'true' : undefined}
+                className={`h-1 w-1 rounded-full ${mockDays.has(key) ? 'bg-fg' : ''}`}
+              />
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

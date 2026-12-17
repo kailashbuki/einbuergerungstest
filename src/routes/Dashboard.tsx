@@ -37,7 +37,7 @@ import { estimatedSessionsToReady, isPredictedToPass, OUT_OF, PASS_MARK, readine
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
-import type { MockResult, Question, StateCode } from '@/types';
+import type { MockResult, PracticeDays, Question, StateCode } from '@/types';
 
 /** How many past mock attempts to list before "All N attempts". */
 const MOCK_PREVIEW = 3;
@@ -175,14 +175,18 @@ function MockTrend({ points }: { readonly points: readonly MockPoint[] }) {
   );
 }
 
-function MockHistory({
+function Activity({
   mocks,
   ownMocks,
   state,
+  streakDays,
+  now,
 }: {
   readonly mocks: readonly MockResult[];
   readonly ownMocks: readonly MockResult[];
   readonly state: StateCode;
+  readonly streakDays: PracticeDays;
+  readonly now: number;
 }) {
   const { t, formatDate } = useT();
   const [showAll, setShowAll] = useState(false);
@@ -201,17 +205,19 @@ function MockHistory({
 
   return (
     <Group
-      id="dash-history"
-      title={t('dash.history.title')}
+      id="dash-activity"
+      title={t('dash.activity.title')}
       aside={<QuietLink to="/mock">{t('mock.start')}</QuietLink>}
     >
-      <div className="rounded-xl bg-surface-raised px-4">
+      {/* The streak first, then the mock attempts: one card of what has been done. */}
+      <div className="divide-y divide-line rounded-xl bg-surface-raised px-4">
+        <StreakStrip practiceDays={streakDays} today={now} mocks={mocks} />
         {recent.length === 0 ? (
           <p className="py-3 text-[15px] text-fg-muted">{t('dash.history.empty')}</p>
         ) : (
           <>
             {points.length >= MIN_POINTS_FOR_TREND ? (
-              <div className="border-b border-line pb-2 pt-3">
+              <div className="pb-2 pt-3">
                 <MockTrend points={points} />
               </div>
             ) : null}
@@ -390,9 +396,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
       <ActionButton {...actionProps} />
 
-      <StreakStrip practiceDays={streakDays} today={now} />
-
-      <MockHistory mocks={mocks} ownMocks={ownMocks} state={state} />
+      <Activity mocks={mocks} ownMocks={ownMocks} state={state} streakDays={streakDays} now={now} />
     </PageColumn>
   );
 }
