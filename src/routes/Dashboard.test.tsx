@@ -332,12 +332,15 @@ describe('Dashboard with seeded progress', () => {
     expect(sub.querySelector('bdi')).toHaveTextContent('Baden-Württemberg');
   });
 
-  it('puts the action under the score as one full-width button, its detail as a caption', () => {
+  it('puts the action under the score as one full-width button, its detail inside it under the label', () => {
     renderDashboard();
-    const action = screen.getByRole('link', { name: 'Review due questions' });
-    expect(action).toHaveTextContent(/^Review due questions$/);
+    const action = screen.getByRole('link', { name: /^Review due questions/ });
+    expect(action.firstElementChild).toHaveTextContent(/^Review due questions$/);
+    // The detail is the button's second line, not a caption outside it.
+    const detail = within(action).getByTestId('action-detail');
+    expect(action.lastElementChild).toBe(detail);
+    expect(detail).toHaveTextContent(/now/);
     expect(action.className).toContain('min-h-[50px]');
-    expect(action).toHaveAccessibleDescription(/now/);
     const hero = readinessCard();
     expect(hero.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -375,7 +378,7 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     const action = screen.getByRole('link', { name: /Review due questions/ });
     expect(action).toHaveAttribute('href', '/drill/run?scope=due&size=10');
-    expect(action).toHaveAccessibleDescription(
+    expect(within(action).getByTestId('action-detail')).toHaveTextContent(
       `${DEFAULT_DRILL_SIZE} now · ${60 - DEFAULT_DRILL_SIZE} more waiting after this`,
     );
   });
@@ -387,7 +390,7 @@ describe('Dashboard with seeded progress', () => {
     expect(action.getAttribute('href')).toMatch(/^\/level\//);
     // Named by topic, with its world underneath, not by a "level 8.1" number.
     expect(action.textContent).not.toMatch(/level \d/);
-    const caption = document.getElementById(action.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
+    const caption = within(action).getByTestId('action-detail').textContent ?? '';
     expect(worldsOf(STATE).some((w) => caption === w.name)).toBe(true);
     expect(screen.queryByRole('link', { name: /Review due questions/ })).toBeNull();
   });

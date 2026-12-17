@@ -2,7 +2,6 @@
 // inline end. Dashboard and Learn both use it, so "review what is due" looks and
 // reads the same wherever it appears, and starts the same drill.
 
-import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useT, type UseTResult } from '@/i18n/useT';
 import { DEFAULT_DRILL_SIZE } from '@/lib/scheduler';
@@ -47,25 +46,22 @@ export function PrimaryAction({ to, label, detail }: PrimaryActionProps) {
 }
 
 /**
- * The dashboard's form of the same action: a plain full-width button with the
- * label alone, and the detail as a caption underneath, tied to the link as its
- * description.
+ * The dashboard's form of the same action: a plain full-width button, the
+ * label and, under it in the same button, the detail ("10 now · 56 more
+ * waiting after this"). Inside rather than as a caption, so it reads as part
+ * of what the button does; the link's name starts with the label.
  */
 export function ActionButton({ to, label, detail }: PrimaryActionProps) {
-  const id = useId();
   return (
-    <div>
-      <Link
-        to={to}
-        aria-describedby={id}
-        className="flex min-h-[50px] items-center justify-center rounded-xl bg-accent-fill px-4 py-3 text-center text-[17px] font-semibold text-accent-fill-fg"
-      >
-        {label}
-      </Link>
-      <p id={id} className="mt-1.5 px-1 text-center text-[13px] text-fg-muted">
+    <Link
+      to={to}
+      className="flex min-h-[50px] flex-col items-center justify-center rounded-xl bg-accent-fill px-4 py-2.5 text-center text-accent-fill-fg"
+    >
+      <span className="block text-[17px] font-semibold leading-snug">{label}</span>
+      <span className="block text-[13px] leading-snug opacity-90" data-testid="action-detail">
         {detail}
-      </p>
-    </div>
+      </span>
+    </Link>
   );
 }
 
