@@ -421,7 +421,7 @@
   "dash.mocks.title": "Mock exams",
   "dash.mocks.scale": "Score out of {total}, pass mark {mark}",
   "about.analytics": "Usage statistics: visits are counted anonymously with GoatCounter, without cookies. Recorded are the page viewed, the referring website, country, browser and screen size. Answers and learning progress are not transmitted. Browsers with “Do Not Track” or “Global Privacy Control” enabled are not counted.",
-  "about.report": "Problems and feedback",
+  "about.report": "Send feedback",
   "about.report.subject": "einbt.de – Problem report",
   "about.report.prompt": "Description of the problem (steps taken and result):"
 }

@@ -222,11 +222,12 @@ describe('Settings', () => {
     expect(source).toHaveTextContent(/binding/i);
   });
 
-  it('offers the maintainer’s address for problems, as a link that pre-fills the report', async () => {
+  it('offers a Send feedback button that pre-fills an email to the maintainer', async () => {
     renderSettings();
     const link = await screen.findByTestId('report-problem');
-    expect(link).toHaveTextContent('kailash.buki@gmail.com');
-    expect(screen.getByText('Problems and feedback')).toBeInTheDocument();
+    expect(link).toHaveTextContent('Send feedback');
+    // The address is in the link only, not printed on the page.
+    expect(screen.queryByText(/kailash\.buki@gmail\.com/)).toBeNull();
     const href = link.getAttribute('href') ?? '';
     expect(href.startsWith('mailto:kailash.buki@gmail.com?')).toBe(true);
     const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));

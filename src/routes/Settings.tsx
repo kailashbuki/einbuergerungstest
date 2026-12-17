@@ -12,7 +12,8 @@ import { useId, useState, type ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
 import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
-import { REPORT_EMAIL, reportContext, reportMailto } from '@/lib/problemReport';
+import { reportContext, reportMailto } from '@/lib/problemReport';
+import { buttonClassName } from '@/components/ui/Button';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
 import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
@@ -161,8 +162,9 @@ function StateSection() {
 }
 
 /**
- * Problems and feedback: the maintainer's address, as a mailto link that opens
- * a pre-filled report with the context that helps reproduce a problem.
+ * "Send feedback": a mailto link that opens a pre-filled report to the
+ * maintainer, with the context that helps reproduce a problem. A link styled
+ * as a button, because it leaves the app for the email app.
  */
 function ProblemReport() {
   const { t } = useT();
@@ -173,17 +175,13 @@ function ProblemReport() {
     reportContext({ uiLocale, translation, state }),
   );
   return (
-    <div className="mt-3 rounded-xl bg-surface-raised px-4 pt-3">
-      <p className="text-sm text-fg-muted">{t('about.report')}</p>
-      <a
-        href={href}
-        dir="ltr"
-        data-testid="report-problem"
-        className="flex min-h-touch items-center text-[15px] font-medium text-accent"
-      >
-        {REPORT_EMAIL}
-      </a>
-    </div>
+    <a
+      href={href}
+      data-testid="report-problem"
+      className={buttonClassName('secondary', 'mt-3 w-full', { tone: 'accent' })}
+    >
+      {t('about.report')}
+    </a>
   );
 }
 
