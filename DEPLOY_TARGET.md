@@ -4,8 +4,9 @@ Orchestrator note — these values are confirmed, not placeholders.
 
 - GitHub user: `kailashbuki`
 - Repo: `einbuergerungstest` (public, required for Pages on a free account)
-- Vite `base`: `/einbuergerungstest/`
-- Live URL: `https://kailashbuki.github.io/einbuergerungstest/`
+- Custom domain: `einbt.de` (registered at Namecheap, verified for the account in GitHub → Settings → Pages)
+- Vite `base`: `/`
+- Live URL: `https://einbt.de/` (the old `https://kailashbuki.github.io/einbuergerungstest/` redirects here)
 
 Base path lives in exactly one exported constant: `src/config/paths.ts` (`BASE_PATH`),
 consumed by `vite.config.ts` and the router. Do not hardcode it anywhere else.
@@ -21,7 +22,7 @@ platform.
 | Build | `npm run build` | `npm run build:native` |
 | `VITE_TARGET` | unset (or `web`) | `native` |
 | Output | `dist/` | `dist-native/` |
-| Base path | `/einbuergerungstest/` | `/` |
+| Base path | `/` | `/` |
 | Service worker | registered | not registered |
 
 The native base is `/` because a Capacitor WebView serves the bundle as its own
@@ -37,5 +38,5 @@ The native shell, what the WebView changes, and what is still outstanding before
 a store submission: see [MOBILE.md](MOBILE.md).
 
 Firebase remains an unresolved placeholder and still needs the user.
-Before Google sign-in works in production, `https://kailashbuki.github.io`
-must be added to Firebase Authentication -> Settings -> Authorized domains.
+Before Google sign-in works in production, `einbt.de` and `www.einbt.de`
+must be in Firebase Authentication -> Settings -> Authorized domains.

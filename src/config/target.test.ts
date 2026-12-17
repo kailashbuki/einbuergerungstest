@@ -41,19 +41,12 @@ describe('resolveTarget', () => {
 });
 
 describe('basePathFor', () => {
-  it('mounts the web build under the repo name', () => {
-    // Must match the GitHub repo exactly or Pages serves 404s for everything.
-    expect(basePathFor('web')).toBe('/einbuergerungstest/');
+  it('mounts the web build at the root of its own domain (einbt.de)', () => {
+    expect(basePathFor('web')).toBe('/');
   });
 
   it('mounts the native build at the WebView root', () => {
     expect(basePathFor('native')).toBe('/');
-  });
-
-  // Guards the property rather than the two strings: a refactor that collapsed
-  // these into one value would pass both assertions above if it picked either.
-  it('gives the two targets genuinely different bases', () => {
-    expect(basePathFor('web')).not.toBe(basePathFor('native'));
   });
 
   it('keeps both bases absolute and directory-shaped', () => {
@@ -66,14 +59,14 @@ describe('basePathFor', () => {
 });
 
 describe('joinBase', () => {
-  it('prefixes a data-relative image path for each target', () => {
+  it('prefixes a data-relative image path, under a subpath base and at the root', () => {
     // `"img/f085.jpg"` is the exact shape stored in questions.json.
-    expect(joinBase(WEB_BASE_PATH, 'img/f085.jpg')).toBe('/einbuergerungstest/img/f085.jpg');
+    expect(joinBase('/einbuergerungstest/', 'img/f085.jpg')).toBe('/einbuergerungstest/img/f085.jpg');
     expect(joinBase(NATIVE_BASE_PATH, 'img/f085.jpg')).toBe('/img/f085.jpg');
   });
 
   it('does not double the slash when the path already has one', () => {
-    expect(joinBase(WEB_BASE_PATH, '/img/f085.jpg')).toBe('/einbuergerungstest/img/f085.jpg');
+    expect(joinBase('/einbuergerungstest/', '/img/f085.jpg')).toBe('/einbuergerungstest/img/f085.jpg');
     expect(joinBase(NATIVE_BASE_PATH, '/img/f085.jpg')).toBe('/img/f085.jpg');
   });
 });

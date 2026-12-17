@@ -17,13 +17,13 @@
 export type BuildTarget = 'web' | 'native';
 
 /**
- * GitHub Pages serves a *project* site under the repo name, so the web build is
- * mounted on a subpath that every asset URL and every router route must carry.
- *
- * MUST match the GitHub repo name exactly. Confirmed live target:
- * `https://kailashbuki.github.io/einbuergerungstest/`.
+ * The website is served at the root of its own domain, `https://einbt.de/`
+ * (GitHub Pages with a custom domain), so it carries no subpath. Before
+ * 2026-12-17 it lived at `https://kailashbuki.github.io/einbuergerungstest/`,
+ * which now redirects here. If the site ever moves back under a subpath, it
+ * goes here, with leading and trailing slashes.
  */
-export const WEB_BASE_PATH = '/einbuergerungstest/';
+export const WEB_BASE_PATH = '/';
 
 /**
  * A Capacitor WebView serves the bundled build as its own document root
@@ -31,7 +31,7 @@ export const WEB_BASE_PATH = '/einbuergerungstest/';
  * is no subpath to carry.
  *
  * Shipping the web build into an app unchanged is not a cosmetic mistake: every
- * image would resolve to `/einbuergerungstest/img/…`, which does not exist in
+ * image would resolve under the website's own base path, which does not exist in
  * the bundle, and the router would find no route matching `/`. A blank screen on
  * first launch, after review.
  */

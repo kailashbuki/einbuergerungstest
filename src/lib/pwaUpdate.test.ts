@@ -25,24 +25,24 @@ describe('when a deployed update reloads the page', () => {
     }
   });
 
-  // `window.location` and `router.state.location` both carry the GitHub Pages
-  // base path; only `useLocation()` strips it. Missing this made a drill look
-  // like a safe screen in the real build.
-  it('recognises a study screen with the deploy base path in front', () => {
-    expect(isStudyScreen('/einbuergerungstest/drill/run')).toBe(true);
-    expect(isStudyScreen('/einbuergerungstest/level/w1-l1')).toBe(true);
-    expect(isStudyScreen('/einbuergerungstest/mock')).toBe(true);
-    expect(isStudyScreen('/einbuergerungstest/')).toBe(false);
-    expect(isStudyScreen('/einbuergerungstest/worlds')).toBe(false);
-    expect(appPath('/einbuergerungstest')).toBe('/');
-    expect(appPath('/einbuergerungstestx/drill/run')).toBe('/einbuergerungstestx/drill/run');
+  // `window.location` and `router.state.location` carry the deploy's base path
+  // when there is one; only `useLocation()` strips it. Missing this once made a
+  // drill look like a safe screen in the real build (served under a subpath).
+  it('strips a subpath base before deciding, and leaves a root base alone', () => {
+    const sub = '/einbuergerungstest/';
+    expect(appPath('/einbuergerungstest/drill/run', sub)).toBe('/drill/run');
+    expect(appPath('/einbuergerungstest/level/w1-l1', sub)).toBe('/level/w1-l1');
+    expect(appPath('/einbuergerungstest/', sub)).toBe('/');
+    expect(appPath('/einbuergerungstest', sub)).toBe('/');
+    expect(appPath('/einbuergerungstestx/drill/run', sub)).toBe('/einbuergerungstestx/drill/run');
     expect(appPath('/drill/run', '/')).toBe('/drill/run');
+    expect(appPath('/', '/')).toBe('/');
   });
 
   it('does not reload a drill reached through its full URL path', async () => {
     markUpdateReady();
-    expect(applyUpdateIfSafe('/einbuergerungstest/drill/run')).toBe(false);
-    expect(applyUpdateIfSafe('/einbuergerungstest/worlds')).toBe(true);
+    expect(applyUpdateIfSafe('/drill/run')).toBe(false);
+    expect(applyUpdateIfSafe('/worlds')).toBe(true);
     await vi.waitFor(() => expect(reloads).toBe(1));
   });
 

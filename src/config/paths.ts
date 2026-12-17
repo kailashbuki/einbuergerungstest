@@ -18,8 +18,8 @@ export const TARGET: BuildTarget = resolveTarget(import.meta.env.VITE_TARGET);
 /**
  * Vite's `base`, the router's `basename`, and the prefix on every asset URL.
  *
- * `/einbuergerungstest/` for the website (GitHub Pages project sites live under
- * the repo name), `/` inside an app shell. See `./target` for both values and why
+ * `/` for both today: the website is served at the root of einbt.de, and an
+ * app shell serves its bundle as the WebView root. See `./target` for both values and why
  * getting this wrong shows up as a blank screen rather than a broken link.
  */
 export const BASE_PATH = basePathFor(TARGET);

@@ -22,7 +22,7 @@ const listeners = new Set<() => void>();
 
 /**
  * `pathname` without the deploy's base path. `window.location` and the data
- * router's own `router.state.location` both carry it (`/einbuergerungstest/…`);
+ * router's own `router.state.location` both carry it when it is a subpath (it was `/einbuergerungstest/…`);
  * only `useLocation()` inside the route tree strips it. Accepting both forms
  * here is what keeps a full URL path from looking like "not a study screen".
  */

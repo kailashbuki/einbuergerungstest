@@ -28,9 +28,9 @@ const config: CapacitorConfig = {
   appName: 'Einbürgerungstest',
 
   /**
-   * `npm run build:native`, not `npm run build`. The web output in `dist/` is
-   * mounted on `/einbuergerungstest/` for GitHub Pages; loading it here would
-   * 404 every image and match no route.
+   * `npm run build:native`, not `npm run build`. The web output in `dist/` registers
+   * a service worker and uses the web sign-in flow; the native build does
+   * neither (see MOBILE.md, "The two builds").
    */
   webDir: 'dist-native',
 

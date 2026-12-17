@@ -26,7 +26,7 @@ maintenance cost of "also a mobile app" stays close to zero.
 | Command | `npm run build` | `npm run build:native` |
 | `VITE_TARGET` | unset (or `web`) | `native` |
 | Output | `dist/` | `dist-native/` (gitignored) |
-| Base path | `/einbuergerungstest/` | `/` |
+| Base path | `/` (einbt.de) | `/` |
 | Service worker | registered | not registered |
 | Google sign-in | `signInWithPopup` | native SDK + `signInWithCredential` |
 

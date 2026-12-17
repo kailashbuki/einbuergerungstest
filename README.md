@@ -3,7 +3,7 @@
 A mobile-first, offline-first study app for the German naturalization test
 (Einbürgerungstest). Static PWA — no backend required.
 
-**Live:** https://kailashbuki.github.io/einbuergerungstest/
+**Live:** https://einbt.de
 
 - All **16 Bundesländer**. The active deck is always **310 questions**: the 300
   federal questions plus the 10 for your selected state.
@@ -75,9 +75,9 @@ Vite's `base`, and as the PWA manifest's `id` / `start_url` / `scope`) and by
 **`src/App.tsx`** (as the router's `basename`). `asset(path)` in the same module
 is the only correct way to build a URL for anything under `public/`.
 
-If you fork this to a differently-named repository or to a custom domain, change
-`WEB_BASE_PATH` and nothing else. Do not hardcode the path anywhere. For a custom
-domain or a `user.github.io` root repo, set it to `'/'`.
+The site is served at the root of its custom domain, so `WEB_BASE_PATH` is `'/'`.
+If you fork this to a GitHub Pages project site without a custom domain, set it
+to `'/<repo-name>/'` and change nothing else. Do not hardcode the path anywhere.
 
 `vite.config.ts` deliberately does *not* import `paths.ts`: it runs in Node,
 where `import.meta.env` does not exist. It reads `process.env.VITE_TARGET` and
@@ -193,7 +193,7 @@ cross-device continuity on top of a complete local app.
    `appId`. `isFirebaseConfigured()` flips to `true` once all six are real.
 5. **Authentication → Get started → Sign-in method → Google → Enable.**
 6. **Authentication → Settings → Authorized domains → Add domain.** Add
-   `https://kailashbuki.github.io`. **Google sign-in will not work in
+   `einbt.de` and `www.einbt.de`. **Google sign-in will not work in
    production until you do this** — `localhost` is authorized by default, so it
    is easy to miss this and only discover it after deploying.
 7. **Firestore Database → Create database.** Pick a region near you. Start in
@@ -346,6 +346,12 @@ gh api -X POST repos/kailashbuki/einbuergerungstest/pages -f build_type=workflow
 ```
 
 The repository must be **public** for Pages on a free account.
+
+The custom domain `einbt.de` is set on the Pages site (Settings → Pages →
+Custom domain, with **Enforce HTTPS**). Its DNS at Namecheap: four `A` records
+for `@` (185.199.108–111.153), four `AAAA` (2606:50c0:8000–8003::153) and a
+`CNAME` `www` → `kailashbuki.github.io.`; the domain is verified for the
+account (profile Settings → Pages) so no one else can claim it.
 
 ## License and attribution
 
