@@ -16,7 +16,7 @@ import {
   currentStreak,
   practisedDays,
 } from './index';
-import { gaugeArc, gaugePoint } from './ReadinessCard';
+import { gaugeArc, gaugeLabelTop, gaugePoint, gaugeTick } from './ReadinessCard';
 
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -103,6 +103,26 @@ describe('ReadinessCard', () => {
     // Nothing expected right: no fill at all (a round cap would draw a dot).
     renderCard({ readiness: { ...borderline, score: 0.2, band: 'notReady', passChance: 0 } });
     expect(screen.queryByTestId('readiness-fill')).toBeNull();
+  });
+
+  it('leaves no band above the arc: the tick reaches the top, and the mark is labelled inside the arc under it', () => {
+    renderCard();
+    const tick = gaugeTick(17, 33);
+    const [outerY, innerY] = [Number(tick.y2), Number(tick.y1)];
+    // The tick's outer end (plus its 1.25 round cap) sits just inside the gauge's top edge.
+    expect(outerY).toBeGreaterThanOrEqual(1.25);
+    expect(outerY).toBeLessThanOrEqual(3);
+    // "17 needed" starts just under the tick's inner end, above the score, inside the gauge.
+    const inner = screen.getByTestId('readiness-inner');
+    expect(Number.parseFloat(inner.style.top)).toBe(gaugeLabelTop(17, 33));
+    expect(gaugeLabelTop(17, 33)).toBeGreaterThan(innerY);
+    expect(gaugeLabelTop(17, 33)).toBeLessThan(innerY + 6);
+    expect(inner.firstElementChild).toBe(screen.getByTestId('readiness-needed'));
+    expect(inner).toContainElement(screen.getByTestId('readiness-expected'));
+    expect(screen.getByTestId('readiness-gauge')).toContainElement(inner);
+    // The gauge box is the arc plus one line for 0 and 33: no slack above or below.
+    const svgHeight = Number(screen.getByTestId('readiness-gauge').querySelector('svg')!.getAttribute('height'));
+    expect(Number.parseFloat(screen.getByTestId('readiness-gauge').style.height)).toBe(svgHeight + 12);
   });
 
   it('puts 0 at the left end and 33 at the right end of the arc', () => {
