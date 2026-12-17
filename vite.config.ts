@@ -1,8 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'vite';
 import { basePathFor, resolveTarget } from './src/config/target';
+import { buildStaticPages, catalogueStandFrom, sitemapXml } from './src/seo/staticPages';
+import type { Question, QuestionTranslation } from './src/types';
 
 // Not imported from `src/config/paths.ts`, which reads `import.meta.env` and so
 // only works inside a bundle. This file is plain Node, so it reads the same
@@ -87,6 +91,42 @@ const DEFERRED_GLOB_IGNORES = [
   'fonts/*',
 ];
 
+/**
+ * The plain-HTML pages for search engines (see `src/seo/staticPages.ts`) and
+ * the sitemap that lists them, emitted into `dist/` beside the app. Web only:
+ * an app-store bundle has no use for pages meant to be found by a search engine.
+ *
+ * They are their own documents, not app screens, so the service worker must
+ * neither precache them (~0.5 MB nobody studying in the app needs) nor answer a
+ * navigation to them with the app shell — see `SEO_PAGE_PATHS` below.
+ */
+function seoPages(): Plugin {
+  const read = (path: string): unknown => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  return {
+    name: 'einbt-seo-pages',
+    apply: 'build',
+    generateBundle() {
+      if (TARGET !== 'web') return;
+      const report = read('./src/data/verification-report.json') as { method?: { sources?: string[] } };
+      const pages = buildStaticPages({
+        questions: read('./src/data/questions.json') as Question[],
+        english: read('./src/data/i18n/questions.en.json') as Record<string, QuestionTranslation>,
+        catalogueStand: catalogueStandFrom(report.method?.sources ?? []),
+      });
+      for (const p of pages) this.emitFile({ type: 'asset', fileName: p.fileName, source: p.html });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(pages.map((p) => p.path)) });
+    },
+  };
+}
+
+/**
+ * Where the SEO pages live. Kept out of the precache and out of the
+ * `navigateFallback`, so a visitor with the app installed who follows a search
+ * result to /fragen/ gets that page from the network, not the app's 404 screen.
+ */
+const SEO_PAGE_GLOBS = ['fragen/**', 'en/**', 'og-image.png'];
+const SEO_PAGE_PATHS = [/^\/fragen(\/|$)/, /^\/en\/questions(\/|$)/, /^\/sitemap\.xml$/];
+
 /** The 7 lazily-loaded help-text languages; German is bundled, see above. */
 const LAZY_HELP_LANGS = /\/src\/data\/help\/(en|tr|ru|fr|ar|uk|hi)\.json$/;
 
@@ -94,6 +134,7 @@ export default defineConfig({
   base: BASE_PATH,
   plugins: [
     react(),
+    seoPages(),
     VitePWA({
       registerType: 'autoUpdate',
       // We call `registerSW()` from `virtual:pwa-register` ourselves in
@@ -128,8 +169,9 @@ export default defineConfig({
         // to open the app and study the 417 text-only questions with no network
         // at all.
         globPatterns: ['**/*.{js,css,html,woff2,jpg,png,svg,ico}'],
-        globIgnores: DEFERRED_GLOB_IGNORES,
+        globIgnores: [...DEFERRED_GLOB_IGNORES, ...SEO_PAGE_GLOBS],
         navigateFallback: `${BASE_PATH}index.html`,
+        navigateFallbackDenylist: SEO_PAGE_PATHS,
         // `skipWaiting` alone is not enough: a new worker activates but does not
         // take over pages that are already open, so no `controllerchange` fires,
         // `registerType: 'autoUpdate'` never reloads, and the user keeps seeing

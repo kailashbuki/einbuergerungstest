@@ -12,3 +12,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://einbt.de/sitemap.xml

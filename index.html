@@ -7,14 +7,67 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117" />
     <meta
       name="description"
-      content="Study for the German naturalization test (Einbürgerungstest) — all 16 Bundesländer, works offline."
+      content="Kostenlos für den Einbürgerungstest und „Leben in Deutschland“ üben: alle 310 Fragen je Bundesland, Probeprüfungen im echten Format, offline, ohne Konto und ohne Werbung."
     />
+    <link rel="canonical" href="https://einbt.de/" />
+    <meta name="application-name" content="Einbürgerungstest" />
+    <meta name="apple-mobile-web-app-title" content="Einbürgerungstest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="einbt.de" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:url" content="https://einbt.de/" />
+    <meta property="og:title" content="Einbürgerungstest online üben – kostenlos" />
+    <meta
+      property="og:description"
+      content="Alle 310 Fragen je Bundesland, Probeprüfungen im echten Format, offline, ohne Konto und ohne Werbung. Eine private Lernhilfe, kein Angebot des BAMF."
+    />
+    <meta property="og:image" content="https://einbt.de/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://einbt.de/#website",
+            "name": "einbt.de",
+            "alternateName": "Einbürgerungstest",
+            "url": "https://einbt.de/",
+            "inLanguage": "de"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Einbürgerungstest",
+            "url": "https://einbt.de/",
+            "description": "Kostenlose Lern-App für den Einbürgerungstest und den Test „Leben in Deutschland“: alle 300 allgemeinen Fragen und die 10 Landesfragen jedes Bundeslandes, Probeprüfungen im Prüfungsformat. Eine private Lernhilfe, kein Angebot des BAMF.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": ["de", "en", "ar", "fr", "hi", "ru", "tr", "uk"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "isPartOf": { "@id": "https://einbt.de/#website" }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <title>Einbürgerungstest</title>
+    <title>Einbürgerungstest online üben – kostenlos | einbt.de</title>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Shown only without JavaScript (and read by crawlers that do not run it). -->
+    <noscript>
+      <h1>Einbürgerungstest online üben</h1>
+      <p>
+        Diese kostenlose Lern-App braucht JavaScript. Ohne JavaScript finden Sie hier
+        <a href="/fragen/">alle 300 Fragen des Einbürgerungstests mit Antworten</a> und die Fragen zu Ihrem Bundesland;
+        auf Englisch: <a href="/en/questions/" hreflang="en">all questions with English translations</a>.
+      </p>
+      <p>einbt.de ist eine private, unabhängige Lernhilfe und kein Angebot des BAMF.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
