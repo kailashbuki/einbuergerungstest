@@ -2,9 +2,12 @@ Einbürgerungstest — third-party material and data provenance
 ================================================================================
 
 This file records where the material in this repository came from and under what
-terms it is redistributed. The MIT license in `LICENSE` covers the application
-code that was written here; it does NOT relicense any of the third-party
-material listed below, which keeps its own terms.
+terms it is redistributed. The application code written here is
+Copyright (C) 2026 Kailashbuki (https://github.com/kailashbuki), licensed under
+the GNU Affero General Public License, version 3 or later (`LICENSE`); earlier
+commits were published under the MIT License and stay so. Neither license
+relicenses any of the third-party material listed below, which keeps its own
+terms.
 
 
 1. Question and answer data

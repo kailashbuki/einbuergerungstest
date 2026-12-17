@@ -3,7 +3,8 @@
 A mobile-first, offline-first study app for the German naturalization test
 (Einbürgerungstest). Static PWA — no backend required.
 
-**Live:** https://einbt.de
+**Live:** https://einbt.de (the old address,
+`kailashbuki.github.io/einbuergerungstest/`, redirects there)
 
 - All **16 Bundesländer**. The active deck is always **310 questions**: the 300
   federal questions plus the 10 for your selected state.
@@ -12,6 +13,8 @@ A mobile-first, offline-first study app for the German naturalization test
 - **Local-first.** IndexedDB is the single source of truth. Everything works
   with no account, no network and no cloud. Sync is strictly an optional
   upgrade (see [Firebase sync](#firebase-sync-optional)).
+- **Mock exams** in the official format (33 questions, 60 minutes, 17 to pass)
+  and a dashboard that estimates whether you would pass today.
 - **8 interface languages** and **7 question-translation languages**, chosen
   independently — you can read the interface in English while the questions are
   translated into Arabic.
@@ -20,7 +23,7 @@ A mobile-first, offline-first study app for the German naturalization test
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/einbuergerungstest/
+npm run dev        # http://localhost:5173/
 ```
 
 | Script | What it does |
@@ -37,9 +40,8 @@ npm run dev        # http://localhost:5173/einbuergerungstest/
 | `npm run lint:i18n` | Key parity, empty values, placeholder parity across all locale and translation files |
 | `npm run build:questions` | Regenerate `src/data/questions.json` and mirror question images from upstream |
 | `npm run build:questions:offline` | Same, from the local cache, with no network access |
-
-Note the base path in the dev URL: the app is served from a sub-path, so
-`http://localhost:5173/` alone will 404. See below.
+| `npm run verify:questions` | Check the dataset against the BAMF's PDF and Online-Testcenter (`-- --refresh` to re-download) |
+| `npm run watch:catalogue` | Compare a fresh verification with what is committed (used by the weekly workflow) |
 
 ### The translation bundles are a one-time seed, not a build output
 
@@ -66,8 +68,8 @@ Only pass that flag if you intend to overwrite hand-edited text.
 what is being built:
 
 ```ts
-export const WEB_BASE_PATH = '/einbuergerungstest/'; // GitHub Pages project site
-export const NATIVE_BASE_PATH = '/';                 // Capacitor WebView root
+export const WEB_BASE_PATH = '/';    // the root of einbt.de
+export const NATIVE_BASE_PATH = '/'; // Capacitor WebView root
 ```
 
 `BASE_PATH` from `src/config/paths.ts` is imported by **`vite.config.ts`** (as
@@ -104,7 +106,10 @@ src/
   store/               Zustand store — the ONLY write path from UI to storage
   components/          Shared UI
   routes/              Screens (all lazy-loaded)
-scripts/               build-questions.ts, verify-questions.ts, lint-i18n.ts
+scripts/               build-questions.ts (dataset + PATCHES), verify-questions.ts
+                       and official-answers.ts (check against the BAMF),
+                       watch-catalogue.ts, propose-patches.ts and
+                       translate-changes.mjs (weekly watch), lint-i18n.ts
 ```
 
 Three rules the codebase enforces, each documented at the top of the relevant
@@ -148,7 +153,7 @@ to study in one language. See `LAZY_I18N_GLOB_IGNORES` in `vite.config.ts`.
 
 ### What the service worker precaches — and what it deliberately does not
 
-A first visit downloads roughly **1.25 MB across 34 precached entries**: the app
+A first visit downloads roughly **1.4 MB across 45 precached entries**: the app
 shell, the full 460-question German dataset, the English UI strings, the icons and
 the two self-hosted webfonts. That is everything needed to open the app cold and
 study the 417 text-only questions with no network at all.
@@ -160,7 +165,7 @@ actually reaches still works offline afterwards. See `DEFERRED_GLOB_IGNORES` in
 
 | Deferred | Size | Why |
 |---|---|---|
-| 42 question images | ~4.6 MB | They serve 43 of 460 questions. Precaching them made a first visit 6.5 MB. |
+| 42 question images | ~4.6 MB | They serve 43 of 460 questions (one image is shared). Precaching them made a first visit 6.5 MB. |
 | Firebase SDK | ~715 KB | Sync is optional and ships switched off. Nobody should pay for a feature they never enable. |
 | 14 lazy i18n bundles | ~1.5 MB | One or two languages get used, not all 14. |
 
@@ -173,13 +178,14 @@ worker has something globbable to exclude.
 
 ## Firebase sync (optional)
 
-**The app is fully functional with sync unconfigured.** With placeholder config
-it silently uses the `noop` adapter: no network calls, no errors, no blocked UI,
-nothing in the interface that nags you to sign in. Sync only ever adds
+**The app is fully functional without an account.** Sign-in is offered, never
+required; until someone signs in, no sync request is made. Sync only ever adds
 cross-device continuity on top of a complete local app.
 
-`src/lib/firebase.ts` ships with every config field set to the sentinel
-`'TODO(user)'`. To enable sync:
+`src/lib/firebase.ts` holds the config of this site's Firebase project
+(`einbuergerungstest-2225f`). With placeholder values (any field set to the
+sentinel `'TODO(user)'`) the app uses the `noop` adapter instead: no network
+calls, no errors, no sign-in button. To run a fork against your own project:
 
 1. Go to https://console.firebase.google.com/ and **Add project** (Google
    Analytics is not needed).
@@ -193,7 +199,7 @@ cross-device continuity on top of a complete local app.
    `appId`. `isFirebaseConfigured()` flips to `true` once all six are real.
 5. **Authentication → Get started → Sign-in method → Google → Enable.**
 6. **Authentication → Settings → Authorized domains → Add domain.** Add
-   `einbt.de` and `www.einbt.de`. **Google sign-in will not work in
+   your site's domain (here `einbt.de` and `www.einbt.de`). **Google sign-in will not work in
    production until you do this** — `localhost` is authorized by default, so it
    is easy to miss this and only discover it after deploying.
 7. **Firestore Database → Create database.** Pick a region near you. Start in
@@ -306,14 +312,14 @@ When a question's wording or answer changed, it also opens a **draft pull
 request** (linked from the issue) on a `catalogue-watch/<run>` branch:
 `scripts/propose-patches.ts` appends one `PATCHES` entry per changed question
 to `scripts/build-questions.ts` (official wording from the PDF, answer from the
-Testcenter; the three deliberate wordings below are never proposed), the
+Testcenter; the three deliberate wordings above are never proposed), the
 dataset is rebuilt and re-verified, the answer snapshot is accepted, and
 `scripts/translate-changes.mjs` has Gemini draft the changed fields in all seven
 languages (only those fields; explanations are never rewritten). New questions
 and removals still need a hand-written change. Nothing is merged or deployed
 automatically: review the draft, mark it ready, merge.
 
-One-time setup for the pull requests:
+One-time setup for the pull requests (done for this repository):
 
 - **Settings → Actions → General → Workflow permissions**: tick *Allow GitHub
   Actions to create and approve pull requests*.
@@ -355,7 +361,12 @@ account (profile Settings → Pages) so no one else can claim it.
 
 ## License and attribution
 
-The application code is **MIT** licensed — see [`LICENSE`](LICENSE).
+The application code is licensed under the **GNU Affero General Public License,
+version 3 or later** (AGPL-3.0-or-later) — see [`LICENSE`](LICENSE). You may
+use, study, change and share it; if you run a modified version as a website or
+app, you must offer its users the source code of that version under the same
+license. Commits before the license change were published under the MIT License
+and remain available under it.
 
 That covers the code written here and nothing else. Everything the app
 redistributes but did not author keeps its own terms, and all of it is recorded
@@ -367,7 +378,7 @@ in [`NOTICE`](NOTICE):
 - **Original source** — the official BAMF *Gesamtfragenkatalog "Leben in
   Deutschland"*, cited as the source-attribution duty for an official German
   work (§ 5 (2) UrhG) requires. The 43 images in `public/img/` are that
-  catalogue's illustrations, mirrored locally.
+  catalogue's illustrations (42 files for 43 questions), mirrored locally.
 - **Webfonts** — Noto Naskh Arabic and Noto Sans Devanagari, under the SIL Open
   Font License 1.1. The full text ships with the fonts in
   [`public/fonts/OFL.txt`](public/fonts/OFL.txt), so it reaches `dist/` on every

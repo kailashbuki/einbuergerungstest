@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Offline-first study app for the German naturalization test (Einbürgerungstest), all 16 Bundesländer.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "homepage": "https://einbt.de/",
   "repository": {
     "type": "git",
