@@ -323,7 +323,7 @@ describe('Dashboard with seeded progress', () => {
     expect(outlookFor(passChance)).toBe('unlikely');
     renderDashboard();
     expect(verdict()).toHaveAttribute('data-outlook', 'unlikely');
-    expect(verdict()).toHaveTextContent(/^Unlikely to pass$/);
+    expect(verdict()).toHaveAccessibleName('Unlikely to pass');
     expect(verdict().tagName).toBe('H2');
     expect(readinessCard()).toHaveAccessibleName('Unlikely to pass');
     const h1 = screen.getByRole('heading', { level: 1 });
@@ -365,7 +365,7 @@ describe('Dashboard with seeded progress', () => {
     const sessions = estimatedSessionsToReady(STATE, progress);
     renderDashboard();
     expect(sessions).not.toBeNull();
-    expect(screen.getByText(`About ${sessions} sessions to exam-ready`)).toBeInTheDocument();
+    expect(screen.getByText(`About ${sessions} sessions to go`)).toBeInTheDocument();
   });
 
   it('leaves mocks out of the readiness card: the mock history lists them', () => {
@@ -408,7 +408,7 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(readinessScore(STATE, all).passChance).toBeGreaterThanOrEqual(0.95);
-    expect(verdict()).toHaveTextContent(/^Very likely to pass$/);
+    expect(verdict()).toHaveAccessibleName('Very likely to pass');
   });
 
   it('is ready when the card says "Likely to pass", even below a score of 21: mock, green gauge, no sessions line', () => {
@@ -421,10 +421,10 @@ describe('Dashboard with seeded progress', () => {
     expect(outlookFor(r.passChance)).toBe('likely');
     useAppStore.setState({ progress: some });
     renderDashboard();
-    expect(verdict()).toHaveTextContent(/^Likely to pass$/);
+    expect(verdict()).toHaveAccessibleName('Likely to pass');
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-correct');
-    expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
+    expect(screen.queryByText(/sessions to go/)).toBeNull();
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
   });
 
@@ -438,7 +438,7 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(screen.queryByRole('link', { name: /Take a mock exam/ })).toBeNull();
     expect(screen.getByTestId('readiness-fill')).toHaveClass('stroke-accent');
-    expect(screen.getByText(/sessions to exam-ready/)).toBeInTheDocument();
+    expect(screen.getByText(/sessions to go/)).toBeInTheDocument();
   });
 
   it('ages the prediction: two months away from a deck mastered once is no longer "Very likely"', () => {
@@ -450,7 +450,7 @@ describe('Dashboard with seeded progress', () => {
     );
     useAppStore.setState({ progress: all });
     renderDashboard(NOW + 60 * DAY);
-    expect(verdict()).not.toHaveTextContent(/^Very likely to pass$/);
+    expect(verdict()).not.toHaveAccessibleName('Very likely to pass');
   });
 
   it('has no "Where your points are" card: weak-spot practice lives under Learn', () => {
@@ -459,23 +459,23 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.queryByText(/more exam points if mastered/)).toBeNull();
   });
 
-  it('counts the whole deck inside the readiness card, one legend row per ladder step, linking to Learn', () => {
+  it('counts the whole deck inside the readiness card, one square per question, a key row per ladder step, the seen count linking to Learn', () => {
     // Seeded: 40 federal + 10 Bundesland mastered, 10 missed. Two state
     // questions are dropped so no count coincides with another.
     const withoutTwo = { ...progress };
     for (const q of stateQuestions(STATE).slice(0, 2)) delete withoutTwo[q.id];
     useAppStore.setState({ progress: withoutTwo });
     renderDashboard();
-    const mastery = screen.getByRole('region', { name: 'Your 310 questions' });
+    const mastery = screen.getByRole('region', { name: '58 of 310 seen' });
     const row = (step: string) => mastery.querySelector<HTMLElement>(`li[data-step="${step}"]`)!.textContent;
-    expect(row('mastered')).toMatch(/^Mastered.*48$/);
-    expect(row('familiar')).toMatch(/^Right once.*0$/);
-    expect(row('learning')).toMatch(/^Missed.*10$/);
-    expect(row('new')).toMatch(/^Not tried.*252$/);
+    expect(row('mastered')).toMatch(/^48 mastered:/);
+    expect(row('familiar')).toMatch(/^0 right once:/);
+    expect(row('learning')).toMatch(/^10 missed:/);
+    expect(row('new')).toMatch(/^252 not tried:/);
     // Beside the gauge, in the same card; no separate section further down.
     expect(readinessCard()).toContainElement(mastery);
-    expect(within(mastery).getByRole('link', { name: 'Your 310 questions' })).toHaveAttribute('href', '/worlds');
-    expect(screen.getAllByRole('region', { name: 'Your 310 questions' })).toHaveLength(1);
+    expect(within(mastery).getByRole('link', { name: '58 of 310 seen' })).toHaveAttribute('href', '/worlds');
+    expect(screen.getAllByRole('region', { name: '58 of 310 seen' })).toHaveLength(1);
     // Seen = answered at least once: 50 federal + 8 Bundesland.
     expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^58 of 310 seen/);
   });

@@ -377,10 +377,6 @@
   "mock.quit.body": "Ответы этой попытки будут отброшены, и она не сохранится. Ваш прогресс в обучении останется прежним.",
   "mock.quit.confirm": "Выйти",
   "dash.hero.needed": "нужно {mark}",
-  "dash.hero.sessions": "Ещё около {count} занятий до готовности",
-  "dash.hero.sessions.one": "Ещё около {count} занятия до готовности",
-  "dash.hero.sessions.few": "Ещё около {count} занятий до готовности",
-  "dash.hero.sessions.many": "Ещё около {count} занятий до готовности",
   "dash.seen": "просмотрено {count} из {total}",
   "session.title.due": "Повторение",
   "dash.outlook.veryLikely": "Почти наверняка сдашь",
@@ -407,5 +403,14 @@
   "session.empty.other": "Здесь нет вопросов для тренировки.",
   "session.levelNotFound.title": "Уровень не найден",
   "session.levelNotFound.desc": "Такого уровня нет, или ссылка устарела.",
-  "set.section.reset": "Сброс"
+  "set.section.reset": "Сброс",
+  "dash.verdict.veryLikely": "Почти наверняка",
+  "dash.verdict.likely": "Скорее да",
+  "dash.verdict.tossUp": "50 на 50",
+  "dash.verdict.unlikely": "Скорее нет",
+  "dash.verdict.notYet": "Пока рано",
+  "dash.verdict.toGo": "Ещё около {count} занятий",
+  "dash.verdict.toGo.one": "Ещё около {count} занятия",
+  "dash.verdict.toGo.few": "Ещё около {count} занятий",
+  "dash.verdict.toGo.many": "Ещё около {count} занятий"
 }

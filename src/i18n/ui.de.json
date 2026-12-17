@@ -378,8 +378,6 @@
   "mock.quit.body": "Deine Antworten in diesem Versuch werden verworfen und nicht gespeichert. Dein Lernfortschritt bleibt erhalten.",
   "mock.quit.confirm": "Verlassen",
   "dash.hero.needed": "{mark} nötig",
-  "dash.hero.sessions": "Noch etwa {count} Runden bis prüfungsreif",
-  "dash.hero.sessions.one": "Noch etwa {count} Runde bis prüfungsreif",
   "dash.seen": "{count} von {total} gesehen",
   "dash.streak.days.one": "{count} Tag",
   "dash.streak.best.one": "Rekord: {count} Tag",
@@ -409,5 +407,12 @@
   "session.empty.other": "Hier gibt es keine Fragen zum Üben.",
   "session.levelNotFound.title": "Level nicht gefunden",
   "session.levelNotFound.desc": "Dieses Level gibt es nicht, oder der Link ist veraltet.",
-  "set.section.reset": "Zurücksetzen"
+  "set.section.reset": "Zurücksetzen",
+  "dash.verdict.veryLikely": "Sehr wahrscheinlich",
+  "dash.verdict.likely": "Wahrscheinlich",
+  "dash.verdict.tossUp": "Knapp",
+  "dash.verdict.unlikely": "Eher nicht",
+  "dash.verdict.notYet": "Noch nicht",
+  "dash.verdict.toGo": "Noch etwa {count} Runden",
+  "dash.verdict.toGo.one": "Noch etwa {count} Runde"
 }

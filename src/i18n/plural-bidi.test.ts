@@ -46,8 +46,8 @@ describe('plural variants', () => {
     expect(tIn('ru', 'dash.streak.days', { count: 5 })).toBe('5 дней');
     expect(tIn('ru', 'dash.streak.days', { count: 11 })).toBe('11 дней');
     // "около" takes the genitive: одного занятия, but двух / пяти занятий.
-    expect(tIn('ru', 'dash.hero.sessions', { count: 21 })).toBe('Ещё около 21 занятия до готовности');
-    expect(tIn('ru', 'dash.hero.sessions', { count: 3 })).toBe('Ещё около 3 занятий до готовности');
+    expect(tIn('ru', 'dash.verdict.toGo', { count: 21 })).toBe('Ещё около 21 занятия');
+    expect(tIn('ru', 'dash.verdict.toGo', { count: 3 })).toBe('Ещё около 3 занятий');
   });
 
   it('Ukrainian: one / few / many', () => {

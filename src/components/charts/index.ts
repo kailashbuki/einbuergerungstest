@@ -1,6 +1,6 @@
 // Barrel for the dashboard's visualisation components.
 
-export { MasteryMix } from './MasteryMix';
+export { MasteryWaffle, waffleGrid } from './MasteryWaffle';
 
 export { ReadinessCard } from './ReadinessCard';
 export type { ReadinessCardProps } from './ReadinessCard';

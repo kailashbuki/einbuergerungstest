@@ -389,8 +389,6 @@
   "mock.quit.body": "Your answers in this attempt are discarded and it is not recorded. Your learning progress stays as it is.",
   "mock.quit.confirm": "Leave exam",
   "dash.hero.needed": "{mark} needed",
-  "dash.hero.sessions": "About {count} sessions to exam-ready",
-  "dash.hero.sessions.one": "About {count} session to exam-ready",
   "dash.seen": "{count} of {total} seen",
   "dash.streak.days.one": "{count} day",
   "dash.streak.best.one": "Best: {count} day",
@@ -410,5 +408,12 @@
   "mock.drillWrong.one": "Practise the one you got wrong",
   "mock.filter.empty.wrong": "No wrong answers in this exam.",
   "mock.filter.empty.skipped": "You answered every question.",
-  "set.section.reset": "Reset"
+  "set.section.reset": "Reset",
+  "dash.verdict.veryLikely": "Very likely",
+  "dash.verdict.likely": "Likely",
+  "dash.verdict.tossUp": "Either way",
+  "dash.verdict.unlikely": "Unlikely",
+  "dash.verdict.notYet": "Not yet",
+  "dash.verdict.toGo": "About {count} sessions to go",
+  "dash.verdict.toGo.one": "About {count} session to go"
 }

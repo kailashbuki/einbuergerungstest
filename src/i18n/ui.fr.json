@@ -376,8 +376,6 @@
   "mock.quit.body": "Vos réponses de cette tentative sont abandonnées et elle n’est pas enregistrée. Votre progression reste intacte.",
   "mock.quit.confirm": "Quitter",
   "dash.hero.needed": "{mark} requises",
-  "dash.hero.sessions": "Encore environ {count} sessions avant d’avoir le niveau de l’examen",
-  "dash.hero.sessions.one": "Encore environ {count} session avant d’avoir le niveau de l’examen",
   "dash.seen": "{count} sur {total} vues",
   "dash.streak.days.one": "{count} jour",
   "dash.streak.best.one": "Record : {count} jour",
@@ -409,5 +407,12 @@
   "session.levelNotFound.desc": "Ce niveau n’existe pas, ou le lien n’est plus à jour.",
   "set.section.reset": "Réinitialiser",
   "err.storageUnavailable": "La progression ne peut pas être enregistrée dans ce navigateur. Tu peux continuer, mais rien ne sera conservé après la fermeture de l'application.",
-  "err.saveFailed": "Tes derniers progrès n'ont pas pu être enregistrés — l'appareil manque peut-être d'espace. Libère de l'espace, puis recharge."
+  "err.saveFailed": "Tes derniers progrès n'ont pas pu être enregistrés — l'appareil manque peut-être d'espace. Libère de l'espace, puis recharge.",
+  "dash.verdict.veryLikely": "Très probable",
+  "dash.verdict.likely": "Probable",
+  "dash.verdict.tossUp": "Incertain",
+  "dash.verdict.unlikely": "Peu probable",
+  "dash.verdict.notYet": "Pas encore",
+  "dash.verdict.toGo": "Encore environ {count} sessions",
+  "dash.verdict.toGo.one": "Encore environ {count} session"
 }

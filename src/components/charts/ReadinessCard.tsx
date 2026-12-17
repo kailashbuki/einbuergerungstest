@@ -1,13 +1,11 @@
-// The dashboard's hero, in two tiers:
-//   1. the heading: whether the user would pass, in words (see `outlookFor`);
-//   2. the score behind that verdict, in whole questions, inside a half-circle
-//      gauge from 0 to the exam's 33 with the pass zone tinted and a tick at
-//      the mark, so "how far above or below 17" is a distance you can see; then
-//      how many questions have been seen and, while not ready, how many
-//      sessions to go. Once ready the heading
-//      already says so, and "You are ready now" would only repeat it;
-// Beside the gauge, the whole deck on the question ladder (see `MasteryMix`):
-// where the questions stand, next to what that adds up to.
+// The dashboard's hero, in two columns of one height:
+//   - left, whether the user would pass, in a word or two (see `outlookFor`;
+//     the full sentence goes to assistive tech), the sessions to go while not
+//     ready, and the score behind the verdict in whole questions, inside a
+//     half-circle gauge from 0 to the exam's 33 with the pass zone tinted and a
+//     tick at the mark, so "how far above or below 17" is a distance you see;
+//   - right, the whole deck as squares on the question ladder, headed by how
+//     many have been seen (see `MasteryWaffle`), sized to the left column.
 //
 // No last mock here: the mock history further down lists it first, and a
 // failed mock beside "Very likely to pass" only read as a contradiction.
@@ -21,7 +19,7 @@
 
 import { useT } from '@/i18n/useT';
 import type { MasteryCounts } from '@/lib/mastery';
-import { MasteryMix } from './MasteryMix';
+import { MasteryWaffle } from './MasteryWaffle';
 import { isPredictedToPass, outlookFor, type Readiness } from '@/lib/readiness';
 
 /**
@@ -79,14 +77,11 @@ export interface ReadinessCardProps {
   readonly readiness: Readiness;
   /** From `estimatedSessionsToReady`; `null` when already ready or not estimable. */
   readonly sessionsToReady: number | null;
-  /** Questions answered at least once, of `deckSize`. */
-  readonly seen: number;
-  readonly deckSize: number;
-  /** The whole deck on the question ladder, shown beside the gauge. */
+  /** The whole deck on the question ladder, drawn beside the gauge; its seen count heads it. */
   readonly counts: MasteryCounts;
 }
 
-export function ReadinessCard({ readiness, sessionsToReady, seen, deckSize, counts }: ReadinessCardProps) {
+export function ReadinessCard({ readiness, sessionsToReady, counts }: ReadinessCardProps) {
   const { t, formatNumber } = useT();
   const { score, outOf, passMark, passChance } = readiness;
   // The same "ready" as the heading and the sessions-to-ready line.
@@ -105,108 +100,107 @@ export function ReadinessCard({ readiness, sessionsToReady, seen, deckSize, coun
   const toReadyText = ready
     ? null
     : sessionsToReady !== null
-      ? t('dash.hero.sessions', { count: sessionsToReady })
+      ? t('dash.verdict.toGo', { count: sessionsToReady })
       : t('dash.timeToReady.unknown');
 
   return (
     <section aria-labelledby="dash-readiness" className="rounded-xl bg-surface-raised p-4">
-      {/* "Would I pass?", answered in words; the gauge below gives the score behind it. */}
-      <h2 id="dash-readiness" data-outlook={outlook} className="text-[22px] font-bold leading-snug text-fg">
-        {outlookText}
-      </h2>
-      {/* A half-circle meter from 0 to 33: the pass zone from the mark up tinted,
-          filled to the expected score, a tick at the mark, the mark's label and the score inside.
-          Decorative to assistive tech: the sentence at the end of the card says it all. */}
-      {/* The gauge and the question mix side by side; on a phone too narrow for both,
-          the mix wraps under the gauge rather than squeezing its legend, and the gauge
-          centres on its own line (side by side, the mix's flex-1 leaves nothing to centre). */}
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
-        <div
-          aria-hidden="true"
-          className="relative w-[150px] shrink-0"
-          style={{ height: G_H + G_END_LABELS }}
-          data-testid="readiness-gauge"
-        >
-          {/* Mirrored right-to-left, like every other progress shape in the app. */}
-          <svg viewBox={`0 0 ${G_W} ${G_H}`} width={G_W} height={G_H} focusable="false" className="rtl:-scale-x-100">
-            <path
-              d={gaugeArc(0, outOf, outOf)}
-              fill="none"
-              strokeWidth={G_STROKE}
-              strokeLinecap="round"
-              className="stroke-line"
-            />
-            <path
-              d={gaugeArc(passMark, outOf, outOf)}
-              fill="none"
-              strokeWidth={G_STROKE}
-              strokeLinecap="round"
-              className="stroke-correct/15"
-              data-testid="readiness-zone"
-            />
-            {whole > 0 ? (
+      {/* Two columns of one height: the verdict and the gauge on the left; the
+          deck as squares on the right, sized to fill exactly that height. On a
+          phone too narrow for both, the squares wrap under the gauge. */}
+      <div className="flex flex-wrap gap-x-3.5 gap-y-3">
+        {/* As wide as the gauge, or as the verdict's longest word if that is wider. */}
+        <div className="flex w-min min-w-[150px] shrink-0 flex-col" data-testid="readiness-left">
+          {/* "Would I pass?", in a word or two; the full sentence for assistive tech. */}
+          <h2 id="dash-readiness" data-outlook={outlook} className="text-[22px] font-bold leading-[26px] text-fg">
+            <span aria-hidden="true">{t(`dash.verdict.${outlook}`)}</span>
+            <span className="sr-only">{outlookText}</span>
+          </h2>
+          {toReadyText !== null ? (
+            <p className="text-[12px] leading-4 text-fg-muted" data-testid="readiness-to-ready">
+              {toReadyText}
+            </p>
+          ) : null}
+          {/* A half-circle meter from 0 to 33: the pass zone from the mark up tinted,
+              filled to the expected score, a tick at the mark, the mark's label and the score inside.
+              Decorative to assistive tech: the sentence at the end of the card says it all. */}
+          <div aria-hidden="true" className="h-1.5 shrink-0" />
+          <div
+            aria-hidden="true"
+            className="relative mx-auto mt-auto w-[150px] shrink-0"
+            style={{ height: G_H + G_END_LABELS }}
+            data-testid="readiness-gauge"
+          >
+            {/* Mirrored right-to-left, like every other progress shape in the app. */}
+            <svg viewBox={`0 0 ${G_W} ${G_H}`} width={G_W} height={G_H} focusable="false" className="rtl:-scale-x-100">
               <path
-                d={gaugeArc(0, whole, outOf)}
+                d={gaugeArc(0, outOf, outOf)}
                 fill="none"
                 strokeWidth={G_STROKE}
                 strokeLinecap="round"
-                className={ready ? 'stroke-correct' : 'stroke-accent'}
-                data-testid="readiness-fill"
+                className="stroke-line"
               />
-            ) : null}
-            <line
-              {...gaugeTick(passMark, outOf)}
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              className="stroke-fg"
-              data-testid="readiness-tick"
-            />
-          </svg>
-          {/* Inside the arc, the mark's label under its tick, then the score and what it is out of. */}
-          <span
-            className="absolute inset-x-0 text-center"
-            style={{ top: gaugeLabelTop(passMark, outOf) }}
-            data-testid="readiness-inner"
-          >
+              <path
+                d={gaugeArc(passMark, outOf, outOf)}
+                fill="none"
+                strokeWidth={G_STROKE}
+                strokeLinecap="round"
+                className="stroke-correct/15"
+                data-testid="readiness-zone"
+              />
+              {whole > 0 ? (
+                <path
+                  d={gaugeArc(0, whole, outOf)}
+                  fill="none"
+                  strokeWidth={G_STROKE}
+                  strokeLinecap="round"
+                  className={ready ? 'stroke-correct' : 'stroke-accent'}
+                  data-testid="readiness-fill"
+                />
+              ) : null}
+              <line
+                {...gaugeTick(passMark, outOf)}
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                className="stroke-fg"
+                data-testid="readiness-tick"
+              />
+            </svg>
+            {/* Inside the arc, the mark's label under its tick, then the score and what it is out of. */}
             <span
-              className="block whitespace-nowrap text-[11px] font-semibold leading-[13px] text-fg"
-              data-testid="readiness-needed"
+              className="absolute inset-x-0 text-center"
+              style={{ top: gaugeLabelTop(passMark, outOf) }}
+              data-testid="readiness-inner"
             >
-              {neededText}
-            </span>
-            <span className="block leading-none" data-testid="readiness-expected">
-              <span className="mt-0.5 block text-[34px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
-              <span className="mt-0.5 block text-[11px] text-fg-muted">
-                {t('dash.gauge.of', { total: formatNumber(outOf) })}
+              <span
+                className="block whitespace-nowrap text-[11px] font-semibold leading-[13px] text-fg"
+                data-testid="readiness-needed"
+              >
+                {neededText}
+              </span>
+              <span className="block leading-none" data-testid="readiness-expected">
+                <span className="mt-0.5 block text-[34px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
+                <span className="mt-0.5 block text-[11px] text-fg-muted">
+                  {t('dash.gauge.of', { total: formatNumber(outOf) })}
+                </span>
               </span>
             </span>
-          </span>
-          <span
-            className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
-            style={{ insetInlineStart: G_CX - G_R - 10 }}
-          >
-            {formatNumber(0)}
-          </span>
-          <span
-            className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
-            style={{ insetInlineEnd: G_W - G_CX - G_R - 10 }}
-          >
-            {formatNumber(outOf)}
-          </span>
+            <span
+              className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
+              style={{ insetInlineStart: G_CX - G_R - 10 }}
+            >
+              {formatNumber(0)}
+            </span>
+            <span
+              className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
+              style={{ insetInlineEnd: G_W - G_CX - G_R - 10 }}
+            >
+              {formatNumber(outOf)}
+            </span>
+          </div>
         </div>
-        <MasteryMix counts={counts} />
+        <MasteryWaffle counts={counts} />
       </div>
-
-      <p className="mt-2.5 text-[13px] text-fg-muted" data-testid="readiness-seen">
-        {/* Seen = answered at least once: everything but the "not tried" step. */}
-        {t('dash.seen', { count: seen, total: deckSize })}
-        {toReadyText !== null ? (
-          <>
-            {' · '}
-            <span data-testid="readiness-to-ready">{toReadyText}</span>
-          </>
-        ) : null}
-      </p>
 
       <p className="sr-only">{t('a11y.chartDescription', { description: `${outlookText}. ${expectedText}.` })}</p>
     </section>

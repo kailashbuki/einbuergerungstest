@@ -382,7 +382,6 @@
   "mock.quit.body": "Bu denemedeki cevapların silinir ve deneme kaydedilmez. Öğrenme ilerlemen olduğu gibi kalır.",
   "mock.quit.confirm": "Çık",
   "dash.hero.needed": "{mark} gerekli",
-  "dash.hero.sessions": "Sınava hazır olmak için yaklaşık {count} oturum",
   "dash.seen": "{total} sorudan {count} görüldü",
   "session.title.due": "Tekrar",
   "dash.outlook.veryLikely": "Geçmen çok olası",
@@ -398,5 +397,11 @@
   "mock.drillWrong": "Yanlış yaptığın {count} soruyu çalış",
   "mock.filter.empty.wrong": "Bu sınavda yanlış cevap yok.",
   "mock.filter.empty.skipped": "Her soruyu yanıtladın.",
-  "set.section.reset": "Sıfırlama"
+  "set.section.reset": "Sıfırlama",
+  "dash.verdict.veryLikely": "Çok olası",
+  "dash.verdict.likely": "Olası",
+  "dash.verdict.tossUp": "Belirsiz",
+  "dash.verdict.unlikely": "Pek olası değil",
+  "dash.verdict.notYet": "Henüz değil",
+  "dash.verdict.toGo": "Yaklaşık {count} oturum kaldı"
 }

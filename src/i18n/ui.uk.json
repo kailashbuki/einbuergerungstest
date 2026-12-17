@@ -377,10 +377,6 @@
   "mock.quit.body": "Відповіді цієї спроби буде відкинуто, і її не збережено. Ваш прогрес у навчанні залишиться без змін.",
   "mock.quit.confirm": "Вийти",
   "dash.hero.needed": "потрібно {mark}",
-  "dash.hero.sessions": "Ще близько {count} занять до готовності",
-  "dash.hero.sessions.one": "Ще близько {count} заняття до готовності",
-  "dash.hero.sessions.few": "Ще близько {count} занять до готовності",
-  "dash.hero.sessions.many": "Ще близько {count} занять до готовності",
   "dash.seen": "переглянуто {count} з {total}",
   "session.title.due": "Повторення",
   "dash.outlook.veryLikely": "Майже напевно складеш",
@@ -407,5 +403,14 @@
   "session.empty.other": "Тут немає питань для тренування.",
   "session.levelNotFound.title": "Рівень не знайдено",
   "session.levelNotFound.desc": "Такого рівня немає, або посилання застаріло.",
-  "set.section.reset": "Скидання"
+  "set.section.reset": "Скидання",
+  "dash.verdict.veryLikely": "Майже напевно",
+  "dash.verdict.likely": "Скоріше так",
+  "dash.verdict.tossUp": "50 на 50",
+  "dash.verdict.unlikely": "Скоріше ні",
+  "dash.verdict.notYet": "Поки зарано",
+  "dash.verdict.toGo": "Ще близько {count} занять",
+  "dash.verdict.toGo.one": "Ще близько {count} заняття",
+  "dash.verdict.toGo.few": "Ще близько {count} занять",
+  "dash.verdict.toGo.many": "Ще близько {count} занять"
 }

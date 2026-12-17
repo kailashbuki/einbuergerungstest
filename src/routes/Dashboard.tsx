@@ -386,13 +386,7 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
     <PageColumn className="space-y-4">
       <DashTitle subtitle={<bdi>{stateName}</bdi>} />
 
-      <ReadinessCard
-        readiness={derived.readiness}
-        sessionsToReady={derived.sessionsToReady}
-        seen={derived.answered}
-        deckSize={deck.length}
-        counts={counts}
-      />
+      <ReadinessCard readiness={derived.readiness} sessionsToReady={derived.sessionsToReady} counts={counts} />
 
       <ActionButton {...actionProps} />
 

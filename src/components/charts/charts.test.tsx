@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   LadderBar,
   LadderFigures,
-  MasteryMix,
+  MasteryWaffle,
   ReadinessCard,
   StreakStrip,
   bestStreak,
@@ -17,6 +17,7 @@ import {
   practisedDays,
 } from './index';
 import { gaugeArc, gaugeLabelTop, gaugePoint, gaugeTick } from './ReadinessCard';
+import { WAFFLE_GAP, WAFFLE_MAX_CELL, waffleGrid } from './MasteryWaffle';
 
 import { I18nProvider } from '@/i18n/useT';
 import { dayKey } from '@/lib/db';
@@ -53,9 +54,6 @@ describe('ReadinessCard', () => {
       <ReadinessCard
         readiness={borderline}
         sessionsToReady={4}
-
-        seen={60}
-        deckSize={310}
         counts={{ mastered: 20, familiar: 20, learning: 10, new: 260 }}
         {...over}
       />,
@@ -134,12 +132,24 @@ describe('ReadinessCard', () => {
     expect(gaugePoint(40, 33)).toEqual(gaugePoint(33, 33));
   });
 
-  it('says how many questions have been seen, with the sessions to go while not ready', () => {
+  it('heads the squares with how many have been seen, and puts the sessions to go under the verdict', () => {
     const { unmount } = renderCard();
-    expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^60 of 310 seen · About 4 sessions to exam-ready$/);
+    expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^50 of 310 seen$/);
+    expect(screen.getByTestId('readiness-to-ready')).toHaveTextContent(/^About 4 sessions to go$/);
+    expect(screen.getByTestId('readiness-left')).toContainElement(screen.getByTestId('readiness-to-ready'));
     unmount();
-    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, seen: 310 });
+    renderCard({
+      readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 },
+      counts: { mastered: 258, familiar: 52, learning: 0, new: 0 },
+    });
     expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^310 of 310 seen$/);
+  });
+
+  it('shows the verdict short, and gives assistive tech the whole sentence', () => {
+    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, sessionsToReady: null });
+    const h2 = screen.getByRole('heading', { level: 2 });
+    expect(h2.querySelector('[aria-hidden="true"]')).toHaveTextContent(/^Very likely$/);
+    expect(h2.querySelector('.sr-only')).toHaveTextContent(/^Very likely to pass$/);
   });
 
   it('has no last-mock row: the mock history further down lists it', () => {
@@ -150,14 +160,14 @@ describe('ReadinessCard', () => {
 
   it('says nothing more than the heading once ready: no "You are ready now", no sessions line', () => {
     renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, sessionsToReady: null });
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/^Very likely to pass$/);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveAccessibleName('Very likely to pass');
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
     expect(screen.queryByText(/ready now/)).toBeNull();
   });
 
   it('states the sessions to go', () => {
     renderCard();
-    expect(screen.getByText('About 4 sessions to exam-ready')).toBeInTheDocument();
+    expect(screen.getByText('About 4 sessions to go')).toBeInTheDocument();
   });
 
   it('does not claim "ready" when the estimate is missing below the ready bands', () => {
@@ -174,48 +184,73 @@ describe('ReadinessCard', () => {
   });
 });
 
-/* ───────────────────────────── MasteryOverview ───────────────────────────── */
+/* ───────────────────────────── MasteryWaffle ───────────────────────────── */
 
-describe('MasteryMix', () => {
+describe('MasteryWaffle', () => {
   const counts = { mastered: 93, familiar: 62, learning: 65, new: 90 };
-  const rows = (container: HTMLElement) =>
-    [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.dataset['step']);
 
-  it('lists the four steps, strongest first, each with its count', () => {
-    const { container } = renderChart(<MasteryMix counts={counts} />);
-    expect(rows(container)).toEqual(['mastered', 'familiar', 'learning', 'new']);
-    const text = [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.textContent);
-    expect(text[0]).toMatch(/^Mastered.*93$/);
-    expect(text[1]).toMatch(/^Right once.*62$/);
-    expect(text[2]).toMatch(/^Missed.*65$/);
-    expect(text[3]).toMatch(/^Not tried.*90$/);
+  it('draws one square per question, strongest step first, not tried last', () => {
+    renderChart(<MasteryWaffle counts={counts} />);
+    const steps = [...screen.getByTestId('waffle').querySelectorAll('rect')].map((r) => r.dataset['step']);
+    expect(steps).toHaveLength(310);
+    expect(steps.slice(0, 93).every((s) => s === 'mastered')).toBe(true);
+    expect(steps.slice(93, 155).every((s) => s === 'familiar')).toBe(true);
+    expect(steps.slice(155, 220).every((s) => s === 'learning')).toBe(true);
+    expect(steps.slice(220).every((s) => s === 'new')).toBe(true);
+    expect(screen.getByTestId('waffle')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('heads the mix with the deck size, linking to Learn, and links nothing else', () => {
-    renderChart(<MasteryMix counts={counts} />);
+  it('is headed by the seen count, the only link, to Learn', () => {
+    renderChart(<MasteryWaffle counts={counts} />);
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', '/worlds');
-    expect(links[0]).toHaveAccessibleName('Your 310 questions');
-    expect(screen.getByRole('region', { name: 'Your 310 questions' })).toBeInTheDocument();
+    expect(links[0]).toHaveAccessibleName('220 of 310 seen');
+    expect(screen.getByRole('region', { name: '220 of 310 seen' })).toBeInTheDocument();
   });
 
-  it('draws one stacked bar, each segment its share of the deck; not tried is the empty track', () => {
-    const { container } = renderChart(<MasteryMix counts={counts} />);
-    const bar = screen.getByTestId('mastery-bar');
-    const pct = (step: string) => parseFloat(bar.querySelector<HTMLElement>(`[data-step="${step}"]`)!.style.inlineSize);
-    expect(pct('mastered')).toBeCloseTo(30, 1);
-    expect(pct('familiar')).toBeCloseTo(20, 1);
-    expect(pct('learning')).toBeCloseTo(21, 1);
-    expect(bar.querySelector('[data-step="new"]')).toBeNull();
-    // The swatches use the bar's own fills.
-    expect(container.querySelector('li[data-step="learning"] span')?.className).toContain('ladder-missed');
-  });
-
-  it('says what each step means for a screen reader', () => {
-    renderChart(<MasteryMix counts={counts} />);
+  it('keys every step with its count in words, and what it means for a screen reader', () => {
+    const { container } = renderChart(<MasteryWaffle counts={counts} />);
+    const text = [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.textContent);
+    expect(text[0]).toMatch(/^93 mastered:/);
+    expect(text[1]).toMatch(/^62 right once:/);
+    expect(text[2]).toMatch(/^65 missed:/);
+    expect(text[3]).toMatch(/^90 not tried:/);
     expect(screen.getByText(/Right twice in a row without hints/)).toHaveClass('sr-only');
-    expect(screen.getByText(/Never answered/)).toHaveClass('sr-only');
+  });
+});
+
+describe('waffleGrid', () => {
+  const height = (g: { rows: number; cell: number }) => g.rows * g.cell + (g.rows - 1) * WAFFLE_GAP;
+  const width = (g: { cols: number; cell: number }) => g.cols * g.cell + (g.cols - 1) * WAFFLE_GAP;
+
+  it('fills the box as tall as it can without spilling over either edge', () => {
+    for (const [w, h] of [
+      [162, 76],
+      [162, 92],
+      [240, 60],
+      [150, 48],
+    ] as const) {
+      const g = waffleGrid(w, h, 310);
+      expect(g.cols * g.rows).toBeGreaterThanOrEqual(310);
+      expect(width(g)).toBeLessThanOrEqual(w + 0.01);
+      expect(height(g)).toBeLessThanOrEqual(h + 0.01);
+      // One column fewer would make the squares bigger but spill out of the box.
+      const fewer = waffleGrid(w, Infinity, 310);
+      expect(g.cell).toBeLessThanOrEqual(fewer.cell);
+      const bigger = (w - (g.cols - 2) * WAFFLE_GAP) / (g.cols - 1);
+      const rows = Math.ceil(310 / (g.cols - 1));
+      expect(rows * bigger + (rows - 1) * WAFFLE_GAP).toBeGreaterThan(h);
+    }
+  });
+
+  it('never grows a square past the cap, however tall the box', () => {
+    expect(waffleGrid(162, 10_000, 310).cell).toBe(WAFFLE_MAX_CELL);
+  });
+
+  it('only shrinks the squares in a box too flat for any fit', () => {
+    const g = waffleGrid(162, 2, 310);
+    expect(g.cell).toBeLessThan(2.5);
   });
 });
 

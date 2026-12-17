@@ -375,7 +375,6 @@
   "mock.quit.body": "इस प्रयास के आपके उत्तर हटा दिए जाएँगे और यह दर्ज नहीं होगा। आपकी सीखने की प्रगति जैसी है वैसी रहेगी।",
   "mock.quit.confirm": "छोड़ें",
   "dash.hero.needed": "{mark} ज़रूरी",
-  "dash.hero.sessions": "परीक्षा के लिए तैयार होने में लगभग {count} सत्र",
   "dash.seen": "{total} में से {count} देखे",
   "session.title.due": "दोहराएँ",
   "dash.outlook.veryLikely": "पास होना लगभग तय",
@@ -402,5 +401,11 @@
   "session.empty.other": "यहाँ अभ्यास के लिए कोई सवाल नहीं है।",
   "session.levelNotFound.title": "लेवल नहीं मिला",
   "session.levelNotFound.desc": "यह लेवल मौजूद नहीं है, या लिंक पुराना है।",
-  "set.section.reset": "रीसेट"
+  "set.section.reset": "रीसेट",
+  "dash.verdict.veryLikely": "लगभग तय",
+  "dash.verdict.likely": "संभव",
+  "dash.verdict.tossUp": "कह नहीं सकते",
+  "dash.verdict.unlikely": "मुश्किल",
+  "dash.verdict.notYet": "अभी नहीं",
+  "dash.verdict.toGo": "लगभग {count} सत्र बाकी"
 }
