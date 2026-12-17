@@ -29,7 +29,6 @@
   "dash.streak.best.one": "Рекорд: {count} день",
   "dash.streak.best.few": "Рекорд: {count} дні",
   "dash.streak.best.many": "Рекорд: {count} днів",
-  "dash.history.empty": "Пробних екзаменів ще не було.",
   "dash.timeToReady.unknown": "Даних ще недостатньо",
   "dash.next.start": "Почати: {name}",
   "dash.next.startDetail": "Питань: {count} · близько {minutes} хв",
@@ -444,7 +443,8 @@
   "legal.title": "Вихідні дані та конфіденційність",
   "legal.impressum": "Вихідні дані",
   "legal.privacy": "Конфіденційність",
-  "dash.support": "Якщо застосунок допоміг вам підготуватися, пожертва допоможе зберегти його безкоштовним і без реклами.",
-  "dash.support.title": "Підтримка",
-  "dash.support.donate": "Пожертвувати"
+  "support.thanks": "Якщо застосунок допоміг вам підготуватися, пожертва допоможе зберегти його безкоштовним і без реклами.",
+  "support.donate": "Підтримати проєкт",
+  "dash.mocks.none": "Ще немає",
+  "dash.mocks.best": "Найкращий: {correct} з {total}"
 }

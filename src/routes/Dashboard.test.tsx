@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Dashboard from './Dashboard';
@@ -415,30 +415,16 @@ describe('Dashboard with seeded progress', () => {
     expect(verdict()).toHaveAccessibleName('Very likely to pass');
   });
 
-  it('asks for a donation at the bottom only once the verdict is "Very likely to pass"', () => {
+  it('asks for no donation, even once the verdict is "Very likely to pass" (that belongs to a passed mock)', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const all = Object.fromEntries([...federalQuestions(), ...stateQuestions(STATE)].map((q) => [q.id, mastered]));
     expect(outlookFor(readinessScore(STATE, all, NOW).passChance)).toBe('veryLikely');
-    useAppStore.setState({ progress: all });
+    useAppStore.setState({ progress: all, mocks: [] });
     renderDashboard();
-    const group = screen.getByRole('region', { name: 'Support' });
-    expect(within(group).getByRole('link', { name: /^Donate\s*\(PayPal\)$/ })).toHaveAttribute(
-      'href',
-      'https://paypal.me/kailashbuki',
-    );
-    expect(within(group).getByTestId('support-footer')).toHaveTextContent('If this app helped you prepare');
-    // Last on the page, after the activity.
-    expect(group.parentElement!.lastElementChild).toBe(group);
-    cleanup();
-
-    // "Likely" is not enough.
-    const some = Object.fromEntries(
-      [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
-    );
-    expect(outlookFor(readinessScore(STATE, some, NOW).passChance)).toBe('likely');
-    useAppStore.setState({ progress: some });
-    renderDashboard();
-    expect(screen.queryByTestId('support-footer')).toBeNull();
+    expect(screen.queryByRole('link', { name: /PayPal/ })).toBeNull();
+    // With no attempt yet, the mock heading still leads to one and says so.
+    expect(screen.getByTestId('mock-heading')).toHaveTextContent(/^Mock exams.*None yet$/);
+    expect(screen.queryByTestId('support-thanks')).toBeNull();
   });
 
   it('is ready when the card says "Likely to pass", even below a score of 21: mock, green gauge, no sessions line', () => {
@@ -534,6 +520,15 @@ describe('Dashboard with seeded progress', () => {
     const mocks = within(activity).getByRole('region', { name: 'Mock exams' });
     expect(within(mocks).getByRole('heading', { level: 3, name: 'Mock exams' })).toBeInTheDocument();
     expect(within(mocks).getByTestId('mock-scale')).toHaveTextContent('Score out of 33, pass mark 17');
+    // The heading row is the way into a new mock, with the best score so far; no separate header link.
+    const heading = within(mocks).getByTestId('mock-heading');
+    expect(heading).toHaveAttribute('href', '/mock');
+    expect(heading).toHaveAccessibleName(/^Mock exams Start exam Best: \d+ of 33$/);
+    expect(
+      within(activity)
+        .getAllByRole('link')
+        .filter((a) => a.getAttribute('href') === '/mock'),
+    ).toHaveLength(1);
     // The chart and the attempts sit under that title; the streak row does not.
     await waitFor(() => expect(mocks.querySelector('.recharts-line-curve')).not.toBeNull());
     expect(

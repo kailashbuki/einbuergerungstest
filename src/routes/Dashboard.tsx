@@ -24,6 +24,7 @@ import type { MockPoint } from '@/components/charts/MockTrendChart';
 import { ReadinessCard, StreakStrip, practisedDays } from '@/components/charts';
 import { worldOfLevel } from '@/lib/curriculum';
 import { MockAttemptRow } from '@/components/MockAttemptRow';
+import { Chevron } from '@/components/practice';
 import { ActionButton, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
 import { STATES_BY_CODE } from '@/data/states';
 import { useT } from '@/i18n/useT';
@@ -33,15 +34,7 @@ import { activeDeck } from '@/lib/deck';
 import { masteryCounts } from '@/lib/mastery';
 import { MOCK_DURATION_MS, MOCK_TOTAL_QUESTIONS } from '@/lib/mockExam';
 import { levelProgress, nextAction, type NextAction } from '@/lib/nextStep';
-import {
-  estimatedSessionsToReady,
-  isPredictedToPass,
-  OUT_OF,
-  outlookFor,
-  PASS_MARK,
-  readinessScore,
-} from '@/lib/readiness';
-import { LEGAL } from '@/config/legal';
+import { estimatedSessionsToReady, isPredictedToPass, OUT_OF, PASS_MARK, readinessScore } from '@/lib/readiness';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -97,18 +90,6 @@ function DashTitle({ subtitle }: { readonly subtitle?: ReactNode }) {
       }
       subtitle={subtitle}
     />
-  );
-}
-
-/** A quiet link for a group header, with a 44px hit area that overhangs it. */
-function QuietLink({ to, children }: { readonly to: string; readonly children: ReactNode }) {
-  return (
-    <Link
-      to={to}
-      className="relative -me-2 inline-flex items-center rounded-lg px-2 text-[13px] font-medium text-accent after:absolute after:-inset-y-3 after:inset-x-0 after:content-['']"
-    >
-      {children}
-    </Link>
   );
 }
 
@@ -210,54 +191,63 @@ function Activity({
     [ownMocks, formatDate],
   );
   const shown = showAll ? recent : recent.slice(0, MOCK_PREVIEW);
+  const best = Math.max(0, ...mocks.map((m) => m.correct));
 
   return (
-    <Group
-      id="dash-activity"
-      title={t('dash.activity.title')}
-      aside={<QuietLink to="/mock">{t('mock.start')}</QuietLink>}
-    >
+    <Group id="dash-activity" title={t('dash.activity.title')}>
       {/* The streak first, then the mock attempts: one card of what has been done. */}
       <div className="divide-y divide-line rounded-xl bg-surface-raised px-4">
         <StreakStrip practiceDays={streakDays} today={now} mocks={mocks} />
-        {recent.length === 0 ? (
-          <p className="py-3 text-[15px] text-fg-muted">{t('dash.history.empty')}</p>
-        ) : (
-          <section aria-labelledby="dash-mocks">
-            {/* Titled like the readiness waffle, so the chart says what it plots. */}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 pt-3">
-              <h3 id="dash-mocks" className="text-[13px] font-medium leading-4 text-fg">
-                {t('dash.mocks.title')}
-              </h3>
+        <section aria-labelledby="dash-mocks">
+          {/* The heading is the way in, like the seen count over the waffle: no
+              separate "start" link, and the row says what is there already. */}
+          <Link
+            to="/mock"
+            className="relative flex min-h-touch items-center justify-between gap-3 py-2"
+            data-testid="mock-heading"
+          >
+            <h3 id="dash-mocks" className="text-[15px] font-medium text-fg">
+              {t('dash.mocks.title')}
+            </h3>
+            <span className="sr-only">{t('mock.start')}</span>{' '}
+            <span className="flex items-center gap-1 text-[13px] text-fg-muted">
+              {recent.length === 0
+                ? t('dash.mocks.none')
+                : t('dash.mocks.best', { correct: formatNumber(best), total: formatNumber(OUT_OF) })}
+              <Chevron />
+            </span>
+          </Link>
+          {recent.length === 0 ? null : (
+            <>
               {points.length >= MIN_POINTS_FOR_TREND ? (
-                <p className="text-[13px] leading-4 text-fg-muted" data-testid="mock-scale">
-                  {t('dash.mocks.scale', { total: formatNumber(OUT_OF), mark: formatNumber(PASS_MARK) })}
-                </p>
+                <div className="pb-2">
+                  <p className="text-[13px] leading-4 text-fg-muted" data-testid="mock-scale">
+                    {t('dash.mocks.scale', { total: formatNumber(OUT_OF), mark: formatNumber(PASS_MARK) })}
+                  </p>
+                  <div className="pt-2">
+                    <MockTrend points={points} />
+                  </div>
+                </div>
               ) : null}
-            </div>
-            {points.length >= MIN_POINTS_FOR_TREND ? (
-              <div className="pb-2 pt-2">
-                <MockTrend points={points} />
-              </div>
-            ) : null}
-            <ul className="divide-y divide-line">
-              {shown.map((m) => (
-                <MockAttemptRow key={m.id} mock={m} state={state} />
-              ))}
-              {!showAll && recent.length > MOCK_PREVIEW ? (
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setShowAll(true)}
-                    className="flex min-h-touch w-full items-center text-[15px] font-medium text-accent"
-                  >
-                    {t('dash.history.all', { count: recent.length })}
-                  </button>
-                </li>
-              ) : null}
-            </ul>
-          </section>
-        )}
+              <ul className="divide-y divide-line">
+                {shown.map((m) => (
+                  <MockAttemptRow key={m.id} mock={m} state={state} />
+                ))}
+                {!showAll && recent.length > MOCK_PREVIEW ? (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => setShowAll(true)}
+                      className="flex min-h-touch w-full items-center text-[15px] font-medium text-accent"
+                    >
+                      {t('dash.history.all', { count: recent.length })}
+                    </button>
+                  </li>
+                ) : null}
+              </ul>
+            </>
+          )}
+        </section>
       </div>
     </Group>
   );
@@ -329,36 +319,6 @@ function Welcome({
 export interface DashboardProps {
   /** Injectable clock, so due counts and the streak are testable. */
   readonly now?: number;
-}
-
-/**
- * A quiet donation request at the very bottom of the dashboard, only once the
- * readiness verdict is "Very likely to pass": the app has done its job by then,
- * and nobody still studying is asked for anything.
- */
-function SupportFooter() {
-  const { t } = useT();
-  return (
-    <Group
-      id="dash-support"
-      title={t('dash.support.title')}
-      aside={
-        <a
-          href={LEGAL.donate}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative -me-2 inline-flex items-center rounded-lg px-2 text-[13px] font-medium text-accent after:absolute after:-inset-y-3 after:inset-x-0 after:content-['']"
-        >
-          {t('dash.support.donate')}
-          <span className="sr-only"> (PayPal)</span>
-        </a>
-      }
-    >
-      <p data-testid="support-footer" className="rounded-xl bg-surface-raised px-4 py-3 text-[15px] text-fg-muted">
-        {t('dash.support')}
-      </p>
-    </Group>
-  );
 }
 
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
@@ -446,8 +406,6 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
       <ActionButton {...actionProps} />
 
       <Activity mocks={mocks} ownMocks={ownMocks} state={state} streakDays={streakDays} now={now} />
-
-      {outlookFor(derived.readiness.passChance) === 'veryLikely' ? <SupportFooter /> : null}
     </PageColumn>
   );
 }

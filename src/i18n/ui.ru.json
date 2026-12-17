@@ -29,7 +29,6 @@
   "dash.streak.best.one": "Рекорд: {count} день",
   "dash.streak.best.few": "Рекорд: {count} дня",
   "dash.streak.best.many": "Рекорд: {count} дней",
-  "dash.history.empty": "Пока нет пройденных экзаменов.",
   "dash.timeToReady.unknown": "Пока недостаточно данных",
   "dash.next.start": "Начать: {name}",
   "dash.next.startDetail": "Вопросов: {count} · около {minutes} мин",
@@ -444,7 +443,8 @@
   "legal.title": "Выходные данные и конфиденциальность",
   "legal.impressum": "Выходные данные",
   "legal.privacy": "Конфиденциальность",
-  "dash.support": "Если приложение помогло вам подготовиться, пожертвование поможет сохранить его бесплатным и без рекламы.",
-  "dash.support.title": "Поддержка",
-  "dash.support.donate": "Пожертвовать"
+  "support.thanks": "Если приложение помогло вам подготовиться, пожертвование поможет сохранить его бесплатным и без рекламы.",
+  "support.donate": "Поддержать проект",
+  "dash.mocks.none": "Пока нет",
+  "dash.mocks.best": "Лучший: {correct} из {total}"
 }

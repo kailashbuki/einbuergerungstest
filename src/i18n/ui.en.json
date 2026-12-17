@@ -23,7 +23,6 @@
   "dash.streak.today": "Practised today",
   "dash.streak.notToday": "Not practised today",
   "dash.streak.best": "Best: {count} days",
-  "dash.history.empty": "No mock exams yet.",
   "dash.timeToReady.unknown": "Not enough data yet",
   "dash.next.start": "Start: {name}",
   "dash.next.startDetail": "{count} questions · about {minutes} min",
@@ -445,7 +444,8 @@
   "legal.title": "Imprint and privacy",
   "legal.impressum": "Imprint",
   "legal.privacy": "Privacy policy",
-  "dash.support": "If this app helped you prepare, a donation helps keep it free and ad-free.",
-  "dash.support.title": "Support",
-  "dash.support.donate": "Donate"
+  "support.thanks": "If this app helped you prepare, a donation helps keep it free and ad-free.",
+  "support.donate": "Support this project",
+  "dash.mocks.none": "None yet",
+  "dash.mocks.best": "Best: {correct} of {total}"
 }

@@ -23,7 +23,6 @@
   "dash.streak.today": "आज अभ्यास हुआ",
   "dash.streak.notToday": "आज अभ्यास नहीं हुआ",
   "dash.streak.best": "सर्वश्रेष्ठ: {count} दिन",
-  "dash.history.empty": "अभी तक कोई मॉक एग्जाम नहीं हुआ।",
   "dash.timeToReady.unknown": "अभी पर्याप्त डेटा नहीं है",
   "dash.next.start": "शुरू करें: {name}",
   "dash.next.startDetail": "{count} सवाल · लगभग {minutes} मिनट",
@@ -436,7 +435,8 @@
   "legal.title": "कानूनी जानकारी और गोपनीयता",
   "legal.impressum": "कानूनी जानकारी",
   "legal.privacy": "गोपनीयता नीति",
-  "dash.support": "अगर इस ऐप से आपकी तैयारी में मदद मिली, तो दान से इसे मुफ़्त और विज्ञापन-रहित रखने में मदद मिलती है।",
-  "dash.support.title": "समर्थन",
-  "dash.support.donate": "दान करें"
+  "support.thanks": "अगर इस ऐप से आपकी तैयारी में मदद मिली, तो दान से इसे मुफ़्त और विज्ञापन-रहित रखने में मदद मिलती है।",
+  "support.donate": "इस परियोजना का समर्थन करें",
+  "dash.mocks.none": "अभी कोई नहीं",
+  "dash.mocks.best": "सर्वश्रेष्ठ: {total} में से {correct}"
 }

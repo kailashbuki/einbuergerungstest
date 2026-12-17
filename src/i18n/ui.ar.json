@@ -33,7 +33,6 @@
   "dash.streak.best.two": "الأفضل: يومان",
   "dash.streak.best.few": "الأفضل: {count} أيام",
   "dash.streak.best.many": "الأفضل: {count} يومًا",
-  "dash.history.empty": "لا توجد امتحانات تجريبية بعد.",
   "dash.timeToReady.unknown": "لا توجد بيانات كافية بعد",
   "dash.next.start": "ابدأ: {name}",
   "dash.next.startDetail": "عدد الأسئلة: {count} · نحو {minutes} دقيقة",
@@ -462,7 +461,8 @@
   "legal.title": "البيانات القانونية والخصوصية",
   "legal.impressum": "البيانات القانونية",
   "legal.privacy": "سياسة الخصوصية",
-  "dash.support": "إذا ساعدك هذا التطبيق في الاستعداد، فإن التبرع يساعد على إبقائه مجانيًا ومن دون إعلانات.",
-  "dash.support.title": "الدعم",
-  "dash.support.donate": "تبرّع"
+  "support.thanks": "إذا ساعدك هذا التطبيق في الاستعداد، فإن التبرع يساعد على إبقائه مجانيًا ومن دون إعلانات.",
+  "support.donate": "ادعم المشروع",
+  "dash.mocks.none": "لا شيء بعد",
+  "dash.mocks.best": "الأفضل: {correct} من {total}"
 }

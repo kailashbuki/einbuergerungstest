@@ -23,7 +23,6 @@
   "dash.streak.today": "Heute geübt",
   "dash.streak.notToday": "Heute noch nicht geübt",
   "dash.streak.best": "Rekord: {count} Tage",
-  "dash.history.empty": "Noch keine Prüfungssimulation.",
   "dash.timeToReady.unknown": "Noch nicht genug Daten",
   "dash.next.start": "Starten: {name}",
   "dash.next.startDetail": "{count} Fragen · etwa {minutes} Min.",
@@ -444,7 +443,8 @@
   "legal.title": "Impressum und Datenschutz",
   "legal.impressum": "Impressum",
   "legal.privacy": "Datenschutz",
-  "dash.support": "Wenn dir die App bei der Vorbereitung geholfen hat, hilft eine Spende, sie kostenlos und werbefrei zu halten.",
-  "dash.support.title": "Unterstützen",
-  "dash.support.donate": "Spenden"
+  "support.thanks": "Wenn dir die App bei der Vorbereitung geholfen hat, hilft eine Spende, sie kostenlos und werbefrei zu halten.",
+  "support.donate": "Projekt unterstützen",
+  "dash.mocks.none": "Noch keine",
+  "dash.mocks.best": "Beste: {correct} von {total}"
 }

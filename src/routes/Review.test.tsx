@@ -10,6 +10,9 @@ import { closeDb, deleteDb } from '@/lib/db';
 import { buildMockPaper, buildMockResult } from '@/lib/mockExam';
 import Review, { drillHref, missedQuestionIds } from './Review';
 import Session from './Session';
+import { federalQuestions, stateQuestions } from '@/lib/deck';
+import { outlookFor, readinessScore } from '@/lib/readiness';
+import type { QuestionProgress } from '@/types';
 
 async function freshStore(): Promise<void> {
   await closeDb();
@@ -321,5 +324,68 @@ describe('Review — drill what you missed', () => {
     render(<TestApp mockId="mock-perfect" />);
     await screen.findByText('Passed');
     expect(screen.queryByRole('link', { name: /Practise the/ })).toBeNull();
+  });
+});
+
+describe('Review — the thank-you after a passed mock', () => {
+  const NOW = Date.now();
+  const entry = (): QuestionProgress => ({
+    seen: 2,
+    correct: 2,
+    wrong: 0,
+    consecutiveCorrect: 2,
+    hintsUsed: 0,
+    lastSeen: NOW,
+    ease: 2.5,
+    dueAt: NOW + 86_400_000,
+    flagged: false,
+    note: '',
+    updatedAt: NOW,
+  });
+  const allMastered = () =>
+    Object.fromEntries([...federalQuestions(), ...stateQuestions('BW')].map((q) => [q.id, entry()]));
+  const someMastered = () =>
+    Object.fromEntries([...federalQuestions().slice(0, 120), ...stateQuestions('BW')].map((q) => [q.id, entry()]));
+
+  async function finish(id: string, right: number, startedAt: number): Promise<void> {
+    const paper = buildMockPaper('BW', startedAt);
+    const responses = Object.fromEntries(
+      paper.slice(0, right).map((q, i) => [q.id, { chosen: q.solution, answeredAt: startedAt + i * 1000 }]),
+    );
+    await useAppStore
+      .getState()
+      .finishMock(buildMockResult({ id, state: 'BW', startedAt, finishedAt: startedAt + 60_000, paper, responses }));
+  }
+
+  it('asks once the latest mock passed and the verdict is "Very likely to pass"', async () => {
+    expect(outlookFor(readinessScore('BW', allMastered(), NOW).passChance)).toBe('veryLikely');
+    useAppStore.setState({ progress: allMastered() });
+    await finish('older', 30, NOW - 2 * 86_400_000);
+    await finish('latest', 25, NOW - 86_400_000);
+    render(<TestApp mockId="latest" />);
+    const thanks = screen.getByTestId('support-thanks');
+    expect(within(thanks).getByRole('link', { name: /^Support this project\s*\(PayPal\)$/ })).toHaveAttribute(
+      'href',
+      'https://paypal.me/kailashbuki',
+    );
+  });
+
+  it('not on an older attempt, a failed one, or while only "Likely to pass"', async () => {
+    useAppStore.setState({ progress: allMastered() });
+    await finish('older', 30, NOW - 2 * 86_400_000);
+    await finish('failed', 10, NOW - 86_400_000);
+    const { unmount } = render(<TestApp mockId="older" />);
+    expect(screen.queryByTestId('support-thanks')).toBeNull();
+    unmount();
+    const second = render(<TestApp mockId="failed" />);
+    expect(screen.queryByTestId('support-thanks')).toBeNull();
+    second.unmount();
+
+    expect(outlookFor(readinessScore('BW', someMastered(), NOW).passChance)).toBe('likely');
+    useAppStore.setState({ progress: someMastered() });
+    await finish('passed-likely', 25, NOW);
+    render(<TestApp mockId="passed-likely" />);
+    expect(screen.getByText('Passed')).toBeInTheDocument();
+    expect(screen.queryByTestId('support-thanks')).toBeNull();
   });
 });

@@ -381,7 +381,8 @@ describe('Learn — one Topics list', () => {
       `/drill/run?scope=world&world=${encodeURIComponent(world.id)}&size=33`,
     );
     // Not part of the saved (and synced) settings.
-    expect(JSON.stringify(useAppStore.getState().settings)).not.toContain('33');
+    // (The timestamp is left out: today's clock can contain "33".)
+    expect(JSON.stringify({ ...useAppStore.getState().settings, updatedAt: 0 })).not.toContain('33');
   });
 
   it('ignores a stored size that is not one of the choices', () => {

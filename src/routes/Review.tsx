@@ -14,7 +14,9 @@ import { activeTranslationLocale } from '@/i18n/dir';
 import { loadQuestionTranslations, LOCALE_INFO } from '@/i18n/index';
 import { TranslationBlock } from '@/components/ui/TranslationBlock';
 import { Button } from '@/components/ui/Button';
-import { useMocks, useSettings } from '@/store';
+import { useMocks, useProgress, useSettings } from '@/store';
+import { LEGAL } from '@/config/legal';
+import { outlookFor, readinessScore } from '@/lib/readiness';
 import { questionById } from '@/lib/deck';
 import { MOCK_PASS_MARK } from '@/lib/mockExam';
 import type { AnswerRecord, MockResult, OptionKey, Question, QuestionId, QuestionTranslations } from '@/types';
@@ -162,11 +164,37 @@ function findResult(mocks: readonly MockResult[], mockId: string | undefined): M
   return mocks.find((m) => m.id === mockId);
 }
 
+/**
+ * A thank-you with a donation link, under the score of the learner's latest mock
+ * exam when it was passed and the readiness verdict is "Very likely to pass".
+ * The request is tied to a success the learner has just seen for themselves;
+ * anyone still struggling never sees it. Older attempts don't show it again.
+ */
+function SupportThanks() {
+  const { t } = useT();
+  return (
+    <div className="mt-3 rounded-xl bg-surface-raised p-4" data-testid="support-thanks">
+      <p className="text-[15px] text-fg">{t('support.thanks')}</p>
+      <a
+        href={LEGAL.donate}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-1 inline-flex min-h-touch items-center gap-1 text-[15px] font-medium text-accent"
+      >
+        {t('support.donate')}
+        <span aria-hidden="true">↗</span>
+        <span className="sr-only"> (PayPal)</span>
+      </a>
+    </div>
+  );
+}
+
 export default function Review() {
   const { mockId } = useParams<{ mockId: string }>();
   const { t } = useT();
   const mocks = useMocks();
   const settings = useSettings();
+  const progress = useProgress();
 
   const result = findResult(mocks, mockId);
   const [filter, setFilter] = useState<Filter>('all');
@@ -209,6 +237,14 @@ export default function Review() {
     );
   }
 
+  const latest = mocks.reduce<MockResult | undefined>(
+    (a, m) => (a === undefined || m.finishedAt > a.finishedAt ? m : a),
+    undefined,
+  );
+  const askForSupport =
+    result.passed &&
+    latest?.id === result.id &&
+    outlookFor(readinessScore(result.state, progress, Date.now()).passChance) === 'veryLikely';
   const neededMore = Math.max(0, MOCK_PASS_MARK - result.correct);
   const missedIds = missedQuestionIds(result);
   const counts: Readonly<Record<Filter, number>> = {
@@ -240,6 +276,8 @@ export default function Review() {
           {t('mock.duration', { duration: formatDuration(result.durationMs, t) })}
         </p>
       </div>
+
+      {askForSupport ? <SupportThanks /> : null}
 
       {missedIds.length > 0 && (
         <Link

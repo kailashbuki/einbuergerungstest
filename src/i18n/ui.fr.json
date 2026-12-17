@@ -23,7 +23,6 @@
   "dash.streak.today": "Entraînement fait aujourd’hui",
   "dash.streak.notToday": "Pas encore entraîné aujourd’hui",
   "dash.streak.best": "Record : {count} jours",
-  "dash.history.empty": "Pas encore d’examen blanc.",
   "dash.timeToReady.unknown": "Pas encore assez de données",
   "dash.next.start": "Commencer : {name}",
   "dash.next.startDetail": "{count} questions · environ {minutes} min",
@@ -444,7 +443,8 @@
   "legal.title": "Mentions légales et confidentialité",
   "legal.impressum": "Mentions légales",
   "legal.privacy": "Confidentialité",
-  "dash.support": "Si l’application vous a aidé à vous préparer, un don aide à la garder gratuite et sans publicité.",
-  "dash.support.title": "Soutenir",
-  "dash.support.donate": "Faire un don"
+  "support.thanks": "Si l’application vous a aidé à vous préparer, un don aide à la garder gratuite et sans publicité.",
+  "support.donate": "Soutenir le projet",
+  "dash.mocks.none": "Aucun pour l’instant",
+  "dash.mocks.best": "Meilleur : {correct} sur {total}"
 }

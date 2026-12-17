@@ -23,7 +23,6 @@
   "dash.streak.today": "Bugün çalıştın",
   "dash.streak.notToday": "Bugün çalışmadın",
   "dash.streak.best": "En iyi: {count} gün",
-  "dash.history.empty": "Henüz deneme sınavı yok.",
   "dash.timeToReady.unknown": "Henüz yeterli veri yok",
   "dash.next.start": "Başla: {name}",
   "dash.next.startDetail": "{count} soru · yaklaşık {minutes} dk",
@@ -432,7 +431,8 @@
   "legal.title": "Künye ve gizlilik",
   "legal.impressum": "Künye",
   "legal.privacy": "Gizlilik politikası",
-  "dash.support": "Uygulama hazırlığınıza yardımcı olduysa, bir bağış onu ücretsiz ve reklamsız tutmaya yardımcı olur.",
-  "dash.support.title": "Destek",
-  "dash.support.donate": "Bağış yap"
+  "support.thanks": "Uygulama hazırlığınıza yardımcı olduysa, bir bağış onu ücretsiz ve reklamsız tutmaya yardımcı olur.",
+  "support.donate": "Projeyi destekle",
+  "dash.mocks.none": "Henüz yok",
+  "dash.mocks.best": "En iyi: {total} üzerinden {correct}"
 }
