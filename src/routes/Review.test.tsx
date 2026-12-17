@@ -364,6 +364,7 @@ describe('Review — the thank-you after a passed mock', () => {
     await finish('latest', 25, NOW - 86_400_000);
     render(<TestApp mockId="latest" />);
     const thanks = screen.getByTestId('support-thanks');
+    expect(within(thanks).getByRole('link', { name: /Support this project/ })).toHaveClass('text-gold');
     expect(within(thanks).getByRole('link', { name: /^Support this project\s*\(PayPal\)$/ })).toHaveAttribute(
       'href',
       'https://paypal.me/kailashbuki',

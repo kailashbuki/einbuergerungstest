@@ -19,6 +19,7 @@ export default {
         correct: 'rgb(var(--color-correct) / <alpha-value>)',
         wrong: 'rgb(var(--color-wrong) / <alpha-value>)',
         caution: 'rgb(var(--color-caution) / <alpha-value>)',
+        gold: 'rgb(var(--color-gold) / <alpha-value>)',
         'ladder-mastered': 'rgb(var(--color-ladder-mastered) / <alpha-value>)',
         'ladder-right': 'rgb(var(--color-ladder-right) / <alpha-value>)',
         'ladder-missed': 'rgb(var(--color-ladder-missed) / <alpha-value>)',
