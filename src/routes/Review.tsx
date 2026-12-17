@@ -181,6 +181,7 @@ function SupportThanks() {
         rel="noopener noreferrer"
         className="mt-1 inline-flex min-h-touch items-center gap-1 text-[15px] font-medium text-accent"
       >
+        <span aria-hidden="true">❤️</span>
         {t('support.donate')}
         <span aria-hidden="true">↗</span>
         <span className="sr-only"> (PayPal)</span>
