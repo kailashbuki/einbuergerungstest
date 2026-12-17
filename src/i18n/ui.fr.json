@@ -419,9 +419,8 @@
   "dash.readiness.question": "Réussirais-tu aujourd’hui ?",
   "dash.mocks.title": "Examens blancs",
   "dash.mocks.scale": "Score sur {total}, seuil de réussite {mark}",
-  "about.analytics": "Les visites sont comptées de façon anonyme avec GoatCounter, sans cookies : l’écran consulté, le site d’où vous venez, le pays, le navigateur et la taille de l’écran. Vos réponses et votre progression ne sont jamais envoyées. Les navigateurs qui refusent le suivi ne sont pas comptés.",
-  "about.report": "Signaler un problème",
-  "about.report.hint": "Ouvre votre application e-mail avec un message au développeur. Ou écrivez à :",
-  "about.report.subject": "einbt.de : signalement d’un problème",
-  "about.report.prompt": "Décrivez le problème (ce que vous avez fait, ce qui s’est passé) :"
+  "about.analytics": "Statistiques d’utilisation : les visites sont comptabilisées de manière anonyme avec GoatCounter, sans cookies. Sont enregistrés la page consultée, le site de provenance, le pays, le navigateur et la taille de l’écran. Les réponses et la progression ne sont pas transmises. Les navigateurs ayant activé « Do Not Track » ou « Global Privacy Control » ne sont pas comptabilisés.",
+  "about.report": "Problèmes et remarques",
+  "about.report.subject": "einbt.de – Signalement d’un problème",
+  "about.report.prompt": "Description du problème (actions effectuées et résultat) :"
 }

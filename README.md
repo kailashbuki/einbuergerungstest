@@ -247,11 +247,11 @@ or Do Not Track. Settings → About says the same to users.
 
 ## Problem reports
 
-Settings → About has **Report a problem**: a `mailto:` link to the maintainer
+Settings → About lists the maintainer's address under **Problems and feedback**, as a `mailto:` link
 (`src/lib/problemReport.ts`) that opens the visitor's email app with the
 deploy's commit (`VITE_BUILD_ID`, set by `deploy.yml`), languages, Bundesland,
 screen size and browser filled in below their message. No server, no key; the
-address is shown too, for a browser with no email app.
+address itself is the link, so it can also be copied.
 
 ## Testing
 

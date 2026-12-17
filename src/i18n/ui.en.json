@@ -420,9 +420,8 @@
   "dash.readiness.question": "Would you pass today?",
   "dash.mocks.title": "Mock exams",
   "dash.mocks.scale": "Score out of {total}, pass mark {mark}",
-  "about.analytics": "Visits are counted anonymously with GoatCounter, without cookies: the screen viewed, the site you came from, country, browser and screen size. Your answers and progress are never sent. Browsers that ask not to be tracked are not counted.",
-  "about.report": "Report a problem",
-  "about.report.hint": "Opens your email app with a message to the developer. Or write to:",
-  "about.report.subject": "einbt.de: problem report",
-  "about.report.prompt": "Please describe the problem (what you did, what happened):"
+  "about.analytics": "Usage statistics: visits are counted anonymously with GoatCounter, without cookies. Recorded are the page viewed, the referring website, country, browser and screen size. Answers and learning progress are not transmitted. Browsers with “Do Not Track” or “Global Privacy Control” enabled are not counted.",
+  "about.report": "Problems and feedback",
+  "about.report.subject": "einbt.de – Problem report",
+  "about.report.prompt": "Description of the problem (steps taken and result):"
 }

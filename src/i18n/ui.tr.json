@@ -407,9 +407,8 @@
   "dash.readiness.question": "Bugün sınava girsen geçer miydin?",
   "dash.mocks.title": "Deneme sınavları",
   "dash.mocks.scale": "{total} üzerinden puan, geçme notu {mark}",
-  "about.analytics": "Ziyaretler GoatCounter ile çerez kullanılmadan anonim olarak sayılır: görüntülenen ekran, geldiğiniz site, ülke, tarayıcı ve ekran boyutu. Cevaplarınız ve ilerlemeniz asla gönderilmez. İzlenmemeyi isteyen tarayıcılar sayılmaz.",
-  "about.report": "Sorun bildir",
-  "about.report.hint": "E-posta uygulamanızı geliştiriciye bir mesajla açar. Ya da şu adrese yazın:",
-  "about.report.subject": "einbt.de: sorun bildirimi",
-  "about.report.prompt": "Lütfen sorunu açıklayın (ne yaptınız, ne oldu):"
+  "about.analytics": "Kullanım istatistikleri: Ziyaretler GoatCounter ile çerez kullanılmadan anonim olarak sayılır. Kaydedilen bilgiler: görüntülenen sayfa, yönlendiren web sitesi, ülke, tarayıcı ve ekran boyutu. Cevaplar ve öğrenme ilerlemesi aktarılmaz. “Do Not Track” veya “Global Privacy Control” etkin olan tarayıcılar sayılmaz.",
+  "about.report": "Sorunlar ve geri bildirim",
+  "about.report.subject": "einbt.de – Sorun bildirimi",
+  "about.report.prompt": "Sorunun açıklaması (yapılan işlemler ve sonuç):"
 }

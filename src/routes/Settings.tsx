@@ -161,8 +161,8 @@ function StateSection() {
 }
 
 /**
- * "Report a problem": a mailto link with the context that helps reproduce it.
- * The address is also shown, for a browser with no email app set up.
+ * Problems and feedback: the maintainer's address, as a mailto link that opens
+ * a pre-filled report with the context that helps reproduce a problem.
  */
 function ProblemReport() {
   const { t } = useT();
@@ -173,20 +173,16 @@ function ProblemReport() {
     reportContext({ uiLocale, translation, state }),
   );
   return (
-    <div className="mt-3 rounded-xl bg-surface-raised p-4">
+    <div className="mt-3 rounded-xl bg-surface-raised px-4 pt-3">
+      <p className="text-sm text-fg-muted">{t('about.report')}</p>
       <a
         href={href}
+        dir="ltr"
         data-testid="report-problem"
         className="flex min-h-touch items-center text-[15px] font-medium text-accent"
       >
-        {t('about.report')}
+        {REPORT_EMAIL}
       </a>
-      <p className="text-sm text-fg-muted">
-        {t('about.report.hint')}{' '}
-        <span dir="ltr" className="select-all text-fg" data-testid="report-email">
-          {REPORT_EMAIL}
-        </span>
-      </p>
     </div>
   );
 }

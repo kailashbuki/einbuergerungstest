@@ -222,19 +222,19 @@ describe('Settings', () => {
     expect(source).toHaveTextContent(/binding/i);
   });
 
-  it('offers a problem report by email, with the context filled in and the address visible', async () => {
+  it('offers the maintainer’s address for problems, as a link that pre-fills the report', async () => {
     renderSettings();
     const link = await screen.findByTestId('report-problem');
-    expect(link).toHaveTextContent('Report a problem');
+    expect(link).toHaveTextContent('kailash.buki@gmail.com');
+    expect(screen.getByText('Problems and feedback')).toBeInTheDocument();
     const href = link.getAttribute('href') ?? '';
     expect(href.startsWith('mailto:kailash.buki@gmail.com?')).toBe(true);
     const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
-    expect(params.get('subject')).toBe('einbt.de: problem report');
+    expect(params.get('subject')).toBe('einbt.de – Problem report');
     const body = params.get('body') ?? '';
-    expect(body.startsWith('Please describe the problem')).toBe(true);
+    expect(body.startsWith('Description of the problem')).toBe(true);
     expect(body).toMatch(/Version: dev/);
     expect(body).toMatch(/Language: en, translation: /);
-    expect(screen.getByTestId('report-email')).toHaveTextContent('kailash.buki@gmail.com');
   });
 
   it('puts every group under its own header, translations and the resets included', async () => {
