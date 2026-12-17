@@ -416,5 +416,7 @@
   "dash.activity.title": "Activité",
   "dash.streak.mockDays": "Examen blanc {count} de ces jours",
   "dash.streak.mockDays.one": "Examen blanc {count} de ces jours",
-  "dash.readiness.question": "Réussirais-tu aujourd’hui ?"
+  "dash.readiness.question": "Réussirais-tu aujourd’hui ?",
+  "dash.mocks.title": "Examens blancs",
+  "dash.mocks.scale": "Score sur {total}, seuil de réussite {mark}"
 }

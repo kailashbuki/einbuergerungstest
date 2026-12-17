@@ -416,5 +416,7 @@
   "dash.activity.title": "Aktivität",
   "dash.streak.mockDays": "Probeprüfung an {count} dieser Tage",
   "dash.streak.mockDays.one": "Probeprüfung an {count} dieser Tage",
-  "dash.readiness.question": "Würdest du heute bestehen?"
+  "dash.readiness.question": "Würdest du heute bestehen?",
+  "dash.mocks.title": "Prüfungssimulationen",
+  "dash.mocks.scale": "Punkte von {total}, bestanden ab {mark}"
 }

@@ -408,5 +408,7 @@
   "dash.verdict.toGo": "लगभग {count} सत्र बाकी",
   "dash.activity.title": "गतिविधि",
   "dash.streak.mockDays": "इनमें से {count} दिन मॉक एग्जाम",
-  "dash.readiness.question": "क्या आज पास हो जाएंगे?"
+  "dash.readiness.question": "क्या आज पास हो जाएंगे?",
+  "dash.mocks.title": "मॉक एग्जाम",
+  "dash.mocks.scale": "{total} में से अंक, पास होने के लिए {mark}"
 }

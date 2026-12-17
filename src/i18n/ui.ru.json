@@ -416,5 +416,7 @@
   "dash.streak.mockDays.one": "Экзамен в {count} из этих дней",
   "dash.streak.mockDays.few": "Экзамен в {count} из этих дней",
   "dash.streak.mockDays.many": "Экзамен в {count} из этих дней",
-  "dash.readiness.question": "Сдашь ли экзамен сегодня?"
+  "dash.readiness.question": "Сдашь ли экзамен сегодня?",
+  "dash.mocks.title": "Пробные экзамены",
+  "dash.mocks.scale": "Баллы из {total}, проходной балл {mark}"
 }

@@ -404,5 +404,7 @@
   "dash.verdict.toGo": "Yaklaşık {count} oturum kaldı",
   "dash.activity.title": "Etkinlik",
   "dash.streak.mockDays": "Bu günlerin {count} gününde deneme sınavı",
-  "dash.readiness.question": "Bugün sınava girsen geçer miydin?"
+  "dash.readiness.question": "Bugün sınava girsen geçer miydin?",
+  "dash.mocks.title": "Deneme sınavları",
+  "dash.mocks.scale": "{total} üzerinden puan, geçme notu {mark}"
 }

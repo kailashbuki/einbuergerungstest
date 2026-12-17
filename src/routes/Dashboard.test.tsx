@@ -502,6 +502,23 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByText('Bayern')).toBeInTheDocument();
   });
 
+  it('titles the mock chart and list, with the scale beside the title', async () => {
+    const { container } = renderDashboard();
+    const activity = screen.getByRole('region', { name: 'Activity' });
+    const mocks = within(activity).getByRole('region', { name: 'Mock exams' });
+    expect(within(mocks).getByRole('heading', { level: 3, name: 'Mock exams' })).toBeInTheDocument();
+    expect(within(mocks).getByTestId('mock-scale')).toHaveTextContent('Score out of 33, pass mark 17');
+    // The chart and the attempts sit under that title; the streak row does not.
+    await waitFor(() => expect(mocks.querySelector('.recharts-line-curve')).not.toBeNull());
+    expect(
+      within(mocks)
+        .getAllByRole('link')
+        .some((a) => a.getAttribute('href') === '/review/m3'),
+    ).toBe(true);
+    expect(within(mocks).queryByTestId('streak-row')).toBeNull();
+    expect(container.querySelector('[data-testid="streak-row"]')).not.toBeNull();
+  });
+
   it('lists the three most recent attempts and discloses the rest', () => {
     renderDashboard();
     const history = screen.getByRole('region', { name: 'Activity' });

@@ -188,7 +188,7 @@ function Activity({
   readonly streakDays: PracticeDays;
   readonly now: number;
 }) {
-  const { t, formatDate } = useT();
+  const { t, formatDate, formatNumber } = useT();
   const [showAll, setShowAll] = useState(false);
 
   const recent = useMemo(() => [...mocks].sort((a, b) => b.finishedAt - a.finishedAt), [mocks]);
@@ -215,9 +215,20 @@ function Activity({
         {recent.length === 0 ? (
           <p className="py-3 text-[15px] text-fg-muted">{t('dash.history.empty')}</p>
         ) : (
-          <>
+          <section aria-labelledby="dash-mocks">
+            {/* Titled like the readiness waffle, so the chart says what it plots. */}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 pt-3">
+              <h3 id="dash-mocks" className="text-[13px] font-medium leading-4 text-fg">
+                {t('dash.mocks.title')}
+              </h3>
+              {points.length >= MIN_POINTS_FOR_TREND ? (
+                <p className="text-[13px] leading-4 text-fg-muted" data-testid="mock-scale">
+                  {t('dash.mocks.scale', { total: formatNumber(OUT_OF), mark: formatNumber(PASS_MARK) })}
+                </p>
+              ) : null}
+            </div>
             {points.length >= MIN_POINTS_FOR_TREND ? (
-              <div className="pb-2 pt-3">
+              <div className="pb-2 pt-2">
                 <MockTrend points={points} />
               </div>
             ) : null}
@@ -237,7 +248,7 @@ function Activity({
                 </li>
               ) : null}
             </ul>
-          </>
+          </section>
         )}
       </div>
     </Group>
