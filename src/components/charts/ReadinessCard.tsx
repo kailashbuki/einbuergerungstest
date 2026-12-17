@@ -1,4 +1,6 @@
-// The dashboard's hero, in two columns of one height:
+// The dashboard's hero, in two columns of one height,
+// under the question it answers, "Would you pass today?", headed like the
+// page's other groups:
 //   - left, whether the user would pass, in a word or two (see `outlookFor`;
 //     the full sentence goes to assistive tech), the sessions to go while not
 //     ready, and the score behind the verdict in whole questions, inside a
@@ -104,105 +106,120 @@ export function ReadinessCard({ readiness, sessionsToReady, counts }: ReadinessC
       : t('dash.timeToReady.unknown');
 
   return (
-    <section aria-labelledby="dash-readiness" className="rounded-xl bg-surface-raised p-4">
-      {/* Two columns of one height: the verdict and the gauge on the left; the
+    // Named by the question and its answer together: "Would you pass today? Very likely to pass".
+    <section aria-labelledby="dash-readiness-question dash-readiness">
+      {/* The question the verdict answers, headed like every other group on the page. */}
+      <div className="flex min-h-[36px] items-end px-4 pb-1.5">
+        <h2 id="dash-readiness-question" className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">
+          {t('dash.readiness.question')}
+        </h2>
+      </div>
+      <div className="rounded-xl bg-surface-raised p-4">
+        {/* Two columns of one height: the verdict and the gauge on the left; the
           deck as squares on the right, sized to fill exactly that height. On a
           phone too narrow for both, the squares wrap under the gauge. */}
-      <div className="flex flex-wrap gap-x-3.5 gap-y-3">
-        {/* As wide as the gauge, or as the verdict's longest word if that is wider. */}
-        <div className="flex w-min min-w-[150px] shrink-0 flex-col" data-testid="readiness-left">
-          {/* "Would I pass?", in a word or two; the full sentence for assistive tech. */}
-          <h2 id="dash-readiness" data-outlook={outlook} className="text-[22px] font-bold leading-[26px] text-fg">
-            <span aria-hidden="true">{t(`dash.verdict.${outlook}`)}</span>
-            <span className="sr-only">{outlookText}</span>
-          </h2>
-          {toReadyText !== null ? (
-            <p className="text-[12px] leading-4 text-fg-muted" data-testid="readiness-to-ready">
-              {toReadyText}
-            </p>
-          ) : null}
-          {/* A half-circle meter from 0 to 33: the pass zone from the mark up tinted,
+        <div className="flex flex-wrap gap-x-3.5 gap-y-3">
+          {/* As wide as the gauge, or as the verdict's longest word if that is wider. */}
+          <div className="flex w-min min-w-[150px] shrink-0 flex-col" data-testid="readiness-left">
+            {/* "Would I pass?", in a word or two; the full sentence for assistive tech. */}
+            <h3 id="dash-readiness" data-outlook={outlook} className="text-[22px] font-bold leading-[26px] text-fg">
+              <span aria-hidden="true">{t(`dash.verdict.${outlook}`)}</span>
+              <span className="sr-only">{outlookText}</span>
+            </h3>
+            {toReadyText !== null ? (
+              <p className="text-[12px] leading-4 text-fg-muted" data-testid="readiness-to-ready">
+                {toReadyText}
+              </p>
+            ) : null}
+            {/* A half-circle meter from 0 to 33: the pass zone from the mark up tinted,
               filled to the expected score, a tick at the mark, the mark's label and the score inside.
               Decorative to assistive tech: the sentence at the end of the card says it all. */}
-          <div aria-hidden="true" className="h-1.5 shrink-0" />
-          <div
-            aria-hidden="true"
-            className="relative mx-auto mt-auto w-[150px] shrink-0"
-            style={{ height: G_H + G_END_LABELS }}
-            data-testid="readiness-gauge"
-          >
-            {/* Mirrored right-to-left, like every other progress shape in the app. */}
-            <svg viewBox={`0 0 ${G_W} ${G_H}`} width={G_W} height={G_H} focusable="false" className="rtl:-scale-x-100">
-              <path
-                d={gaugeArc(0, outOf, outOf)}
-                fill="none"
-                strokeWidth={G_STROKE}
-                strokeLinecap="round"
-                className="stroke-line"
-              />
-              <path
-                d={gaugeArc(passMark, outOf, outOf)}
-                fill="none"
-                strokeWidth={G_STROKE}
-                strokeLinecap="round"
-                className="stroke-correct/15"
-                data-testid="readiness-zone"
-              />
-              {whole > 0 ? (
+            <div aria-hidden="true" className="h-1.5 shrink-0" />
+            <div
+              aria-hidden="true"
+              className="relative mx-auto mt-auto w-[150px] shrink-0"
+              style={{ height: G_H + G_END_LABELS }}
+              data-testid="readiness-gauge"
+            >
+              {/* Mirrored right-to-left, like every other progress shape in the app. */}
+              <svg
+                viewBox={`0 0 ${G_W} ${G_H}`}
+                width={G_W}
+                height={G_H}
+                focusable="false"
+                className="rtl:-scale-x-100"
+              >
                 <path
-                  d={gaugeArc(0, whole, outOf)}
+                  d={gaugeArc(0, outOf, outOf)}
                   fill="none"
                   strokeWidth={G_STROKE}
                   strokeLinecap="round"
-                  className={ready ? 'stroke-correct' : 'stroke-accent'}
-                  data-testid="readiness-fill"
+                  className="stroke-line"
                 />
-              ) : null}
-              <line
-                {...gaugeTick(passMark, outOf)}
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                className="stroke-fg"
-                data-testid="readiness-tick"
-              />
-            </svg>
-            {/* Inside the arc, the mark's label under its tick, then the score and what it is out of. */}
-            <span
-              className="absolute inset-x-0 text-center"
-              style={{ top: gaugeLabelTop(passMark, outOf) }}
-              data-testid="readiness-inner"
-            >
+                <path
+                  d={gaugeArc(passMark, outOf, outOf)}
+                  fill="none"
+                  strokeWidth={G_STROKE}
+                  strokeLinecap="round"
+                  className="stroke-correct/15"
+                  data-testid="readiness-zone"
+                />
+                {whole > 0 ? (
+                  <path
+                    d={gaugeArc(0, whole, outOf)}
+                    fill="none"
+                    strokeWidth={G_STROKE}
+                    strokeLinecap="round"
+                    className={ready ? 'stroke-correct' : 'stroke-accent'}
+                    data-testid="readiness-fill"
+                  />
+                ) : null}
+                <line
+                  {...gaugeTick(passMark, outOf)}
+                  strokeWidth={2.5}
+                  strokeLinecap="round"
+                  className="stroke-fg"
+                  data-testid="readiness-tick"
+                />
+              </svg>
+              {/* Inside the arc, the mark's label under its tick, then the score and what it is out of. */}
               <span
-                className="block whitespace-nowrap text-[11px] font-semibold leading-[13px] text-fg"
-                data-testid="readiness-needed"
+                className="absolute inset-x-0 text-center"
+                style={{ top: gaugeLabelTop(passMark, outOf) }}
+                data-testid="readiness-inner"
               >
-                {neededText}
-              </span>
-              <span className="block leading-none" data-testid="readiness-expected">
-                <span className="mt-0.5 block text-[34px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
-                <span className="mt-0.5 block text-[11px] text-fg-muted">
-                  {t('dash.gauge.of', { total: formatNumber(outOf) })}
+                <span
+                  className="block whitespace-nowrap text-[11px] font-semibold leading-[13px] text-fg"
+                  data-testid="readiness-needed"
+                >
+                  {neededText}
+                </span>
+                <span className="block leading-none" data-testid="readiness-expected">
+                  <span className="mt-0.5 block text-[34px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
+                  <span className="mt-0.5 block text-[11px] text-fg-muted">
+                    {t('dash.gauge.of', { total: formatNumber(outOf) })}
+                  </span>
                 </span>
               </span>
-            </span>
-            <span
-              className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
-              style={{ insetInlineStart: G_CX - G_R - 10 }}
-            >
-              {formatNumber(0)}
-            </span>
-            <span
-              className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
-              style={{ insetInlineEnd: G_W - G_CX - G_R - 10 }}
-            >
-              {formatNumber(outOf)}
-            </span>
+              <span
+                className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
+                style={{ insetInlineStart: G_CX - G_R - 10 }}
+              >
+                {formatNumber(0)}
+              </span>
+              <span
+                className="absolute bottom-0 w-5 text-center text-[10.5px] leading-3 tabular-nums text-fg-muted"
+                style={{ insetInlineEnd: G_W - G_CX - G_R - 10 }}
+              >
+                {formatNumber(outOf)}
+              </span>
+            </div>
           </div>
+          <MasteryWaffle counts={counts} />
         </div>
-        <MasteryWaffle counts={counts} />
-      </div>
 
-      <p className="sr-only">{t('a11y.chartDescription', { description: `${outlookText}. ${expectedText}.` })}</p>
+        <p className="sr-only">{t('a11y.chartDescription', { description: `${outlookText}. ${expectedText}.` })}</p>
+      </div>
     </section>
   );
 }

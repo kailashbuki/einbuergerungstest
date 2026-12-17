@@ -415,5 +415,6 @@
   "dash.verdict.toGo.one": "Noch etwa {count} Runde",
   "dash.activity.title": "Aktivität",
   "dash.streak.mockDays": "Probeprüfung an {count} dieser Tage",
-  "dash.streak.mockDays.one": "Probeprüfung an {count} dieser Tage"
+  "dash.streak.mockDays.one": "Probeprüfung an {count} dieser Tage",
+  "dash.readiness.question": "Würdest du heute bestehen?"
 }

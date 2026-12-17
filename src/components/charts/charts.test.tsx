@@ -147,7 +147,8 @@ describe('ReadinessCard', () => {
 
   it('shows the verdict short, and gives assistive tech the whole sentence', () => {
     renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, sessionsToReady: null });
-    const h2 = screen.getByRole('heading', { level: 2 });
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/^Would you pass today\?$/);
+    const h2 = screen.getByRole('heading', { level: 3, name: 'Very likely to pass' });
     expect(h2.querySelector('[aria-hidden="true"]')).toHaveTextContent(/^Very likely$/);
     expect(h2.querySelector('.sr-only')).toHaveTextContent(/^Very likely to pass$/);
   });
@@ -160,7 +161,7 @@ describe('ReadinessCard', () => {
 
   it('says nothing more than the heading once ready: no "You are ready now", no sessions line', () => {
     renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, sessionsToReady: null });
-    expect(screen.getByRole('heading', { level: 2 })).toHaveAccessibleName('Very likely to pass');
+    expect(screen.getByRole('region', { name: 'Would you pass today? Very likely to pass' })).toBeInTheDocument();
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
     expect(screen.queryByText(/ready now/)).toBeNull();
   });

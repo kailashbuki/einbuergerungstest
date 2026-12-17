@@ -415,5 +415,6 @@
   "dash.verdict.toGo.one": "Encore environ {count} session",
   "dash.activity.title": "Activité",
   "dash.streak.mockDays": "Examen blanc {count} de ces jours",
-  "dash.streak.mockDays.one": "Examen blanc {count} de ces jours"
+  "dash.streak.mockDays.one": "Examen blanc {count} de ces jours",
+  "dash.readiness.question": "Réussirais-tu aujourd’hui ?"
 }

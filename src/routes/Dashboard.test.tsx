@@ -326,8 +326,10 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(verdict()).toHaveAttribute('data-outlook', 'unlikely');
     expect(verdict()).toHaveAccessibleName('Unlikely to pass');
-    expect(verdict().tagName).toBe('H2');
-    expect(readinessCard()).toHaveAccessibleName('Unlikely to pass');
+    expect(verdict().tagName).toBe('H3');
+    // The card is headed by the question; the verdict answers it.
+    expect(readinessCard()).toHaveAccessibleName('Would you pass today? Unlikely to pass');
+    expect(within(readinessCard()).getByRole('heading', { level: 2 })).toHaveTextContent('Would you pass today?');
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent(/^Einbürgerungstest$/);
     const sub = h1.nextElementSibling!;

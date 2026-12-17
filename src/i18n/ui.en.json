@@ -416,5 +416,6 @@
   "dash.verdict.toGo.one": "About {count} session to go",
   "dash.activity.title": "Activity",
   "dash.streak.mockDays": "Mock exam on {count} of these days",
-  "dash.streak.mockDays.one": "Mock exam on {count} of these days"
+  "dash.streak.mockDays.one": "Mock exam on {count} of these days",
+  "dash.readiness.question": "Would you pass today?"
 }

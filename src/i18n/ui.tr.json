@@ -403,5 +403,6 @@
   "dash.verdict.notYet": "Henüz değil",
   "dash.verdict.toGo": "Yaklaşık {count} oturum kaldı",
   "dash.activity.title": "Etkinlik",
-  "dash.streak.mockDays": "Bu günlerin {count} gününde deneme sınavı"
+  "dash.streak.mockDays": "Bu günlerin {count} gününde deneme sınavı",
+  "dash.readiness.question": "Bugün sınava girsen geçer miydin?"
 }

@@ -433,5 +433,6 @@
   "dash.streak.mockDays.one": "امتحان تجريبي في يوم واحد من هذه الأيام",
   "dash.streak.mockDays.two": "امتحان تجريبي في يومين من هذه الأيام",
   "dash.streak.mockDays.few": "امتحان تجريبي في {count} من هذه الأيام",
-  "dash.streak.mockDays.many": "امتحان تجريبي في {count} من هذه الأيام"
+  "dash.streak.mockDays.many": "امتحان تجريبي في {count} من هذه الأيام",
+  "dash.readiness.question": "هل ستنجح لو كان الامتحان اليوم؟"
 }
