@@ -1,7 +1,6 @@
 // Barrel for the dashboard's visualisation components.
 
-export { MasteryOverview } from './MasteryOverview';
-export type { MasteryOverviewProps } from './MasteryOverview';
+export { MasteryMix } from './MasteryMix';
 
 export { ReadinessCard } from './ReadinessCard';
 export type { ReadinessCardProps } from './ReadinessCard';

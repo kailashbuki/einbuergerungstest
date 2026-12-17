@@ -6,6 +6,9 @@
 //      how many questions have been seen and, while not ready, how many
 //      sessions to go. Once ready the heading
 //      already says so, and "You are ready now" would only repeat it;
+// Beside the gauge, the whole deck on the question ladder (see `MasteryMix`):
+// where the questions stand, next to what that adds up to.
+//
 // No last mock here: the mock history further down lists it first, and a
 // failed mock beside "Very likely to pass" only read as a contradiction.
 //
@@ -17,6 +20,8 @@
 // returns a blind-guess score, and that must never be shown as a prediction.
 
 import { useT } from '@/i18n/useT';
+import type { MasteryCounts } from '@/lib/mastery';
+import { MasteryMix } from './MasteryMix';
 import { isPredictedToPass, outlookFor, type Readiness } from '@/lib/readiness';
 
 /**
@@ -30,12 +35,12 @@ export function wholeScore(score: number, passMark: number): number {
 }
 
 // The gauge's geometry, in SVG units (one per CSS pixel).
-const G_W = 220;
-const G_H = 134;
-const G_R = 84;
-const G_STROKE = 14;
+const G_W = 150;
+const G_H = 92;
+const G_R = 58;
+const G_STROKE = 11;
 const G_CX = G_W / 2;
-const G_CY = 112;
+const G_CY = 82;
 
 /** The point on the gauge's arc for `value` of `outOf`: 0 at the left end, `outOf` at the right. */
 export function gaugePoint(value: number, outOf: number, radius = G_R): { x: number; y: number } {
@@ -69,9 +74,11 @@ export interface ReadinessCardProps {
   /** Questions answered at least once, of `deckSize`. */
   readonly seen: number;
   readonly deckSize: number;
+  /** The whole deck on the question ladder, shown beside the gauge. */
+  readonly counts: MasteryCounts;
 }
 
-export function ReadinessCard({ readiness, sessionsToReady, seen, deckSize }: ReadinessCardProps) {
+export function ReadinessCard({ readiness, sessionsToReady, seen, deckSize, counts }: ReadinessCardProps) {
   const { t, formatNumber } = useT();
   const { score, outOf, passMark, passChance } = readiness;
   // The same "ready" as the heading and the sessions-to-ready line.
@@ -102,67 +109,72 @@ export function ReadinessCard({ readiness, sessionsToReady, seen, deckSize }: Re
       {/* A half-circle meter from 0 to 33: the pass zone from the mark up tinted,
           filled to the expected score, a tick at the mark, the score inside.
           Decorative to assistive tech: the sentence at the end of the card says it all. */}
-      <div aria-hidden="true" className="relative mx-auto mt-1 h-[150px] w-[220px]" data-testid="readiness-gauge">
-        {/* Mirrored right-to-left, like every other progress shape in the app. */}
-        <svg viewBox={`0 0 ${G_W} ${G_H}`} width={G_W} height={G_H} focusable="false" className="rtl:-scale-x-100">
-          <path
-            d={gaugeArc(0, outOf, outOf)}
-            fill="none"
-            strokeWidth={G_STROKE}
-            strokeLinecap="round"
-            className="stroke-line"
-          />
-          <path
-            d={gaugeArc(passMark, outOf, outOf)}
-            fill="none"
-            strokeWidth={G_STROKE}
-            strokeLinecap="round"
-            className="stroke-correct/15"
-            data-testid="readiness-zone"
-          />
-          {whole > 0 ? (
+      {/* The gauge and the question mix side by side; on a phone too narrow for both,
+          the mix wraps under the gauge rather than squeezing its legend. */}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <div aria-hidden="true" className="relative h-[106px] w-[150px] shrink-0" data-testid="readiness-gauge">
+          {/* Mirrored right-to-left, like every other progress shape in the app. */}
+          <svg viewBox={`0 0 ${G_W} ${G_H}`} width={G_W} height={G_H} focusable="false" className="rtl:-scale-x-100">
             <path
-              d={gaugeArc(0, whole, outOf)}
+              d={gaugeArc(0, outOf, outOf)}
               fill="none"
               strokeWidth={G_STROKE}
               strokeLinecap="round"
-              className={ready ? 'stroke-correct' : 'stroke-accent'}
-              data-testid="readiness-fill"
+              className="stroke-line"
             />
-          ) : null}
-          <line
-            {...gaugeTick(passMark, outOf)}
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            className="stroke-fg"
-            data-testid="readiness-tick"
-          />
-        </svg>
-        <span
-          className="absolute whitespace-nowrap text-[12px] font-semibold leading-4 text-fg"
-          style={{ insetInlineStart: gaugeLabelX(passMark, outOf), top: 0 }}
-          data-testid="readiness-needed"
-        >
-          {neededText}
-        </span>
-        <span className="absolute inset-x-0 top-[78px] text-center leading-none" data-testid="readiness-expected">
-          <span className="block text-[40px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
-          <span className="mt-1 block text-[13px] text-fg-muted">
-            {t('dash.gauge.of', { total: formatNumber(outOf) })}
+            <path
+              d={gaugeArc(passMark, outOf, outOf)}
+              fill="none"
+              strokeWidth={G_STROKE}
+              strokeLinecap="round"
+              className="stroke-correct/15"
+              data-testid="readiness-zone"
+            />
+            {whole > 0 ? (
+              <path
+                d={gaugeArc(0, whole, outOf)}
+                fill="none"
+                strokeWidth={G_STROKE}
+                strokeLinecap="round"
+                className={ready ? 'stroke-correct' : 'stroke-accent'}
+                data-testid="readiness-fill"
+              />
+            ) : null}
+            <line
+              {...gaugeTick(passMark, outOf)}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              className="stroke-fg"
+              data-testid="readiness-tick"
+            />
+          </svg>
+          <span
+            className="absolute whitespace-nowrap text-[11px] font-semibold leading-4 text-fg"
+            style={{ insetInlineStart: gaugeLabelX(passMark, outOf), top: 0 }}
+            data-testid="readiness-needed"
+          >
+            {neededText}
           </span>
-        </span>
-        <span
-          className="absolute bottom-0 text-[12px] tabular-nums text-fg-muted"
-          style={{ insetInlineStart: G_CX - G_R - 4 }}
-        >
-          {formatNumber(0)}
-        </span>
-        <span
-          className="absolute bottom-0 text-[12px] tabular-nums text-fg-muted"
-          style={{ insetInlineEnd: G_W - G_CX - G_R - 8 }}
-        >
-          {formatNumber(outOf)}
-        </span>
+          <span className="absolute inset-x-0 top-[52px] text-center leading-none" data-testid="readiness-expected">
+            <span className="block text-[30px] font-bold tabular-nums text-fg">{formatNumber(whole)}</span>
+            <span className="mt-0.5 block text-[11px] text-fg-muted">
+              {t('dash.gauge.of', { total: formatNumber(outOf) })}
+            </span>
+          </span>
+          <span
+            className="absolute bottom-0 text-[10.5px] tabular-nums text-fg-muted"
+            style={{ insetInlineStart: G_CX - G_R - 4 }}
+          >
+            {formatNumber(0)}
+          </span>
+          <span
+            className="absolute bottom-0 text-[10.5px] tabular-nums text-fg-muted"
+            style={{ insetInlineEnd: G_W - G_CX - G_R - 8 }}
+          >
+            {formatNumber(outOf)}
+          </span>
+        </div>
+        <MasteryMix counts={counts} />
       </div>
 
       <p className="mt-2.5 text-[13px] text-fg-muted" data-testid="readiness-seen">

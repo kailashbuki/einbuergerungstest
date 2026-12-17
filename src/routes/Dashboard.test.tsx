@@ -212,6 +212,8 @@ describe('Dashboard with zero progress', () => {
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent(/^Einbürgerungstest$/);
     expect(within(h1).getByTestId('brand')).toHaveAttribute('lang', 'de');
+    // Shrinks on a narrow phone rather than running under the Settings gear.
+    expect(within(h1).getByTestId('brand').className).toMatch(/text-\[min\(34px,/);
   });
 
   it('shows one welcome instead of a wall of zeros or a fake 8.25 / 33', () => {
@@ -457,7 +459,7 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.queryByText(/more exam points if mastered/)).toBeNull();
   });
 
-  it('counts the whole deck on one row per ladder step, and links the two worth working on', () => {
+  it('counts the whole deck inside the readiness card, one legend row per ladder step, linking to Learn', () => {
     // Seeded: 40 federal + 10 Bundesland mastered, 10 missed. Two state
     // questions are dropped so no count coincides with another.
     const withoutTwo = { ...progress };
@@ -470,9 +472,10 @@ describe('Dashboard with seeded progress', () => {
     expect(row('familiar')).toMatch(/^Right once.*0$/);
     expect(row('learning')).toMatch(/^Missed.*10$/);
     expect(row('new')).toMatch(/^Not tried.*252$/);
-    expect(within(mastery).getByRole('link', { name: /^Missed/ })).toHaveAttribute('href', '/worlds#missed');
-    expect(within(mastery).getByRole('link', { name: /^Not tried/ })).toHaveAttribute('href', '/worlds#new');
-    expect(within(mastery).getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/worlds');
+    // Beside the gauge, in the same card; no separate section further down.
+    expect(readinessCard()).toContainElement(mastery);
+    expect(within(mastery).getByRole('link', { name: 'Your 310 questions' })).toHaveAttribute('href', '/worlds');
+    expect(screen.getAllByRole('region', { name: 'Your 310 questions' })).toHaveLength(1);
     // Seen = answered at least once: 50 federal + 8 Bundesland.
     expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^58 of 310 seen/);
   });

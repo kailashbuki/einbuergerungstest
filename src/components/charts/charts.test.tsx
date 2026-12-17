@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   LadderBar,
   LadderFigures,
-  MasteryOverview,
+  MasteryMix,
   ReadinessCard,
   StreakStrip,
   bestStreak,
@@ -56,6 +56,7 @@ describe('ReadinessCard', () => {
 
         seen={60}
         deckSize={310}
+        counts={{ mastered: 20, familiar: 20, learning: 10, new: 260 }}
         {...over}
       />,
     );
@@ -63,7 +64,7 @@ describe('ReadinessCard', () => {
 
   it('shows no percentage: the chance is only words in the heading', () => {
     renderCard({ readiness: { ...borderline, passChance: 0.8361 } });
-    expect(screen.getByRole('region').textContent).not.toMatch(/%|84/);
+    expect(screen.getByRole('region', { name: /pass|ready|either way/i }).textContent).not.toMatch(/%|84/);
   });
 
   it('gives the score in whole questions inside the gauge, never rounded up onto the pass mark', () => {
@@ -124,7 +125,7 @@ describe('ReadinessCard', () => {
   it('has no last-mock row: the mock history further down lists it', () => {
     renderCard();
     expect(screen.queryByTestId('readiness-last-mock')).toBeNull();
-    expect(screen.getByRole('region').textContent).not.toMatch(/Last mock/);
+    expect(screen.getByRole('region', { name: /pass|ready|either way/i }).textContent).not.toMatch(/Last mock/);
   });
 
   it('says nothing more than the heading once ready: no "You are ready now", no sessions line', () => {
@@ -155,13 +156,13 @@ describe('ReadinessCard', () => {
 
 /* ───────────────────────────── MasteryOverview ───────────────────────────── */
 
-describe('MasteryOverview', () => {
+describe('MasteryMix', () => {
   const counts = { mastered: 93, familiar: 62, learning: 65, new: 90 };
   const rows = (container: HTMLElement) =>
     [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.dataset['step']);
 
   it('lists the four steps, strongest first, each with its count', () => {
-    const { container } = renderChart(<MasteryOverview counts={counts} />);
+    const { container } = renderChart(<MasteryMix counts={counts} />);
     expect(rows(container)).toEqual(['mastered', 'familiar', 'learning', 'new']);
     const text = [...container.querySelectorAll<HTMLElement>('li[data-step]')].map((li) => li.textContent);
     expect(text[0]).toMatch(/^Mastered.*93$/);
@@ -170,35 +171,29 @@ describe('MasteryOverview', () => {
     expect(text[3]).toMatch(/^Not tried.*90$/);
   });
 
-  it('links Missed and Not tried to their Learn tabs, and nothing else', () => {
-    renderChart(<MasteryOverview counts={counts} />);
+  it('heads the mix with the deck size, linking to Learn, and links nothing else', () => {
+    renderChart(<MasteryMix counts={counts} />);
     const links = screen.getAllByRole('link');
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/worlds#missed', '/worlds#new']);
-    expect(links[0]).toHaveAccessibleName(/^Missed/);
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', '/worlds');
+    expect(links[0]).toHaveAccessibleName('Your 310 questions');
+    expect(screen.getByRole('region', { name: 'Your 310 questions' })).toBeInTheDocument();
   });
 
-  it('does not link a step with nothing in it', () => {
-    renderChart(<MasteryOverview counts={{ mastered: 10, familiar: 0, learning: 0, new: 0 }} />);
-    expect(screen.queryAllByRole('link')).toHaveLength(0);
-  });
-
-  it('sizes each bar by the step’s share of the whole deck', () => {
-    renderChart(<MasteryOverview counts={counts} />);
-    const pct = (step: string) => parseFloat(screen.getByTestId(`share-${step}`).style.inlineSize);
+  it('draws one stacked bar, each segment its share of the deck; not tried is the empty track', () => {
+    const { container } = renderChart(<MasteryMix counts={counts} />);
+    const bar = screen.getByTestId('mastery-bar');
+    const pct = (step: string) => parseFloat(bar.querySelector<HTMLElement>(`[data-step="${step}"]`)!.style.inlineSize);
     expect(pct('mastered')).toBeCloseTo(30, 1);
     expect(pct('familiar')).toBeCloseTo(20, 1);
     expect(pct('learning')).toBeCloseTo(21, 1);
-    expect(pct('new')).toBeCloseTo(29, 1);
-  });
-
-  it('draws no bar for an empty step', () => {
-    renderChart(<MasteryOverview counts={{ mastered: 0, familiar: 0, learning: 0, new: 10 }} />);
-    expect(screen.queryByTestId('share-mastered')).toBeNull();
-    expect(screen.getByTestId('share-new')).toBeInTheDocument();
+    expect(bar.querySelector('[data-step="new"]')).toBeNull();
+    // The swatches use the bar's own fills.
+    expect(container.querySelector('li[data-step="learning"] span')?.className).toContain('ladder-missed');
   });
 
   it('says what each step means for a screen reader', () => {
-    renderChart(<MasteryOverview counts={counts} />);
+    renderChart(<MasteryMix counts={counts} />);
     expect(screen.getByText(/Right twice in a row without hints/)).toHaveClass('sr-only');
     expect(screen.getByText(/Never answered/)).toHaveClass('sr-only');
   });

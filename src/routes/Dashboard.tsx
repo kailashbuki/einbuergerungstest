@@ -21,7 +21,7 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { MockPoint } from '@/components/charts/MockTrendChart';
-import { MasteryOverview, ReadinessCard, StreakStrip, practisedDays } from '@/components/charts';
+import { ReadinessCard, StreakStrip, practisedDays } from '@/components/charts';
 import { worldOfLevel } from '@/lib/curriculum';
 import { MockAttemptRow } from '@/components/MockAttemptRow';
 import { ActionButton, minutesFor, reviewActionProps } from '@/components/PrimaryAction';
@@ -81,7 +81,9 @@ function DashTitle({ subtitle }: { readonly subtitle?: ReactNode }) {
   return (
     <PageTitle
       title={
-        <span lang="de" dir="ltr" data-testid="brand">
+        // One long German word that cannot wrap: on a narrow phone it shrinks to
+        // fit beside the Settings gear instead of running under it.
+        <span lang="de" dir="ltr" data-testid="brand" className="text-[min(34px,calc((100vw-80px)/9.4))]">
           {t('app.name')}
         </span>
       }
@@ -305,7 +307,7 @@ export interface DashboardProps {
 }
 
 export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
-  const { t, formatNumber } = useT();
+  const { t } = useT();
   const hydrated = useHydrated();
   const state = useActiveState();
   const progress = useProgress();
@@ -389,17 +391,10 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
         sessionsToReady={derived.sessionsToReady}
         seen={derived.answered}
         deckSize={deck.length}
+        counts={counts}
       />
 
       <ActionButton {...actionProps} />
-
-      <Group
-        id="dash-mastery"
-        title={t('dash.mastery.title', { total: formatNumber(deck.length) })}
-        aside={<QuietLink to="/worlds">{t('nav.worlds')}</QuietLink>}
-      >
-        <MasteryOverview counts={counts} />
-      </Group>
 
       <StreakStrip practiceDays={streakDays} today={now} />
 
