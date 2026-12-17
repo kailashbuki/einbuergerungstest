@@ -46,6 +46,17 @@ describe('ConfirmDialog', () => {
     expect(dialog).toHaveAccessibleDescription('End this session? Your answers so far are saved.');
   });
 
+  it('is wide enough for two one-line buttons, and stacks them rather than wrap a label', () => {
+    const { dialog } = openDialog();
+    expect(dialog).toHaveClass('max-w-md');
+    expect(dialog.parentElement).toHaveClass('p-4');
+    const actions = screen.getByTestId('confirm-actions');
+    expect(actions).toHaveClass('flex', 'flex-wrap');
+    for (const button of actions.querySelectorAll('button')) {
+      expect(button).toHaveClass('whitespace-nowrap', '!min-w-fit', 'flex-1');
+    }
+  });
+
   it('focuses the safe choice, and gives focus back on close', () => {
     const { opener } = openDialog();
     expect(screen.getByRole('button', { name: 'Keep going' })).toHaveFocus();

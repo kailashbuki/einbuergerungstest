@@ -86,7 +86,7 @@ export function ConfirmDialog({
       ref={backdropRef}
       role="presentation"
       // A fixed dark scrim in both themes: `bg-fg/30` turned light in dark mode.
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
       // A tap on the backdrop is "never mind", like Escape.
       onClick={(event) => {
         if (event.target === event.currentTarget) onCancel();
@@ -101,7 +101,7 @@ export function ConfirmDialog({
         aria-describedby={message !== undefined ? messageId : undefined}
         data-testid={testId}
         onKeyDown={onKeyDown}
-        className="w-full max-w-sm rounded-2xl bg-surface-raised p-5 text-center shadow-[0_20px_50px_rgb(0_0_0/0.25)] ring-1 ring-line dark:ring-white/10"
+        className="w-full max-w-md rounded-2xl bg-surface-raised p-5 text-center shadow-[0_20px_50px_rgb(0_0_0/0.25)] ring-1 ring-line dark:ring-white/10"
       >
         {title !== undefined ? (
           <p id={titleId} className="text-[17px] font-semibold text-fg">
@@ -113,13 +113,15 @@ export function ConfirmDialog({
             {message}
           </p>
         ) : null}
-        <div className="mt-5 grid grid-cols-2 gap-2">
-          <Button ref={cancelRef} variant="secondary" className="w-full" onClick={onCancel}>
+        {/* Side by side while both labels fit on one line each; otherwise they stack,
+            full width, rather than wrap inside two tall buttons. */}
+        <div className="mt-5 flex flex-wrap gap-2" data-testid="confirm-actions">
+          <Button ref={cancelRef} variant="secondary" className="!min-w-fit flex-1 whitespace-nowrap" onClick={onCancel}>
             {cancelLabel}
           </Button>
           <Button
             variant={tone === 'danger' ? 'secondary' : 'primary'}
-            className={`w-full ${tone === 'danger' ? 'font-semibold !text-wrong' : ''}`}
+            className={`!min-w-fit flex-1 whitespace-nowrap ${tone === 'danger' ? 'font-semibold !text-wrong' : ''}`}
             onClick={onConfirm}
           >
             {confirmLabel}
