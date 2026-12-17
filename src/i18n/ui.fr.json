@@ -427,5 +427,8 @@
   "q.report.subject": "einbt.de – Question {id}",
   "q.report.prompt": "Quel est le problème de cette question (réponse, formulation ou traduction) ?",
   "err.report.subject": "einbt.de – Signalement d’erreur",
-  "err.report.prompt": "Description de l’action en cours lorsque l’erreur est apparue :"
+  "err.report.prompt": "Description de l’action en cours lorsque l’erreur est apparue :",
+  "report.fallback": "Rien ne s’est ouvert ? Ouvrir dans",
+  "report.copy": "Copier le message",
+  "report.copied": "Copié"
 }

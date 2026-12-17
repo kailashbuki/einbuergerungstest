@@ -419,5 +419,8 @@
   "q.report.subject": "einbt.de – प्रश्न {id}",
   "q.report.prompt": "इस प्रश्न में क्या गलत है (उत्तर, शब्दांकन या अनुवाद)?",
   "err.report.subject": "einbt.de – त्रुटि की रिपोर्ट",
-  "err.report.prompt": "त्रुटि आने के समय क्या किया जा रहा था, उसका विवरण:"
+  "err.report.prompt": "त्रुटि आने के समय क्या किया जा रहा था, उसका विवरण:",
+  "report.fallback": "कुछ नहीं खुला? इसमें खोलें:",
+  "report.copy": "संदेश कॉपी करें",
+  "report.copied": "कॉपी हो गया"
 }

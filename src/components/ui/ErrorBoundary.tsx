@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { EN_MESSAGES } from '@/i18n/index';
 import { Button, buttonClassName } from './Button';
 import { reportContext, reportMailto } from '@/lib/problemReport';
+import { ReportAction, type ReportLabels } from '@/components/ReportAction';
 
 export interface ErrorBoundaryProps {
   readonly children: ReactNode;
@@ -44,6 +45,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         onReload={this.handleReload}
         report={{
           label: EN_MESSAGES['about.report'] ?? '',
+          labels: {
+            fallback: EN_MESSAGES['report.fallback'] ?? '',
+            copy: EN_MESSAGES['report.copy'] ?? '',
+            copied: EN_MESSAGES['report.copied'] ?? '',
+          },
           href: errorReportHref(
             EN_MESSAGES['err.report.subject'] ?? '',
             EN_MESSAGES['err.report.prompt'] ?? '',
@@ -62,7 +68,7 @@ export interface CrashScreenProps {
   readonly reloadLabel: string;
   readonly onReload: () => void;
   /** A "Send feedback" link with the error filled in. */
-  readonly report?: { readonly label: string; readonly href: string };
+  readonly report?: { readonly label: string; readonly href: string; readonly labels: ReportLabels };
 }
 
 /**
@@ -93,13 +99,14 @@ export function CrashScreen({ title, message, reloadLabel, onReload, report }: C
       <p className="text-fg-muted">{message}</p>
       <Button onClick={onReload}>{reloadLabel}</Button>
       {report !== undefined ? (
-        <a
+        <ReportAction
           href={report.href}
-          data-testid="report-error"
+          labels={report.labels}
+          testId="report-error"
           className={buttonClassName('ghost', undefined, { tone: 'accent' })}
         >
           {report.label}
-        </a>
+        </ReportAction>
       ) : null}
     </div>
   );

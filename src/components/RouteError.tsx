@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useRouteError } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
 import { CrashScreen, errorReportHref } from './ui/ErrorBoundary';
+import { useReportLabels } from './ReportAction';
 
 /** sessionStorage key holding when we last reloaded to recover a missing chunk. */
 export const CHUNK_RELOAD_KEY = 'ebt.chunkReloadAt';
@@ -63,6 +64,7 @@ function safeSessionStorage(): Storage | null {
 export function RouteError(): ReactNode {
   const error = useRouteError();
   const { t, uiLocale } = useT();
+  const labels = useReportLabels();
   const chunk = isChunkLoadError(error);
 
   useEffect(() => {
@@ -78,6 +80,7 @@ export function RouteError(): ReactNode {
       onReload={() => window.location.reload()}
       report={{
         label: t('about.report'),
+        labels,
         href: errorReportHref(t('err.report.subject'), t('err.report.prompt'), error, uiLocale),
       }}
     />

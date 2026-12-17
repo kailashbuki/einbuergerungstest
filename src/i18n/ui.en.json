@@ -428,5 +428,8 @@
   "q.report.subject": "einbt.de – Question {id}",
   "q.report.prompt": "What is wrong with this question (answer, wording or translation)?",
   "err.report.subject": "einbt.de – Error report",
-  "err.report.prompt": "Description of what was being done when the error appeared:"
+  "err.report.prompt": "Description of what was being done when the error appeared:",
+  "report.fallback": "Nothing opened? Open in",
+  "report.copy": "Copy message",
+  "report.copied": "Copied"
 }

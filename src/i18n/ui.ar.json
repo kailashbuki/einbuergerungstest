@@ -445,5 +445,8 @@
   "q.report.subject": "einbt.de – السؤال {id}",
   "q.report.prompt": "ما الخطأ في هذا السؤال (الإجابة أو الصياغة أو الترجمة)؟",
   "err.report.subject": "einbt.de – بلاغ عن خطأ",
-  "err.report.prompt": "وصف ما كان يجري عند ظهور الخطأ:"
+  "err.report.prompt": "وصف ما كان يجري عند ظهور الخطأ:",
+  "report.fallback": "لم يُفتح شيء؟ افتح في",
+  "report.copy": "نسخ الرسالة",
+  "report.copied": "تم النسخ"
 }

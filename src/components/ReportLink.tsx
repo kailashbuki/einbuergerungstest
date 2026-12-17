@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
 import { useSettings } from '@/store';
 import { reportContext, reportMailto } from '@/lib/problemReport';
+import { ReportAction, useReportLabels } from '@/components/ReportAction';
 import type { Question } from '@/types';
 
 /**
@@ -11,6 +12,7 @@ import type { Question } from '@/types';
  */
 export function ReportQuestionLink({ question }: { readonly question: Question }): ReactNode {
   const { t } = useT();
+  const labels = useReportLabels();
   const { uiLocale, translation, state } = useSettings();
   const href = reportMailto(
     t('q.report.subject', { id: question.id }),
@@ -19,12 +21,14 @@ export function ReportQuestionLink({ question }: { readonly question: Question }
     [`Question: ${question.id}`, `“${question.question}”`],
   );
   return (
-    <a
+    <ReportAction
       href={href}
-      data-testid="report-question"
+      labels={labels}
+      align="end"
+      testId="report-question"
       className="inline-flex min-h-touch items-center text-[13px] text-fg-muted underline underline-offset-2"
     >
       {t('q.report')}
-    </a>
+    </ReportAction>
   );
 }

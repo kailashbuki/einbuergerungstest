@@ -415,5 +415,8 @@
   "q.report.subject": "einbt.de – Soru {id}",
   "q.report.prompt": "Bu soruda ne yanlış (cevap, ifade veya çeviri)?",
   "err.report.subject": "einbt.de – Hata bildirimi",
-  "err.report.prompt": "Hata ortaya çıktığında yapılan işlemin açıklaması:"
+  "err.report.prompt": "Hata ortaya çıktığında yapılan işlemin açıklaması:",
+  "report.fallback": "Hiçbir şey açılmadı mı? Şurada aç:",
+  "report.copy": "Mesajı kopyala",
+  "report.copied": "Kopyalandı"
 }

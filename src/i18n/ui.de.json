@@ -427,5 +427,8 @@
   "q.report.subject": "einbt.de – Frage {id}",
   "q.report.prompt": "Was ist an dieser Frage falsch (Antwort, Formulierung oder Übersetzung)?",
   "err.report.subject": "einbt.de – Fehlermeldung",
-  "err.report.prompt": "Beschreibung, was gerade getan wurde, als der Fehler auftrat:"
+  "err.report.prompt": "Beschreibung, was gerade getan wurde, als der Fehler auftrat:",
+  "report.fallback": "Nichts geöffnet? Öffnen in",
+  "report.copy": "Nachricht kopieren",
+  "report.copied": "Kopiert"
 }

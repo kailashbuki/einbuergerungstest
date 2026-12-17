@@ -14,6 +14,7 @@ import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
 import { reportContext, reportMailto } from '@/lib/problemReport';
 import { buttonClassName } from '@/components/ui/Button';
+import { ReportAction, useReportLabels } from '@/components/ReportAction';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
 import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
@@ -168,6 +169,7 @@ function StateSection() {
  */
 function ProblemReport() {
   const { t } = useT();
+  const labels = useReportLabels();
   const { uiLocale, translation, state } = useSettings();
   const href = reportMailto(
     t('about.report.subject'),
@@ -175,13 +177,16 @@ function ProblemReport() {
     reportContext({ uiLocale, translation, state }),
   );
   return (
-    <a
-      href={href}
-      data-testid="report-problem"
-      className={buttonClassName('secondary', 'mt-3 w-full', { tone: 'accent' })}
-    >
-      {t('about.report')}
-    </a>
+    <div className="mt-3">
+      <ReportAction
+        href={href}
+        labels={labels}
+        testId="report-problem"
+        className={buttonClassName('secondary', 'w-full', { tone: 'accent' })}
+      >
+        {t('about.report')}
+      </ReportAction>
+    </div>
   );
 }
 
