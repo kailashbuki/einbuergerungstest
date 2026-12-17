@@ -179,13 +179,13 @@ worker has something globbable to exclude.
 ## Firebase sync (optional)
 
 **The app is fully functional without an account.** Sign-in is offered, never
-required; until someone signs in, no sync request is made. Sync only ever adds
+required, and progress only syncs for a signed-in user. Sync only ever adds
 cross-device continuity on top of a complete local app.
 
 `src/lib/firebase.ts` holds the config of this site's Firebase project
 (`einbuergerungstest-2225f`). With placeholder values (any field set to the
 sentinel `'TODO(user)'`) the app uses the `noop` adapter instead: no network
-calls, no errors, no sign-in button. To run a fork against your own project:
+calls, no errors, and no sign-in offered. To run a fork against your own project:
 
 1. Go to https://console.firebase.google.com/ and **Add project** (Google
    Analytics is not needed).
