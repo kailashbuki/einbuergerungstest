@@ -26,7 +26,6 @@
   "dash.streak.best": "सर्वश्रेष्ठ: {count} दिन",
   "dash.history.title": "मॉक एग्जाम इतिहास",
   "dash.history.empty": "अभी तक कोई मॉक एग्जाम नहीं हुआ।",
-  "dash.timeToReady.ready": "अब आप तैयार हैं।",
   "dash.timeToReady.unknown": "अभी पर्याप्त डेटा नहीं है",
   "dash.next.start": "शुरू करें: {name}",
   "dash.next.startDetail": "{count} सवाल · लगभग {minutes} मिनट",

@@ -93,10 +93,31 @@ describe('ReadinessCard', () => {
     expect(screen.queryByTestId('readiness-arc')).toBeNull();
   });
 
-  it('puts the last mock under the prediction, with whether it passed', () => {
+  it('puts the last mock on its own row under the prediction, linking to its review', () => {
     renderCard();
-    expect(screen.getByTestId('readiness-last-mock')).toHaveTextContent('Last mock: 25 of 33 · Passed');
-    expect(screen.getByText('· Passed')).toHaveClass('text-correct');
+    const row = screen.getByTestId('readiness-last-mock');
+    expect(row).toHaveTextContent(/^Last mock: 25 of 33\s*Passed$/);
+    expect(row.tagName).toBe('A');
+    expect(row.getAttribute('href')).toMatch(/^\/review\/.+/);
+    expect(row).toHaveClass('border-t');
+    expect(screen.getByText('Passed')).toHaveClass('text-correct');
+    // Its own row: not among the score lines beside the ring.
+    expect(screen.getByTestId('readiness-expected').parentElement).not.toContainElement(row);
+  });
+
+  it('marks a failed last mock in red, even when the prediction is ready', () => {
+    renderCard({
+      readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 },
+      lastMock: { ...mock(25), correct: 1, passed: false },
+    });
+    expect(screen.getByText('Not passed')).toHaveClass('text-wrong');
+  });
+
+  it('says nothing more than the heading once ready: no "You are ready now", no sessions line', () => {
+    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, sessionsToReady: null });
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/^Very likely to pass$/);
+    expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
+    expect(screen.queryByText(/ready now/)).toBeNull();
   });
 
   it('leaves the last-mock line out when no mock has been taken', () => {

@@ -26,7 +26,6 @@
   "dash.streak.best": "Rekord: {count} Tage",
   "dash.history.title": "Prüfungsverlauf",
   "dash.history.empty": "Noch keine Prüfungssimulation.",
-  "dash.timeToReady.ready": "Du bist jetzt bereit.",
   "dash.timeToReady.unknown": "Noch nicht genug Daten",
   "dash.next.start": "Starten: {name}",
   "dash.next.startDetail": "{count} Fragen · etwa {minutes} Min.",

@@ -369,7 +369,7 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     const card = readinessCard();
     // m3 (Bayern) is newer, but m2 is the latest comparable attempt.
-    expect(within(card).getByTestId('readiness-last-mock')).toHaveTextContent('Last mock: 26 of 33 · Passed');
+    expect(within(card).getByTestId('readiness-last-mock')).toHaveTextContent(/^Last mock: 26 of 33\s*Passed$/);
     expect(within(card).queryByText(/20 of 33/)).toBeNull();
   });
 
@@ -424,7 +424,7 @@ describe('Dashboard with seeded progress', () => {
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
     expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
     expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
-    expect(screen.getByText('You are ready now.')).toBeInTheDocument();
+    expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
   });
 
   it('is not ready at "Could go either way": keep learning, accent ring, sessions to go', () => {

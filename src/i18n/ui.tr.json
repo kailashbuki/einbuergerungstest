@@ -26,7 +26,6 @@
   "dash.streak.best": "En iyi: {count} gün",
   "dash.history.title": "Deneme sınavı geçmişi",
   "dash.history.empty": "Henüz deneme sınavı yok.",
-  "dash.timeToReady.ready": "Artık hazırsın.",
   "dash.timeToReady.unknown": "Henüz yeterli veri yok",
   "dash.next.start": "Başla: {name}",
   "dash.next.startDetail": "{count} soru · yaklaşık {minutes} dk",

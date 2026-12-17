@@ -36,7 +36,6 @@
   "dash.streak.best.many": "الأفضل: {count} يومًا",
   "dash.history.title": "سجل الامتحانات التجريبية",
   "dash.history.empty": "لا توجد امتحانات تجريبية بعد.",
-  "dash.timeToReady.ready": "أنت جاهز الآن.",
   "dash.timeToReady.unknown": "لا توجد بيانات كافية بعد",
   "dash.next.start": "ابدأ: {name}",
   "dash.next.startDetail": "عدد الأسئلة: {count} · نحو {minutes} دقيقة",

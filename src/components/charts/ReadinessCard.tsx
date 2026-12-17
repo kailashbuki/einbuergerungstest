@@ -1,6 +1,10 @@
-// The dashboard's hero. Its heading says in words whether the user would pass
-// (see `outlookFor`); under it, the score behind that verdict in whole
-// questions, how far there is to go, and the last mock.
+// The dashboard's hero, in three tiers:
+//   1. the heading: whether the user would pass, in words (see `outlookFor`);
+//   2. the ring and the score behind that verdict, in whole questions, with
+//      how far there is to go — only while not ready: once ready, the heading
+//      already says so and "You are ready now" would only repeat it;
+//   3. the last mock, a separate row under a rule, linking to its review: it
+//      is a past result, not part of the prediction, and may disagree with it.
 //
 // WHY NO PERCENTAGE. The pass chance rests on hand-set per-question
 // probabilities nothing has calibrated against real exams; "99%" claims a
@@ -10,6 +14,8 @@
 // The caller owns the empty state: with nothing answered the engine still
 // returns a blind-guess score, and that must never be shown as a prediction.
 
+import { Link } from 'react-router-dom';
+import { Chevron } from '@/components/practice';
 import { useT } from '@/i18n/useT';
 import { isPredictedToPass, outlookFor, type Readiness } from '@/lib/readiness';
 import type { MockResult } from '@/types';
@@ -58,12 +64,11 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
   const neededText = t('dash.hero.needed', { mark: formatNumber(passMark) });
   const expectedText = `${rightText} · ${neededText}`;
 
-  const toReadyText =
-    sessionsToReady !== null
+  const toReadyText = ready
+    ? null
+    : sessionsToReady !== null
       ? t('dash.hero.sessions', { count: sessionsToReady })
-      : ready
-        ? t('dash.timeToReady.ready')
-        : t('dash.timeToReady.unknown');
+      : t('dash.timeToReady.unknown');
 
   return (
     <section aria-labelledby="dash-readiness" className="rounded-xl bg-surface-raised p-4">
@@ -102,20 +107,32 @@ export function ReadinessCard({ readiness, sessionsToReady, lastMock }: Readines
             {rightText}
           </p>
           <p className="text-[15px] text-fg">{neededText}</p>
-          <p className="mt-0.5 text-[13px] text-fg-muted">{toReadyText}</p>
-          {lastMock !== undefined ? (
-            <p className="text-[13px] text-fg-muted" data-testid="readiness-last-mock">
-              {t('dash.hero.lastMock', {
-                score: formatNumber(lastMock.correct),
-                total: formatNumber(lastMock.total),
-              })}{' '}
-              <span className={lastMock.passed ? 'text-correct' : 'text-wrong'}>
-                · {t(lastMock.passed ? 'mock.passed' : 'mock.failed')}
-              </span>
+          {toReadyText !== null ? (
+            <p className="mt-0.5 text-[13px] text-fg-muted" data-testid="readiness-to-ready">
+              {toReadyText}
             </p>
           ) : null}
         </div>
       </div>
+
+      {lastMock !== undefined ? (
+        <Link
+          to={`/review/${lastMock.id}`}
+          className="-mx-4 -mb-4 mt-4 flex min-h-touch items-center gap-2 border-t border-line px-4 py-2.5 text-[15px]"
+          data-testid="readiness-last-mock"
+        >
+          <span className="min-w-0 flex-1 tabular-nums text-fg">
+            {t('dash.hero.lastMock', {
+              score: formatNumber(lastMock.correct),
+              total: formatNumber(lastMock.total),
+            })}
+          </span>
+          <span className={`font-medium ${lastMock.passed ? 'text-correct' : 'text-wrong'}`}>
+            {t(lastMock.passed ? 'mock.passed' : 'mock.failed')}
+          </span>
+          <Chevron />
+        </Link>
+      ) : null}
 
       <p className="sr-only">{t('a11y.chartDescription', { description: `${outlookText}. ${expectedText}.` })}</p>
     </section>

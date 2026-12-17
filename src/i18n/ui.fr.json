@@ -26,7 +26,6 @@
   "dash.streak.best": "Record : {count} jours",
   "dash.history.title": "Historique des examens blancs",
   "dash.history.empty": "Pas encore d’examen blanc.",
-  "dash.timeToReady.ready": "Tu es prêt maintenant.",
   "dash.timeToReady.unknown": "Pas encore assez de données",
   "dash.next.start": "Commencer : {name}",
   "dash.next.startDetail": "{count} questions · environ {minutes} min",

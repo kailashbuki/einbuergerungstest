@@ -26,7 +26,6 @@
   "dash.streak.best": "Best: {count} days",
   "dash.history.title": "Mock exam history",
   "dash.history.empty": "No mock exams yet.",
-  "dash.timeToReady.ready": "You are ready now.",
   "dash.timeToReady.unknown": "Not enough data yet",
   "dash.next.start": "Start: {name}",
   "dash.next.startDetail": "{count} questions · about {minutes} min",

@@ -32,7 +32,6 @@
   "dash.streak.best.many": "Рекорд: {count} дней",
   "dash.history.title": "История экзаменов",
   "dash.history.empty": "Пока нет пройденных экзаменов.",
-  "dash.timeToReady.ready": "Ты уже готов.",
   "dash.timeToReady.unknown": "Пока недостаточно данных",
   "dash.next.start": "Начать: {name}",
   "dash.next.startDetail": "Вопросов: {count} · около {minutes} мин",
