@@ -426,5 +426,10 @@
   "feedback.sent": "Teşekkürler. Mesaj gönderildi.",
   "feedback.close": "Kapat",
   "feedback.failed": "Mesaj gönderilemedi. Lütfen bağlantıyı kontrol edip tekrar deneyin veya e-postayla gönderin.",
-  "feedback.byEmail": "E-postayla gönder"
+  "feedback.byEmail": "E-postayla gönder",
+  "about.donate": "Projeyi destekle",
+  "about.donate.note": "Ücretsiz ve reklamsız. Bağış, masrafların karşılanmasına yardımcı olur (PayPal ile).",
+  "legal.title": "Künye ve gizlilik",
+  "legal.impressum": "Künye",
+  "legal.privacy": "Gizlilik politikası"
 }

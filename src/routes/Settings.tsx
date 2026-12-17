@@ -12,7 +12,9 @@ import { useId, useState, type ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
 import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
+import { Link } from 'react-router-dom';
+import { LEGAL } from '@/config/legal';
 import { FeedbackDialog } from '@/components/FeedbackDialog';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
@@ -321,6 +323,32 @@ export default function Settings() {
           <p data-testid="about-analytics">{t('about.analytics')}</p>
         </div>
         <ProblemReport />
+        <a
+          href={LEGAL.donate}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="donate"
+          className={buttonClassName('secondary', 'mt-2 w-full', { tone: 'accent' })}
+        >
+          {t('about.donate')}
+        </a>
+        <p className="px-4 pt-1 text-center text-[13px] text-fg-muted">{t('about.donate.note')}</p>
+        <p className="flex justify-center gap-4 pt-3 text-[15px]">
+          <Link
+            to="/legal#impressum"
+            className="inline-flex min-h-touch items-center text-accent"
+            data-testid="link-impressum"
+          >
+            {t('legal.impressum')}
+          </Link>
+          <Link
+            to="/legal#datenschutz"
+            className="inline-flex min-h-touch items-center text-accent"
+            data-testid="link-privacy"
+          >
+            {t('legal.privacy')}
+          </Link>
+        </p>
       </Section>
 
       <Section titleKey="set.section.reset">

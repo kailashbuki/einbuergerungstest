@@ -438,5 +438,10 @@
   "feedback.sent": "Vielen Dank. Die Nachricht wurde gesendet.",
   "feedback.close": "Schließen",
   "feedback.failed": "Die Nachricht konnte nicht gesendet werden. Bitte die Verbindung prüfen und erneut versuchen oder die Nachricht per E-Mail senden.",
-  "feedback.byEmail": "Per E-Mail senden"
+  "feedback.byEmail": "Per E-Mail senden",
+  "about.donate": "Projekt unterstützen",
+  "about.donate.note": "Kostenlos und werbefrei. Eine Spende hilft, die Kosten zu decken (über PayPal).",
+  "legal.title": "Impressum und Datenschutz",
+  "legal.impressum": "Impressum",
+  "legal.privacy": "Datenschutz"
 }

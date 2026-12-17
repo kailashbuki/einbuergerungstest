@@ -222,6 +222,16 @@ describe('Settings', () => {
     expect(source).toHaveTextContent(/binding/i);
   });
 
+  it('links the donation page and the legal page from About', async () => {
+    renderSettings();
+    const donate = await screen.findByTestId('donate');
+    expect(donate).toHaveTextContent('Support this project');
+    expect(donate).toHaveAttribute('href', 'https://paypal.me/kailashbuki');
+    expect(donate).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByTestId('link-impressum')).toHaveAttribute('href', '/legal#impressum');
+    expect(screen.getByTestId('link-privacy')).toHaveAttribute('href', '/legal#datenschutz');
+  });
+
   it('opens the feedback form from Send feedback, without printing the address', async () => {
     renderSettings();
     const button = await screen.findByTestId('report-problem');

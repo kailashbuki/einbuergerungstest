@@ -51,7 +51,7 @@ export function countedPath(pathname: string): string {
   if (/^\/review\/[^/]+$/.test(path)) return '/review/:id';
   // Curriculum level ids are the app's own (w1-l1), not the user's: kept.
   if (/^\/level\/[a-z0-9-]+$/i.test(path)) return path;
-  if (['/', '/worlds', '/drill', '/drill/run', '/mock', '/settings', '/onboarding'].includes(path)) return path;
+  if (['/', '/worlds', '/drill', '/drill/run', '/mock', '/settings', '/onboarding', '/legal'].includes(path)) return path;
   return '/not-found';
 }
 

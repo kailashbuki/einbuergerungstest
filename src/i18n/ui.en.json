@@ -439,5 +439,10 @@
   "feedback.sent": "Thank you. The message has been sent.",
   "feedback.close": "Close",
   "feedback.failed": "The message could not be sent. Please check the connection and try again, or send it by email instead.",
-  "feedback.byEmail": "Send by email"
+  "feedback.byEmail": "Send by email",
+  "about.donate": "Support this project",
+  "about.donate.note": "Free and ad-free. A donation helps cover the costs (via PayPal).",
+  "legal.title": "Imprint and privacy",
+  "legal.impressum": "Imprint",
+  "legal.privacy": "Privacy policy"
 }

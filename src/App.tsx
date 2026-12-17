@@ -21,6 +21,7 @@ const Review = lazy(() => import('@/routes/Review'));
 const Settings = lazy(() => import('@/routes/Settings'));
 const Onboarding = lazy(() => import('@/routes/Onboarding'));
 const NotFound = lazy(() => import('@/routes/NotFound'));
+const Legal = lazy(() => import('@/routes/Legal'));
 
 function RouteFallback() {
   const { t } = useT();
@@ -84,6 +85,7 @@ const router = createBrowserRouter(
         { path: 'mock', element: withSuspense(<MockExam />) },
         { path: 'review/:mockId', element: withSuspense(<Review />) },
         { path: 'settings', element: withSuspense(<Settings />) },
+        { path: 'legal', element: withSuspense(<Legal />) },
         { path: '*', element: withSuspense(<NotFound />) },
       ],
     },
