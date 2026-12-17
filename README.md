@@ -247,14 +247,19 @@ or Do Not Track. Settings → About says the same to users.
 
 ## Problem reports
 
-Settings → About has a **Send feedback** button: a `mailto:` link
-(`src/lib/problemReport.ts`) that opens the visitor's email app with the
+**Send feedback** (Settings → About) and **Report this question** (under every
+answered question and in the mock review; never during the mock exam itself)
+open an in-app form: a message, an optional reply address, Send. GitHub Pages
+cannot send email, so `src/lib/feedback.ts` posts it to
+[Web3Forms](https://web3forms.com), which emails it to the maintainer. Its
+access key is public by design (it can only deliver to the maintainer's
+address; set *Allowed domains* to `einbt.de` in the Web3Forms dashboard).
+Attached below the message: what it is about (question id and text) and the
 deploy's commit (`VITE_BUILD_ID`, set by `deploy.yml`), languages, Bundesland,
-screen size and browser filled in below their message. No server, no key; the
-address is not printed on the page. The same report, naming the question, is
-**Report this question** under every answered question (not in the mock exam
-itself, only in its review), and the error screen has **Send feedback** with the
-error message and page filled in.
+screen size and browser; never answers or progress. If sending fails, the form
+keeps the text and offers it by email (`mailto:`, Gmail, Outlook or copied).
+The error screen uses that email route directly, since it must work when the
+app itself is broken.
 
 ## Testing
 

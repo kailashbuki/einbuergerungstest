@@ -619,18 +619,18 @@ describe('after answering', () => {
     expect(within(row(wrong)).getByTestId('answer-sub')).toHaveTextContent(/^your answer$/);
   });
 
-  it('offers to report the question once answered, naming it in the email', async () => {
+  it('offers to report the question once answered, in the feedback form', async () => {
     expect(prose).toBeDefined();
     if (prose === undefined) return;
     await freshStore({ recallFirst: false });
     renderCard(<QuestionCard question={prose} answered chosen={prose.solution} onNext={() => undefined} />);
     const link = screen.getByTestId('report-question');
     expect(link).toHaveTextContent('Report this question');
-    const href = link.getAttribute('href') ?? '';
-    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
-    expect(params.get('subject')).toBe(`einbt.de – Question ${prose.id}`);
-    expect(params.get('body')).toContain(`Question: ${prose.id}`);
-    expect(params.get('body')).toContain(prose.question);
+    fireEvent.click(link);
+    const dialog = screen.getByRole('dialog', { name: 'Report this question' });
+    expect(
+      within(dialog).getByLabelText('What is wrong with this question (answer, wording or translation)?'),
+    ).toBeInTheDocument();
   });
 
   it('offers no report before the answer, nor in the mock exam', async () => {

@@ -101,8 +101,8 @@ describe('Review', () => {
     await screen.findByText('Not passed');
     const links = screen.getAllByTestId('report-question');
     expect(links.length).toBeGreaterThan(0);
-    const href = links[0]!.getAttribute('href') ?? '';
-    expect(new URLSearchParams(href.slice(href.indexOf('?') + 1)).get('subject')).toMatch(/^einbt\.de – Question /);
+    fireEvent.click(links[0]!);
+    expect(screen.getByRole('dialog', { name: 'Report this question' })).toBeInTheDocument();
   });
 
   it('filters to wrong-only and skipped-only answers', async () => {

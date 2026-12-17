@@ -418,5 +418,13 @@
   "err.report.prompt": "Hata ortaya çıktığında yapılan işlemin açıklaması:",
   "report.fallback": "Hiçbir şey açılmadı mı? Şurada aç:",
   "report.copy": "Mesajı kopyala",
-  "report.copied": "Kopyalandı"
+  "report.copied": "Kopyalandı",
+  "feedback.email": "Yanıt için e-posta adresi (isteğe bağlı)",
+  "feedback.included": "Uygulama sürümü, diller, eyalet, ekran boyutu ve tarayıcı bilgisiyle birlikte Web3Forms üzerinden e-postayla gönderilir. Cevaplar ve öğrenme ilerlemesi dahil edilmez.",
+  "feedback.send": "Gönder",
+  "feedback.sending": "Gönderiliyor…",
+  "feedback.sent": "Teşekkürler. Mesaj gönderildi.",
+  "feedback.close": "Kapat",
+  "feedback.failed": "Mesaj gönderilemedi. Lütfen bağlantıyı kontrol edip tekrar deneyin veya e-postayla gönderin.",
+  "feedback.byEmail": "E-postayla gönder"
 }

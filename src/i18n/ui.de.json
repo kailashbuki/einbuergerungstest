@@ -430,5 +430,13 @@
   "err.report.prompt": "Beschreibung, was gerade getan wurde, als der Fehler auftrat:",
   "report.fallback": "Nichts geöffnet? Öffnen in",
   "report.copy": "Nachricht kopieren",
-  "report.copied": "Kopiert"
+  "report.copied": "Kopiert",
+  "feedback.email": "E-Mail-Adresse für eine Antwort (optional)",
+  "feedback.included": "Wird per E-Mail über Web3Forms übermittelt, zusammen mit App-Version, Sprachen, Bundesland, Bildschirmgröße und Browser. Antworten und Lernfortschritt werden nicht übertragen.",
+  "feedback.send": "Senden",
+  "feedback.sending": "Wird gesendet …",
+  "feedback.sent": "Vielen Dank. Die Nachricht wurde gesendet.",
+  "feedback.close": "Schließen",
+  "feedback.failed": "Die Nachricht konnte nicht gesendet werden. Bitte die Verbindung prüfen und erneut versuchen oder die Nachricht per E-Mail senden.",
+  "feedback.byEmail": "Per E-Mail senden"
 }

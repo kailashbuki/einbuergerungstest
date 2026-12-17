@@ -30,6 +30,17 @@ export function reportContext(o: { uiLocale: string; translation: string; state:
   };
 }
 
+/** What is attached to every report, one line each. */
+export function contextLines(ctx: ReportContext): string[] {
+  return [
+    `Version: ${ctx.build}`,
+    `Language: ${ctx.uiLocale}, translation: ${ctx.translation}`,
+    `Bundesland: ${ctx.state ?? '–'}`,
+    `Screen: ${ctx.screen}`,
+    `Browser: ${ctx.userAgent}`,
+  ];
+}
+
 /**
  * The mailto: URL. `prompt` is the localized line the visitor writes under;
  * `details` (what the report is about: a question, an error) go first below it.
@@ -40,19 +51,7 @@ export function reportMailto(
   ctx: ReportContext,
   details: readonly string[] = [],
 ): string {
-  const body = [
-    prompt,
-    '',
-    '',
-    '',
-    '———',
-    ...details,
-    `Version: ${ctx.build}`,
-    `Language: ${ctx.uiLocale}, translation: ${ctx.translation}`,
-    `Bundesland: ${ctx.state ?? '–'}`,
-    `Screen: ${ctx.screen}`,
-    `Browser: ${ctx.userAgent}`,
-  ].join('\n');
+  const body = [prompt, '', '', '', '———', ...details, ...contextLines(ctx)].join('\n');
   // encodeURIComponent, not URLSearchParams: mail apps read `+` literally.
   return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

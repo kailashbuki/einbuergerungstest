@@ -12,9 +12,8 @@ import { useId, useState, type ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
 import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
-import { reportContext, reportMailto } from '@/lib/problemReport';
-import { buttonClassName } from '@/components/ui/Button';
-import { ReportAction, useReportLabels } from '@/components/ReportAction';
+import { Button } from '@/components/ui/Button';
+import { FeedbackDialog } from '@/components/FeedbackDialog';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
 import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
@@ -162,30 +161,29 @@ function StateSection() {
   );
 }
 
-/**
- * "Send feedback": a mailto link that opens a pre-filled report to the
- * maintainer, with the context that helps reproduce a problem. A link styled
- * as a button, because it leaves the app for the email app.
- */
+/** "Send feedback": opens the in-app feedback form (`FeedbackDialog`). */
 function ProblemReport() {
   const { t } = useT();
-  const labels = useReportLabels();
-  const { uiLocale, translation, state } = useSettings();
-  const href = reportMailto(
-    t('about.report.subject'),
-    t('about.report.prompt'),
-    reportContext({ uiLocale, translation, state }),
-  );
+  const [open, setOpen] = useState(false);
   return (
     <div className="mt-3">
-      <ReportAction
-        href={href}
-        labels={labels}
-        testId="report-problem"
-        className={buttonClassName('secondary', 'w-full', { tone: 'accent' })}
+      <Button
+        variant="secondary"
+        tone="accent"
+        className="w-full"
+        data-testid="report-problem"
+        onClick={() => setOpen(true)}
       >
         {t('about.report')}
-      </ReportAction>
+      </Button>
+      {open ? (
+        <FeedbackDialog
+          title={t('about.report')}
+          subject={t('about.report.subject')}
+          prompt={t('about.report.prompt')}
+          onClose={() => setOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

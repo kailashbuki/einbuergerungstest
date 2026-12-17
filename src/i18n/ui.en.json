@@ -431,5 +431,13 @@
   "err.report.prompt": "Description of what was being done when the error appeared:",
   "report.fallback": "Nothing opened? Open in",
   "report.copy": "Copy message",
-  "report.copied": "Copied"
+  "report.copied": "Copied",
+  "feedback.email": "Email address for a reply (optional)",
+  "feedback.included": "Sent by email via Web3Forms, together with the app version, languages, Bundesland, screen size and browser. Answers and learning progress are not included.",
+  "feedback.send": "Send",
+  "feedback.sending": "Sending…",
+  "feedback.sent": "Thank you. The message has been sent.",
+  "feedback.close": "Close",
+  "feedback.failed": "The message could not be sent. Please check the connection and try again, or send it by email instead.",
+  "feedback.byEmail": "Send by email"
 }

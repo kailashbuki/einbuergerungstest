@@ -430,5 +430,13 @@
   "err.report.prompt": "Description de l’action en cours lorsque l’erreur est apparue :",
   "report.fallback": "Rien ne s’est ouvert ? Ouvrir dans",
   "report.copy": "Copier le message",
-  "report.copied": "Copié"
+  "report.copied": "Copié",
+  "feedback.email": "Adresse e-mail pour une réponse (facultatif)",
+  "feedback.included": "Envoyé par e-mail via Web3Forms, avec la version de l’application, les langues, le Land, la taille de l’écran et le navigateur. Les réponses et la progression ne sont pas incluses.",
+  "feedback.send": "Envoyer",
+  "feedback.sending": "Envoi…",
+  "feedback.sent": "Merci. Le message a été envoyé.",
+  "feedback.close": "Fermer",
+  "feedback.failed": "Le message n’a pas pu être envoyé. Veuillez vérifier la connexion et réessayer, ou l’envoyer par e-mail.",
+  "feedback.byEmail": "Envoyer par e-mail"
 }

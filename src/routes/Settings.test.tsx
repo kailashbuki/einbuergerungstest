@@ -2,7 +2,7 @@
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nProvider } from '@/i18n/useT';
@@ -222,20 +222,15 @@ describe('Settings', () => {
     expect(source).toHaveTextContent(/binding/i);
   });
 
-  it('offers a Send feedback button that pre-fills an email to the maintainer', async () => {
+  it('opens the feedback form from Send feedback, without printing the address', async () => {
     renderSettings();
-    const link = await screen.findByTestId('report-problem');
-    expect(link).toHaveTextContent('Send feedback');
-    // The address is in the link only, not printed on the page.
+    const button = await screen.findByTestId('report-problem');
+    expect(button).toHaveTextContent('Send feedback');
     expect(screen.queryByText(/kailash\.buki@gmail\.com/)).toBeNull();
-    const href = link.getAttribute('href') ?? '';
-    expect(href.startsWith('mailto:kailash.buki@gmail.com?')).toBe(true);
-    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
-    expect(params.get('subject')).toBe('einbt.de – Problem report');
-    const body = params.get('body') ?? '';
-    expect(body.startsWith('Description of the problem')).toBe(true);
-    expect(body).toMatch(/Version: dev/);
-    expect(body).toMatch(/Language: en, translation: /);
+    fireEvent.click(button);
+    const dialog = screen.getByRole('dialog', { name: 'Send feedback' });
+    expect(within(dialog).getByLabelText('Description of the problem (steps taken and result):')).toHaveFocus();
+    expect(within(dialog).getByLabelText('Email address for a reply (optional)')).toBeInTheDocument();
   });
 
   it('puts every group under its own header, translations and the resets included', async () => {
