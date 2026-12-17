@@ -9,4 +9,6 @@
 interface ImportMetaEnv {
   /** `'web'` | `'native'`, or absent meaning `'web'`. See `src/config/target.ts`. */
   readonly VITE_TARGET?: string;
+  /** The commit a deployed build was made from (set by deploy.yml); absent locally. */
+  readonly VITE_BUILD_ID?: string;
 }

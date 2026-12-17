@@ -12,6 +12,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
 import { useActiveState, useAppStore, useSettings } from '@/store';
 import { isTtsAvailable } from '@/lib/tts';
+import { REPORT_EMAIL, reportContext, reportMailto } from '@/lib/problemReport';
 import { STATES_BY_CODE, type StateCode } from '@/data/states';
 import { StatePicker } from '@/components/StatePicker';
 import { radioGroupProps, radioTabIndex } from '@/components/radioGroup';
@@ -159,6 +160,37 @@ function StateSection() {
   );
 }
 
+/**
+ * "Report a problem": a mailto link with the context that helps reproduce it.
+ * The address is also shown, for a browser with no email app set up.
+ */
+function ProblemReport() {
+  const { t } = useT();
+  const { uiLocale, translation, state } = useSettings();
+  const href = reportMailto(
+    t('about.report.subject'),
+    t('about.report.prompt'),
+    reportContext({ uiLocale, translation, state }),
+  );
+  return (
+    <div className="mt-3 rounded-xl bg-surface-raised p-4">
+      <a
+        href={href}
+        data-testid="report-problem"
+        className="flex min-h-touch items-center text-[15px] font-medium text-accent"
+      >
+        {t('about.report')}
+      </a>
+      <p className="text-sm text-fg-muted">
+        {t('about.report.hint')}{' '}
+        <span dir="ltr" className="select-all text-fg" data-testid="report-email">
+          {REPORT_EMAIL}
+        </span>
+      </p>
+    </div>
+  );
+}
+
 export default function Settings() {
   const { t } = useT();
   const settings = useSettings();
@@ -291,6 +323,7 @@ export default function Settings() {
           <p data-testid="about-source">{t('about.source')}</p>
           <p data-testid="about-analytics">{t('about.analytics')}</p>
         </div>
+        <ProblemReport />
       </Section>
 
       <Section titleKey="set.section.reset">

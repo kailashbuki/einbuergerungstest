@@ -245,6 +245,14 @@ nothing about answers or progress. It counts only on `einbt.de`, in production,
 outside the native app, and not when the browser sends Global Privacy Control
 or Do Not Track. Settings → About says the same to users.
 
+## Problem reports
+
+Settings → About has **Report a problem**: a `mailto:` link to the maintainer
+(`src/lib/problemReport.ts`) that opens the visitor's email app with the
+deploy's commit (`VITE_BUILD_ID`, set by `deploy.yml`), languages, Bundesland,
+screen size and browser filled in below their message. No server, no key; the
+address is shown too, for a browser with no email app.
+
 ## Testing
 
 ```bash

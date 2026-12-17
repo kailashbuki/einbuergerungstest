@@ -419,5 +419,9 @@
   "dash.readiness.question": "Würdest du heute bestehen?",
   "dash.mocks.title": "Prüfungssimulationen",
   "dash.mocks.scale": "Punkte von {total}, bestanden ab {mark}",
-  "about.analytics": "Besuche werden anonym mit GoatCounter gezählt, ohne Cookies: die aufgerufene Seite, die Website, von der du kommst, Land, Browser und Bildschirmgröße. Deine Antworten und dein Fortschritt werden nie übertragen. Browser, die kein Tracking wünschen, werden nicht gezählt."
+  "about.analytics": "Besuche werden anonym mit GoatCounter gezählt, ohne Cookies: die aufgerufene Seite, die Website, von der du kommst, Land, Browser und Bildschirmgröße. Deine Antworten und dein Fortschritt werden nie übertragen. Browser, die kein Tracking wünschen, werden nicht gezählt.",
+  "about.report": "Problem melden",
+  "about.report.hint": "Öffnet deine E-Mail-App mit einer Nachricht an den Entwickler. Oder schreib an:",
+  "about.report.subject": "einbt.de: Problem melden",
+  "about.report.prompt": "Bitte beschreibe das Problem (was du gemacht hast, was passiert ist):"
 }

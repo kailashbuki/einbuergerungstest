@@ -53,6 +53,9 @@ jobs:
         run: npm run lint:i18n
 
       - name: Type-check and build
+        env:
+          # Shown in problem reports, so a report can be matched to the deploy.
+          VITE_BUILD_ID: ${{ github.sha }}
         run: npm run build
 
       # GitHub Pages is a static file server with no SPA rewrite rule, so a hard
