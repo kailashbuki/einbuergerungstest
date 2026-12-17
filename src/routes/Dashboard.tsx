@@ -42,7 +42,6 @@ import {
   readinessScore,
 } from '@/lib/readiness';
 import { LEGAL } from '@/config/legal';
-import { buttonClassName } from '@/components/ui/Button';
 import { dueForReview } from '@/lib/scheduler';
 import { allLevels } from '@/lib/curriculum';
 import { useActiveState, useHydrated, useMocks, usePracticeDays, useProgress, useSessions } from '@/store';
@@ -340,21 +339,25 @@ export interface DashboardProps {
 function SupportFooter() {
   const { t } = useT();
   return (
-    <section
-      aria-label={t('about.donate')}
-      data-testid="support-footer"
-      className="rounded-xl bg-surface-raised p-4 text-center"
+    <Group
+      id="dash-support"
+      title={t('dash.support.title')}
+      aside={
+        <a
+          href={LEGAL.donate}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative -me-2 inline-flex items-center rounded-lg px-2 text-[13px] font-medium text-accent after:absolute after:-inset-y-3 after:inset-x-0 after:content-['']"
+        >
+          {t('dash.support.donate')}
+          <span className="sr-only"> (PayPal)</span>
+        </a>
+      }
     >
-      <p className="text-[15px] text-fg-muted">{t('dash.support')}</p>
-      <a
-        href={LEGAL.donate}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonClassName('secondary', 'mt-3 w-full', { tone: 'accent' })}
-      >
-        {t('about.donate')}
-      </a>
-    </section>
+      <p data-testid="support-footer" className="rounded-xl bg-surface-raised px-4 py-3 text-[15px] text-fg-muted">
+        {t('dash.support')}
+      </p>
+    </Group>
   );
 }
 

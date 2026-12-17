@@ -432,5 +432,7 @@
   "legal.title": "Künye ve gizlilik",
   "legal.impressum": "Künye",
   "legal.privacy": "Gizlilik politikası",
-  "dash.support": "Uygulama hazırlığınıza yardımcı olduysa, bir bağış onu ücretsiz ve reklamsız tutmaya yardımcı olur."
+  "dash.support": "Uygulama hazırlığınıza yardımcı olduysa, bir bağış onu ücretsiz ve reklamsız tutmaya yardımcı olur.",
+  "dash.support.title": "Destek",
+  "dash.support.donate": "Bağış yap"
 }

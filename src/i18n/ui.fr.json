@@ -444,5 +444,7 @@
   "legal.title": "Mentions légales et confidentialité",
   "legal.impressum": "Mentions légales",
   "legal.privacy": "Confidentialité",
-  "dash.support": "Si l’application vous a aidé à vous préparer, un don aide à la garder gratuite et sans publicité."
+  "dash.support": "Si l’application vous a aidé à vous préparer, un don aide à la garder gratuite et sans publicité.",
+  "dash.support.title": "Soutenir",
+  "dash.support.donate": "Faire un don"
 }

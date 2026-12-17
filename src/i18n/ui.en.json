@@ -445,5 +445,7 @@
   "legal.title": "Imprint and privacy",
   "legal.impressum": "Imprint",
   "legal.privacy": "Privacy policy",
-  "dash.support": "If this app helped you prepare, a donation helps keep it free and ad-free."
+  "dash.support": "If this app helped you prepare, a donation helps keep it free and ad-free.",
+  "dash.support.title": "Support",
+  "dash.support.donate": "Donate"
 }

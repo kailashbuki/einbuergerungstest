@@ -421,14 +421,14 @@ describe('Dashboard with seeded progress', () => {
     expect(outlookFor(readinessScore(STATE, all, NOW).passChance)).toBe('veryLikely');
     useAppStore.setState({ progress: all });
     renderDashboard();
-    const footer = screen.getByTestId('support-footer');
-    expect(within(footer).getByRole('link', { name: 'Support this project' })).toHaveAttribute(
+    const group = screen.getByRole('region', { name: 'Support' });
+    expect(within(group).getByRole('link', { name: /^Donate\s*\(PayPal\)$/ })).toHaveAttribute(
       'href',
       'https://paypal.me/kailashbuki',
     );
+    expect(within(group).getByTestId('support-footer')).toHaveTextContent('If this app helped you prepare');
     // Last on the page, after the activity.
-    const column = footer.parentElement!;
-    expect(column.lastElementChild).toBe(footer);
+    expect(group.parentElement!.lastElementChild).toBe(group);
     cleanup();
 
     // "Likely" is not enough.
