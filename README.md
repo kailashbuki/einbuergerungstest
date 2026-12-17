@@ -251,7 +251,10 @@ Settings → About has a **Send feedback** button: a `mailto:` link
 (`src/lib/problemReport.ts`) that opens the visitor's email app with the
 deploy's commit (`VITE_BUILD_ID`, set by `deploy.yml`), languages, Bundesland,
 screen size and browser filled in below their message. No server, no key; the
-address is not printed on the page.
+address is not printed on the page. The same report, naming the question, is
+**Report this question** under every answered question (not in the mock exam
+itself, only in its review), and the error screen has **Send feedback** with the
+error message and page filled in.
 
 ## Testing
 

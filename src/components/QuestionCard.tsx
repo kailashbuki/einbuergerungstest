@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { AnswerButton, type AnswerVisual } from '@/components/AnswerButton';
 import { FeedbackPanel, verdictText } from '@/components/FeedbackPanel';
+import { ReportQuestionLink } from '@/components/ReportLink';
 import { FlagButton } from '@/components/FlagButton';
 import { HintPanel } from '@/components/HintPanel';
 import { NoteEditor, NoteGlyph } from '@/components/NoteEditor';
@@ -489,6 +490,11 @@ export function QuestionCard({
           preferTranslation={translationOpen}
           requeueState={requeueState}
         />
+      ) : null}
+      {answered && !bare ? (
+        <div className="-mt-1 flex justify-end">
+          <ReportQuestionLink question={question} />
+        </div>
       ) : null}
 
       {!bare ? (

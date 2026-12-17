@@ -5,6 +5,7 @@
 // ignores that setting entirely and only respects the user's translation
 // *language* choice (`settings.translation`).
 
+import { ReportQuestionLink } from '@/components/ReportLink';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useT } from '@/i18n/useT';
@@ -139,6 +140,9 @@ function AnswerRow({ answer, question, translationLocale, translations }: Answer
           {translation.explanation}
         </TranslationBlock>
       )}
+      <div className="flex justify-end">
+        <ReportQuestionLink question={question} />
+      </div>
     </li>
   );
 }

@@ -30,14 +30,23 @@ export function reportContext(o: { uiLocale: string; translation: string; state:
   };
 }
 
-/** The mailto: URL. `prompt` is the localized line the visitor writes under. */
-export function reportMailto(subject: string, prompt: string, ctx: ReportContext): string {
+/**
+ * The mailto: URL. `prompt` is the localized line the visitor writes under;
+ * `details` (what the report is about: a question, an error) go first below it.
+ */
+export function reportMailto(
+  subject: string,
+  prompt: string,
+  ctx: ReportContext,
+  details: readonly string[] = [],
+): string {
   const body = [
     prompt,
     '',
     '',
     '',
     '———',
+    ...details,
     `Version: ${ctx.build}`,
     `Language: ${ctx.uiLocale}, translation: ${ctx.translation}`,
     `Bundesland: ${ctx.state ?? '–'}`,

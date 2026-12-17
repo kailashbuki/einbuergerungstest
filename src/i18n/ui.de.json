@@ -422,5 +422,10 @@
   "about.analytics": "Nutzungsstatistik: Besuche werden anonym und ohne Cookies mit GoatCounter gezählt. Erfasst werden die aufgerufene Seite, die verweisende Website, Land, Browser und Bildschirmgröße. Antworten und Lernfortschritt werden nicht übertragen. Browser mit aktiviertem „Do Not Track“ oder „Global Privacy Control“ werden nicht erfasst.",
   "about.report": "Feedback senden",
   "about.report.subject": "einbt.de – Problemmeldung",
-  "about.report.prompt": "Beschreibung des Problems (Vorgehen und Ergebnis):"
+  "about.report.prompt": "Beschreibung des Problems (Vorgehen und Ergebnis):",
+  "q.report": "Frage melden",
+  "q.report.subject": "einbt.de – Frage {id}",
+  "q.report.prompt": "Was ist an dieser Frage falsch (Antwort, Formulierung oder Übersetzung)?",
+  "err.report.subject": "einbt.de – Fehlermeldung",
+  "err.report.prompt": "Beschreibung, was gerade getan wurde, als der Fehler auftrat:"
 }

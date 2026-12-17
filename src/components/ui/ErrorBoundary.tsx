@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { EN_MESSAGES } from '@/i18n/index';
-import { Button } from './Button';
+import { Button, buttonClassName } from './Button';
+import { reportContext, reportMailto } from '@/lib/problemReport';
 
 export interface ErrorBoundaryProps {
   readonly children: ReactNode;
@@ -41,6 +42,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         message={EN_MESSAGES['err.generic'] ?? ''}
         reloadLabel={EN_MESSAGES['err.reload'] ?? ''}
         onReload={this.handleReload}
+        report={{
+          label: EN_MESSAGES['about.report'] ?? '',
+          href: errorReportHref(
+            EN_MESSAGES['err.report.subject'] ?? '',
+            EN_MESSAGES['err.report.prompt'] ?? '',
+            error,
+            document.documentElement.lang || 'en',
+          ),
+        }}
       />
     );
   }
@@ -51,6 +61,20 @@ export interface CrashScreenProps {
   readonly message: string;
   readonly reloadLabel: string;
   readonly onReload: () => void;
+  /** A "Send feedback" link with the error filled in. */
+  readonly report?: { readonly label: string; readonly href: string };
+}
+
+/**
+ * The report email for a crash: the error's own message and where it happened.
+ * Reads no settings, because the store may be what broke.
+ */
+export function errorReportHref(subject: string, prompt: string, error: unknown, uiLocale: string): string {
+  const text = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  return reportMailto(subject, prompt, reportContext({ uiLocale, translation: '?', state: null }), [
+    `Error: ${text.slice(0, 300)}`,
+    `Page: ${window.location.pathname}`,
+  ]);
 }
 
 /**
@@ -59,7 +83,7 @@ export interface CrashScreenProps {
  * it is caught. Takes its strings as props so each caller decides whether it can
  * trust the i18n context.
  */
-export function CrashScreen({ title, message, reloadLabel, onReload }: CrashScreenProps): ReactNode {
+export function CrashScreen({ title, message, reloadLabel, onReload, report }: CrashScreenProps): ReactNode {
   return (
     <div
       role="alert"
@@ -68,6 +92,15 @@ export function CrashScreen({ title, message, reloadLabel, onReload }: CrashScre
       <h1 className="text-xl font-semibold">{title}</h1>
       <p className="text-fg-muted">{message}</p>
       <Button onClick={onReload}>{reloadLabel}</Button>
+      {report !== undefined ? (
+        <a
+          href={report.href}
+          data-testid="report-error"
+          className={buttonClassName('ghost', undefined, { tone: 'accent' })}
+        >
+          {report.label}
+        </a>
+      ) : null}
     </div>
   );
 }

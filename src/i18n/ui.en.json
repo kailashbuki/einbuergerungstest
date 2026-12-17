@@ -423,5 +423,10 @@
   "about.analytics": "Usage statistics: visits are counted anonymously with GoatCounter, without cookies. Recorded are the page viewed, the referring website, country, browser and screen size. Answers and learning progress are not transmitted. Browsers with “Do Not Track” or “Global Privacy Control” enabled are not counted.",
   "about.report": "Send feedback",
   "about.report.subject": "einbt.de – Problem report",
-  "about.report.prompt": "Description of the problem (steps taken and result):"
+  "about.report.prompt": "Description of the problem (steps taken and result):",
+  "q.report": "Report this question",
+  "q.report.subject": "einbt.de – Question {id}",
+  "q.report.prompt": "What is wrong with this question (answer, wording or translation)?",
+  "err.report.subject": "einbt.de – Error report",
+  "err.report.prompt": "Description of what was being done when the error appeared:"
 }

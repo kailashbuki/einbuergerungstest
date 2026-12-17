@@ -422,5 +422,10 @@
   "about.analytics": "Statistiques d’utilisation : les visites sont comptabilisées de manière anonyme avec GoatCounter, sans cookies. Sont enregistrés la page consultée, le site de provenance, le pays, le navigateur et la taille de l’écran. Les réponses et la progression ne sont pas transmises. Les navigateurs ayant activé « Do Not Track » ou « Global Privacy Control » ne sont pas comptabilisés.",
   "about.report": "Envoyer un commentaire",
   "about.report.subject": "einbt.de – Signalement d’un problème",
-  "about.report.prompt": "Description du problème (actions effectuées et résultat) :"
+  "about.report.prompt": "Description du problème (actions effectuées et résultat) :",
+  "q.report": "Signaler cette question",
+  "q.report.subject": "einbt.de – Question {id}",
+  "q.report.prompt": "Quel est le problème de cette question (réponse, formulation ou traduction) ?",
+  "err.report.subject": "einbt.de – Signalement d’erreur",
+  "err.report.prompt": "Description de l’action en cours lorsque l’erreur est apparue :"
 }

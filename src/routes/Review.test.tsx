@@ -85,6 +85,26 @@ describe('Review', () => {
     expect(screen.getByText('20 of 33 correct')).toBeInTheDocument();
   });
 
+  it('lets each reviewed question be reported, naming it', async () => {
+    const startedAt = Date.UTC(2026, 0, 10, 9, 0, 0);
+    const paper = buildMockPaper('BW', startedAt);
+    const result = buildMockResult({
+      id: 'mock-rep',
+      state: 'BW',
+      startedAt,
+      finishedAt: startedAt + 30 * 60_000,
+      paper,
+      responses: {},
+    });
+    await useAppStore.getState().finishMock(result);
+    render(<TestApp mockId="mock-rep" />);
+    await screen.findByText('Not passed');
+    const links = screen.getAllByTestId('report-question');
+    expect(links.length).toBeGreaterThan(0);
+    const href = links[0]!.getAttribute('href') ?? '';
+    expect(new URLSearchParams(href.slice(href.indexOf('?') + 1)).get('subject')).toMatch(/^einbt\.de – Question /);
+  });
+
   it('filters to wrong-only and skipped-only answers', async () => {
     const startedAt = Date.UTC(2026, 0, 11, 9, 0, 0);
     const paper = buildMockPaper('BW', startedAt);

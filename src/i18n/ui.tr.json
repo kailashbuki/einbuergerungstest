@@ -410,5 +410,10 @@
   "about.analytics": "Kullanım istatistikleri: Ziyaretler GoatCounter ile çerez kullanılmadan anonim olarak sayılır. Kaydedilen bilgiler: görüntülenen sayfa, yönlendiren web sitesi, ülke, tarayıcı ve ekran boyutu. Cevaplar ve öğrenme ilerlemesi aktarılmaz. “Do Not Track” veya “Global Privacy Control” etkin olan tarayıcılar sayılmaz.",
   "about.report": "Geri bildirim gönder",
   "about.report.subject": "einbt.de – Sorun bildirimi",
-  "about.report.prompt": "Sorunun açıklaması (yapılan işlemler ve sonuç):"
+  "about.report.prompt": "Sorunun açıklaması (yapılan işlemler ve sonuç):",
+  "q.report": "Bu soruyu bildir",
+  "q.report.subject": "einbt.de – Soru {id}",
+  "q.report.prompt": "Bu soruda ne yanlış (cevap, ifade veya çeviri)?",
+  "err.report.subject": "einbt.de – Hata bildirimi",
+  "err.report.prompt": "Hata ortaya çıktığında yapılan işlemin açıklaması:"
 }

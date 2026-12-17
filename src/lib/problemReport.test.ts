@@ -43,4 +43,14 @@ describe('the problem-report email', () => {
     const body = new URLSearchParams(reportMailto('s', 'p', { ...CTX, state: null }).split('?')[1]).get('body');
     expect(body).toContain('Bundesland: –');
   });
+
+  it('puts the details of what is reported first under the line', () => {
+    const body =
+      new URLSearchParams(reportMailto('s', 'p', CTX, ['Question: F042', '“Was ist …”']).split('?')[1]).get('body') ??
+      '';
+    const lines = body.split('\n');
+    const rule = lines.indexOf('———');
+    expect(lines.slice(rule + 1, rule + 3)).toEqual(['Question: F042', '“Was ist …”']);
+    expect(lines[rule + 3]).toBe('Version: abc1234');
+  });
 });

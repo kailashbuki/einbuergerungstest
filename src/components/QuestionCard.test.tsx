@@ -1,7 +1,7 @@
 // jsdom has no IndexedDB; this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement, useState, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -617,6 +617,31 @@ describe('after answering', () => {
     if (prose === undefined) return;
     const { wrong } = await answeredCard('off');
     expect(within(row(wrong)).getByTestId('answer-sub')).toHaveTextContent(/^your answer$/);
+  });
+
+  it('offers to report the question once answered, naming it in the email', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    renderCard(<QuestionCard question={prose} answered chosen={prose.solution} onNext={() => undefined} />);
+    const link = screen.getByTestId('report-question');
+    expect(link).toHaveTextContent('Report this question');
+    const href = link.getAttribute('href') ?? '';
+    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
+    expect(params.get('subject')).toBe(`einbt.de – Question ${prose.id}`);
+    expect(params.get('body')).toContain(`Question: ${prose.id}`);
+    expect(params.get('body')).toContain(prose.question);
+  });
+
+  it('offers no report before the answer, nor in the mock exam', async () => {
+    expect(prose).toBeDefined();
+    if (prose === undefined) return;
+    await freshStore({ recallFirst: false });
+    renderCard(<QuestionCard question={prose} onAnswer={() => undefined} />);
+    expect(screen.queryByTestId('report-question')).toBeNull();
+    cleanup();
+    renderCard(<QuestionCard question={prose} bare answered chosen={prose.solution} onAnswer={() => undefined} />);
+    expect(screen.queryByTestId('report-question')).toBeNull();
   });
 
   it('focuses Next once graded, so Enter goes on', async () => {

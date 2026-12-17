@@ -76,4 +76,21 @@ describe('RouteError as the router errorElement', () => {
     expect(screen.getByRole('button', { name: 'Reload the app' })).toBeInTheDocument();
     expect(screen.queryByText(/Hey developer/)).toBeNull();
   });
+
+  it('offers Send feedback with the error and the page filled in', async () => {
+    const router = createMemoryRouter([{ path: '/', element: <Boom />, errorElement: <RouteError /> }]);
+    render(
+      <I18nProvider initialLocale="en">
+        <RouterProvider router={router} />
+      </I18nProvider>,
+    );
+    const link = await screen.findByTestId('report-error');
+    expect(link).toHaveTextContent('Send feedback');
+    const href = link.getAttribute('href') ?? '';
+    expect(href.startsWith('mailto:')).toBe(true);
+    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
+    expect(params.get('subject')).toBe('einbt.de – Error report');
+    expect(params.get('body')).toContain('Error: Error: render exploded');
+    expect(params.get('body')).toContain('Page: /');
+  });
 });
