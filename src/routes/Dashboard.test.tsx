@@ -312,10 +312,10 @@ describe('Dashboard with seeded progress', () => {
     expect(readinessCard().textContent).not.toMatch(/%/);
     const expectedLine = screen.getByTestId('readiness-expected');
     expect(expectedLine).toHaveTextContent(`About ${Math.round(expected.score)} of 33 right`);
-    expect(expectedLine.nextElementSibling).toHaveTextContent(`${expected.passMark} needed`);
+    expect(screen.getByTestId('readiness-bar')).toHaveTextContent(`${expected.passMark} needed`);
   });
 
-  it('heads the readiness card with the pass outlook in words; under the title, the Bundesland and how many seen', () => {
+  it('heads the readiness card with the pass outlook in words; the Bundesland under the title, seen in the card', () => {
     const { passChance } = readinessScore(STATE, progress);
     // Seeded: below the pass mark, with some chance left.
     expect(outlookFor(passChance)).toBe('unlikely');
@@ -328,7 +328,8 @@ describe('Dashboard with seeded progress', () => {
     expect(h1).toHaveTextContent(/^Einbürgerungstest$/);
     const sub = h1.nextElementSibling!;
     // Seeded: 50 federal and all 10 Bundesland questions answered.
-    expect(sub).toHaveTextContent(/^Baden-Württemberg · 60 of 310 seen$/);
+    expect(sub).toHaveTextContent(/^Baden-Württemberg$/);
+    expect(within(readinessCard()).getByTestId('readiness-seen')).toHaveTextContent(/^60 of 310 seen/);
     expect(sub.querySelector('bdi')).toHaveTextContent('Baden-Württemberg');
   });
 
@@ -410,7 +411,7 @@ describe('Dashboard with seeded progress', () => {
     expect(verdict()).toHaveTextContent(/^Very likely to pass$/);
   });
 
-  it('is ready when the card says "Likely to pass", even below a score of 21: mock, green ring, no sessions line', () => {
+  it('is ready when the card says "Likely to pass", even below a score of 21: mock, green bar, no sessions line', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const some = Object.fromEntries(
       [...federalQuestions().slice(0, 120), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
@@ -422,12 +423,12 @@ describe('Dashboard with seeded progress', () => {
     renderDashboard();
     expect(verdict()).toHaveTextContent(/^Likely to pass$/);
     expect(screen.getByRole('link', { name: /Take a mock exam/ })).toHaveAttribute('href', '/mock');
-    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-correct');
     expect(screen.queryByText(/sessions to exam-ready/)).toBeNull();
     expect(screen.queryByTestId('readiness-to-ready')).toBeNull();
   });
 
-  it('is not ready at "Could go either way": keep learning, accent ring, sessions to go', () => {
+  it('is not ready at "Could go either way": keep learning, accent bar, sessions to go', () => {
     const mastered = progressEntry({ seen: 2, correct: 2, consecutiveCorrect: 2, lastSeen: NOW, dueAt: NOW + DAY });
     const some = Object.fromEntries(
       [...federalQuestions().slice(0, 90), ...stateQuestions(STATE)].map((q) => [q.id, mastered]),
@@ -436,7 +437,7 @@ describe('Dashboard with seeded progress', () => {
     useAppStore.setState({ progress: some });
     renderDashboard();
     expect(screen.queryByRole('link', { name: /Take a mock exam/ })).toBeNull();
-    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-accent');
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-accent');
     expect(screen.getByText(/sessions to exam-ready/)).toBeInTheDocument();
   });
 
@@ -475,7 +476,7 @@ describe('Dashboard with seeded progress', () => {
     expect(within(mastery).getByRole('link', { name: /^Not tried/ })).toHaveAttribute('href', '/worlds#new');
     expect(within(mastery).getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/worlds');
     // Seen = answered at least once: 50 federal + 8 Bundesland.
-    expect(screen.getByRole('heading', { level: 1 }).nextElementSibling).toHaveTextContent('58 of 310 seen');
+    expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^58 of 310 seen/);
   });
 
   it('labels the mock taken in another Bundesland and keeps it out of the trend', async () => {

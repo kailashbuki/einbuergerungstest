@@ -382,19 +382,14 @@ export default function Dashboard({ now: nowProp }: DashboardProps = {}) {
 
   return (
     <PageColumn className="space-y-4">
-      <DashTitle
-        subtitle={
-          <>
-            <bdi>{stateName}</bdi> · {/* Seen = answered at least once: everything but the "not tried" step. */}
-            {t('dash.seen', { count: derived.answered, total: deck.length })}
-          </>
-        }
-      />
+      <DashTitle subtitle={<bdi>{stateName}</bdi>} />
 
       <ReadinessCard
         readiness={derived.readiness}
         sessionsToReady={derived.sessionsToReady}
         lastMock={ownMocks[ownMocks.length - 1]}
+        seen={derived.answered}
+        deckSize={deck.length}
       />
 
       <ActionButton {...actionProps} />

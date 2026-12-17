@@ -2,7 +2,7 @@
 // StreakStrip (`dayKey`); this installs an in-memory implementation on
 // globalThis and must come before anything that opens the database.
 import 'fake-indexeddb/auto';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -59,7 +59,16 @@ describe('ReadinessCard', () => {
   });
 
   function renderCard(over: Partial<Parameters<typeof ReadinessCard>[0]> = {}) {
-    return renderChart(<ReadinessCard readiness={borderline} sessionsToReady={4} lastMock={mock(25)} {...over} />);
+    return renderChart(
+      <ReadinessCard
+        readiness={borderline}
+        sessionsToReady={4}
+        lastMock={mock(25)}
+        seen={60}
+        deckSize={310}
+        {...over}
+      />,
+    );
   }
 
   it('shows no percentage: the chance is only a shape in the ring', () => {
@@ -70,27 +79,35 @@ describe('ReadinessCard', () => {
   it('gives the score in whole questions, never rounded up onto the pass mark', () => {
     const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady' } });
     expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 16 of 33 right$/);
-    // The pass mark on its own line, so it never wraps mid-phrase.
-    expect(screen.getByTestId('readiness-expected').nextElementSibling).toHaveTextContent(/^17 needed$/);
+    // The pass mark labels its tick on the bar, as one phrase.
+    expect(within(screen.getByTestId('readiness-bar')).getByText(/^17 needed$/)).toHaveClass('whitespace-nowrap');
     expect(screen.queryByText(/16\.6/)).toBeNull();
     unmount();
     renderCard({ readiness: { ...borderline, score: 30.6, band: 'solid' } });
     expect(screen.getByTestId('readiness-expected')).toHaveTextContent(/^About 31 of 33 right/);
   });
 
-  it('fills the ring by the chance to pass, green only in the ready bands, and draws no arc at zero', () => {
-    const C = 2 * Math.PI * 37.5;
-    const { unmount } = renderCard({ readiness: { ...borderline, passChance: 0.5 } });
-    const arc = screen.getByTestId('readiness-arc');
-    expect(arc.getAttribute('stroke-dasharray')).toBe(`${(C * 0.5).toFixed(1)} ${C.toFixed(1)}`);
-    expect(arc).toHaveClass('stroke-accent');
-    expect(screen.getByTestId('readiness-ring')).toHaveAttribute('aria-hidden', 'true');
+  it('fills a 0–33 bar to the expected score, ticks the pass mark, and is green only when ready', () => {
+    const { unmount } = renderCard({ readiness: { ...borderline, score: 16.6, band: 'notReady', passChance: 0.5 } });
+    const bar = screen.getByTestId('readiness-bar');
+    expect(bar).toHaveAttribute('aria-hidden', 'true');
+    // 16 whole questions of 33, never rounded onto the mark.
+    expect(screen.getByTestId('readiness-fill').style.width).toBe(`${((100 * 16) / 33).toFixed(1)}%`);
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-accent');
+    expect(screen.getByTestId('readiness-tick').style.insetInlineStart).toBe(`${((100 * 17) / 33).toFixed(1)}%`);
+    expect(bar).toHaveTextContent(/^0\s*17 needed\s*33$/);
     unmount();
-    const ready = renderCard({ readiness: { ...borderline, score: 23, band: 'ready', passChance: 0.97 } });
-    expect(screen.getByTestId('readiness-arc')).toHaveClass('stroke-correct');
-    ready.unmount();
-    renderCard({ readiness: { ...borderline, passChance: 0 } });
-    expect(screen.queryByTestId('readiness-arc')).toBeNull();
+    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 } });
+    expect(screen.getByTestId('readiness-fill')).toHaveClass('bg-correct');
+    expect(screen.getByTestId('readiness-fill').style.width).toBe(`${((100 * 31) / 33).toFixed(1)}%`);
+  });
+
+  it('says how many questions have been seen, with the sessions to go while not ready', () => {
+    const { unmount } = renderCard();
+    expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^60 of 310 seen · About 4 sessions to exam-ready$/);
+    unmount();
+    renderCard({ readiness: { ...borderline, score: 31, band: 'ready', passChance: 0.99 }, seen: 310 });
+    expect(screen.getByTestId('readiness-seen')).toHaveTextContent(/^310 of 310 seen$/);
   });
 
   it('puts the last mock on its own row under the prediction, linking to its review', () => {
@@ -101,8 +118,9 @@ describe('ReadinessCard', () => {
     expect(row.getAttribute('href')).toMatch(/^\/review\/.+/);
     expect(row).toHaveClass('border-t');
     expect(screen.getByText('Passed')).toHaveClass('text-correct');
-    // Its own row: not among the score lines beside the ring.
-    expect(screen.getByTestId('readiness-expected').parentElement).not.toContainElement(row);
+    // Its own row, last, after the prediction's lines.
+    expect(row.previousElementSibling).toBe(screen.getByTestId('readiness-seen'));
+    expect(row.nextElementSibling?.className).toBe('sr-only');
   });
 
   it('marks a failed last mock in red, even when the prediction is ready', () => {
