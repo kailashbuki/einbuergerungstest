@@ -301,10 +301,36 @@ answers Aufgabe by Aufgabe against `scripts/data/official-answers.json`, checks
 the PDF's fingerprint, and flags any of our answers that no longer matches the
 official one. On a change it opens (or comments on) an issue labelled
 `catalogue-watch`; if the sources cannot be read at all, it opens one saying so.
-It never edits the dataset or deploys. After a reviewed update, run
-`npm run verify:questions -- --refresh`, then `npm run watch:catalogue -- --accept`,
-and commit the snapshot with the report. GitHub pauses scheduled workflows after
-60 days without commits; re-enable it in the Actions tab if that happens.
+
+When a question's wording or answer changed, it also opens a **draft pull
+request** (linked from the issue) on a `catalogue-watch/<run>` branch:
+`scripts/propose-patches.ts` appends one `PATCHES` entry per changed question
+to `scripts/build-questions.ts` (official wording from the PDF, answer from the
+Testcenter; the three deliberate wordings below are never proposed), the
+dataset is rebuilt and re-verified, the answer snapshot is accepted, and
+`scripts/translate-changes.mjs` has Gemini draft the changed fields in all seven
+languages (only those fields; explanations are never rewritten). New questions
+and removals still need a hand-written change. Nothing is merged or deployed
+automatically: review the draft, mark it ready, merge.
+
+One-time setup for the pull requests:
+
+- **Settings → Actions → General → Workflow permissions**: tick *Allow GitHub
+  Actions to create and approve pull requests*.
+- **Settings → Secrets and variables → Actions**: add `GEMINI_API_KEY` (a free
+  key from Google AI Studio). Optionally set the variable `GEMINI_MODEL`
+  (default `gemini-2.5-flash`). Without the key the PR still opens, listing the
+  translations it could not draft. Only public catalogue text is sent; on the
+  free tier Google may use prompts to improve its products.
+
+There is no pull-request CI here: the tests run in `deploy.yml` when the change
+is merged to `main`, before anything is published. Run `npm test` on the branch
+first if you want them earlier.
+
+To do the same by hand after a reviewed update: `npm run verify:questions -- --refresh`,
+then `npm run watch:catalogue -- --accept`, and commit the snapshot with the
+report. GitHub pauses scheduled workflows after 60 days without commits;
+re-enable it in the Actions tab if that happens.
 
 ## Deployment
 

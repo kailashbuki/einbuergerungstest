@@ -40,7 +40,10 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
 
 const SOURCE_URL =
-  'https://raw.githubusercontent.com/leben-in-deutschland/leben-in-deutschland-scrapper/main/data/question.json';
+  // Pinned to the commit the shipped dataset was built from: upstream re-syncs every
+  // two weeks, and building from `main` silently changes records under the PATCHES
+  // fingerprints. Bump deliberately, rebuild, and re-verify.
+  'https://raw.githubusercontent.com/leben-in-deutschland/leben-in-deutschland-scrapper/7410b943b35fc79e7f06c189b0905e250d0300f8/data/question.json';
 const SOURCE_CACHE = '/tmp/source-question.json';
 const IMAGE_CACHE_DIR = '/tmp/eb-img-cache';
 
@@ -1576,7 +1579,9 @@ async function main(): Promise<void> {
   }
 
   // ---- patch table --------------------------------------------------------
-  const patchHits = new Map<string, number>(PATCHES.map((p) => [p.sourceId, 0]));
+  // Counted per entry, not per record: a record can carry more than one patch (a
+  // later one, e.g. from the catalogue watch, matches the text an earlier one left).
+  const patchHits = new Map<Patch, number>(PATCHES.map((p) => [p, 0]));
   const patchesApplied: string[] = [];
   const synthesized: { questionId: string; field: string; value: string; reason: string }[] = [];
   const synthesizedSourceIds = new Set<string>();
@@ -1602,7 +1607,7 @@ async function main(): Promise<void> {
         );
         continue;
       }
-      patchHits.set(patch.sourceId, (patchHits.get(patch.sourceId) ?? 0) + 1);
+      patchHits.set(patch, (patchHits.get(patch) ?? 0) + 1);
       if (patch.synthesized) synthesizedSourceIds.add(patch.sourceId);
 
       if (patch.questionText !== undefined) {
@@ -1707,7 +1712,7 @@ async function main(): Promise<void> {
   // Checked BEFORE flushing the per-record problems, so a rotted patch is always reported
   // alongside (not masked by) the downstream breakage it causes.
   for (const patch of PATCHES) {
-    const hits = patchHits.get(patch.sourceId) ?? 0;
+    const hits = patchHits.get(patch) ?? 0;
     assert(
       hits === 1,
       `patch ${patch.sourceId.slice(0, 12)} (${patch.reason}) matched ${hits} record(s), expected exactly 1. ` +
@@ -2090,7 +2095,7 @@ async function main(): Promise<void> {
   }
   // 10 patch table freshness (asserted earlier; re-stated for completeness)
   assert(
-    PATCHES.every((p) => (patchHits.get(p.sourceId) ?? 0) === 1),
+    PATCHES.every((p) => (patchHits.get(p) ?? 0) === 1),
     'patch table did not apply exactly once per entry',
   );
 

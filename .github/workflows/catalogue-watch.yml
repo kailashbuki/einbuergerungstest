@@ -3,14 +3,19 @@ name: Watch the official catalogue
 # Once a week, fetch the BAMF's own two sources (the PDF catalogue for the
 # question text, the Online-Testcenter for the correct answers), re-verify the
 # whole dataset against them, and open an issue if anything changed or any of
-# our answers no longer matches. It never edits the dataset and never deploys.
+# our answers no longer matches. When the change can be patched, it also opens
+# a DRAFT pull request: PATCHES entries for the new wording and answers, and
+# Gemini-drafted translations of the changed text. Nothing is merged or
+# deployed without a person.
 on:
   schedule:
     - cron: '17 5 * * 1' # Mondays, 05:17 UTC
   workflow_dispatch: {}
 
-# Read-only by default; only the `report` job, which runs no project code and
-# no npm lifecycle scripts, may open issues (the same split as deploy.yml).
+# Read-only by default (the same split as deploy.yml): `check` installs npm
+# packages and can write nothing; `translate` holds the Gemini key and installs
+# nothing; `propose` and `report` run only git and gh, and are the only jobs
+# that may push a branch, open a pull request or open an issue.
 permissions:
   contents: read
 
@@ -25,6 +30,7 @@ jobs:
     outputs:
       changed: ${{ steps.watch.outputs.changed }}
       title: ${{ steps.watch.outputs.title }}
+      patches: ${{ steps.propose.outputs.patches || '0' }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -57,6 +63,25 @@ jobs:
         id: watch
         run: npx tsx scripts/watch-catalogue.ts --baseline "$RUNNER_TEMP/baseline.json" --out "$RUNNER_TEMP/watch" >> "$GITHUB_OUTPUT"
 
+      # PATCHES entries from the findings, the rebuilt dataset, the re-run
+      # report and the new answer snapshot, as one patch for the `propose` job.
+      # If the drafted entries do not build, there is no pull request, but the
+      # issue still goes out (with this step's warning in the run).
+      - name: Draft the fix
+        id: propose
+        if: steps.watch.outputs.changed == 'true'
+        run: |
+          n="$(npx tsx scripts/propose-patches.ts --out "$RUNNER_TEMP/watch" | sed -n 's/^patches=//p')"
+          if [ "${n:-0}" -gt 0 ]; then
+            if npm run build:questions && npx tsx scripts/verify-questions.ts && npx tsx scripts/watch-catalogue.ts --accept; then
+              git add -A src/data scripts/build-questions.ts scripts/data public
+              git diff --cached --binary > "$RUNNER_TEMP/watch/proposal.patch"
+              echo "patches=$n" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::The drafted PATCHES did not build; no pull request this time."
+            fi
+          fi
+
       - name: Keep the evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -69,9 +94,107 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
 
-  report:
+  # The changed German text, translated by Gemini into the seven languages.
+  # Only public catalogue text is sent. Plain Node, no `npm ci`: this job holds
+  # the API key, so it runs no third-party code. Without the secret it records
+  # which translations are still missing and changes nothing.
+  translate:
     needs: check
-    if: needs.check.outputs.changed == 'true'
+    if: needs.check.outputs.patches != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+
+      - name: Fetch the drafted fix
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: catalogue-watch
+          path: ${{ runner.temp }}/evidence
+
+      - name: Translate the changed text
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          dir="$(dirname "$(find "$RUNNER_TEMP/evidence" -name proposal.patch | head -1)")"
+          git apply "$dir/proposal.patch"
+          node scripts/translate-changes.mjs "$dir/translate-request.json" "$RUNNER_TEMP/translations.md"
+          mkdir -p "$RUNNER_TEMP/out"
+          git diff --binary -- src/data/i18n > "$RUNNER_TEMP/out/translations.patch"
+          cp "$RUNNER_TEMP/translations.md" "$RUNNER_TEMP/out/"
+
+      - name: Keep the translations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: catalogue-translations
+          path: ${{ runner.temp }}/out
+          retention-days: 90
+
+  # A draft pull request with the fix. Runs only git and gh.
+  propose:
+    needs: [check, translate]
+    if: always() && needs.check.outputs.patches != '0' && needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      url: ${{ steps.pr.outputs.url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Fetch the fix
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: catalogue-watch
+          path: ${{ runner.temp }}/evidence
+
+      - name: Fetch the translations
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: catalogue-translations
+          path: ${{ runner.temp }}/translations
+
+      - name: Open a draft pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TRANSLATE_RESULT: ${{ needs.translate.result }}
+        run: |
+          dir="$(dirname "$(find "$RUNNER_TEMP/evidence" -name proposal.patch | head -1)")"
+          git apply "$dir/proposal.patch"
+          if [ -s "$RUNNER_TEMP"/translations/translations.patch ]; then git apply "$RUNNER_TEMP"/translations/translations.patch; fi
+          body="$RUNNER_TEMP/pr-body.md"
+          cat "$dir/pr-body.md" > "$body"
+          if [ -f "$RUNNER_TEMP"/translations/translations.md ]; then cat "$RUNNER_TEMP"/translations/translations.md >> "$body"
+          else printf '\n## Translations\n\n⚠️ The translation step did not finish (%s): the changed questions still show their old translations.\n' "$TRANSLATE_RESULT" >> "$body"; fi
+          printf '\n---\nOpened by the catalogue watch: %s\n' "$RUN_URL" >> "$body"
+          branch="catalogue-watch/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -q -m "Questions: apply the BAMF's changes found by the catalogue watch"
+          git push -q origin "$branch"
+          url="$(gh pr create --draft --base main --head "$branch" --title "Questions: apply the BAMF's latest changes" --body-file "$body")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: [check, propose]
+    if: always() && needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -80,7 +203,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: catalogue-watch
-          path: evidence
+          path: ${{ runner.temp }}/evidence
 
       - name: Open an issue, unless one is already open
         env:
@@ -88,9 +211,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TITLE: ${{ needs.check.outputs.title }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR_URL: ${{ needs.propose.outputs.url }}
         run: |
           gh label create catalogue-watch --color B60205 --description "The official BAMF catalogue changed" 2>/dev/null || true
-          body="$(find evidence -name issue.md | head -1)"
+          body="$(find "$RUNNER_TEMP/evidence" -name issue.md | head -1)"
+          if [ -n "$PR_URL" ]; then printf '\n**Draft fix:** %s\n' "$PR_URL" >> "$body"; fi
           printf '\n---\nRun: %s (the evidence is attached to it)\n' "$RUN_URL" >> "$body"
           existing="$(gh issue list --label catalogue-watch --state open --json number -q '.[0].number')"
           if [ -n "$existing" ]; then
